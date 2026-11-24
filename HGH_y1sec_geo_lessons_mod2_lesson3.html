@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lessonPageTitle">درس – مركز التاريخ والجغرافيا</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="ED-general-common.css">
+    <link rel="stylesheet" href="hgh-lessons.css">
+    <style>
+        :root {
+            --ED-General-color-bg: #f5f1eb;
+            --ED-General-color-bg-secondary: #ede7df;
+            --ED-General-color-surface: #ffffff;
+            --ED-General-color-surface-hover: #fafaf8;
+            --ED-General-color-text-primary: #1e293b;
+            --ED-General-color-text-secondary: #5a6c7d;
+            --ED-General-color-text-tertiary: #8b9aab;
+            --ED-General-color-border: #e2dcd4;
+            --ED-General-color-border-hover: #cbc3b8;
+            --ED-General-color-shadow-rgb: 60, 50, 40;
+            --ED-General-color-accent-default: #4a7fd9;
+            --ED-General-color-accent-light: #e8f1fb;
+            --ED-General-color-accent-soft: #f0f5fc;
+            --ED-General-color-header-gradient-start: #fefdfb;
+            --ED-General-color-header-gradient-mid1: #faf8f4;
+            --ED-General-color-header-gradient-mid2: #f6f3ee;
+            --ED-General-color-header-gradient-end: #f2efe8;
+            --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+            --ED-General-color-accent-rgb: 74, 127, 217;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #7b8cb0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+            --ED-General-color-text-on-accent: #ffffff;
+            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+            --ED-General-transition-speed: 0.3s;
+            --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+            --lesson-card-radius: 18px;
+            --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+            --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="dark"] {
+            --ED-General-color-bg: #171a20;
+            --ED-General-color-bg-secondary: #1e2129;
+            --ED-General-color-surface: #23262f;
+            --ED-General-color-surface-hover: #2a2e38;
+            --ED-General-color-text-primary: #e2e4ea;
+            --ED-General-color-text-secondary: #b0b5c2;
+            --ED-General-color-text-tertiary: #7d8494;
+            --ED-General-color-border: #32353e;
+            --ED-General-color-border-hover: #454952;
+            --ED-General-color-shadow-rgb: 0, 0, 0;
+            --ED-General-color-accent-default: #7aafff;
+            --ED-General-color-accent-light: #1e2d45;
+            --ED-General-color-accent-soft: #1a2535;
+            --ED-General-color-header-gradient-start: #1f222d;
+            --ED-General-color-header-gradient-mid1: #1c1f29;
+            --ED-General-color-header-gradient-mid2: #191c24;
+            --ED-General-color-header-gradient-end: #171a20;
+            --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+            --ED-General-color-accent-rgb: 122, 175, 255;
+            --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #c4d0f0;
+            --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+            --ED-General-color-text-on-accent: #12151c;
+            --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+            --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+        }
+    </style>
+</head>
+<body>
+    <div id="print-header" aria-hidden="true">
+        <div class="print-header-inner">
+            <img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">
+            <span class="print-title" data-i18n="printHeaderTitle">مركز التاريخ والجغرافيا – درس</span>
+        </div>
+    </div>
+    <header id="header-container"></header>
+    <main>
+        <div class="lesson-container">
+            <div class="lesson-year-section" data-print-section="lesson" data-i18n="yearSection">الأولى ثانوي</div>
+            <div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">الجغرافيا / المحور الثاني: الإنسان يستثمر الموارد الطبيعية</div>
+            <h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">رهانات الماء</h1>
+
+            <!-- Introduction -->
+            <div class="lesson-intro" id="intro" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionIntro">مقدمة</h2>
+                <p data-i18n="introText">يعاني العالم اليوم من نقص شديد في المياه التي تعتبر مورداً أساسياً وحيوياً تتنافس عليه القطاعات المستهلكة، وتهدده عديد الأخطار، كما تنشب حوله نزاعات بين الدول التي تعاني نقص الماء. ولا يكاد يخلو نشاط إنساني من استعمال الماء، فقد نمى الاستهلاك الجملي للماء في العالم من 579 كم³ سنة 1900 إلى 5190 كم³ سنة 2000، وتستهلك الزراعة أكبر نصيب من الماء، مما جعل الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري.</p>
+                <p class="lesson-problematique" data-i18n="problematiqueText">فما هي مظاهر التزايد السريع للطلب المائي؟ وما هي المخاطر التي تهدد الثروة المائية في العالم؟</p>
+            </div>
+
+            <!-- Part I : Demand Increase -->
+            <div class="lesson-part" id="part1" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">I</span>
+                    <span data-i18n="sectionPart1">مظاهر التزايد السريع للطلب على الماء في العالم</span>
+                </h2>
+                <p data-i18n="part1Intro">الماء عنصر أساسي في الحياة اليومية نظراً لاستعمالاته المتعددة، ويمكن تصنيف هذا الاستهلاك إلى ثلاثة قطاعات كبرى هي الاستهلاك الزراعي والاستهلاك الصناعي والاستهلاك العائلي الحضري (المنزلي).</p>
+
+                <!-- 1. World consumption -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="worldConsumptionTitle">تطور استهلاك الماء في العالم</span>
+                </h3>
+                <p data-i18n="worldConsumptionText">تزايد استهلاك الماء في العالم بنسق سريع طيلة القرن 20، حيث تضاعف بحوالي 10 مرات بين سنة 1900 و2000، وهو مرشح للارتفاع أكثر. ويعود تزايد الاستهلاك إلى ارتفاع طلب مختلف القطاعات عليه، فمنذ مطلع القرن 20 تضاعف الطلب الصناعي بـ30 مرة والطلب المنزلي بـ27 مرة. ويبقى القطاع الفلاحي أكبر المستهلكين للماء حيث يستهلك 80% من الموارد المائية في العالم بسبب توسع مساحة الزراعات السقوية، وقد بلغ استهلاك الزراعة حوالي 3000 كم³ سنة 2000 من جملة 5000 كم³ كاستهلاك عام.</p>
+
+                <!-- 2. Tunisia consumption -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="tunisiaConsumptionTitle">تطور استهلاك الماء في البلاد التونسية</span>
+                </h3>
+                <p data-i18n="tunisiaConsumptionText">تمثل الفلاحة في البلاد التونسية أكبر مستهلك للموارد المائية حيث تستحوذ على أكثر من 70% من جملة الاستهلاك، وذلك بسبب توسع المناطق السقوية. ويليها الاستهلاك الحضري المنزلي بحوالي 17% ثم الاستهلاك الصناعي بحوالي 5%.</p>
+                <div class="summary-box-inline">
+                    <p data-i18n="waterBalanceText">الموازنة المائية في تونس حرجة قريبة من السلبية، حيث يتوقع في السنوات القليلة القادمة أن يفوق حجم الاستهلاك كمية الموارد المتاحة من الماء، وهو ما يطرح إشكالية كبرى على صعيد الأمن المائي الوطني.</p>
+                </div>
+            </div>
+
+            <!-- Part II : Future & Risks -->
+            <div class="lesson-part" id="part2" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">II</span>
+                    <span data-i18n="sectionPart2">مستقبل الثروة المائية في العالم</span>
+                </h2>
+                <p data-i18n="part2Intro">إضافة إلى الضغط الذي تتعرض له الثروة المائية حالياً فإنها تواجه في المستقبل مزيداً من الطلب والمخاطر، نظراً لازدياد عدد سكان العالم وتزايد الطلب الصناعي والحضري للماء، فضلاً عن التلوث والنزاعات الدولية حول المياه العابرة للحدود.</p>
+
+                <!-- 1. Risks -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="risksTitle">الأخطار التي تهدد الثروة المائية في العالم</span>
+                </h3>
+                <p data-i18n="risksIntro">تهدد الثروة المائية مخاطر عديدة أهمها التلوث وتزايد عدد السكان:</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="pollutionTitle">التلوث</span>
+                </h4>
+                <p data-i18n="pollutionText">يعتبر التلوث من أكبر الأخطار التي تهدد الماء في العالم، ويتسبب في جعل كميات هامة من الموارد المائية غير صالحة للاستهلاك أو الاستغلال من طرف الكائنات الحية. ويظهر التلوث في عدة أشكال: تلوث مياه الأنهار والسيلان عند مرورها بالمدن والتجمعات بسبب إلقاء الفضلات الحضرية، ونزول أمطار ملوثة (حمضية) بسبب تلوث الهواء، وشرب مياه البحر المالحة للطبقة الجوفية. ويأتي التلوث خاصة عن طريق الزراعات المروية باستعمال الأسمدة الكيميائية والمبيدات الحشرية، إلى جانب النفايات التي تلقى في الطبيعة وإعادة المياه المستعملة في المجاري المائية الطبيعية. ومن أبرز الأنهار شديدة التلوث في العالم <strong class="key-location">نهر الفولغا</strong> بروسيا و<strong class="key-location">نهر النيل</strong> بمصر و<strong class="key-location">نهر الغانج</strong> بالهند.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="populationTitle">تزايد عدد سكان العالم</span>
+                </h4>
+                <p data-i18n="populationText">سيرفع تزايد عدد السكان من حجم الطلب على الماء، فالتوقعات تشير إلى أن عدد سكان العالم سيبلغ 8.5 مليار نسمة سنة 2030، مما سيزيد في حجم الطلب الفلاحي والصناعي والحضري، فتتراجع حصة الفرد من الماء.</p>
+
+                <!-- 2. Conflicts -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="conflictsTitle">النزاعات على الماء بين الدول</span>
+                </h3>
+                <p data-i18n="conflictsIntro">تمثل المياه العابرة للحدود كميات هامة، مما يؤدي إلى بروز نزاعات بين البلدان التي تشترك فيها، وذلك بسبب محاولة بعض البلدان التي تنبع منها الأنهار أو تمر عبرها استغلال النصيب الأكبر من الماء عبر بناء السدود والإفراط في استغلالها في الفلاحة. ومن أبرز الدول المتنازعة حول الماء فيما بينها:</p>
+                <ul>
+                    <li data-i18n="conflictBullet1"><strong class="key-location">تركيا</strong> و<strong class="key-location">سوريا</strong> و<strong class="key-location">العراق</strong> حول نهري <strong class="key-other">الدجلة</strong> و<strong class="key-other">الفرات</strong>.</li>
+                    <li data-i18n="conflictBullet2"><strong class="key-location">الهند</strong> و<strong class="key-location">بنغلاداش</strong> حول <strong class="key-other">نهر الغانج</strong>.</li>
+                    <li data-i18n="conflictBullet3">الاحتلال الإسرائيلي و<strong class="key-location">الأردن</strong> و<strong class="key-location">فلسطين</strong> و<strong class="key-location">لبنان</strong> حول مختلف مصادر الماء في المنطقة.</li>
+                    <li data-i18n="conflictBullet4"><strong class="key-location">السنغال</strong> و<strong class="key-location">موريتانيا</strong> و<strong class="key-location">مالي</strong> حول نهر السنغال.</li>
+                    <li data-i18n="conflictBullet5"><strong class="key-location">أثيوبيا</strong> و<strong class="key-location">السودان</strong> و<strong class="key-location">مصر</strong> حول <strong class="key-other">نهر النيل</strong>.</li>
+                    <li data-i18n="conflictBullet6"><strong class="key-location">الولايات المتحدة</strong> و<strong class="key-location">المكسيك</strong> حول نهر ريوغراندي.</li>
+                </ul>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ج</span>.
+                    <span data-i18n="rationalizationTitle">ترشيد استهلاك الماء</span>
+                </h4>
+                <p data-i18n="rationalizationText">يمكن من الآن الحديث عن «أزمة مائية عالمية» إن لم يقع ترشيد استهلاك الثروة المائية وضبط استراتيجيات من أجل تثمين هذه الثروة داخل القطر الواحد وبين الأقطار التي فيها ثروة مائية مشتركة. ويتم ترشيد استهلاك الماء عبر الوعي بأهمية الثروة المائية ونذرتها، والتقليص من الاستهلاك المفرط للماء في المنزل والمؤسسات، وتعبئة الموارد المتاحة، والتشجيع عن طريق وسائل الإعلام والبرامج التعليمية بضرورة ترشيد استهلاك الماء.</p>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="lesson-conclusion" id="conclusion" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionConclusion">خاتمة</h2>
+                <p data-i18n="conclusionText">تعتبر الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري، لذلك وجب التعاطي معها من منطلق التنمية المستدامة. وقد تسبب نقص المياه في هجرة أكثر من 25 مليون إنسان حول العالم، وهو عدد يتجاوز عدد لاجئي الحروب، مما يكشف عن خطورة الأزمة المائية التي تهدد العالم، لذلك تسعى كل الدول والمجتمعات إلى ترشيد استهلاك الماء.</p>
+            </div>
+
+            <!-- Definitions -->
+            <div class="lesson-section" id="definitions" data-print-section="definitions">
+                <h2 class="section-title" data-i18n="sectionDefinitions">📖 تعريفات</h2>
+
+                <div class="definition-category key-locations">
+                    <h3 data-i18n="defLocations">🌍 دول ومناطق</h3>
+                    <ul>
+                        <li><strong class="key-location" data-i18n="defTunisia">تونس</strong>: <span data-i18n="defTunisiaDesc">بلد تشكو موازنته المائية من حرج قريب من السلبية، إذ يستحوذ القطاع الفلاحي على أكثر من 70% من جملة الاستهلاك، ويليه الاستهلاك الحضري المنزلي بـ17% ثم الصناعي بـ5%. ويُتوقع في السنوات القليلة القادمة أن يفوق حجم الاستهلاك كمية الموارد المتاحة.</span></li>
+                        <li><strong class="key-location" data-i18n="defVolga">نهر الفولغا</strong>: <span data-i18n="defVolgaDesc">أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بروسيا، وهو من أكبر أنهار أوروبا.</span></li>
+                        <li><strong class="key-location" data-i18n="defNile">نهر النيل</strong>: <span data-i18n="defNileDesc">أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بمصر، وهو أيضاً مصدر نزاع بين أثيوبيا والسودان ومصر حول مياهه المشتركة.</span></li>
+                        <li><strong class="key-location" data-i18n="defGanges">نهر الغانج</strong>: <span data-i18n="defGangesDesc">أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بالهند، وهو أيضاً مصدر نزاع بين الهند وبنغلاداش.</span></li>
+                        <li><strong class="key-location" data-i18n="defTurkey">تركيا</strong>: <span data-i18n="defTurkeyDesc">من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع سوريا والعراق، وهي الدولة التي تنبع منها الأنهار.</span></li>
+                        <li><strong class="key-location" data-i18n="defSyria">سوريا</strong>: <span data-i18n="defSyriaDesc">من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع تركيا والعراق.</span></li>
+                        <li><strong class="key-location" data-i18n="defIraq">العراق</strong>: <span data-i18n="defIraqDesc">من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع تركيا وسوريا، وهو من أكثر الدول تضرراً من بناء السدود على منابع النهرين.</span></li>
+                        <li><strong class="key-location" data-i18n="defIndia">الهند</strong>: <span data-i18n="defIndiaDesc">من الدول المتنازعة حول مياه نهر الغانج المشتركة مع بنغلاداش.</span></li>
+                        <li><strong class="key-location" data-i18n="defBangladesh">بنغلاداش</strong>: <span data-i18n="defBangladeshDesc">من الدول المتنازعة حول مياه نهر الغانج المشتركة مع الهند.</span></li>
+                        <li><strong class="key-location" data-i18n="defJordan">الأردن</strong>: <span data-i18n="defJordanDesc">من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي وفلسطين ولبنان.</span></li>
+                        <li><strong class="key-location" data-i18n="defPalestine">فلسطين</strong>: <span data-i18n="defPalestineDesc">من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي والأردن ولبنان.</span></li>
+                        <li><strong class="key-location" data-i18n="defLebanon">لبنان</strong>: <span data-i18n="defLebanonDesc">من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي والأردن وفلسطين.</span></li>
+                        <li><strong class="key-location" data-i18n="defSenegal">السنغال</strong>: <span data-i18n="defSenegalDesc">من الدول المتنازعة حول مياه نهر السنغال المشتركة مع موريتانيا ومالي.</span></li>
+                        <li><strong class="key-location" data-i18n="defMauritania">موريتانيا</strong>: <span data-i18n="defMauritaniaDesc">من الدول المتنازعة حول مياه نهر السنغال المشتركة مع السنغال ومالي.</span></li>
+                        <li><strong class="key-location" data-i18n="defMali">مالي</strong>: <span data-i18n="defMaliDesc">من الدول المتنازعة حول مياه نهر السنغال المشتركة مع السنغال وموريتانيا.</span></li>
+                        <li><strong class="key-location" data-i18n="defEthiopia">أثيوبيا</strong>: <span data-i18n="defEthiopiaDesc">من الدول المتنازعة حول مياه نهر النيل المشتركة مع السودان ومصر، وهي من الدول التي تنبع منها منابع النيل.</span></li>
+                        <li><strong class="key-location" data-i18n="defSudan">السودان</strong>: <span data-i18n="defSudanDesc">من الدول المتنازعة حول مياه نهر النيل المشتركة مع أثيوبيا ومصر.</span></li>
+                        <li><strong class="key-location" data-i18n="defEgypt">مصر</strong>: <span data-i18n="defEgyptDesc">من الدول المتنازعة حول مياه نهر النيل المشتركة مع أثيوبيا والسودان، وتعتمد بشكل كبير على مياه النيل لتأمين حاجياتها المائية.</span></li>
+                        <li><strong class="key-location" data-i18n="defUSA">الولايات المتحدة</strong>: <span data-i18n="defUSADesc">من الدول المتنازعة حول مياه نهر ريوغراندي المشتركة مع المكسيك.</span></li>
+                        <li><strong class="key-location" data-i18n="defMexico">المكسيك</strong>: <span data-i18n="defMexicoDesc">من الدول المتنازعة حول مياه نهر ريوغراندي المشتركة مع الولايات المتحدة.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-years">
+                    <h3 data-i18n="defYears">📅 سنوات وفترات</h3>
+                    <ul>
+                        <li><strong class="key-year">1900</strong>: <span data-i18n="defYear1900Desc">سنة بلغ فيها الاستهلاك الجملي للماء في العالم 579 كم³.</span></li>
+                        <li><strong class="key-year">2000</strong>: <span data-i18n="defYear2000Desc">سنة بلغ فيها الاستهلاك الجملي للماء في العالم 5190 كم³، أي تضاعف بحوالي 10 مرات خلال القرن 20.</span></li>
+                        <li><strong class="key-year">2030</strong>: <span data-i18n="defYear2030Desc">سنة يُتوقع أن يبلغ فيها عدد سكان العالم 8.5 مليار نسمة، مما سيزيد في حجم الطلب على الماء.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-others">
+                    <h3 data-i18n="defOthers">📌 أخرى</h3>
+                    <ul>
+                        <li><strong class="key-other" data-i18n="defWaterStakes">رهانات الماء</strong>: <span data-i18n="defWaterStakesDesc">مجموع التحديات والمخاطر التي تواجه الموارد المائية في العالم، والمتمثلة أساساً في تزايد الطلب عليها وتلوثها وتناقصها والتنازع حول المياه العابرة للحدود.</span></li>
+                        <li><strong class="key-other" data-i18n="defWaterDemand">الطلب على الماء</strong>: <span data-i18n="defWaterDemandDesc">مجموع احتياجات القطاعات المستهلكة للماء (فلاحي، صناعي، حضري منزلي)، وقد تزايد بنسق سريع خلال القرن 20 ليبلغ الاستهلاك العالمي 5190 كم³ سنة 2000.</span></li>
+                        <li><strong class="key-other" data-i18n="defWaterPollution">التلوث المائي</strong>: <span data-i18n="defWaterPollutionDesc">كل تغيير في الخصائص الطبيعية أو الكيميائية أو البيولوجية للماء يجعله غير صالح للاستهلاك أو الاستغلال من طرف الكائنات الحية، وينتج خاصة عن الفضلات الحضرية والأسمدة الكيميائية والمبيدات الحشرية والمياه المستعملة.</span></li>
+                        <li><strong class="key-other" data-i18n="defAcidRain">الأمطار الحمضية</strong>: <span data-i18n="defAcidRainDesc">أمطار ملوثة تنزل بسبب تلوث الهواء بالغازات الصناعية، وهي من مظاهر التلوث التي تتلف جزءاً هاماً من الموارد المائية.</span></li>
+                        <li><strong class="key-other" data-i18n="defWaterBalance">الموازنة المائية</strong>: <span data-i18n="defWaterBalanceDesc">الفرق بين الموارد المائية المتاحة والاستهلاك الفعلي للماء في بلد ما. والموازنة المائية في تونس حرجة قريبة من السلبية.</span></li>
+                        <li><strong class="key-other" data-i18n="defWaterConflict">النزاعات على الماء</strong>: <span data-i18n="defWaterConflictDesc">نزاعات بين الدول تتقاسم نفس الموارد المائية العابرة للحدود، وتنشب بسبب محاولة بعض الدول استغلال النصيب الأكبر من الماء عبر بناء السدود والإفراط في استغلالها في الفلاحة.</span></li>
+                        <li><strong class="key-other" data-i18n="defTransboundary">المياه العابرة للحدود</strong>: <span data-i18n="defTransboundaryDesc">الأنهار والموارد المائية المشتركة بين دولة أو أكثر، والتي تمثل كميات هامة تثير نزاعات بين البلدان التي تشترك فيها.</span></li>
+                        <li><strong class="key-other" data-i18n="defRationalization">ترشيد استهلاك الماء</strong>: <span data-i18n="defRationalizationDesc">مجموع الإجراءات والسلوكيات التي تهدف إلى التقليص من الاستهلاك المفرط للماء والوعي بأهمية الثروة المائية ونذرتها، عبر وسائل الإعلام والبرامج التعليمية وتعبئة الموارد المتاحة.</span></li>
+                        <li><strong class="key-other" data-i18n="defWaterCrisis">الأزمة المائية العالمية</strong>: <span data-i18n="defWaterCrisisDesc">حالة نقص حاد في الموارد المائية تهدد العالم، وتتجلى في تزايد الطلب والتلوث والنزاعات، وتسبب هجرة أكثر من 25 مليون إنسان حول العالم.</span></li>
+                        <li><strong class="key-other" data-i18n="defSustainableDevelopment">التنمية المستدامة</strong>: <span data-i18n="defSustainableDevelopmentDesc">التعاطي مع الثروة المائية من منطلق الاستدامة الذي يضمن تلبية حاجيات الحاضر دون المساس بحاجيات الأجيال القادمة، وهو المنطلق الضروري للتعامل مع الثروة المائية.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-box" data-print-section="lesson" data-i18n="summaryText">خلاصة: يتزايد الطلب على الماء بسرعة في العالم بسبب ارتفاع الطلب الفلاحي والصناعي والحضري، وتواجه الثروة المائية أخطاراً متعددة أهمها التلوث وتناقص الموارد، إضافة إلى النزاعات بين الدول حول المياه العابرة للحدود. وتعتبر الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري، لذلك وجب التعاطي معها من منطلق التنمية المستدامة وترشيد استهلاكها.</div>
+
+            <div class="lesson-section" id="gallery" data-print-section="gallery">
+                <h2 class="section-title" data-i18n="sectionGallery">🗺️ خرائط ومعطيات مصورة</h2>
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/water_consumption_growth.jpg" alt="تطور استهلاك الماء في العالم" data-i18n-alt="galleryAlt1" loading="lazy">
+                        <figcaption data-i18n="galleryCap1">تطور استهلاك الماء في العالم</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/water_use_sectors.jpg" alt="استهلاك الماء حسب القطاعات" data-i18n-alt="galleryAlt2" loading="lazy">
+                        <figcaption data-i18n="galleryCap2">استهلاك الماء حسب القطاعات</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/water_pollution_river.jpg" alt="تلوث مياه الأنهار" data-i18n-alt="galleryAlt3" loading="lazy">
+                        <figcaption data-i18n="galleryCap3">تلوث مياه الأنهار</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/tigris_euphrates.jpg" alt="نهري الدجلة والفرات" data-i18n-alt="galleryAlt4" loading="lazy">
+                        <figcaption data-i18n="galleryCap4">نهري الدجلة والفرات</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/nile_dam.jpg" alt="سد على نهر النيل" data-i18n-alt="galleryAlt5" loading="lazy">
+                        <figcaption data-i18n="galleryCap5">سد على نهر النيل</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/geography/unit2/lesson3/water_saving.jpg" alt="ترشيد استهلاك الماء" data-i18n-alt="galleryAlt6" loading="lazy">
+                        <figcaption data-i18n="galleryCap6">ترشيد استهلاك الماء</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ طباعة / حفظ PDF</button>
+            </div>
+            <div style="text-align:center;">
+                <a href="HGH_y1sec_geo_exercisess_mod2_lesson3.html" class="go-link">
+                    📝 <span data-i18n="goToExercise">الذهاب إلى التمرين</span>
+                </a>
+                <a href="index.html" class="go-link return-main-link">
+                    🏠 <span data-i18n="returnMain">العودة إلى الرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- PRINT SECTION SELECTION MODAL -->
+    <div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+        <div class="print-modal-content">
+            <h3 class="print-modal-title" id="print-modal-title">اختر الأقسام للطباعة</h3>
+            <p class="print-modal-subtitle">حدد قسمًا واحدًا أو أكثر:</p>
+            <div class="print-modal-options">
+                <label class="print-option">
+                    <input type="checkbox" id="print-lesson" checked>
+                    <span class="print-option-label">📖 الدرس</span>
+                    <span class="print-option-desc">المقدمة، الأجزاء، الخاتمة والخلاصة</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-definitions" checked>
+                    <span class="print-option-label">📚 التعريفات</span>
+                    <span class="print-option-desc">المصطلحات الأساسية، الدول والمناطق والمزيد</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-gallery" checked>
+                    <span class="print-option-label">🗺️ المعرض</span>
+                    <span class="print-option-desc">الصور والخرائط والروابط</span>
+                </label>
+            </div>
+            <div class="print-modal-actions">
+                <button class="print-modal-cancel" id="print-modal-cancel">إلغاء</button>
+                <button class="print-modal-confirm" id="print-modal-confirm">🖨️ طباعة المحدد</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer-container"></footer>
+    <div id="print-footer" aria-hidden="true">
+        <span data-i18n="printFooterText">© مركز التاريخ والجغرافيا</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="ED-general-translations-data.js"></script>
+    <script src="ED-general-translation.js"></script>
+    <script src="ED-general-auth.js"></script>
+    <script src="ED-general-profile.js"></script>
+    <script src="ED-general-encrypted-backup.js"></script>
+    <script src="hgh-pwa.js"></script>
+    <script src="hgh-analytics.js"></script>
+    <script src="hgh-init.js"></script>
+    <script src="lesson-gallery-modal.js"></script>
+    <script>
+        const HGH_UI_TEXT_LESSON = {
+            en: {
+                yearSection: "1st Secondary",
+                moduleName: "Geography / Axis 2: Humans Exploit Natural Resources",
+                lessonTitleSample: "Water Stakes",
+                sectionIntro: "Introduction",
+                introText: "The world today suffers from a severe shortage of water, which is considered a fundamental and vital resource competed for by consuming sectors, threatened by many dangers, and over which conflicts erupt between countries suffering from water shortage. There is hardly any human activity without water use, as total global water consumption grew from 579 km³ in 1900 to 5190 km³ in 2000, with agriculture consuming the largest share of water, making water wealth one of the strategic and essential resources for human existence.",
+                problematiqueText: "What are the manifestations of the rapid increase in water demand? And what are the risks threatening water wealth in the world?",
+                sectionPart1: "Manifestations of the Rapid Increase in Water Demand in the World",
+                part1Intro: "Water is an essential element in daily life due to its multiple uses, and this consumption can be classified into three major sectors: agricultural consumption, industrial consumption, and urban domestic consumption.",
+                worldConsumptionTitle: "Evolution of Water Consumption in the World",
+                worldConsumptionText: "Water consumption in the world has grown rapidly throughout the 20th century, multiplying about 10 times between 1900 and 2000, and is expected to rise further. This increase is due to rising demand from various sectors: since the beginning of the 20th century, industrial demand has multiplied 30 times and domestic demand 27 times. The agricultural sector remains the largest water consumer, using 80% of the world's water resources due to the expansion of irrigated areas. Agricultural consumption reached about 3000 km³ in 2000 out of a total of 5000 km³ of general consumption.",
+                tunisiaConsumptionTitle: "Evolution of Water Consumption in Tunisia",
+                tunisiaConsumptionText: "Agriculture in Tunisia is the largest consumer of water resources, accounting for more than 70% of total consumption due to the expansion of irrigated areas. It is followed by urban domestic consumption at about 17%, then industrial consumption at about 5%.",
+                waterBalanceText: "Tunisia's water balance is critical and close to negative, as it is expected in the coming few years that consumption volume will exceed the amount of available water resources, raising a major issue for national water security.",
+                sectionPart2: "The Future of Water Wealth in the World",
+                part2Intro: "In addition to the pressure currently facing water wealth, it faces further demand and risks in the future, given the increase in world population and the rising industrial and urban demand for water, as well as pollution and international conflicts over transboundary waters.",
+                risksTitle: "Risks Threatening Water Wealth in the World",
+                risksIntro: "Water wealth faces many risks, the most important of which are pollution and population increase:",
+                pollutionTitle: "Pollution",
+                pollutionText: "Pollution is one of the greatest risks threatening water in the world, causing significant quantities of water resources to become unfit for consumption or exploitation by living organisms. Pollution appears in several forms: pollution of rivers and runoff water as they pass through cities and agglomerations due to urban waste disposal, acid rain due to air pollution, and saltwater intrusion into groundwater layers. Pollution comes especially from irrigated agriculture using chemical fertilizers and pesticides, along with waste thrown into nature and reused water returned to natural waterways. Among the most polluted rivers in the world are the Volga River in Russia, the Nile River in Egypt, and the Ganges River in India.",
+                populationTitle: "World Population Growth",
+                populationText: "The increase in world population will raise the volume of water demand. Projections indicate that the world population will reach 8.5 billion by 2030, which will increase agricultural, industrial, and urban demand, thus reducing the per capita share of water.",
+                conflictsTitle: "Conflicts over Water Between Countries",
+                conflictsIntro: "Transboundary waters represent significant quantities, leading to conflicts between countries that share them, due to attempts by some upstream countries to exploit the largest share of water by building dams and over-exploiting them in agriculture. Among the most prominent countries in conflict over water are:",
+                conflictBullet1: "Turkey, Syria and Iraq over the Tigris and Euphrates rivers.",
+                conflictBullet2: "India and Bangladesh over the Ganges River.",
+                conflictBullet3: "The Israeli occupation, Jordan, Palestine and Lebanon over the various water sources in the region.",
+                conflictBullet4: "Senegal, Mauritania and Mali over the Senegal River.",
+                conflictBullet5: "Ethiopia, Sudan and Egypt over the Nile River.",
+                conflictBullet6: "The United States and Mexico over the Rio Grande River.",
+                rationalizationTitle: "Rationalizing Water Consumption",
+                rationalizationText: "We can already speak of a 'global water crisis' unless water consumption is rationalized and strategies are set to valorize this resource within each country and between countries sharing water wealth. Rationalizing water consumption passes through: awareness of the importance and scarcity of water wealth, reducing excessive water consumption in homes and institutions, mobilizing available resources, and encouraging through media and educational programs the necessity of rationalizing water consumption.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "Water wealth is one of the strategic and essential resources for human existence, so it must be dealt with from a sustainable development perspective. Water shortage has caused the migration of more than 25 million people worldwide, a number exceeding that of war refugees, revealing the seriousness of the global water crisis threatening the world, so all countries and societies seek to rationalize water consumption.",
+                sectionDefinitions: "📖 Definitions",
+                sectionGallery: "🗺️ Maps and Visuals",
+                defLocations: "🌍 Countries & Regions",
+                defYears: "📅 Years & Periods",
+                defOthers: "📌 Other Terms",
+                defTunisia: "Tunisia",
+                defTunisiaDesc: "A country whose water balance is critical and close to negative, with the agricultural sector accounting for more than 70% of total consumption, followed by urban domestic consumption at 17% and industrial at 5%. Consumption volume is expected to exceed available resources in the coming few years.",
+                defVolga: "Volga River",
+                defVolgaDesc: "One of the most polluted rivers in the world, located in Russia, and one of the largest rivers in Europe.",
+                defNile: "Nile River",
+                defNileDesc: "One of the most polluted rivers in the world, located in Egypt. It is also a source of conflict between Ethiopia, Sudan, and Egypt over its shared waters.",
+                defGanges: "Ganges River",
+                defGangesDesc: "One of the most polluted rivers in the world, located in India. It is also a source of conflict between India and Bangladesh.",
+                defTurkey: "Turkey",
+                defTurkeyDesc: "One of the countries in conflict over the waters of the Tigris and Euphrates shared with Syria and Iraq; it is the upstream country of these rivers.",
+                defSyria: "Syria",
+                defSyriaDesc: "One of the countries in conflict over the waters of the Tigris and Euphrates shared with Turkey and Iraq.",
+                defIraq: "Iraq",
+                defIraqDesc: "One of the countries in conflict over the waters of the Tigris and Euphrates shared with Turkey and Syria; one of the countries most affected by dam construction on the rivers' sources.",
+                defIndia: "India",
+                defIndiaDesc: "One of the countries in conflict over the waters of the Ganges shared with Bangladesh.",
+                defBangladesh: "Bangladesh",
+                defBangladeshDesc: "One of the countries in conflict over the waters of the Ganges shared with India.",
+                defJordan: "Jordan",
+                defJordanDesc: "One of the countries in conflict over water sources in the region with the Israeli occupation, Palestine, and Lebanon.",
+                defPalestine: "Palestine",
+                defPalestineDesc: "One of the countries in conflict over water sources in the region with the Israeli occupation, Jordan, and Lebanon.",
+                defLebanon: "Lebanon",
+                defLebanonDesc: "One of the countries in conflict over water sources in the region with the Israeli occupation, Jordan, and Palestine.",
+                defSenegal: "Senegal",
+                defSenegalDesc: "One of the countries in conflict over the waters of the Senegal River shared with Mauritania and Mali.",
+                defMauritania: "Mauritania",
+                defMauritaniaDesc: "One of the countries in conflict over the waters of the Senegal River shared with Senegal and Mali.",
+                defMali: "Mali",
+                defMaliDesc: "One of the countries in conflict over the waters of the Senegal River shared with Senegal and Mauritania.",
+                defEthiopia: "Ethiopia",
+                defEthiopiaDesc: "One of the countries in conflict over the waters of the Nile shared with Sudan and Egypt, and one of the source countries of the Nile.",
+                defSudan: "Sudan",
+                defSudanDesc: "One of the countries in conflict over the waters of the Nile shared with Ethiopia and Egypt.",
+                defEgypt: "Egypt",
+                defEgyptDesc: "One of the countries in conflict over the waters of the Nile shared with Ethiopia and Sudan, heavily relying on the Nile for its water needs.",
+                defUSA: "United States",
+                defUSADesc: "One of the countries in conflict over the waters of the Rio Grande shared with Mexico.",
+                defMexico: "Mexico",
+                defMexicoDesc: "One of the countries in conflict over the waters of the Rio Grande shared with the United States.",
+                defYear1900Desc: "The year in which total global water consumption reached 579 km³.",
+                defYear2000Desc: "The year in which total global water consumption reached 5190 km³, multiplying about 10 times during the 20th century.",
+                defYear2030Desc: "The year in which the world population is projected to reach 8.5 billion, increasing water demand.",
+                defWaterStakes: "Water Stakes",
+                defWaterStakesDesc: "The set of challenges and risks facing water resources in the world, mainly increasing demand, pollution, depletion, and conflicts over transboundary waters.",
+                defWaterDemand: "Water Demand",
+                defWaterDemandDesc: "The total needs of consuming sectors for water (agricultural, industrial, urban domestic), which has grown rapidly during the 20th century, reaching 5190 km³ globally in 2000.",
+                defWaterPollution: "Water Pollution",
+                defWaterPollutionDesc: "Any change in the physical, chemical, or biological characteristics of water that makes it unfit for consumption or exploitation by living organisms, resulting especially from urban waste, chemical fertilizers, pesticides, and used water.",
+                defAcidRain: "Acid Rain",
+                defAcidRainDesc: "Polluted rain falling due to air pollution by industrial gases, one of the pollution manifestations damaging a significant part of water resources.",
+                defWaterBalance: "Water Balance",
+                defWaterBalanceDesc: "The difference between available water resources and actual water consumption in a country. Tunisia's water balance is critical and close to negative.",
+                defWaterConflict: "Water Conflicts",
+                defWaterConflictDesc: "Conflicts between countries sharing the same transboundary water resources, arising from attempts by some countries to exploit the largest share of water by building dams and over-exploiting it in agriculture.",
+                defTransboundary: "Transboundary Waters",
+                defTransboundaryDesc: "Rivers and water resources shared between one or more countries, representing significant quantities that provoke conflicts between the sharing countries.",
+                defRationalization: "Rationalizing Water Consumption",
+                defRationalizationDesc: "The set of measures and behaviors aimed at reducing excessive water consumption and raising awareness of the importance and scarcity of water wealth, through media, educational programs, and mobilizing available resources.",
+                defWaterCrisis: "Global Water Crisis",
+                defWaterCrisisDesc: "A state of severe water resources shortage threatening the world, manifested in rising demand, pollution, and conflicts, and causing the migration of more than 25 million people worldwide.",
+                defSustainableDevelopment: "Sustainable Development",
+                defSustainableDevelopmentDesc: "Dealing with water wealth from a sustainability perspective that meets present needs without compromising the needs of future generations, an essential approach for managing water wealth.",
+                summaryText: "Key takeaway: Water demand is growing rapidly in the world due to rising agricultural, industrial, and urban demand. Water wealth faces multiple risks, most importantly pollution and resource depletion, in addition to conflicts between countries over transboundary waters. Water wealth is a strategic and essential resource for human existence, so it must be dealt with from a sustainable development perspective and its consumption rationalized.",
+                printButton: "🖨️ Print / Save as PDF",
+                printHeaderTitle: "History & Geography Hub – Lesson",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Go to Exercise",
+                returnMain: "Return to Main",
+                galleryAlt1: "Evolution of water consumption in the world",
+                galleryAlt2: "Water consumption by sector",
+                galleryAlt3: "Pollution of river waters",
+                galleryAlt4: "The Tigris and Euphrates rivers",
+                galleryAlt5: "A dam on the Nile River",
+                galleryAlt6: "Rationalizing water consumption",
+                galleryCap1: "Evolution of water consumption in the world",
+                galleryCap2: "Water consumption by sector",
+                galleryCap3: "Pollution of river waters",
+                galleryCap4: "The Tigris and Euphrates rivers",
+                galleryCap5: "A dam on the Nile River",
+                galleryCap6: "Rationalizing water consumption"
+            },
+            fr: {
+                yearSection: "1ère secondaire",
+                moduleName: "Géographie / Axe 2 : L'homme exploite les ressources naturelles",
+                lessonTitleSample: "Les enjeux de l'eau",
+                sectionIntro: "Introduction",
+                introText: "Le monde souffre aujourd'hui d'une grave pénurie d'eau, considérée comme une ressource fondamentale et vitale pour laquelle rivalisent les secteurs consommateurs, menacée par de nombreux dangers, et autour de laquelle éclatent des conflits entre les pays souffrant de pénurie d'eau. Il n'y a guère d'activité humaine sans usage de l'eau : la consommation mondiale totale d'eau est passée de 579 km³ en 1900 à 5190 km³ en 2000, l'agriculture en consommant la plus grande part, ce qui fait de la richesse hydrique l'une des ressources stratégiques et essentielles à l'existence humaine.",
+                problematiqueText: "Quelles sont les manifestations de la croissance rapide de la demande en eau ? Et quels sont les risques qui menacent la richesse hydrique dans le monde ?",
+                sectionPart1: "Manifestations de la croissance rapide de la demande en eau dans le monde",
+                part1Intro: "L'eau est un élément essentiel de la vie quotidienne en raison de ses multiples usages, et cette consommation peut être classée en trois grands secteurs : la consommation agricole, la consommation industrielle et la consommation urbaine domestique.",
+                worldConsumptionTitle: "Évolution de la consommation d'eau dans le monde",
+                worldConsumptionText: "La consommation d'eau dans le monde a augmenté rapidement tout au long du XXe siècle, se multipliant d'environ 10 fois entre 1900 et 2000, et devrait continuer à augmenter. Cette augmentation est due à la hausse de la demande des différents secteurs : depuis le début du XXe siècle, la demande industrielle a été multipliée par 30 et la demande domestique par 27. Le secteur agricole reste le plus gros consommateur d'eau, utilisant 80% des ressources mondiales en eau en raison de l'expansion des surfaces irriguées. La consommation agricole a atteint environ 3000 km³ en 2000 sur un total de 5000 km³ de consommation générale.",
+                tunisiaConsumptionTitle: "Évolution de la consommation d'eau en Tunisie",
+                tunisiaConsumptionText: "L'agriculture en Tunisie est le plus gros consommateur de ressources en eau, représentant plus de 70% de la consommation totale en raison de l'expansion des zones irriguées. Elle est suivie par la consommation urbaine domestique à environ 17%, puis la consommation industrielle à environ 5%.",
+                waterBalanceText: "Le bilan hydrique de la Tunisie est critique et proche du négatif, car il est prévu dans les prochaines années que le volume de consommation dépasse la quantité de ressources en eau disponibles, ce qui pose un enjeu majeur pour la sécurité hydrique nationale.",
+                sectionPart2: "L'avenir de la richesse hydrique dans le monde",
+                part2Intro: "Outre la pression actuelle sur la richesse hydrique, celle-ci fait face à l'avenir à une demande et à des risques accrus, compte tenu de l'augmentation de la population mondiale et de la hausse de la demande industrielle et urbaine en eau, ainsi que de la pollution et des conflits internationaux autour des eaux transfrontalières.",
+                risksTitle: "Risques menaçant la richesse hydrique dans le monde",
+                risksIntro: "La richesse hydrique fait face à de nombreux risques, dont les plus importants sont la pollution et la croissance démographique :",
+                pollutionTitle: "La pollution",
+                pollutionText: "La pollution est l'un des plus grands risques menaçant l'eau dans le monde, rendant d'importantes quantités de ressources en eau impropres à la consommation ou à l'exploitation par les êtres vivants. La pollution se manifeste sous plusieurs formes : pollution des eaux des rivières et du ruissellement lors de leur passage dans les villes et agglomérations en raison du rejet des déchets urbains, pluies acides dues à la pollution atmosphérique, et intrusion saline dans les nappes phréatiques. La pollution provient notamment de l'agriculture irriguée utilisant des engrais chimiques et des pesticides, ainsi que des déchets jetés dans la nature et des eaux usées rejetées dans les cours d'eau naturels. Parmi les fleuves les plus pollués au monde figurent la Volga en Russie, le Nil en Égypte et le Gange en Inde.",
+                populationTitle: "La croissance de la population mondiale",
+                populationText: "L'augmentation de la population mondiale augmentera le volume de la demande en eau. Les projections indiquent que la population mondiale atteindra 8,5 milliards en 2030, ce qui augmentera la demande agricole, industrielle et urbaine, réduisant ainsi la part par habitant.",
+                conflictsTitle: "Les conflits autour de l'eau entre les pays",
+                conflictsIntro: "Les eaux transfrontalières représentent des quantités importantes, ce qui provoque des conflits entre les pays qui les partagent, en raison des tentatives de certains pays d'amont d'exploiter la plus grande part de l'eau par la construction de barrages et la surexploitation en agriculture. Parmi les pays les plus en conflit autour de l'eau figurent :",
+                conflictBullet1: "La Turquie, la Syrie et l'Irak autour des fleuves Tigre et Euphrate.",
+                conflictBullet2: "L'Inde et le Bangladesh autour du fleuve Gange.",
+                conflictBullet3: "L'occupation israélienne, la Jordanie, la Palestine et le Liban autour des différentes sources d'eau de la région.",
+                conflictBullet4: "Le Sénégal, la Mauritanie et le Mali autour du fleuve Sénégal.",
+                conflictBullet5: "L'Éthiopie, le Soudan et l'Égypte autour du Nil.",
+                conflictBullet6: "Les États-Unis et le Mexique autour du Rio Grande.",
+                rationalizationTitle: "La rationalisation de la consommation d'eau",
+                rationalizationText: "On peut déjà parler d'une «crise mondiale de l'eau» si la consommation d'eau n'est pas rationalisée et si des stratégies ne sont pas définies pour valoriser cette richesse au sein de chaque pays et entre les pays partageant une richesse hydrique commune. La rationalisation de la consommation d'eau passe par : la prise de conscience de l'importance et de la rareté de la richesse hydrique, la réduction de la consommation excessive d'eau dans les foyers et les institutions, la mobilisation des ressources disponibles, et l'encouragement par les médias et les programmes éducatifs de la nécessité de rationaliser la consommation d'eau.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "La richesse hydrique est l'une des ressources stratégiques et essentielles à l'existence humaine, il faut donc la traiter dans une perspective de développement durable. La pénurie d'eau a causé la migration de plus de 25 millions de personnes dans le monde, un nombre dépassant celui des réfugiés de guerre, révélant la gravité de la crise mondiale de l'eau qui menace le monde, c'est pourquoi tous les pays et sociétés cherchent à rationaliser la consommation d'eau.",
+                sectionDefinitions: "📖 Définitions",
+                sectionGallery: "🗺️ Cartes et visuels",
+                defLocations: "🌍 Pays & régions",
+                defYears: "📅 Années & Périodes",
+                defOthers: "📌 Autres termes",
+                defTunisia: "Tunisie",
+                defTunisiaDesc: "Un pays dont le bilan hydrique est critique et proche du négatif, le secteur agricole représentant plus de 70% de la consommation totale, suivi par la consommation urbaine domestique à 17% et industrielle à 5%. Le volume de consommation devrait dépasser les ressources disponibles dans les prochaines années.",
+                defVolga: "Fleuve Volga",
+                defVolgaDesc: "L'un des fleuves les plus pollués au monde, situé en Russie, et l'un des plus grands fleuves d'Europe.",
+                defNile: "Fleuve Nil",
+                defNileDesc: "L'un des fleuves les plus pollués au monde, situé en Égypte. Il est aussi une source de conflit entre l'Éthiopie, le Soudan et l'Égypte autour de ses eaux partagées.",
+                defGanges: "Fleuve Gange",
+                defGangesDesc: "L'un des fleuves les plus pollués au monde, situé en Inde. Il est aussi une source de conflit entre l'Inde et le Bangladesh.",
+                defTurkey: "Turquie",
+                defTurkeyDesc: "L'un des pays en conflit autour des eaux du Tigre et de l'Euphrate partagées avec la Syrie et l'Irak ; c'est le pays d'amont de ces fleuves.",
+                defSyria: "Syrie",
+                defSyriaDesc: "L'un des pays en conflit autour des eaux du Tigre et de l'Euphrate partagées avec la Turquie et l'Irak.",
+                defIraq: "Irak",
+                defIraqDesc: "L'un des pays en conflit autour des eaux du Tigre et de l'Euphrate partagées avec la Turquie et la Syrie ; l'un des pays les plus touchés par la construction de barrages sur les sources des deux fleuves.",
+                defIndia: "Inde",
+                defIndiaDesc: "L'un des pays en conflit autour des eaux du Gange partagées avec le Bangladesh.",
+                defBangladesh: "Bangladesh",
+                defBangladeshDesc: "L'un des pays en conflit autour des eaux du Gange partagées avec l'Inde.",
+                defJordan: "Jordanie",
+                defJordanDesc: "L'un des pays en conflit autour des sources d'eau de la région avec l'occupation israélienne, la Palestine et le Liban.",
+                defPalestine: "Palestine",
+                defPalestineDesc: "L'un des pays en conflit autour des sources d'eau de la région avec l'occupation israélienne, la Jordanie et le Liban.",
+                defLebanon: "Liban",
+                defLebanonDesc: "L'un des pays en conflit autour des sources d'eau de la région avec l'occupation israélienne, la Jordanie et la Palestine.",
+                defSenegal: "Sénégal",
+                defSenegalDesc: "L'un des pays en conflit autour des eaux du fleuve Sénégal partagées avec la Mauritanie et le Mali.",
+                defMauritania: "Mauritanie",
+                defMauritaniaDesc: "L'un des pays en conflit autour des eaux du fleuve Sénégal partagées avec le Sénégal et le Mali.",
+                defMali: "Mali",
+                defMaliDesc: "L'un des pays en conflit autour des eaux du fleuve Sénégal partagées avec le Sénégal et la Mauritanie.",
+                defEthiopia: "Éthiopie",
+                defEthiopiaDesc: "L'un des pays en conflit autour des eaux du Nil partagées avec le Soudan et l'Égypte, et l'un des pays de source du Nil.",
+                defSudan: "Soudan",
+                defSudanDesc: "L'un des pays en conflit autour des eaux du Nil partagées avec l'Éthiopie et l'Égypte.",
+                defEgypt: "Égypte",
+                defEgyptDesc: "L'un des pays en conflit autour des eaux du Nil partagées avec l'Éthiopie et le Soudan, dépendant fortement du Nil pour ses besoins en eau.",
+                defUSA: "États-Unis",
+                defUSADesc: "L'un des pays en conflit autour des eaux du Rio Grande partagées avec le Mexique.",
+                defMexico: "Mexique",
+                defMexicoDesc: "L'un des pays en conflit autour des eaux du Rio Grande partagées avec les États-Unis.",
+                defYear1900Desc: "L'année où la consommation mondiale totale d'eau a atteint 579 km³.",
+                defYear2000Desc: "L'année où la consommation mondiale totale d'eau a atteint 5190 km³, soit une multiplication d'environ 10 fois au XXe siècle.",
+                defYear2030Desc: "L'année où la population mondiale devrait atteindre 8,5 milliards, augmentant la demande en eau.",
+                defWaterStakes: "Enjeux de l'eau",
+                defWaterStakesDesc: "L'ensemble des défis et risques auxquels sont confrontées les ressources en eau dans le monde, principalement la croissance de la demande, la pollution, l'épuisement et les conflits autour des eaux transfrontalières.",
+                defWaterDemand: "Demande en eau",
+                defWaterDemandDesc: "L'ensemble des besoins des secteurs consommateurs (agricole, industriel, urbain domestique), qui a augmenté rapidement au XXe siècle, atteignant 5190 km³ dans le monde en 2000.",
+                defWaterPollution: "Pollution de l'eau",
+                defWaterPollutionDesc: "Toute modification des caractéristiques physiques, chimiques ou biologiques de l'eau la rendant impropre à la consommation ou à l'exploitation par les êtres vivants, résultant notamment des déchets urbains, des engrais chimiques, des pesticides et des eaux usées.",
+                defAcidRain: "Pluies acides",
+                defAcidRainDesc: "Pluies polluées tombant en raison de la pollution de l'air par les gaz industriels, l'une des manifestations de pollution endommageant une part importante des ressources en eau.",
+                defWaterBalance: "Bilan hydrique",
+                defWaterBalanceDesc: "La différence entre les ressources en eau disponibles et la consommation réelle d'eau dans un pays. Le bilan hydrique de la Tunisie est critique et proche du négatif.",
+                defWaterConflict: "Conflits autour de l'eau",
+                defWaterConflictDesc: "Conflits entre pays partageant les mêmes ressources en eau transfrontalières, résultant des tentatives de certains pays d'exploiter la plus grande part de l'eau par la construction de barrages et la surexploitation agricole.",
+                defTransboundary: "Eaux transfrontalières",
+                defTransboundaryDesc: "Fleuves et ressources en eau partagés entre un ou plusieurs pays, représentant des quantités importantes qui provoquent des conflits entre les pays qui les partagent.",
+                defRationalization: "Rationalisation de la consommation d'eau",
+                defRationalizationDesc: "L'ensemble des mesures et comportements visant à réduire la consommation excessive d'eau et à sensibiliser à l'importance et à la rareté de la richesse hydrique, à travers les médias, les programmes éducatifs et la mobilisation des ressources disponibles.",
+                defWaterCrisis: "Crise mondiale de l'eau",
+                defWaterCrisisDesc: "Un état de grave pénurie de ressources en eau menaçant le monde, se manifestant par la croissance de la demande, la pollution et les conflits, et causant la migration de plus de 25 millions de personnes dans le monde.",
+                defSustainableDevelopment: "Développement durable",
+                defSustainableDevelopmentDesc: "Traiter la richesse hydrique dans une perspective de durabilité qui répond aux besoins présents sans compromettre les besoins des générations futures, une approche essentielle pour gérer la richesse hydrique.",
+                summaryText: "À retenir : la demande en eau croît rapidement dans le monde en raison de la hausse de la demande agricole, industrielle et urbaine. La richesse hydrique fait face à de multiples risques, notamment la pollution et l'épuisement des ressources, en plus des conflits entre pays autour des eaux transfrontalières. La richesse hydrique est une ressource stratégique et essentielle à l'existence humaine, il faut donc la traiter dans une perspective de développement durable et rationaliser sa consommation.",
+                printButton: "🖨️ Imprimer / Enregistrer en PDF",
+                printHeaderTitle: "History & Geography Hub – Leçon",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Aller à l'exercice",
+                returnMain: "Retour à l'accueil",
+                galleryAlt1: "Évolution de la consommation d'eau dans le monde",
+                galleryAlt2: "Consommation d'eau par secteur",
+                galleryAlt3: "Pollution des eaux des rivières",
+                galleryAlt4: "Les fleuves Tigre et Euphrate",
+                galleryAlt5: "Un barrage sur le Nil",
+                galleryAlt6: "Rationalisation de la consommation d'eau",
+                galleryCap1: "Évolution de la consommation d'eau dans le monde",
+                galleryCap2: "Consommation d'eau par secteur",
+                galleryCap3: "Pollution des eaux des rivières",
+                galleryCap4: "Les fleuves Tigre et Euphrate",
+                galleryCap5: "Un barrage sur le Nil",
+                galleryCap6: "Rationalisation de la consommation d'eau"
+            },
+            ar: {
+                yearSection: "الأولى ثانوي",
+                moduleName: "الجغرافيا / المحور الثاني: الإنسان يستثمر الموارد الطبيعية",
+                lessonTitleSample: "رهانات الماء",
+                sectionIntro: "مقدمة",
+                introText: "يعاني العالم اليوم من نقص شديد في المياه التي تعتبر مورداً أساسياً وحيوياً تتنافس عليه القطاعات المستهلكة، وتهدده عديد الأخطار، كما تنشب حوله نزاعات بين الدول التي تعاني نقص الماء. ولا يكاد يخلو نشاط إنساني من استعمال الماء، فقد نمى الاستهلاك الجملي للماء في العالم من 579 كم³ سنة 1900 إلى 5190 كم³ سنة 2000، وتستهلك الزراعة أكبر نصيب من الماء، مما جعل الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري.",
+                problematiqueText: "فما هي مظاهر التزايد السريع للطلب المائي؟ وما هي المخاطر التي تهدد الثروة المائية في العالم؟",
+                sectionPart1: "مظاهر التزايد السريع للطلب على الماء في العالم",
+                part1Intro: "الماء عنصر أساسي في الحياة اليومية نظراً لاستعمالاته المتعددة، ويمكن تصنيف هذا الاستهلاك إلى ثلاثة قطاعات كبرى هي الاستهلاك الزراعي والاستهلاك الصناعي والاستهلاك العائلي الحضري (المنزلي).",
+                worldConsumptionTitle: "تطور استهلاك الماء في العالم",
+                worldConsumptionText: "تزايد استهلاك الماء في العالم بنسق سريع طيلة القرن 20، حيث تضاعف بحوالي 10 مرات بين سنة 1900 و2000، وهو مرشح للارتفاع أكثر. ويعود تزايد الاستهلاك إلى ارتفاع طلب مختلف القطاعات عليه، فمنذ مطلع القرن 20 تضاعف الطلب الصناعي بـ30 مرة والطلب المنزلي بـ27 مرة. ويبقى القطاع الفلاحي أكبر المستهلكين للماء حيث يستهلك 80% من الموارد المائية في العالم بسبب توسع مساحة الزراعات السقوية، وقد بلغ استهلاك الزراعة حوالي 3000 كم³ سنة 2000 من جملة 5000 كم³ كاستهلاك عام.",
+                tunisiaConsumptionTitle: "تطور استهلاك الماء في البلاد التونسية",
+                tunisiaConsumptionText: "تمثل الفلاحة في البلاد التونسية أكبر مستهلك للموارد المائية حيث تستحوذ على أكثر من 70% من جملة الاستهلاك، وذلك بسبب توسع المناطق السقوية. ويليها الاستهلاك الحضري المنزلي بحوالي 17% ثم الاستهلاك الصناعي بحوالي 5%.",
+                waterBalanceText: "الموازنة المائية في تونس حرجة قريبة من السلبية، حيث يتوقع في السنوات القليلة القادمة أن يفوق حجم الاستهلاك كمية الموارد المتاحة من الماء، وهو ما يطرح إشكالية كبرى على صعيد الأمن المائي الوطني.",
+                sectionPart2: "مستقبل الثروة المائية في العالم",
+                part2Intro: "إضافة إلى الضغط الذي تتعرض له الثروة المائية حالياً فإنها تواجه في المستقبل مزيداً من الطلب والمخاطر، نظراً لازدياد عدد سكان العالم وتزايد الطلب الصناعي والحضري للماء، فضلاً عن التلوث والنزاعات الدولية حول المياه العابرة للحدود.",
+                risksTitle: "الأخطار التي تهدد الثروة المائية في العالم",
+                risksIntro: "تهدد الثروة المائية مخاطر عديدة أهمها التلوث وتزايد عدد السكان:",
+                pollutionTitle: "التلوث",
+                pollutionText: "يعتبر التلوث من أكبر الأخطار التي تهدد الماء في العالم، ويتسبب في جعل كميات هامة من الموارد المائية غير صالحة للاستهلاك أو الاستغلال من طرف الكائنات الحية. ويظهر التلوث في عدة أشكال: تلوث مياه الأنهار والسيلان عند مرورها بالمدن والتجمعات بسبب إلقاء الفضلات الحضرية، ونزول أمطار ملوثة (حمضية) بسبب تلوث الهواء، وشرب مياه البحر المالحة للطبقة الجوفية. ويأتي التلوث خاصة عن طريق الزراعات المروية باستعمال الأسمدة الكيميائية والمبيدات الحشرية، إلى جانب النفايات التي تلقى في الطبيعة وإعادة المياه المستعملة في المجاري المائية الطبيعية. ومن أبرز الأنهار شديدة التلوث في العالم نهر الفولغا بروسيا ونهر النيل بمصر ونهر الغانج بالهند.",
+                populationTitle: "تزايد عدد سكان العالم",
+                populationText: "سيرفع تزايد عدد السكان من حجم الطلب على الماء، فالتوقعات تشير إلى أن عدد سكان العالم سيبلغ 8.5 مليار نسمة سنة 2030، مما سيزيد في حجم الطلب الفلاحي والصناعي والحضري، فتتراجع حصة الفرد من الماء.",
+                conflictsTitle: "النزاعات على الماء بين الدول",
+                conflictsIntro: "تمثل المياه العابرة للحدود كميات هامة، مما يؤدي إلى بروز نزاعات بين البلدان التي تشترك فيها، وذلك بسبب محاولة بعض البلدان التي تنبع منها الأنهار أو تمر عبرها استغلال النصيب الأكبر من الماء عبر بناء السدود والإفراط في استغلالها في الفلاحة. ومن أبرز الدول المتنازعة حول الماء فيما بينها:",
+                conflictBullet1: "تركيا وسوريا والعراق حول نهري الدجلة والفرات.",
+                conflictBullet2: "الهند وبنغلاداش حول نهر الغانج.",
+                conflictBullet3: "الاحتلال الإسرائيلي والأردن وفلسطين ولبنان حول مختلف مصادر الماء في المنطقة.",
+                conflictBullet4: "السنغال وموريتانيا ومالي حول نهر السنغال.",
+                conflictBullet5: "أثيوبيا والسودان ومصر حول نهر النيل.",
+                conflictBullet6: "الولايات المتحدة والمكسيك حول نهر ريوغراندي.",
+                rationalizationTitle: "ترشيد استهلاك الماء",
+                rationalizationText: "يمكن من الآن الحديث عن «أزمة مائية عالمية» إن لم يقع ترشيد استهلاك الثروة المائية وضبط استراتيجيات من أجل تثمين هذه الثروة داخل القطر الواحد وبين الأقطار التي فيها ثروة مائية مشتركة. ويتم ترشيد استهلاك الماء عبر الوعي بأهمية الثروة المائية ونذرتها، والتقليص من الاستهلاك المفرط للماء في المنزل والمؤسسات، وتعبئة الموارد المتاحة، والتشجيع عن طريق وسائل الإعلام والبرامج التعليمية بضرورة ترشيد استهلاك الماء.",
+                sectionConclusion: "خاتمة",
+                conclusionText: "تعتبر الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري، لذلك وجب التعاطي معها من منطلق التنمية المستدامة. وقد تسبب نقص المياه في هجرة أكثر من 25 مليون إنسان حول العالم، وهو عدد يتجاوز عدد لاجئي الحروب، مما يكشف عن خطورة الأزمة المائية التي تهدد العالم، لذلك تسعى كل الدول والمجتمعات إلى ترشيد استهلاك الماء.",
+                sectionDefinitions: "📖 تعريفات",
+                sectionGallery: "🗺️ خرائط ومعطيات مصورة",
+                defLocations: "🌍 دول ومناطق",
+                defYears: "📅 سنوات وفترات",
+                defOthers: "📌 أخرى",
+                defTunisia: "تونس",
+                defTunisiaDesc: "بلد تشكو موازنته المائية من حرج قريب من السلبية، إذ يستحوذ القطاع الفلاحي على أكثر من 70% من جملة الاستهلاك، ويليه الاستهلاك الحضري المنزلي بـ17% ثم الصناعي بـ5%. ويُتوقع في السنوات القليلة القادمة أن يفوق حجم الاستهلاك كمية الموارد المتاحة.",
+                defVolga: "نهر الفولغا",
+                defVolgaDesc: "أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بروسيا، وهو من أكبر أنهار أوروبا.",
+                defNile: "نهر النيل",
+                defNileDesc: "أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بمصر، وهو أيضاً مصدر نزاع بين أثيوبيا والسودان ومصر حول مياهه المشتركة.",
+                defGanges: "نهر الغانج",
+                defGangesDesc: "أحد أبرز الأنهار شديدة التلوث في العالم، ويوجد بالهند، وهو أيضاً مصدر نزاع بين الهند وبنغلاداش.",
+                defTurkey: "تركيا",
+                defTurkeyDesc: "من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع سوريا والعراق، وهي الدولة التي تنبع منها الأنهار.",
+                defSyria: "سوريا",
+                defSyriaDesc: "من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع تركيا والعراق.",
+                defIraq: "العراق",
+                defIraqDesc: "من الدول المتنازعة حول مياه نهري الدجلة والفرات المشتركة مع تركيا وسوريا، وهو من أكثر الدول تضرراً من بناء السدود على منابع النهرين.",
+                defIndia: "الهند",
+                defIndiaDesc: "من الدول المتنازعة حول مياه نهر الغانج المشتركة مع بنغلاداش.",
+                defBangladesh: "بنغلاداش",
+                defBangladeshDesc: "من الدول المتنازعة حول مياه نهر الغانج المشتركة مع الهند.",
+                defJordan: "الأردن",
+                defJordanDesc: "من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي وفلسطين ولبنان.",
+                defPalestine: "فلسطين",
+                defPalestineDesc: "من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي والأردن ولبنان.",
+                defLebanon: "لبنان",
+                defLebanonDesc: "من الدول المتنازعة حول مصادر الماء في المنطقة مع الاحتلال الإسرائيلي والأردن وفلسطين.",
+                defSenegal: "السنغال",
+                defSenegalDesc: "من الدول المتنازعة حول مياه نهر السنغال المشتركة مع موريتانيا ومالي.",
+                defMauritania: "موريتانيا",
+                defMauritaniaDesc: "من الدول المتنازعة حول مياه نهر السنغال المشتركة مع السنغال ومالي.",
+                defMali: "مالي",
+                defMaliDesc: "من الدول المتنازعة حول مياه نهر السنغال المشتركة مع السنغال وموريتانيا.",
+                defEthiopia: "أثيوبيا",
+                defEthiopiaDesc: "من الدول المتنازعة حول مياه نهر النيل المشتركة مع السودان ومصر، وهي من الدول التي تنبع منها منابع النيل.",
+                defSudan: "السودان",
+                defSudanDesc: "من الدول المتنازعة حول مياه نهر النيل المشتركة مع أثيوبيا ومصر.",
+                defEgypt: "مصر",
+                defEgyptDesc: "من الدول المتنازعة حول مياه نهر النيل المشتركة مع أثيوبيا والسودان، وتعتمد بشكل كبير على مياه النيل لتأمين حاجياتها المائية.",
+                defUSA: "الولايات المتحدة",
+                defUSADesc: "من الدول المتنازعة حول مياه نهر ريوغراندي المشتركة مع المكسيك.",
+                defMexico: "المكسيك",
+                defMexicoDesc: "من الدول المتنازعة حول مياه نهر ريوغراندي المشتركة مع الولايات المتحدة.",
+                defYear1900Desc: "سنة بلغ فيها الاستهلاك الجملي للماء في العالم 579 كم³.",
+                defYear2000Desc: "سنة بلغ فيها الاستهلاك الجملي للماء في العالم 5190 كم³، أي تضاعف بحوالي 10 مرات خلال القرن 20.",
+                defYear2030Desc: "سنة يُتوقع أن يبلغ فيها عدد سكان العالم 8.5 مليار نسمة، مما سيزيد في حجم الطلب على الماء.",
+                defWaterStakes: "رهانات الماء",
+                defWaterStakesDesc: "مجموع التحديات والمخاطر التي تواجه الموارد المائية في العالم، والمتمثلة أساساً في تزايد الطلب عليها وتلوثها وتناقصها والتنازع حول المياه العابرة للحدود.",
+                defWaterDemand: "الطلب على الماء",
+                defWaterDemandDesc: "مجموع احتياجات القطاعات المستهلكة للماء (فلاحي، صناعي، حضري منزلي)، وقد تزايد بنسق سريع خلال القرن 20 ليبلغ الاستهلاك العالمي 5190 كم³ سنة 2000.",
+                defWaterPollution: "التلوث المائي",
+                defWaterPollutionDesc: "كل تغيير في الخصائص الطبيعية أو الكيميائية أو البيولوجية للماء يجعله غير صالح للاستهلاك أو الاستغلال من طرف الكائنات الحية، وينتج خاصة عن الفضلات الحضرية والأسمدة الكيميائية والمبيدات الحشرية والمياه المستعملة.",
+                defAcidRain: "الأمطار الحمضية",
+                defAcidRainDesc: "أمطار ملوثة تنزل بسبب تلوث الهواء بالغازات الصناعية، وهي من مظاهر التلوث التي تتلف جزءاً هاماً من الموارد المائية.",
+                defWaterBalance: "الموازنة المائية",
+                defWaterBalanceDesc: "الفرق بين الموارد المائية المتاحة والاستهلاك الفعلي للماء في بلد ما. والموازنة المائية في تونس حرجة قريبة من السلبية.",
+                defWaterConflict: "النزاعات على الماء",
+                defWaterConflictDesc: "نزاعات بين الدول تتقاسم نفس الموارد المائية العابرة للحدود، وتنشب بسبب محاولة بعض الدول استغلال النصيب الأكبر من الماء عبر بناء السدود والإفراط في استغلالها في الفلاحة.",
+                defTransboundary: "المياه العابرة للحدود",
+                defTransboundaryDesc: "الأنهار والموارد المائية المشتركة بين دولة أو أكثر، والتي تمثل كميات هامة تثير نزاعات بين البلدان التي تشترك فيها.",
+                defRationalization: "ترشيد استهلاك الماء",
+                defRationalizationDesc: "مجموع الإجراءات والسلوكيات التي تهدف إلى التقليص من الاستهلاك المفرط للماء والوعي بأهمية الثروة المائية ونذرتها، عبر وسائل الإعلام والبرامج التعليمية وتعبئة الموارد المتاحة.",
+                defWaterCrisis: "الأزمة المائية العالمية",
+                defWaterCrisisDesc: "حالة نقص حاد في الموارد المائية تهدد العالم، وتتجلى في تزايد الطلب والتلوث والنزاعات، وتسبب هجرة أكثر من 25 مليون إنسان حول العالم.",
+                defSustainableDevelopment: "التنمية المستدامة",
+                defSustainableDevelopmentDesc: "التعاطي مع الثروة المائية من منطلق الاستدامة الذي يضمن تلبية حاجيات الحاضر دون المساس بحاجيات الأجيال القادمة، وهو المنطلق الضروري للتعامل مع الثروة المائية.",
+                summaryText: "خلاصة: يتزايد الطلب على الماء بسرعة في العالم بسبب ارتفاع الطلب الفلاحي والصناعي والحضري، وتواجه الثروة المائية أخطاراً متعددة أهمها التلوث وتناقص الموارد، إضافة إلى النزاعات بين الدول حول المياه العابرة للحدود. وتعتبر الثروة المائية من الثروات الاستراتيجية والأساسية للوجود البشري، لذلك وجب التعاطي معها من منطلق التنمية المستدامة وترشيد استهلاكها.",
+                printButton: "🖨️ طباعة / حفظ PDF",
+                printHeaderTitle: "مركز التاريخ والجغرافيا – درس",
+                printFooterText: "© مركز التاريخ والجغرافيا",
+                goToExercise: "الذهاب إلى التمرين",
+                returnMain: "العودة إلى الرئيسية",
+                galleryAlt1: "تطور استهلاك الماء في العالم",
+                galleryAlt2: "استهلاك الماء حسب القطاعات",
+                galleryAlt3: "تلوث مياه الأنهار",
+                galleryAlt4: "نهري الدجلة والفرات",
+                galleryAlt5: "سد على نهر النيل",
+                galleryAlt6: "ترشيد استهلاك الماء",
+                galleryCap1: "تطور استهلاك الماء في العالم",
+                galleryCap2: "استهلاك الماء حسب القطاعات",
+                galleryCap3: "تلوث مياه الأنهار",
+                galleryCap4: "نهري الدجلة والفرات",
+                galleryCap5: "سد على نهر النيل",
+                galleryCap6: "ترشيد استهلاك الماء"
+            }
+        };
+    </script>
+
+    <!-- ══════════ KEYWORD AUTO-WRAP MAP ══════════ -->
+    <script>
+        const keywordMap = {
+            en: [
+                { text: "Tunisia", class: "key-location", i18n: "defTunisia" },
+                { text: "Volga", class: "key-location", i18n: "defVolga" },
+                { text: "Nile", class: "key-location", i18n: "defNile" },
+                { text: "Ganges", class: "key-location", i18n: "defGanges" },
+                { text: "Turkey", class: "key-location", i18n: "defTurkey" },
+                { text: "Syria", class: "key-location", i18n: "defSyria" },
+                { text: "Iraq", class: "key-location", i18n: "defIraq" },
+                { text: "India", class: "key-location", i18n: "defIndia" },
+                { text: "Bangladesh", class: "key-location", i18n: "defBangladesh" },
+                { text: "Jordan", class: "key-location", i18n: "defJordan" },
+                { text: "Palestine", class: "key-location", i18n: "defPalestine" },
+                { text: "Lebanon", class: "key-location", i18n: "defLebanon" },
+                { text: "Senegal", class: "key-location", i18n: "defSenegal" },
+                { text: "Mauritania", class: "key-location", i18n: "defMauritania" },
+                { text: "Mali", class: "key-location", i18n: "defMali" },
+                { text: "Ethiopia", class: "key-location", i18n: "defEthiopia" },
+                { text: "Sudan", class: "key-location", i18n: "defSudan" },
+                { text: "Egypt", class: "key-location", i18n: "defEgypt" },
+                { text: "United States", class: "key-location", i18n: "defUSA" },
+                { text: "Mexico", class: "key-location", i18n: "defMexico" },
+                { text: "Water Stakes", class: "key-other", i18n: "defWaterStakes" },
+                { text: "Water Demand", class: "key-other", i18n: "defWaterDemand" },
+                { text: "Water Pollution", class: "key-other", i18n: "defWaterPollution" },
+                { text: "Acid Rain", class: "key-other", i18n: "defAcidRain" },
+                { text: "Water Balance", class: "key-other", i18n: "defWaterBalance" },
+                { text: "Water Conflicts", class: "key-other", i18n: "defWaterConflict" },
+                { text: "Transboundary Waters", class: "key-other", i18n: "defTransboundary" },
+                { text: "Rationalizing Water Consumption", class: "key-other", i18n: "defRationalization" },
+                { text: "Global Water Crisis", class: "key-other", i18n: "defWaterCrisis" },
+                { text: "Sustainable Development", class: "key-other", i18n: "defSustainableDevelopment" },
+                { text: "1900", class: "key-year", i18n: null },
+                { text: "2000", class: "key-year", i18n: null },
+                { text: "2030", class: "key-year", i18n: null }
+            ],
+            fr: [
+                { text: "Tunisie", class: "key-location", i18n: "defTunisia" },
+                { text: "Volga", class: "key-location", i18n: "defVolga" },
+                { text: "Nil", class: "key-location", i18n: "defNile" },
+                { text: "Gange", class: "key-location", i18n: "defGanges" },
+                { text: "Turquie", class: "key-location", i18n: "defTurkey" },
+                { text: "Syrie", class: "key-location", i18n: "defSyria" },
+                { text: "Irak", class: "key-location", i18n: "defIraq" },
+                { text: "Inde", class: "key-location", i18n: "defIndia" },
+                { text: "Bangladesh", class: "key-location", i18n: "defBangladesh" },
+                { text: "Jordanie", class: "key-location", i18n: "defJordan" },
+                { text: "Palestine", class: "key-location", i18n: "defPalestine" },
+                { text: "Liban", class: "key-location", i18n: "defLebanon" },
+                { text: "Sénégal", class: "key-location", i18n: "defSenegal" },
+                { text: "Mauritanie", class: "key-location", i18n: "defMauritania" },
+                { text: "Mali", class: "key-location", i18n: "defMali" },
+                { text: "Éthiopie", class: "key-location", i18n: "defEthiopia" },
+                { text: "Soudan", class: "key-location", i18n: "defSudan" },
+                { text: "Égypte", class: "key-location", i18n: "defEgypt" },
+                { text: "États-Unis", class: "key-location", i18n: "defUSA" },
+                { text: "Mexique", class: "key-location", i18n: "defMexico" },
+                { text: "Enjeux de l'eau", class: "key-other", i18n: "defWaterStakes" },
+                { text: "Demande en eau", class: "key-other", i18n: "defWaterDemand" },
+                { text: "Pollution de l'eau", class: "key-other", i18n: "defWaterPollution" },
+                { text: "Pluies acides", class: "key-other", i18n: "defAcidRain" },
+                { text: "Bilan hydrique", class: "key-other", i18n: "defWaterBalance" },
+                { text: "Conflits autour de l'eau", class: "key-other", i18n: "defWaterConflict" },
+                { text: "Eaux transfrontalières", class: "key-other", i18n: "defTransboundary" },
+                { text: "Rationalisation de la consommation d'eau", class: "key-other", i18n: "defRationalization" },
+                { text: "Crise mondiale de l'eau", class: "key-other", i18n: "defWaterCrisis" },
+                { text: "Développement durable", class: "key-other", i18n: "defSustainableDevelopment" },
+                { text: "1900", class: "key-year", i18n: null },
+                { text: "2000", class: "key-year", i18n: null },
+                { text: "2030", class: "key-year", i18n: null }
+            ],
+            ar: [
+                { text: "تونس", class: "key-location", i18n: "defTunisia" },
+                { text: "نهر الفولغا", class: "key-location", i18n: "defVolga" },
+                { text: "نهر النيل", class: "key-location", i18n: "defNile" },
+                { text: "نهر الغانج", class: "key-location", i18n: "defGanges" },
+                { text: "تركيا", class: "key-location", i18n: "defTurkey" },
+                { text: "سوريا", class: "key-location", i18n: "defSyria" },
+                { text: "العراق", class: "key-location", i18n: "defIraq" },
+                { text: "الهند", class: "key-location", i18n: "defIndia" },
+                { text: "بنغلاداش", class: "key-location", i18n: "defBangladesh" },
+                { text: "الأردن", class: "key-location", i18n: "defJordan" },
+                { text: "فلسطين", class: "key-location", i18n: "defPalestine" },
+                { text: "لبنان", class: "key-location", i18n: "defLebanon" },
+                { text: "السنغال", class: "key-location", i18n: "defSenegal" },
+                { text: "موريتانيا", class: "key-location", i18n: "defMauritania" },
+                { text: "مالي", class: "key-location", i18n: "defMali" },
+                { text: "أثيوبيا", class: "key-location", i18n: "defEthiopia" },
+                { text: "السودان", class: "key-location", i18n: "defSudan" },
+                { text: "مصر", class: "key-location", i18n: "defEgypt" },
+                { text: "الولايات المتحدة", class: "key-location", i18n: "defUSA" },
+                { text: "المكسيك", class: "key-location", i18n: "defMexico" },
+                { text: "الدجلة", class: "key-other", i18n: null },
+                { text: "الفرات", class: "key-other", i18n: null },
+                { text: "رهانات الماء", class: "key-other", i18n: "defWaterStakes" },
+                { text: "الطلب على الماء", class: "key-other", i18n: "defWaterDemand" },
+                { text: "التلوث المائي", class: "key-other", i18n: "defWaterPollution" },
+                { text: "الأمطار الحمضية", class: "key-other", i18n: "defAcidRain" },
+                { text: "الموازنة المائية", class: "key-other", i18n: "defWaterBalance" },
+                { text: "النزاعات على الماء", class: "key-other", i18n: "defWaterConflict" },
+                { text: "المياه العابرة للحدود", class: "key-other", i18n: "defTransboundary" },
+                { text: "ترشيد استهلاك الماء", class: "key-other", i18n: "defRationalization" },
+                { text: "الأزمة المائية العالمية", class: "key-other", i18n: "defWaterCrisis" },
+                { text: "التنمية المستدامة", class: "key-other", i18n: "defSustainableDevelopment" },
+                { text: "1900", class: "key-year", i18n: null },
+                { text: "2000", class: "key-year", i18n: null },
+                { text: "2030", class: "key-year", i18n: null }
+            ]
+        };
+    </script>
+    <script src="lessons-core.js"></script>
+</body>
+</html>
