@@ -2975,6 +2975,13 @@ window.HGH_YEAR_PROGRAMS = {
 										en: '6. Development Experiences in Arab Countries',
 										fr: '6. Les expériences de développement dans les pays arabes'
 									}
+								},
+								{
+									title: {
+										ar: '7. تنظيم المجال بالعالم العربي',
+										en: '7. The Organisation of Space in the Arab World',
+										fr: '7. L’organisation de l’espace dans le monde arabe'
+									}
 								}
 							]
 						},

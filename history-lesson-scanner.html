@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>history-lesson-scanner</title>
+<style>
+:root, [data-theme="light"] {
+  --bg: #f5f1eb; --bg2: #ede7df; --surface: #ffffff; --surface-hover: #fafaf8;
+  --text: #1e293b; --text2: #5a6c7d; --text3: #8b9aab; --border: #e2dcd4;
+  --accent: #4a7fd9; --accent-light: #e8f1fb; --on-accent: #ffffff;
+  --green: #1f8a63; --red: #c62828; --yellow: #9a6b00; --code-bg: #faf8f4;
+  --shadow: 0 2px 12px rgba(60,50,40,0.06);
+}
+[data-theme="dark"] {
+  --bg: #171a20; --bg2: #1e2129; --surface: #23262f; --surface-hover: #2a2e38;
+  --text: #e2e4ea; --text2: #b0b5c2; --text3: #7d8494; --border: #32353e;
+  --accent: #7aafff; --accent-light: #1e2d45; --on-accent: #12151c;
+  --green: #4ec9a1; --red: #ef6f6f; --yellow: #e8c454; --code-bg: #13161b;
+  --shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; font-size: 14px; }
+.container { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+.topbar { position: sticky; top: 0; z-index: 100; background: var(--surface);
+  border-bottom: 1px solid var(--border); padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  margin: -1rem -1rem 1rem; }
+.topbar h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.topbar .summary { font-size: 0.85rem; color: var(--text2); }
+.topbar .summary strong { color: var(--text); }
+.topbar .spacer { flex: 1; }
+.topbar button, .topbar select { font-family: inherit; }
+.theme-btn { background: var(--surface-hover); border: 1px solid var(--border);
+  padding: 0.5rem 0.7rem; border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--text); }
+.theme-btn:hover { background: var(--border); }
+
+.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tab { padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.88rem;
+  font-family: inherit; transition: all 0.15s; }
+.tab:hover:not(:disabled) { background: var(--surface-hover); }
+.tab:disabled { opacity: 0.4; cursor: not-allowed; }
+.tab.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tab .badge { display: inline-block; margin-inline-start: 0.3rem; padding: 1px 6px;
+  border-radius: 8px; background: rgba(239,111,111,0.2); color: var(--red);
+  font-weight: 700; font-size: 0.7rem; }
+.tab .badge.warn { background: rgba(232,196,84,0.2); color: var(--yellow); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Files tab */
+.drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 2rem 1rem;
+  text-align: center; background: var(--surface); margin-bottom: 1rem; transition: all 0.2s; }
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-light); }
+.drop-zone p { margin: 0.3rem 0; color: var(--text2); }
+.drop-zone button { padding: 0.5rem 1rem; border: none; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; font-weight: 500; }
+.drop-zone button:hover { opacity: 0.9; }
+
+.file-list { display: grid; gap: 0.5rem; }
+.file-card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.7rem 1rem; transition: all 0.15s; }
+.file-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.file-card.has-errors { border-inline-start: 4px solid var(--red); }
+.file-card.has-warnings { border-inline-start: 4px solid var(--yellow); }
+.file-card.clean { border-inline-start: 4px solid var(--green); }
+.file-card.failed { border-inline-start: 4px solid var(--red); background: rgba(239,111,111,0.04); }
+.file-card-head { display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 0.6rem; flex-wrap: wrap; }
+.file-card-head .fl { min-width: 0; flex: 1; }
+.file-card-head .ftitle { font-weight: 700; font-size: 0.95rem; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-card-head .fname { font-family: ui-monospace, monospace; font-size: 0.75rem;
+  color: var(--text3); word-break: break-all; }
+.file-card-head .fstatus { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;
+  font-family: monospace; font-weight: 700; flex-shrink: 0; white-space: nowrap; }
+.fstatus.ok { background: rgba(78,201,161,0.15); color: var(--green); }
+.fstatus.warn { background: rgba(232,196,84,0.15); color: var(--yellow); }
+.fstatus.err { background: rgba(239,111,111,0.15); color: var(--red); }
+.file-card .fmeta { font-size: 0.78rem; color: var(--text2); margin-top: 0.3rem;
+  display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.file-card .fmeta span { display: inline-block; }
+.file-card .fmeta strong { color: var(--text); }
+.file-card .fissues { font-size: 0.75rem; margin-top: 0.3rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.file-card .fissues .ie { color: var(--red); font-weight: 600; }
+.file-card .fissues .iw { color: var(--yellow); font-weight: 600; }
+.file-card .fissues .iok { color: var(--green); font-weight: 600; }
+.file-card .ferror { color: var(--red); font-size: 0.82rem; margin-top: 0.3rem; }
+.file-card .factions { margin-top: 0.5rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.file-card .factions button { padding: 0.35rem 0.75rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface-hover); color: var(--text);
+  cursor: pointer; font-family: inherit; font-size: 0.78rem; }
+.file-card .factions button:hover { background: var(--border); }
+.file-card .factions button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.file-card .factions button.remove { background: transparent; color: var(--red); border-color: var(--red); }
+.file-card .factions button.remove:hover { background: var(--red); color: #fff; }
+.empty-note { color: var(--text3); font-style: italic; font-size: 0.9rem; text-align: center; padding: 1rem; }
+
+/* Issues tab */
+.issues-toolbar { display: flex; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; align-items: center; }
+.issues-toolbar label { font-size: 0.88rem; color: var(--text2); display: flex; gap: 0.4rem; align-items: center; }
+.issues-toolbar select { padding: 0.45rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 0.88rem; max-width: 400px; }
+.issues-toolbar .filter-btns { display: flex; gap: 0.3rem; margin-inline-start: auto; }
+.issues-toolbar .filter-btns button { padding: 0.4rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer;
+  font-family: inherit; font-size: 0.82rem; }
+.issues-toolbar .filter-btns button.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+.issues-summary { display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; }
+.vcard { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; min-width: 100px; }
+.vcard .vlabel { font-size: 0.68rem; color: var(--text2); text-transform: uppercase;
+  letter-spacing: 0.5px; }
+.vcard .vvalue { font-size: 1.4rem; font-weight: 700; font-family: monospace; margin-top: 4px; }
+.vcard.ok .vvalue { color: var(--green); }
+.vcard.err .vvalue { color: var(--red); }
+.vcard.warn .vvalue { color: var(--yellow); }
+
+.vsection-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text2); margin: 18px 0 8px; font-family: monospace; }
+.vmsg { padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 6px;
+  display: flex; gap: 10px; align-items: flex-start; word-break: break-word; }
+.vmsg.error { background: rgba(239,111,111,0.1); border-inline-start: 3px solid var(--red); }
+.vmsg.warn { background: rgba(232,196,84,0.1); border-inline-start: 3px solid var(--yellow); }
+.vmsg.ok { background: rgba(78,201,161,0.1); border-inline-start: 3px solid var(--green); color: var(--green); }
+.vmsg .icon { font-family: monospace; font-weight: 700; flex-shrink: 0; }
+.vmsg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vmsg-rule { display: inline-block; align-self: flex-start; font-family: monospace;
+  font-size: 0.68rem; padding: 1px 6px; border-radius: 3px;
+  background: rgba(74,127,217,0.15); color: var(--accent); font-weight: 700; }
+.vmsg-text { font-family: monospace; font-size: 0.78rem; }
+.vmsg-explain { font-size: 0.82rem; color: var(--text2); border-top: 1px dashed var(--border);
+  padding-top: 4px; margin-top: 2px; }
+.vmsg-explain strong { color: var(--text); }
+.vmsg-guide { font-size: 0.82rem; color: var(--text2); border-top: 1px dashed var(--border);
+  padding-top: 4px; margin-top: 2px; display: flex; flex-direction: column; gap: 3px; }
+.vmsg-guide strong { color: var(--text); }
+.vguide-btn { align-self: flex-start; font-size: 0.78rem; padding: 2px 8px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer; }
+.vguide-btn:hover { background: var(--surface-hover); }
+.verbatim-toolbar { display: flex; gap: 0.4rem; margin: 1rem 0 0.5rem; flex-wrap: wrap; }
+.verbatim-toolbar button { padding: 0.4rem 0.8rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text);
+  cursor: pointer; font-family: inherit; font-size: 0.8rem; }
+.verbatim-log { background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; font-family: monospace; font-size: 0.75rem;
+  white-space: pre-wrap; word-break: break-word; max-height: 400px; overflow: auto;
+  margin: 0.5rem 0; line-height: 1.5; }
+
+/* Output tab */
+.output-controls { display: flex; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; align-items: center; }
+.output-controls label { font-size: 0.88rem; color: var(--text2); display: flex;
+  gap: 0.4rem; align-items: center; }
+.output-controls select { padding: 0.45rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 0.88rem; max-width: 400px; }
+.output-warn { background: rgba(232,196,84,0.15); border: 1px solid var(--yellow);
+  color: var(--yellow); padding: 0.6rem 1rem; border-radius: 8px; margin-bottom: 0.6rem;
+  font-size: 0.85rem; display: none; }
+.output-warn.show { display: block; }
+#bulk-output { width: 100%; min-height: 500px; padding: 12px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--code-bg); color: var(--text);
+  font-family: 'Courier New', monospace; font-size: 0.8rem; line-height: 1.5;
+  resize: vertical; direction: ltr; }
+.output-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+.output-actions button { padding: 0.55rem 1rem; border: none; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); cursor: pointer;
+  font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+.output-actions button:hover { opacity: 0.9; }
+.output-actions button.secondary { background: var(--surface-hover); color: var(--text);
+  border: 1px solid var(--border); }
+.output-actions button.copied { background: var(--green); color: #fff; }
+
+/* Preview / live editor tab */
+.pv-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.7rem; }
+.pv-toolbar label { font-size: 0.85rem; color: var(--text2); display: flex; gap: 0.35rem; align-items: center; }
+.pv-toolbar select, .pv-toolbar button { padding: 0.42rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text); font-family: inherit;
+  font-size: 0.85rem; cursor: pointer; max-width: 320px; }
+.pv-toolbar button:hover:not(:disabled) { background: var(--surface-hover); }
+.pv-toolbar button:disabled { opacity: 0.45; cursor: not-allowed; }
+.pv-toolbar button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.pv-toolbar .spacer { flex: 1; }
+.pv-hint { font-size: 0.78rem; color: var(--text3); margin: 0 0 0.6rem; }
+.pv-status { font-size: 0.8rem; padding: 0.35rem 0.7rem; border-radius: 6px; background: var(--bg2);
+  color: var(--text2); margin-bottom: 0.6rem; min-height: 1.2em; word-break: break-word; }
+.pv-status.warn { color: var(--yellow); background: rgba(232,196,84,0.12); }
+.pv-status.ok { color: var(--green); background: rgba(78,201,161,0.12); }
+.pv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+  height: calc(100vh - 290px); min-height: 460px; }
+.pv-split.stack { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+.pv-split.code, .pv-split.view { grid-template-columns: 1fr; }
+.pv-split.code .pv-view { display: none; }
+.pv-split.view .pv-editor { display: none; }
+.pv-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+#pv-code { flex: 1; width: 100%; border: 0; padding: 12px; background: var(--code-bg); color: var(--text);
+  font-family: 'Courier New', monospace; font-size: 0.8rem; line-height: 20px; white-space: pre;
+  overflow: auto; resize: none; direction: ltr; text-align: left; tab-size: 4; outline: none; }
+/* Find & Replace bar */
+.fr-bar { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; background: var(--bg2);
+  border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.fr-bar[hidden] { display: none; }
+.fr-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fr-row input[type="text"], .fr-row input[type="number"] { flex: 1; min-width: 120px; padding: 4px 8px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.85rem; }
+.fr-row input[type="number"] { flex: 0 0 90px; min-width: 70px; }
+.fr-row button { padding: 3px 9px; font-size: 0.8rem; }
+.fr-opts { font-size: 0.78rem; color: var(--text2); }
+.fr-opts .spacer { flex: 1; }
+.fr-opts label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+.fr-count { font-size: 0.78rem; color: var(--text2); min-width: 70px; }
+.fr-count.bad { color: var(--red); }
+.pv-foot { flex-wrap: wrap; }
+.pv-foot .fr-tools button { padding: 2px 8px; font-size: 0.8rem; }
+#pv-code.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+#pv-code[data-fs="0"] { font-size: 0.7rem;  line-height: 18px; }
+#pv-code[data-fs="2"] { font-size: 0.9rem;  line-height: 23px; }
+#pv-code[data-fs="3"] { font-size: 1rem;    line-height: 26px; }
+#pv-code[data-fs="4"] { font-size: 1.15rem; line-height: 30px; }
+
+.pv-foot { display: flex; gap: 0.6rem; align-items: center; padding: 0.35rem 0.7rem;
+  border-top: 1px solid var(--border); background: var(--bg2); font-size: 0.78rem; color: var(--text2); }
+.pv-foot .spacer { flex: 1; }
+.pv-dirty.dirty { color: var(--yellow); font-weight: 700; }
+#pv-frame { flex: 1; width: 100%; border: 0; background: var(--surface); }
+@media (max-width: 900px) {
+  .pv-split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: auto; }
+  .pv-pane { min-height: 380px; }
+}
+
+@media (max-width: 700px) {
+  .topbar h1 { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="container">
+  <div class="topbar">
+    <h1>🔍 history-lesson-scanner</h1>
+    <span class="summary" id="summary"></span>
+    <span class="spacer"></span>
+    <select id="lang-select" class="theme-btn" style="padding:0.5rem 0.6rem;font-size:0.85rem">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button class="theme-btn" id="btn-theme" title="Toggle theme">🌙</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="files">📁 <span data-i18n="tabFiles">Files</span></button>
+    <button class="tab" data-tab="issues" id="tab-issues" disabled>
+      ⚠️ <span data-i18n="tabIssues">Issues</span>
+      <span class="badge" id="issues-badge" style="display:none">0</span>
+    </button>
+    <button class="tab" data-tab="output" id="tab-output" disabled>
+      📤 <span data-i18n="tabOutput">Output</span>
+    </button>
+    <button class="tab" data-tab="preview" id="tab-preview" disabled>
+      ✏️ <span data-i18n="tabPreview">Edit &amp; Preview</span>
+    </button>
+  </div>
+
+  <!-- ══ FILES ══ -->
+  <div class="panel active" id="panel-files">
+    <div class="drop-zone" id="drop-zone">
+      <p data-i18n="dropHint1">Drag & drop HTML lesson files here</p>
+      <p><button id="btn-pick" data-i18n="pickFiles">Choose files</button></p>
+      <input type="file" id="file-input" accept=".html,.htm" multiple style="display:none">
+      <p style="font-size:0.8rem;color:var(--text3);margin-top:0.6rem" data-i18n="dropHint2">
+        Accepts Lesson Generator output (.html). Multiple files supported.
+      </p>
+    </div>
+    <div class="file-list" id="file-list"></div>
+  </div>
+
+  <!-- ══ ISSUES ══ -->
+  <div class="panel" id="panel-issues">
+    <div class="issues-toolbar">
+      <label><span data-i18n="fileLabel">File</span>: <select id="issues-file"></select></label>
+      <div class="filter-btns">
+        <button data-filter="all" class="active" data-i18n="filterAll">All</button>
+        <button data-filter="errors" data-i18n="filterErrors">Errors</button>
+        <button data-filter="warnings" data-i18n="filterWarnings">Warnings</button>
+      </div>
+    </div>
+    <div class="issues-summary" id="issues-summary"></div>
+    <div id="issues-body"></div>
+  </div>
+
+  <!-- ══ OUTPUT ══ -->
+  <div class="panel" id="panel-output">
+    <div class="output-controls">
+      <label><span data-i18n="fileLabel">File</span>: <select id="output-file"></select></label>
+    </div>
+    <div class="output-warn" id="output-warn"></div>
+    <textarea id="bulk-output" spellcheck="false" placeholder="Parse a file to generate bulk text..."></textarea>
+    <div class="output-actions">
+      <button id="btn-copy" data-i18n="copy">📋 Copy</button>
+      <button id="btn-download" class="secondary" data-i18n="download">⬇️ Download .txt</button>
+      <button id="btn-open-generator" class="secondary" data-i18n="openGen">↗ Open Generator</button>
+    </div>
+  </div>
+
+  <!-- ══ PREVIEW / LIVE EDITOR ══ -->
+  <div class="panel" id="panel-preview">
+    <div class="pv-toolbar">
+      <label><span data-i18n="pvFile">File</span>: <select id="preview-file"></select></label>
+      <label><span data-i18n="pvLang">Preview language</span>:
+        <select id="preview-lang">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+      </label>
+      <label><span data-i18n="pvLayout">Layout</span>:
+        <select id="pv-layout">
+          <option value="split" data-i18n="pvLayoutSplit">Side by side</option>
+          <option value="stack" data-i18n="pvLayoutStack">Stacked</option>
+          <option value="code" data-i18n="pvLayoutCode">Code only</option>
+          <option value="view" data-i18n="pvLayoutView">Preview only</option>
+        </select>
+      </label>
+      <button id="pv-theme" data-i18n="pvTheme">🌓 Page theme</button>
+      <label><input type="checkbox" id="pv-live" checked> <span data-i18n="pvLive">Live update</span></label>
+      <button id="pv-refresh" data-i18n="pvRefresh">🔄 Refresh</button>
+    </div>
+    <p class="pv-hint" data-i18n="pvHint">Click any text in the preview to jump to it in the code.</p>
+    <div class="pv-status" id="pv-status"></div>
+    <div class="pv-split split" id="pv-split">
+      <div class="pv-pane pv-editor">
+        <div class="fr-bar" id="fr-bar" hidden>
+          <div class="fr-row">
+            <input type="text" id="fr-find" dir="auto" autocomplete="off" spellcheck="false">
+            <button type="button" id="fr-prev" title="Shift+Enter / Shift+F3">▲</button>
+            <button type="button" id="fr-next" title="Enter / F3">▼</button>
+            <span class="fr-count" id="fr-count"></span>
+            <button type="button" id="fr-close" title="Esc">✕</button>
+          </div>
+          <div class="fr-row">
+            <input type="text" id="fr-repl" dir="auto" autocomplete="off" spellcheck="false">
+            <button type="button" id="fr-rep1" data-i18n="frReplace">Replace</button>
+            <button type="button" id="fr-repall" data-i18n="frReplaceAll">Replace all</button>
+          </div>
+          <div class="fr-row fr-opts">
+            <label><input type="checkbox" id="fr-case"> <span data-i18n="frCase">Match case</span></label>
+            <label><input type="checkbox" id="fr-word"> <span data-i18n="frWord">Whole word</span></label>
+            <label><input type="checkbox" id="fr-regex"> <span data-i18n="frRegex">Regex</span></label>
+            <span class="spacer"></span>
+            <input type="number" id="fr-line" min="1" step="1">
+            <button type="button" id="fr-go" data-i18n="frGo">Go to line</button>
+          </div>
+        </div>
+        <textarea id="pv-code" spellcheck="false" wrap="off"></textarea>
+        <div class="pv-foot">
+          <span id="pv-cursor">Ln 1, Col 1</span>
+          <span class="pv-dirty" id="pv-dirty"></span>
+          <span class="fr-tools">
+            <button type="button" id="fr-undo">↶</button>
+            <button type="button" id="fr-redo">↷</button>
+            <button type="button" id="fr-open" data-i18n="frOpen">🔎 Find &amp; Replace</button>
+            <button type="button" id="fr-wrap">↵</button>
+            <button type="button" id="fr-fsm">A−</button>
+            <button type="button" id="fr-fsp">A+</button>
+          </span>
+          <span class="spacer"></span>
+          <button id="pv-revert" data-i18n="pvRevert">↩ Revert</button>
+          <button id="pv-download" data-i18n="pvDownload">⬇️ Download .html</button>
+          <button id="pv-apply" class="primary" data-i18n="pvApply">✔ Apply &amp; re-scan</button>
+        </div>
+      </div>
+      <div class="pv-pane pv-view">
+        <iframe id="pv-frame" sandbox="allow-scripts allow-same-origin" title="Lesson preview"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   1. CONSTANTS
+   ═══════════════════════════════════════════════════════════ */
+
+const DEF_CATEGORIES = [
+  { cat: 'persons',       cls: 'key-persons' },
+  { cat: 'locations',     cls: 'key-locations' },
+  { cat: 'events',        cls: 'key-events' },
+  { cat: 'years',         cls: 'key-years' },
+  { cat: 'treaties',      cls: 'key-treaties' },
+  { cat: 'organizations', cls: 'key-organizations' },
+  { cat: 'others',        cls: 'key-others' }
+];
+
+const VALID_CLASSES = new Set([
+  'key-person','key-location','key-event','key-year','key-treaty','key-organization','key-other'
+]);
+
+const META_ORDER = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR',
+  'TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR',
+  'EXERCISE_URL','FILENAME'];
+
+const TRANSLATION_VAR_CANDIDATES = [
+  'HGH_UI_TEXT_LESSON',
+  'HGH_UI_TEXT',
+  'HGH_TRANSLATIONS',
+  'LESSON_TRANSLATIONS',
+  'translations'
+];
+
+const UI_TEXT = {
+  ar: {
+    tabFiles: "الملفات", tabIssues: "التحقق", tabOutput: "الإخراج",
+    dropHint1: "اسحب وأفلت ملفات HTML للدروس هنا",
+    dropHint2: "يقبل مخرجات مولّد الدروس. ملفات متعددة مدعومة.",
+    pickFiles: "اختيار الملفات",
+    fileLabel: "الملف",
+    filterAll: "الكل", filterErrors: "أخطاء", filterWarnings: "تحذيرات",
+    copy: "📋 نسخ", download: "⬇️ تحميل .txt", openGen: "↗ فتح المولّد",
+    summaryFiles: "ملفات", summaryWithErr: "بأخطاء", summaryWarnOnly: "بتحذيرات فقط",
+    ok: "سليم", partial: "جزئي", failed: "فشل",
+    lines: "أسطر", defs: "تعريفات", gallery: "صور", kw: "كلمات",
+    errors: "أخطاء", warnings: "تحذيرات", noIssues: "لا مشاكل — الملف مطابق للقالب.",
+    errorsSection: "الأخطاء", warningsSection: "التحذيرات",
+    noErrors: "لا أخطاء.", noWarnings: "لا تحذيرات.",
+    showLog: "إظهار السجل", hideLog: "إخفاء السجل", copyLog: "نسخ السجل",
+    copied: "تم النسخ!", emptyOutput: "لا يوجد محتوى.",
+    confirmRemove: "حذف هذا الملف؟", confirmClear: "حذف كل الملفات؟",
+    translationMissing: "كتلة الترجمات غير موجودة — سيتم استخراج النص العربي فقط.",
+    openGenBlocked: "افتح المولّد يدوياً.",
+    parseFailed: "تعذّر التحليل",
+    explanationLabel: "الشرح"
+  },
+  en: {
+    tabFiles: "Files", tabIssues: "Issues", tabOutput: "Output",
+    dropHint1: "Drag & drop HTML lesson files here",
+    dropHint2: "Accepts Lesson Generator output (.html). Multiple files supported.",
+    pickFiles: "Choose files",
+    fileLabel: "File",
+    filterAll: "All", filterErrors: "Errors", filterWarnings: "Warnings",
+    copy: "📋 Copy", download: "⬇️ Download .txt", openGen: "↗ Open Generator",
+    summaryFiles: "files", summaryWithErr: "with errors", summaryWarnOnly: "warnings only",
+    ok: "OK", partial: "partial", failed: "failed",
+    lines: "lines", defs: "defs", gallery: "gallery", kw: "kw",
+    errors: "errors", warnings: "warnings", noIssues: "No issues — file matches template.",
+    errorsSection: "Errors", warningsSection: "Warnings",
+    noErrors: "No errors.", noWarnings: "No warnings.",
+    showLog: "Show log", hideLog: "Hide log", copyLog: "Copy log",
+    copied: "Copied!", emptyOutput: "Nothing to output.",
+    confirmRemove: "Remove this file?", confirmClear: "Clear all files?",
+    translationMissing: "Translations block not found — AR content only.",
+    openGenBlocked: "Open the generator manually.",
+    parseFailed: "Parse failed",
+    explanationLabel: "Explanation"
+  },
+  fr: {
+    tabFiles: "Fichiers", tabIssues: "Problèmes", tabOutput: "Sortie",
+    dropHint1: "Glissez-déposez des fichiers HTML ici",
+    dropHint2: "Accepte la sortie du générateur. Plusieurs fichiers OK.",
+    pickFiles: "Choisir fichiers",
+    fileLabel: "Fichier",
+    filterAll: "Tout", filterErrors: "Erreurs", filterWarnings: "Avertissements",
+    copy: "📋 Copier", download: "⬇️ Télécharger .txt", openGen: "↗ Ouvrir générateur",
+    summaryFiles: "fichiers", summaryWithErr: "avec erreurs", summaryWarnOnly: "avert. seuls",
+    ok: "OK", partial: "partiel", failed: "échec",
+    lines: "lignes", defs: "défs", gallery: "galerie", kw: "mots",
+    errors: "erreurs", warnings: "avertissements", noIssues: "Aucun problème — conforme au modèle.",
+    errorsSection: "Erreurs", warningsSection: "Avertissements",
+    noErrors: "Aucune erreur.", noWarnings: "Aucun avertissement.",
+    showLog: "Afficher journal", hideLog: "Masquer", copyLog: "Copier journal",
+    copied: "Copié !", emptyOutput: "Vide.",
+    confirmRemove: "Supprimer ?", confirmClear: "Effacer tous les fichiers ?",
+    translationMissing: "Bloc traductions manquant — AR seulement.",
+    openGenBlocked: "Ouvrez le générateur manuellement.",
+    parseFailed: "Échec",
+    explanationLabel: "Explication"
+  }
+};
+
+const RULE_EXPLANATIONS = {
+  TRANSLATIONS_MISSING: { en: "The HGH_UI_TEXT_LESSON block is not present in this file. This means the file was either generated by an older tool, hand-edited, or otherwise modified. The scanner can extract AR text but cannot verify EN/FR content or reconstruct bulk text with all three languages.", ar: "كتلة HGH_UI_TEXT_LESSON غير موجودة في هذا الملف. إما أنه من إصدار أقدم، أو عُدّل يدوياً. يمكن استخراج النص العربي فقط.", fr: "Le bloc HGH_UI_TEXT_LESSON est absent. Le fichier est soit ancien, soit modifié manuellement." },
+  NO_CONTAINER: { en: ".lesson-container element not found — the file may be empty or malformed.", ar: "لم يتم العثور على .lesson-container — الملف فارغ أو تالف.", fr: ".lesson-container introuvable." },
+  META_MISSING: { en: "A required META field is missing. The generator and site templates rely on all 14 META fields (YEAR_*, MODULE_*, TITLE_*, SUMMARY_*, EXERCISE_URL, FILENAME).", ar: "حقل META مطلوب مفقود.", fr: "Champ META manquant." },
+  FILENAME_PATTERN: { en: "FILENAME should match HGH_<yearkey>_<subject>_lessons_mod<N>_lesson<N>[_part<N>].html. The site template uses this pattern for routing.", ar: "FILENAME يجب أن يطابق HGH_<yearkey>_<subject>_lessons_mod<N>_lesson<N>[_part<N>].html.", fr: "FILENAME doit correspondre au modèle HGH_..." },
+  EXERCISE_PATTERN: { en: "EXERCISE_URL should match HGH_<yearkey>_<subject>_exercisess_mod<N>_lesson<N>[_part<N>].html. Note the intentional double-s in 'exercisess'.", ar: "EXERCISE_URL يجب أن يطابق النمط — لاحظ 'exercisess' بحرف s مزدوج.", fr: "EXERCISE_URL doit correspondre — notez le double 's' dans 'exercisess'." },
+  SUMMARY_PREFIX_MISSING: { en: "Each SUMMARY_* field should start with its language-specific prefix: خلاصة: / Key takeaway: / À retenir :", ar: "كل حقل SUMMARY_* يجب أن يبدأ ببادئته: خلاصة: / Key takeaway: / À retenir :", fr: "Chaque SUMMARY_* doit commencer par son préfixe." },
+  ALIGNMENT: { en: "For every AR content line, there must be exactly one EN and one FR translation. If any is missing, the three-language content is broken.", ar: "لكل سطر AR، يجب أن توجد ترجمة EN وFR واحدة. أي نقص يكسر تعدد اللغات.", fr: "Chaque ligne AR doit avoir une traduction EN et une FR." },
+  CONTENT_KEY_MISSING: { en: "Content lines need a data-i18n attribute on the outermost element so translations can be looked up.", ar: "أسطر المحتوى تحتاج data-i18n.", fr: "Les lignes de contenu doivent avoir data-i18n." },
+  CONTENT_KEY_DUPLICATE: { en: "Two content lines use the same data-i18n key. Each key must be unique across the whole lesson.", ar: "سطران يستخدمان نفس مفتاح data-i18n.", fr: "Deux lignes partagent la même clé data-i18n." },
+  AUTO_CONTENT_KEY: { en: "Auto-assigned keys (lineN) are unstable — inserting a line shifts later keys and breaks translations. Add a semantic key for stability.", ar: "المفاتيح التلقائية lineN غير مستقرة — إضافة سطر تُزيح المفاتيح وتكسر الترجمات.", fr: "Les clés auto (lineN) sont instables." },
+  ROMAN_ON_NON_H2: { en: "The roman= attribute belongs only on '# ' (h2.section-title) headings. On other markers it produces an empty prefix badge.", ar: "سمة roman= صالحة فقط على '# ' (h2).", fr: "roman= valide uniquement sur '# ' (h2)." },
+  ALPHA_ON_NON_H4: { en: "The alpha= attribute belongs only on '## ' (h3.sub-numeric-title) or '### ' (h4.sub-alpha-title).", ar: "سمة alpha= صالحة فقط على '## ' أو '### '.", fr: "alpha= valide uniquement sur '## ' ou '### '." },
+  WRAPPER_EXTRA_END: { en: "An ::end is present without a matching ::wrap. Every ::end must close a previously opened wrapper.", ar: "::end دون ::wrap مطابق.", fr: "::end sans ::wrap correspondant." },
+  WRAPPER_UNCLOSED: { en: "Some ::wrap blocks were opened but never closed. An unclosed wrapper swallows the next section.", ar: "::wrap مفتوح بدون إغلاق.", fr: "Bloc ::wrap non fermé." },
+  MISSING_PROBLEMATIQUE: { en: "The introduction should include a '> ' problematique line (renders as <p class=\"lesson-problematique\">). Without it, the lesson loses its framing question.", ar: "المقدمة يجب أن تحتوي على سطر '> ' (إشكالية).", fr: "L'introduction doit contenir une problématique '> '." },
+  MISSING_INTRO: { en: "The .lesson-intro wrapper is missing. The intro block is part of the standard lesson skeleton.", ar: "غلاف .lesson-intro مفقود.", fr: "Enveloppe .lesson-intro manquante." },
+  MISSING_CONCLUSION: { en: "The .lesson-conclusion wrapper is missing.", ar: "غلاف .lesson-conclusion مفقود.", fr: "Enveloppe .lesson-conclusion manquante." },
+  DEFS_CATEGORY_MISSING: { en: "All 7 definition categories must be present (even empty) for consistency: persons, locations, events, years, treaties, organizations, others.", ar: "يجب أن تظهر الفئات السبع كلها (حتى لو فارغة).", fr: "Les 7 catégories doivent être présentes." },
+  DEFKEY_DUPLICATE: { en: "Two definitions share the same key. Definition keys become data-i18n identifiers and must be unique.", ar: "تعريفان بنفس المفتاح.", fr: "Deux définitions partagent une clé." },
+  DEFKEY_AUTO: { en: "Definition without an explicit KEY: line. Auto keys (defN) shift on edits. Add an explicit key.", ar: "تعريف بدون مفتاح صريح.", fr: "Définition sans clé explicite." },
+  DEFKEY_YEAR_NAMING: { en: "Year keys must start with defYear followed by letters or digits: defYear1934, defYear814 (3 digits), defYear5th4th (centuries), defYear1930s (decade), defYearLate3rd. The number of digits is free; era (BC/AD/Hijri) belongs in the title, not the key.", ar: "مفتاح السنة يبدأ بـ defYear ثم حروف أو أرقام: defYear1934، defYear814، defYear5th4th (قرون)، defYear1930s (عقد). عدد الأرقام حر، والحقبة (ق.م / م / هـ) تُكتب في العنوان لا في المفتاح.", fr: "La clé d'année commence par defYear suivi de lettres ou chiffres : defYear1934, defYear814, defYear5th4th (siècles), defYear1930s (décennie). Le nombre de chiffres est libre ; l'ère (av./apr. J.-C., hégire) va dans le titre, pas dans la clé." },
+  DEFKEY_NONYEAR_YEARLIKE: { en: "A non-year definition uses a key that looks like a year key. Likely miscategorised.", ar: "تعريف غير سنة بمفتاح سنة.", fr: "Non-année avec clé type-année." },
+  YEAR_TITLE_NOT_NUMBER: { en: "A year title may be a number with any digits (814), a number with an era (814 ق.م, 196 BC, 1445 هـ), a decade, a century or a period in words. It is flagged only when empty or longer than 60 characters (likely a sentence).", ar: "عنوان السنة قد يكون رقماً بأي عدد من الخانات، أو رقماً مع حقبة (814 ق.م، 1445 هـ)، أو عقداً أو قرناً أو فترة بالكلمات. يُنبَّه فقط إذا كان فارغاً أو أطول من 60 حرفاً (يشبه جملة).", fr: "Un titre d'année peut être un nombre de n'importe quelle longueur, un nombre avec ère (196 av. J.-C., 1445 H), une décennie, un siècle ou une période en toutes lettres. Alerte seulement s'il est vide ou dépasse 60 caractères (probablement une phrase)." },
+  YEAR_TITLE_I18N_MISMATCH: { en: "Only BARE-NUMBER year titles (e.g. 1949) must be identical in AR/EN/FR; for those the generator omits data-i18n. Titles with an era or words (814 ق.م / 814 BC / 814 av. J.-C.) are translated per language.", ar: "عناوين السنوات المجرّدة (رقم فقط مثل 1949) هي التي يجب أن تتطابق في AR/EN/FR، وعندها يحذف المولّد data-i18n. أما العناوين التي فيها حقبة أو كلمات (814 ق.م / 814 BC / 814 av. J.-C.) فتُترجم بكل لغة.", fr: "Seuls les titres d'année NUS (p. ex. 1949) doivent être identiques en AR/EN/FR ; le générateur omet alors data-i18n. Les titres avec ère ou mots (814 ق.م / 814 BC / 814 av. J.-C.) sont traduits par langue." },
+  YEAR_TITLE_NOT_TRANSLATED: { en: "A year title that is not a bare number (e.g. \"814 ق.م\", a century, a period) must be written in each language: \"814 BC\" in EN and \"814 av. J.-C.\" in FR. If EN/FR are empty or just copy the Arabic text, the title stays Arabic when the page language is switched. Only bare digits (e.g. 1949) are identical in all three.", ar: "عنوان السنة الذي ليس رقماً مجرداً (مثل «814 ق.م» أو قرن أو فترة) يجب كتابته بكل لغة: «814 BC» بالإنجليزية و«814 av. J.-C.» بالفرنسية. إذا كان EN/FR فارغاً أو منسوخاً من العربية يبقى العنوان عربياً عند تغيير اللغة. الأرقام المجردة فقط (مثل 1949) تتطابق في اللغات الثلاث.", fr: "Un titre d'année qui n'est pas un simple nombre (p. ex. « 814 ق.م », un siècle, une période) doit être écrit dans chaque langue : « 814 BC » en EN et « 814 av. J.-C. » en FR. Si EN/FR sont vides ou copient l'arabe, le titre reste en arabe au changement de langue. Seuls les nombres nus (p. ex. 1949) sont identiques dans les trois langues." },
+  DEF_EMPTY_TITLE: { en: "Definition title is empty in one language. It must be filled for the definition to render in all three languages.", ar: "عنوان تعريف فارغ في إحدى اللغات.", fr: "Titre de définition vide." },
+  DEF_EMPTY_DESC: { en: "Definition description is empty in one language.", ar: "وصف فارغ.", fr: "Description vide." },
+  GALLERY_EMPTY: { en: "No gallery items found. The standard lesson template includes 4-8 images.", ar: "لا عناصر معرض — المتوقع 4-8 صور.", fr: "Aucune image — 4-8 attendues." },
+  GALLERY_TOO_FEW: { en: "Fewer than 4 gallery items — the standard template expects 4-8.", ar: "أقل من 4 صور.", fr: "Moins de 4 images." },
+  GALLERY_TOO_MANY: { en: "More than 8 gallery items — the standard template expects 4-8.", ar: "أكثر من 8 صور.", fr: "Plus de 8 images." },
+  GALLERY_EMPTY_SRC: { en: "Gallery item has an empty src attribute.", ar: "عنصر معرض بدون src.", fr: "SRC vide." },
+  GALLERY_SRC_PATTERN: { en: "Gallery SRC should follow assets{N}[suffix]/lessons/{subject}/unit{N}/lesson{N}/<snake_case>.jpg", ar: "مسار الصورة يجب أن يطابق assets{N}/lessons/{subject}/unit{N}/lesson{N}/….", fr: "SRC doit suivre assets{N}/lessons/{subject}/unit{N}/lesson{N}/…." },
+  GALLERY_EMPTY_CAPTION: { en: "Gallery caption is empty in one language.", ar: "تعليق معرض فارغ.", fr: "Légende vide." },
+  GALLERY_DUPLICATE_SRC: { en: "The same image path is used twice. Each gallery item should be a distinct image.", ar: "مسار صورة مكرر.", fr: "SRC d'image en double." },
+  KEYWORD_COUNT_MISMATCH: { en: "Keyword counts differ across AR/EN/FR. The Generator adds one keyword row across all three languages at once, so counts must match.", ar: "عدد الكلمات يختلف بين اللغات.", fr: "Nombres de mots-clés inégaux." },
+  KEYWORD_EMPTY_TEXT: { en: "A keyword line has empty text.", ar: "نص كلمة فارغ.", fr: "Texte vide." },
+  KEYWORD_DUPLICATE: { en: "The same keyword appears twice in one language's list.", ar: "كلمة مكررة.", fr: "Mot-clé en double." },
+  KEYWORD_CLASS_INVALID: { en: "Keyword class must be one of: key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other.", ar: "فئة كلمة غير مسموحة.", fr: "Classe invalide." },
+  KEYWORD_MISSING_VERBATIM: { en: "A keyword must be an EXACT, case-sensitive substring of the lesson body in the same language (same letters, diacritics, digits and spacing). It is not taken from DEFINITIONS: a definition title such as \"Founding of Carthage (814 BC)\" is not a source for keywords. Copy the words that really appear in the content (e.g. \"founded in 814 BC\"), or reword the content line so it contains the keyword. The error message shows the closest text found.", ar: "يجب أن تكون الكلمة المفتاحية جزءاً نصياً مطابقاً تماماً (مع حساسية الحروف) لنص الدرس بالجزء نفسه من اللغة (نفس الحروف والتشكيل والأرقام والمسافات). ولا تؤخذ من التعريفات: فعنوان تعريف مثل «تأسيس قرطاج (814 ق.م)» ليس مصدراً للكلمات المفتاحية. انسخ الكلمات الموجودة فعلاً في المحتوى (مثل «تأسست قرطاج»)، أو عدّل سطر المحتوى ليتضمن الكلمة. تعرض رسالة الخطأ أقرب نص وُجد.", fr: "Un mot-clé doit être une sous-chaîne EXACTE (sensible à la casse) du corps de la leçon dans la même langue (mêmes lettres, diacritiques, chiffres et espaces). Il ne provient pas des DÉFINITIONS : un titre de définition comme « Fondation de Carthage (814 av. J.-C.) » n'est pas une source de mots-clés. Recopiez les mots qui figurent réellement dans le contenu (p. ex. « fondée en 814 av. J.-C. »), ou reformulez la ligne pour qu'elle contienne le mot-clé. Le message d'erreur indique le texte le plus proche trouvé." },
+  KEYWORD_CASE_MISMATCH: { en: "The keyword appears in the content only with a different letter case. This is an ERROR: the site highlighter is case-sensitive, so the keyword will not be highlighted or linked to its definition. Write the keyword exactly as it appears in the content (or change the content).", ar: "تظهر الكلمة المفتاحية في المحتوى بحالة أحرف مختلفة فقط. هذا خطأ: فالتمييز بين الحروف الكبيرة والصغيرة مفعّل في التلوين، فلن تُبرز الكلمة ولن تُربط بتعريفها. اكتبها تماماً كما في المحتوى (أو عدّل المحتوى).", fr: "Le mot-clé n'apparaît dans le contenu qu'avec une casse différente. C'est une ERREUR : le surlignage du site est sensible à la casse, le mot-clé ne sera ni surligné ni relié à sa définition. Écrivez-le exactement comme dans le contenu (ou modifiez le contenu)." },
+  DEFKEY_MISSING: { en: "A keyword references a definition key that does not exist in DEFINITIONS. Add the missing definition or fix the reference.", ar: "الكلمة تشير إلى مفتاح تعريف غير موجود.", fr: "Clé de définition inexistante." },
+  STRONG_ASYMMETRY: { en: "<strong> markup count differs across AR/EN/FR for the same line. If AR bolds a name, EN and FR must bold it too (and vice versa).", ar: "وسم <strong> غير متطابق بين اللغات.", fr: "<strong> déséquilibré entre langues." }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   2. HELPERS
+   ═══════════════════════════════════════════════════════════ */
+
+let curLang = 'ar';
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function t(key) { return (UI_TEXT[curLang] && UI_TEXT[curLang][key]) || UI_TEXT.en[key] || key; }
+function explain(rule) {
+  const e = RULE_EXPLANATIONS[rule];
+  if (!e) return '';
+  return e[curLang] || e.en || '';
+}
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function truncate(s, n) {
+  s = String(s || '').replace(/\s+/g, ' ');
+  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+}
+function stripTags(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+
+/* ═══════════════════════════════════════════════════════════
+   3. EXTRACTION — robust JSON / JS object extraction
+   ═══════════════════════════════════════════════════════════ */
+
+let lastParseError = '';
+let translationDiag = '';
+
+function findInlineScriptTexts(doc, needle) {
+  const out = [];
+  for (const s of doc.querySelectorAll('script:not([src])')) {
+    const txt = s.textContent || '';
+    if (txt.includes(needle)) out.push(txt);
+  }
+  return out;
+}
+
+function findInlineScriptText(doc, needle) {
+  return findInlineScriptTexts(doc, needle)[0] || null;
+}
+
+/* Finds the matching "}" for the "{" at startIdx. Skips strings and comments,
+   so an apostrophe inside a // comment can no longer unbalance the scan. */
+function findBalancedObject(text, startIdx) {
+  if (startIdx < 0 || text[startIdx] !== '{') return null;
+  let depth = 0, quote = null, end = -1;
+  for (let i = startIdx; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === '\\') { i++; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '/' && text[i + 1] === '/') { while (i < text.length && text[i] !== '\n') i++; continue; }
+    if (ch === '/' && text[i + 1] === '*') {
+      const e = text.indexOf('*/', i + 2);
+      if (e < 0) return null;
+      i = e + 1; continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+    if (ch === '{') depth++;
+    else if (ch === '}') { depth--; if (depth === 0) { end = i; break; } }
+  }
+  if (end < 0) return null;
+  return text.slice(startIdx, end + 1);
+}
+
+/* Parses a JS object literal WITHOUT eval / new Function.
+   Supports: unquoted or quoted keys, '…' "…" `…` strings (no ${} interpolation),
+   escapes, "a" + "b" concatenation, comments, trailing commas, nested objects/arrays,
+   numbers, true/false/null/undefined. Anything else throws, so nothing is ever executed.
+   This replaces the old keyword-blocklist eval, which rejected any lesson whose TEXT
+   contained words such as "import", "fetch", "Function" or "document.". */
+function parseJsLiteral(src) {
+  let i = 0;
+  const n = src.length;
+  const fail = msg => { throw new Error(msg + ' (at char ' + i + ': "' + src.slice(Math.max(0, i - 25), i + 25).replace(/\s+/g, ' ') + '")'); };
+
+  function ws() {
+    for (;;) {
+      while (i < n && /\s/.test(src[i])) i++;
+      if (src[i] === '/' && src[i + 1] === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+      if (src[i] === '/' && src[i + 1] === '*') {
+        const e = src.indexOf('*/', i + 2);
+        if (e < 0) fail('unterminated comment');
+        i = e + 2; continue;
+      }
+      break;
+    }
+  }
+
+  function str() {
+    const q = src[i++];
+    let out = '';
+    while (i < n) {
+      const c = src[i++];
+      if (c === q) return out;
+      if (c === '\\') {
+        const d = src[i++];
+        if (d === 'n') out += '\n';
+        else if (d === 't') out += '\t';
+        else if (d === 'r') out += '\r';
+        else if (d === 'b') out += '\b';
+        else if (d === 'f') out += '\f';
+        else if (d === 'v') out += '\v';
+        else if (d === '0' && !/\d/.test(src[i] || '')) out += '\0';
+        else if (d === 'x') { out += String.fromCharCode(parseInt(src.substr(i, 2), 16)); i += 2; }
+        else if (d === 'u') {
+          if (src[i] === '{') {
+            const e = src.indexOf('}', i);
+            if (e < 0) fail('bad \\u{…} escape');
+            out += String.fromCodePoint(parseInt(src.slice(i + 1, e), 16));
+            i = e + 1;
+          } else { out += String.fromCharCode(parseInt(src.substr(i, 4), 16)); i += 4; }
+        }
+        else if (d === '\r') { if (src[i] === '\n') i++; }
+        else if (d === '\n') { /* line continuation */ }
+        else out += d;
+      } else if (q === '`' && c === '$' && src[i] === '{') {
+        fail('template-literal interpolation is not supported');
+      } else out += c;
+    }
+    fail('unterminated string');
+  }
+
+  function key() {
+    ws();
+    const c = src[i];
+    if (c === '"' || c === "'") return str();
+    const m = /^[A-Za-z_$][\w$]*|^\d+/.exec(src.slice(i, i + 120));
+    if (!m) fail('bad object key');
+    i += m[0].length;
+    return m[0];
+  }
+
+  function value() {
+    ws();
+    const c = src[i];
+    if (c === '{') return obj();
+    if (c === '[') return arr();
+    if (c === '"' || c === "'" || c === '`') {
+      let s = str();
+      ws();
+      while (src[i] === '+') {
+        i++; ws();
+        if (!/["'`]/.test(src[i] || '')) fail('only string concatenation is supported');
+        s += str(); ws();
+      }
+      return s;
+    }
+    const m = /^(?:-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|undefined)(?![\w$])/.exec(src.slice(i, i + 40));
+    if (!m) fail('unsupported value');
+    i += m[0].length;
+    if (m[0] === 'true') return true;
+    if (m[0] === 'false') return false;
+    if (m[0] === 'null') return null;
+    if (m[0] === 'undefined') return undefined;
+    return Number(m[0]);
+  }
+
+  function obj() {
+    i++;
+    const o = Object.create(null);
+    for (;;) {
+      ws();
+      if (src[i] === '}') { i++; return o; }
+      const k = key();
+      ws();
+      if (src[i] !== ':') fail("expected ':'");
+      i++;
+      o[k] = value();
+      ws();
+      if (src[i] === ',') { i++; continue; }
+      if (src[i] === '}') { i++; return o; }
+      fail("expected ',' or '}'");
+    }
+  }
+
+  function arr() {
+    i++;
+    const a = [];
+    for (;;) {
+      ws();
+      if (src[i] === ']') { i++; return a; }
+      a.push(value());
+      ws();
+      if (src[i] === ',') { i++; continue; }
+      if (src[i] === ']') { i++; return a; }
+      fail("expected ',' or ']'");
+    }
+  }
+
+  ws();
+  const v = value();
+  ws();
+  if (i < n) fail('unexpected trailing content');
+  return v;
+}
+
+function tryParseObject(code) {
+  if (!code || code[0] !== '{') return null;
+  try { return parseJsLiteral(code); }
+  catch (e) { lastParseError = e.message; return null; }
+}
+
+function extractJsonConst(scriptText, constName) {
+  if (!scriptText) return null;
+  const esc = constName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // The pattern is tied to constName, so an unrelated earlier "const x" can no longer hijack the match.
+  const re = new RegExp('(?:\\b(?:const|let|var)\\s+|\\b(?:window|globalThis|self)\\.)?(?<![\\w$])' + esc + '\\s*[=:]\\s*(?:Object\\.freeze\\(\\s*)?\\{', 'g');
+  let m;
+  while ((m = re.exec(scriptText))) {
+    const braceStart = m.index + m[0].length - 1;
+    const code = findBalancedObject(scriptText, braceStart);
+    if (!code) { lastParseError = 'unbalanced braces after ' + constName; continue; }
+    try { return JSON.parse(code); } catch {}
+    const v = tryParseObject(code);
+    if (v) return v;
+  }
+  return null;
+}
+
+function extractTranslations(doc) {
+  lastParseError = '';
+  translationDiag = '';
+  const diag = [];
+  const hasLangs = o => !!(o && o.ar && o.en && o.fr);
+  const hasTitle = o => !!(o.ar.lessonTitleSample || o.en.lessonTitleSample || o.fr.lessonTitleSample);
+
+  // 1. Known variable names. Every script that mentions the name is tried, not only the first.
+  for (const name of TRANSLATION_VAR_CANDIDATES) {
+    const strict = name !== 'HGH_UI_TEXT_LESSON' && name !== 'HGH_UI_TEXT';
+    for (const txt of findInlineScriptTexts(doc, name)) {
+      lastParseError = '';
+      const parsed = extractJsonConst(txt, name);
+      if (hasLangs(parsed) && (!strict || hasTitle(parsed))) return parsed;
+      diag.push(parsed
+        ? name + ': object found but it needs ar, en and fr' + (strict ? ' plus lessonTitleSample' : '')
+        : name + ': mentioned in a script but no readable "' + name + ' = { … }" literal' + (lastParseError ? ' — ' + lastParseError : ''));
+    }
+  }
+
+  // 2. Any inline script that carries the three META keys
+  for (const s of doc.querySelectorAll('script:not([src])')) {
+    const txt = s.textContent || '';
+    if (!/yearSection\s*:/.test(txt) || !/moduleName\s*:/.test(txt) || !/lessonTitleSample\s*:/.test(txt)) continue;
+    let idx = txt.search(/\{\s*(?:en|ar|fr)\s*:/);
+    if (idx < 0) idx = txt.indexOf('{');
+    if (idx < 0) continue;
+    const code = findBalancedObject(txt, idx);
+    if (!code) continue;
+    let obj = null;
+    try { obj = JSON.parse(code); } catch { obj = tryParseObject(code); }
+    if (hasLangs(obj)) return obj;
+  }
+
+  translationDiag = diag.join(' | ') || 'no inline <script> mentions HGH_UI_TEXT_LESSON';
+  return null;
+}
+
+function extractKeywordMap(doc) {
+  for (const txt of findInlineScriptTexts(doc, 'keywordMap')) {
+    const v = extractJsonConst(txt, 'keywordMap');
+    if (v) return v;
+  }
+  return null;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. DOM PARSING
+   ═══════════════════════════════════════════════════════════ */
+
+function getI18nTarget(el) {
+  if (el.matches('[data-i18n]')) return el;
+  return el.querySelector('[data-i18n]');
+}
+
+function extractMetaFromDom(doc, translations) {
+  const meta = {};
+  const hasTrans = translations && translations.ar && translations.en && translations.fr;
+
+  // META fields
+  const pick = (field, key, domSelector) => {
+    ['ar','en','fr'].forEach(lang => {
+      let val = hasTrans ? (translations[lang] && translations[lang][key]) : '';
+      if (!val && lang === 'ar' && domSelector) {
+        const el = doc.querySelector(domSelector);
+        if (el) val = el.textContent.trim();
+      }
+      meta[`${field}_${lang.toUpperCase()}`] = val || '';
+    });
+  };
+  pick('YEAR',    'yearSection',       '.lesson-year-section');
+  pick('MODULE',  'moduleName',        '.lesson-module');
+  pick('TITLE',   'lessonTitleSample', '.lesson-title');
+  pick('SUMMARY', 'summaryText',       '.summary-box');
+
+  // EXERCISE_URL
+  let exerciseUrl = '';
+  for (const a of doc.querySelectorAll('a[href]')) {
+    const href = a.getAttribute('href') || '';
+    if (/HGH_[a-z0-9]+_(his|geo)_exercisess/.test(href)) { exerciseUrl = href; break; }
+  }
+  meta.EXERCISE_URL = exerciseUrl;
+
+  // FILENAME is set by caller (from uploaded name)
+  meta.FILENAME = '';
+  return meta;
+}
+
+function extractContentLines(doc, translations) {
+  const trans = (translations && translations.ar) ? translations : { ar:{}, en:{}, fr:{} };
+  const lines = [];
+  const container = doc.querySelector('.lesson-container')
+                 || doc.querySelector('main')
+                 || doc.querySelector('body');
+  const hasContainer = !!doc.querySelector('.lesson-container');
+
+  function emitLine(marker, el, attrs) {
+    const key = el.getAttribute('data-i18n') || '';
+    const text = el.innerHTML.trim();
+    const en = key ? (trans.en[key] || '') : '';
+    const fr = key ? (trans.fr[key] || '') : '';
+    lines.push({ kind: 'line', marker, key, attrs: attrs || {}, text, en, fr });
+  }
+
+  function walk(parent) {
+    for (const child of parent.children) {
+      const id = child.id || '';
+      const tag = child.tagName;
+
+      if (id === 'definitions' || id === 'gallery') continue;
+      if (child.classList.contains('summary-box')) continue;
+      if (child.classList.contains('print-button')) continue;
+      if (child.classList.contains('go-link')) continue;
+      if (child.classList.contains('lesson-year-section')) continue;
+      if (child.classList.contains('lesson-module')) continue;
+      if (child.classList.contains('lesson-title')) continue;
+
+      if (child.classList.contains('lesson-intro') ||
+          child.classList.contains('lesson-part') ||
+          child.classList.contains('lesson-conclusion')) {
+        const wrapCls = child.classList.contains('lesson-intro') ? 'lesson-intro'
+                       : child.classList.contains('lesson-part') ? 'lesson-part'
+                       : 'lesson-conclusion';
+        lines.push({ kind: 'wrap-open', cls: wrapCls, id: child.id || '' });
+        walk(child);
+        lines.push({ kind: 'wrap-close' });
+        continue;
+      }
+
+      if (tag === 'H2' && child.classList.contains('section-title')) {
+        const roman = child.querySelector('.roman-number');
+        const span = getI18nTarget(child);
+        if (!span) continue;
+        const attrs = {};
+        if (roman) attrs.roman = roman.textContent.trim();
+        // Build a temp element to extract just the i18n span's text
+        const tmp = { innerHTML: span.innerHTML.trim(), getAttribute: k => span.getAttribute(k) };
+        emitLine('h2', tmp, attrs);
+        continue;
+      }
+
+      if (tag === 'H3' && child.classList.contains('sub-numeric-title')) {
+        const num = child.querySelector('.ordinal-number');
+        const span = getI18nTarget(child);
+        if (!span) continue;
+        const attrs = {};
+        if (num) attrs.alpha = num.textContent.trim();
+        emitLine('h3', { innerHTML: span.innerHTML.trim(), getAttribute: k => span.getAttribute(k) }, attrs);
+        continue;
+      }
+
+      if (tag === 'H4' && child.classList.contains('sub-alpha-title')) {
+        const alpha = child.querySelector('.alpha-number');
+        const span = getI18nTarget(child);
+        if (!span) continue;
+        const attrs = {};
+        if (alpha) attrs.alpha = alpha.textContent.trim();
+        emitLine('h4', { innerHTML: span.innerHTML.trim(), getAttribute: k => span.getAttribute(k) }, attrs);
+        continue;
+      }
+
+      if (tag === 'P' && child.classList.contains('lesson-problematique')) {
+        emitLine('prob', child, {});
+        continue;
+      }
+
+      if (tag === 'UL') {
+        for (const li of child.children) {
+          if (li.tagName !== 'LI') continue;
+          if (!li.getAttribute('data-i18n')) continue;
+          emitLine('li', li, {});
+        }
+        continue;
+      }
+
+      if (tag === 'P' && child.getAttribute('data-i18n')) {
+        emitLine('plain', child, {});
+        continue;
+      }
+
+      walk(child);
+    }
+  }
+
+  walk(container);
+  return { lines, hasContainer };
+}
+
+function extractDefinitions(doc, translations) {
+  const trans = (translations && translations.ar) ? translations : { ar:{}, en:{}, fr:{} };
+  const result = {};
+  DEF_CATEGORIES.forEach(cd => result[cd.cat] = []);
+
+  doc.querySelectorAll('.definition-category').forEach(cat => {
+    let catName = null;
+    DEF_CATEGORIES.forEach(cd => { if (cat.classList.contains(cd.cls)) catName = cd.cat; });
+    if (!catName) return;
+
+    cat.querySelectorAll(':scope > ul > li').forEach(li => {
+      const strong = li.querySelector('strong');
+      const descSpan = li.querySelector('span[data-i18n]');
+      if (!strong || !descSpan) return;
+
+      const titleKey = strong.getAttribute('data-i18n') || '';
+      const descKey = descSpan.getAttribute('data-i18n') || '';
+
+      const arTitle = strong.textContent.trim();
+      /* A title without data-i18n is language-neutral ONLY if it is a bare number (1949).
+         Anything else (e.g. "814 ق.م") is NOT translated by the page, so EN/FR are left EMPTY
+         instead of copying the Arabic text -> the report then shows the missing translation. */
+      const bareNumber = /^[0-9\u0660-\u0669]+$/.test(arTitle);
+      const title = {
+        ar: arTitle,
+        en: titleKey ? (trans.en[titleKey] || '') : (bareNumber ? arTitle : ''),
+        fr: titleKey ? (trans.fr[titleKey] || '') : (bareNumber ? arTitle : '')
+      };
+      const arDesc = descSpan.innerHTML.trim();
+      const desc = {
+        ar: arDesc,
+        en: descKey ? (trans.en[descKey] || '') : '',
+        fr: descKey ? (trans.fr[descKey] || '') : ''
+      };
+
+      let key = '';
+      if (titleKey) key = titleKey;
+      else if (descKey && descKey.endsWith('Desc')) key = descKey.slice(0, -4);
+      else if (catName === 'years') key = 'defYear' + arTitle;
+
+      result[catName].push({ key, title, desc });
+    });
+  });
+
+  return result;
+}
+
+function extractGallery(doc, translations) {
+  const trans = (translations && translations.ar) ? translations : { ar:{}, en:{}, fr:{} };
+  const out = [];
+  doc.querySelectorAll('.gallery figure, .gallery .gallery-item').forEach(fig => {
+    const img = fig.querySelector('img');
+    const cap = fig.querySelector('figcaption');
+    if (!img) return;
+    const src = img.getAttribute('src') || '';
+    const capKey = cap ? (cap.getAttribute('data-i18n') || '') : '';
+    const arCap = cap ? cap.innerHTML.trim() : '';
+    out.push({
+      src,
+      caption: {
+        ar: arCap,
+        en: capKey ? (trans.en[capKey] || '') : '',
+        fr: capKey ? (trans.fr[capKey] || '') : ''
+      }
+    });
+  });
+  return out;
+}
+
+function extractKeywords(keywordMap) {
+  const out = { ar: [], en: [], fr: [] };
+  if (!keywordMap) return out;
+  ['ar','en','fr'].forEach(lang => {
+    (keywordMap[lang] || []).forEach(kw => {
+      out[lang].push({
+        text: kw.text || '',
+        cls: kw.class || kw.cls || 'key-other',
+        i18n: kw.i18n || ''
+      });
+    });
+  });
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. MAIN PARSE
+   ═══════════════════════════════════════════════════════════ */
+
+function parseLessonHTML(html, filename) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+
+  const translations = extractTranslations(doc);
+  const translationDiagLocal = translationDiag;
+  const translationsFound = !!(translations && translations.ar && translations.en && translations.fr);
+  const keywordMap = extractKeywordMap(doc);
+
+  const meta = extractMetaFromDom(doc, translations);
+  meta.FILENAME = filename || '';
+
+  const { lines: contentLines, hasContainer } = extractContentLines(doc, translations);
+  const definitions = extractDefinitions(doc, translations);
+  const gallery = extractGallery(doc, translations);
+  const keywords = extractKeywords(keywordMap);
+  const conformance = checkConformance(doc);
+
+  // Every translatable text in the lesson body (also <li> items the editor-text walker skips),
+  // used so keyword checks see the same text the site highlighter sees.
+  const bodyCorpus = { ar: [], en: [], fr: [] };
+  const cRoot = doc.querySelector('.lesson-container') || doc.querySelector('main') || doc.body;
+  if (cRoot) cRoot.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.closest('#definitions, #gallery, .definition-category, .summary-box, .print-modal-overlay, .no-print-section')) return;
+    const key = el.getAttribute('data-i18n');
+    ['ar', 'en', 'fr'].forEach(lang => {
+      const tv = translations && translations[lang] && translations[lang][key];
+      const v = tv != null ? tv : (lang === 'ar' ? el.innerHTML : '');
+      if (v) bodyCorpus[lang].push(stripTags(String(v)));
+    });
+  });
+
+  return {
+    bodyCorpus: { ar: bodyCorpus.ar.join('\n'), en: bodyCorpus.en.join('\n'), fr: bodyCorpus.fr.join('\n') },
+    filename,
+    translationsFound,
+    translationsDiag: translationDiagLocal,
+    conformance,
+    hasContainer,
+    meta,
+    contentLines,
+    definitions,
+    gallery,
+    keywords
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5b. TEMPLATE CONFORMANCE (things that are not in the sample lesson)
+   Baseline = the sample lesson + hgh-lessons.css. Read-only analysis of
+   the parsed DOM; nothing is executed.
+   ═══════════════════════════════════════════════════════════ */
+
+const KNOWN_CLASSES = new Set(["ED-General-footer", "ED-General-header", "ED-General-offline-banner", "ED-General-update-banner", "alpha-number", "btn-show-answer", "bullet-info", "definition-category", "gallery", "gallery-item", "go-link", "gzm-controls", "institution-power", "key-event", "key-events", "key-location", "key-locations", "key-organization", "key-organizations", "key-other", "key-others", "key-person", "key-persons", "key-treaties", "key-treaty", "key-year", "key-years", "lesson-conclusion", "lesson-container", "lesson-intro", "lesson-module", "lesson-part", "lesson-problematique", "lesson-section", "lesson-title", "lesson-year-section", "no-print-section", "ordinal-number", "print-button", "print-header-inner", "print-modal-actions", "print-modal-cancel", "print-modal-confirm", "print-modal-content", "print-modal-options", "print-modal-overlay", "print-modal-subtitle", "print-modal-title", "print-option", "print-option-desc", "print-option-label", "print-title", "return-main-link", "roman-number", "section-title", "sub-alpha-title", "sub-numeric-title", "summary-box"]);
+const TEMPLATE_SCRIPTS = new Set(["ED-general-translations-data.js", "ED-general-translation.js", "ED-general-auth.js", "ED-general-profile.js", "ED-general-encrypted-backup.js", "hgh-pwa.js", "hgh-analytics.js", "hgh-init.js", "lesson-gallery-modal.js", "lessons-core.js"]);
+const TEMPLATE_STYLESHEETS = new Set(['ED-general-common.css', 'hgh-lessons.css']);
+const DISALLOWED_TAGS = new Set(['font', 'center', 'marquee', 'big', 'strike', 'blink', 'iframe', 'object', 'embed', 'form']);
+const CONFORMANCE_CAP = 8;
+
+function normStyle(s) { return String(s || '').replace(/\s+/g, '').replace(/;+$/, '').toLowerCase(); }
+
+function describeEl(el) {
+  let d = '<' + el.tagName.toLowerCase();
+  if (el.id) d += '#' + el.id;
+  const cls = (el.getAttribute('class') || '').trim().split(/\s+/).filter(Boolean);
+  if (cls.length) d += '.' + cls.slice(0, 2).join('.');
+  const k = el.getAttribute('data-i18n');
+  if (k) d += ' data-i18n=' + k;
+  return d + '>';
+}
+
+function fileBase(url) { return String(url || '').split(/[?#]/)[0].split('/').pop(); }
+
+function checkConformance(doc) {
+  const out = [];
+  const add = (sev, rule, text, find) => out.push({ sev, rule, text, find: find || '' });
+
+  doc.querySelectorAll('[style]').forEach(el => {
+    const raw = el.getAttribute('style') || '';
+    const sig = normStyle(raw);
+    const builtIn = sig === 'text-align:center;margin-top:2rem' || sig === 'text-align:center' ||
+      (sig === 'display:none' && el.id === 'print-modal');
+    if (builtIn) return;
+    let msg = 'Inline style on ' + describeEl(el) + ': "' + truncate(raw.trim(), 90) + '".';
+    if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(raw)) msg += ' It also contains a raw color.';
+    add('error', 'INLINE_STYLE', msg, raw.trim().slice(0, 30));
+  });
+
+  doc.querySelectorAll('style').forEach(st => {
+    const css = (st.textContent || '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const sels = [];
+    css.replace(/([^{}]+)\{/g, (m, s) => { sels.push(s.trim().replace(/\s+/g, ' ')); return m; });
+    const extra = sels.filter(s => s !== ':root' && s.replace(/'/g, '"') !== '[data-theme="dark"]');
+    if (extra.length) add('error', 'STYLE_EXTRA', 'The lesson <style> block has selectors beyond the two variable blocks: "' + truncate(extra.slice(0, 5).join(', '), 120) + '".', extra[0]);
+  });
+
+  doc.querySelectorAll('*').forEach(el => {
+    [...el.attributes].forEach(a => {
+      if (!/^on/i.test(a.name)) return;
+      if (a.name.toLowerCase() === 'onclick' && a.value.replace(/\s+/g, '') === 'openPrintModal();') return;
+      add('error', 'INLINE_HANDLER', 'Inline handler "' + a.name + '" on ' + describeEl(el) + ': "' + truncate(a.value, 80) + '".', a.name + '=');
+    });
+  });
+
+  doc.querySelectorAll('script').forEach(s => {
+    const src = s.getAttribute('src');
+    if (src) {
+      if (!TEMPLATE_SCRIPTS.has(fileBase(src))) add('warning', 'SCRIPT_UNKNOWN', 'External script "' + src + '" is not one of the 10 scripts of the template.', src);
+    } else {
+      const txt = s.textContent || '';
+      if (!/HGH_UI_TEXT_LESSON|keywordMap/.test(txt)) add('warning', 'INLINE_SCRIPT_EXTRA', 'Extra inline script: "' + truncate(txt.trim(), 70) + '".', txt.trim().slice(0, 30));
+    }
+  });
+  doc.querySelectorAll('link[rel~="stylesheet"]').forEach(l => {
+    const href = l.getAttribute('href') || '';
+    if (!TEMPLATE_STYLESHEETS.has(fileBase(href))) add('warning', 'STYLESHEET_UNKNOWN', 'Stylesheet "' + href + '" is not part of the template (expected ED-general-common.css and hgh-lessons.css).', href);
+  });
+
+  const seen = new Map();
+  doc.querySelectorAll('[class]').forEach(el => {
+    (el.getAttribute('class') || '').split(/\s+/).filter(Boolean).forEach(c => {
+      if (KNOWN_CLASSES.has(c)) return;
+      const e = seen.get(c);
+      if (e) e.n++; else seen.set(c, { n: 1, el });
+    });
+  });
+  seen.forEach((v, c) => add('warning', 'UNKNOWN_CLASS',
+    'Class "' + c + '" (' + v.n + '×, first on ' + describeEl(v.el) + ') is not in the sample lesson or in hgh-lessons.css.', c));
+
+  const tagSeen = new Map();
+  if (doc.body) doc.body.querySelectorAll('*').forEach(el => {
+    const tg = el.tagName.toLowerCase();
+    if (DISALLOWED_TAGS.has(tg) && !tagSeen.has(tg)) tagSeen.set(tg, el);
+  });
+  tagSeen.forEach((el, tg) => add('warning', 'DISALLOWED_TAG', 'Tag "<' + tg + '>" is not used by the template (' + describeEl(el) + ').', '<' + tg));
+
+  // Year titles in [YEARS] that are not bare numbers need data-i18n, otherwise they stay Arabic in EN/FR
+  doc.querySelectorAll('.definition-category.key-years li > strong.key-year').forEach(st => {
+    const txt = (st.textContent || '').trim();
+    if (!st.hasAttribute('data-i18n') && txt && !/^[0-9٠-٩]+$/.test(txt))
+      add('warning', 'YEAR_TITLE_NOT_TRANSLATABLE', 'Year title "' + txt + '" has no data-i18n, so it stays Arabic when the page is switched to EN or FR.', txt);
+  });
+
+  // <li> items without their own data-i18n that hold translatable children (the editor-text conversion skips them)
+  const skippedLi = [];
+  doc.querySelectorAll('li').forEach(li => {
+    if (li.hasAttribute('data-i18n') || li.closest('.definition-category, #definitions, #gallery, .print-modal-overlay, .summary-box')) return;
+    const kid = li.querySelector('[data-i18n]');
+    if (kid) skippedLi.push(kid.getAttribute('data-i18n'));
+  });
+  if (skippedLi.length)
+    add('warning', 'LIST_ITEM_SKIPPED', skippedLi.length + ' list item(s) (first: "' + skippedLi[0] + '") put data-i18n on inner <strong>/<span> instead of on the <li>. The site displays them fine, but converting this file back to editor text drops them.', skippedLi[0]);
+
+  const ids = new Map();
+  doc.querySelectorAll('[id]').forEach(el => ids.set(el.id, (ids.get(el.id) || 0) + 1));
+  ids.forEach((n, id) => { if (n > 1) add('error', 'DUPLICATE_ID', 'Duplicate id "' + id + '" (' + n + '×).', 'id="' + id + '"'); });
+
+  const per = {}, capped = [];
+  out.forEach(o => {
+    per[o.rule] = (per[o.rule] || 0) + 1;
+    if (per[o.rule] <= CONFORMANCE_CAP) capped.push(o);
+  });
+  Object.keys(per).forEach(r => {
+    if (per[r] > CONFORMANCE_CAP) {
+      const first = out.find(o => o.rule === r);
+      if (first) capped.push({ sev: first.sev, rule: r, text: '…and ' + (per[r] - CONFORMANCE_CAP) + ' more ' + r + ' issue(s) of the same kind.', find: '' });
+    }
+  });
+  return capped;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5c. ISSUE GUIDES: cause + how to fix, in the UI language.
+   Placeholders {q}/{q2} come from the first/second "quoted" strings of
+   the issue text; {reason} is the parser diagnostic.
+   ═══════════════════════════════════════════════════════════ */
+const RULE_GUIDE = {
+  KEYWORD_MISSING_VERBATIM: { ar: { cause: "الكلمة المفتاحية «{q}» غير موجودة حرفيًا في نص الدرس بهذه اللغة، فلن يتم تلوينها ولا ربطها بتعريفها.", fix: "عدّل الكلمة المفتاحية لتطابق كلمة أو عبارة موجودة في متن الدرس تمامًا (نفس الحروف والتشكيل والأرقام). عنوان التعريف ليس مصدرًا للكلمات المفتاحية. استعمل أقرب نص ذُكر في الرسالة، أو عدّل سطر الدرس." },
+    en: { cause: "The keyword \"{q}\" does not appear verbatim in the lesson text for this language, so it will not be highlighted or linked to its definition.", fix: "Change the keyword to a word or phrase that exists exactly in the lesson body (same letters, diacritics, digits). A definition title is NOT a source for keywords. Use the closest text shown in the message, or reword the lesson line." },
+    fr: { cause: "Le mot-clé « {q} » n'apparaît pas tel quel dans le texte du cours pour cette langue : il ne sera ni surligné ni relié à sa définition.", fix: "Modifiez le mot-clé pour qu'il corresponde exactement à un mot ou groupe de mots du corps de la leçon. Un titre de définition n'est PAS une source de mots-clés. Utilisez le texte le plus proche indiqué dans le message, ou reformulez la ligne." } },
+  KEYWORD_CASE_MISMATCH: { ar: { cause: "الكلمة «{q}» موجودة في النص لكن بحالة أحرف مختلفة، والتمييز بين الحروف الكبيرة والصغيرة مفعّل في التلوين.", fix: "اكتب الكلمة المفتاحية بنفس حالة الأحرف الموجودة في النص." },
+    en: { cause: "The keyword \"{q}\" exists in the text but with different letter case, and the highlighter is case-sensitive.", fix: "Write the keyword with exactly the same capitalization as in the text." },
+    fr: { cause: "Le mot-clé « {q} » existe dans le texte mais avec une casse différente ; le surlignage est sensible à la casse.", fix: "Écrivez le mot-clé avec la même casse que dans le texte." } },
+  KEYWORD_COUNT_MISMATCH: { ar: { cause: "عدد الكلمات المفتاحية يختلف بين اللغات الثلاث، وغالبًا أُضيف مرادف في لغة واحدة.", fix: "قارن القوائم الثلاث وأضف أو احذف المدخلات حتى تتطابق، أو تجاهل التحذير إذا كان المرادف مقصودًا." },
+    en: { cause: "The number of keywords differs between the three languages, usually because a synonym was added in one language only.", fix: "Compare the three lists and add or remove entries so they match, or ignore this if the extra synonym is intentional." },
+    fr: { cause: "Le nombre de mots-clés diffère selon les langues, souvent à cause d'un synonyme ajouté dans une seule langue.", fix: "Comparez les trois listes et alignez-les, ou ignorez l'alerte si le synonyme est voulu." } },
+  KEYWORD_DUPLICATE: { ar: { cause: "الكلمة المفتاحية «{q}» مكررة في نفس القائمة.", fix: "احذف النسخة الزائدة وأبقِ مدخلًا واحدًا." },
+    en: { cause: "The keyword \"{q}\" is listed more than once in the same language.", fix: "Delete the duplicate and keep a single entry." },
+    fr: { cause: "Le mot-clé « {q} » apparaît plusieurs fois dans la même langue.", fix: "Supprimez le doublon et gardez une seule entrée." } },
+  KEYWORD_CLASS_INVALID: { ar: { cause: "الفئة «{q}» ليست من الفئات المسموحة للكلمات المفتاحية.", fix: "استعمل إحدى الفئات: key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other." },
+    en: { cause: "The class \"{q}\" is not one of the allowed keyword classes.", fix: "Use one of: key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other." },
+    fr: { cause: "La classe « {q} » n'est pas une classe de mot-clé autorisée.", fix: "Utilisez : key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other." } },
+  DEFKEY_MISSING: { ar: { cause: "الكلمة المفتاحية «{q}» تشير إلى مفتاح تعريف «{q2}» غير موجود في قسم التعريفات.", fix: "أضف تعريفًا بهذا المفتاح في الفئة المناسبة، أو صحّح اسم المفتاح في قائمة الكلمات المفتاحية." },
+    en: { cause: "The keyword \"{q}\" points to the definition key \"{q2}\", which does not exist in the definitions section.", fix: "Add a definition with that key in the right category, or correct the key name in the keyword list." },
+    fr: { cause: "Le mot-clé « {q} » renvoie à la clé de définition « {q2} » qui n'existe pas dans la section des définitions.", fix: "Ajoutez une définition avec cette clé dans la bonne catégorie, ou corrigez le nom de clé du mot-clé." } },
+  STRONG_ASYMMETRY: { ar: { cause: "عدد وسوم <strong> (التمييز) في هذا السطر يختلف بين اللغات، فيظهر التمييز في لغة دون أخرى.", fix: "ضع نفس عدد علامات التمييز (**) في الأسطر المقابلة بالعربية والإنجليزية والفرنسية." },
+    en: { cause: "The number of <strong> (emphasis) tags in this line differs between languages, so the emphasis shows in one language but not another.", fix: "Use the same number of emphasis marks (**) in the matching AR, EN and FR lines." },
+    fr: { cause: "Le nombre de balises <strong> (emphase) diffère entre les langues pour cette ligne.", fix: "Mettez le même nombre de marques d'emphase (**) dans les lignes AR, EN et FR correspondantes." } },
+  TRANSLATIONS_MISSING: { ar: { cause: "لم يتمكن الماسح من قراءة قاموس الترجمات HGH_UI_TEXT_LESSON. السبب: {reason}", fix: "تأكد أن الكتلة <script> تبدأ بـ const HGH_UI_TEXT_LESSON = { ar:{…}, en:{…}, fr:{…} } وأن الأقواس والفواصل والعلامات الاقتباسية متوازنة." },
+    en: { cause: "The scanner could not read the HGH_UI_TEXT_LESSON translation dictionary. Reason: {reason}", fix: "Check that the <script> starts with const HGH_UI_TEXT_LESSON = { ar:{…}, en:{…}, fr:{…} } and that braces, commas and quotes are balanced." },
+    fr: { cause: "Le scanner n'a pas pu lire le dictionnaire HGH_UI_TEXT_LESSON. Raison : {reason}", fix: "Vérifiez que le <script> commence par const HGH_UI_TEXT_LESSON = { ar:{…}, en:{…}, fr:{…} } et que accolades, virgules et guillemets sont équilibrés." } },
+  META_MISSING: { ar: { cause: "حقل من حقول META المطلوبة غير موجود في كتلة الدرس.", fix: "أضف الحقل المذكور في قسم META بنفس صيغة النموذج." },
+    en: { cause: "A required META field is absent from the lesson block.", fix: "Add the field named in the message to the META section using the template format." },
+    fr: { cause: "Un champ META obligatoire est absent du bloc du cours.", fix: "Ajoutez le champ indiqué dans la section META selon le format du modèle." } },
+  CONTENT_KEY_MISSING: { ar: { cause: "سطر في المحتوى بلا مفتاح data-i18n، فلا يمكن ترجمته.", fix: "أضف مفتاحًا فريدًا لهذا السطر (أو دع المولّد يعطيه مفتاحًا تلقائيًا)." },
+    en: { cause: "A content line has no data-i18n key, so it cannot be translated.", fix: "Give the line a unique key (or let the generator assign one automatically)." },
+    fr: { cause: "Une ligne de contenu n'a pas de clé data-i18n et ne peut donc pas être traduite.", fix: "Donnez-lui une clé unique (ou laissez le générateur en attribuer une)." } },
+  GALLERY_SRC_PATTERN: { ar: { cause: "مسار الصورة لا يتبع نمط مجلد الأصول المعتمد.", fix: "اجعل المسار على شكل assets<سنة>/lessons/<مادة>/unit<N>/lesson<N>/اسم.jpg." },
+    en: { cause: "The image path does not follow the standard assets folder pattern.", fix: "Make the path look like assets<year>/lessons/<subject>/unit<N>/lesson<N>/name.jpg." },
+    fr: { cause: "Le chemin de l'image ne suit pas le modèle de dossier d'assets.", fix: "Utilisez assets<année>/lessons/<matière>/unit<N>/lesson<N>/nom.jpg." } },
+  GALLERY_EMPTY_CAPTION: { ar: { cause: "صورة في المعرض بلا تعليق في إحدى اللغات.", fix: "اكتب التعليق بالعربية والإنجليزية والفرنسية." },
+    en: { cause: "A gallery image has no caption in at least one language.", fix: "Write the caption in Arabic, English and French." },
+    fr: { cause: "Une image de la galerie n'a pas de légende dans au moins une langue.", fix: "Rédigez la légende en arabe, anglais et français." } },
+  INLINE_STYLE: { ar: { cause: "العنصر يحمل سمة style مباشرة، وهذا ممنوع في general-conf (لا أنماط مضمّنة ولا ألوان خام) ولا يتبع النموذج.", fix: "انقل التنسيق إلى فئة في hgh-lessons.css مستعملًا متغيرات CSS (مثل var(--ED-General-color-accent-soft))، ثم استعمل الفئة في الوسم." },
+    en: { cause: "The element carries a style attribute directly. general-conf forbids inline styles and raw colors, and the template does not use them.", fix: "Move the formatting into a class in hgh-lessons.css using CSS variables (e.g. var(--ED-General-color-accent-soft)), then use that class on the tag." },
+    fr: { cause: "L'élément porte directement un attribut style, interdit par general-conf (pas de styles en ligne ni de couleurs brutes).", fix: "Déplacez la mise en forme dans une classe de hgh-lessons.css avec des variables CSS (ex. var(--ED-General-color-accent-soft)), puis utilisez cette classe." } },
+  STYLE_EXTRA: { ar: { cause: "كتلة <style> في الدرس تحتوي قواعد غير كتلتي المتغيرات (:root و [data-theme=\"dark\"]).", fix: "انقل هذه القواعد إلى hgh-lessons.css واترك في الدرس كتلتي المتغيرات فقط." },
+    en: { cause: "The lesson's <style> block contains rules other than the two variable blocks (:root and [data-theme=\"dark\"]).", fix: "Move those rules to hgh-lessons.css and keep only the two variable blocks in the lesson." },
+    fr: { cause: "Le bloc <style> du cours contient des règles autres que les deux blocs de variables (:root et [data-theme=\"dark\"]).", fix: "Déplacez ces règles dans hgh-lessons.css et ne gardez que les deux blocs de variables." } },
+  INLINE_HANDLER: { ar: { cause: "العنصر يحمل معالج حدث مضمّن (onclick وغيره) والنموذج لا يسمح إلا بـ onclick=\"openPrintModal();\".", fix: "احذف المعالج وسجّل السلوك في ملف JS المشترك (مثل lessons-core.js)." },
+    en: { cause: "The element has an inline event handler; the template only allows onclick=\"openPrintModal();\".", fix: "Remove the handler and register the behaviour in a shared JS file (e.g. lessons-core.js)." },
+    fr: { cause: "L'élément a un gestionnaire d'événement en ligne ; le modèle n'autorise que onclick=\"openPrintModal();\".", fix: "Supprimez-le et enregistrez le comportement dans un fichier JS partagé (ex. lessons-core.js)." } },
+  UNKNOWN_CLASS: { ar: { cause: "الفئة «{q}» غير موجودة في الدرس النموذجي ولا في hgh-lessons.css، فلن تُنسَّق على الأرجح أو هي خطأ إملائي.", fix: "إن كانت خطأ إملائيًا فصحّحها؛ وإن كانت جديدة فعلًا فعرّفها في hgh-lessons.css ثم أضفها إلى قائمة الفئات المعروفة." },
+    en: { cause: "The class \"{q}\" is neither in the sample lesson nor in hgh-lessons.css, so it probably has no styling or is a typo.", fix: "If it is a typo, fix it; if it is genuinely new, define it in hgh-lessons.css and add it to the known classes." },
+    fr: { cause: "La classe « {q} » n'existe ni dans le cours modèle ni dans hgh-lessons.css : probablement sans style, ou une faute de frappe.", fix: "Corrigez la faute, ou si elle est vraiment nouvelle, définissez-la dans hgh-lessons.css et ajoutez-la aux classes connues." } },
+  SCRIPT_UNKNOWN: { ar: { cause: "نص برمجي خارجي غير موجود ضمن النصوص العشرة المعتمدة في النموذج.", fix: "احذفه إن لم يكن مقصودًا، أو أضفه إلى قائمة النصوص المسموحة بعد مراجعته." },
+    en: { cause: "An external script that is not among the 10 scripts of the template.", fix: "Remove it if unintended, or add it to the allowed list after review." },
+    fr: { cause: "Un script externe qui ne fait pas partie des 10 scripts du modèle.", fix: "Supprimez-le s'il n'est pas voulu, ou ajoutez-le à la liste autorisée après vérification." } },
+  INLINE_SCRIPT_EXTRA: { ar: { cause: "يوجد نص برمجي مضمّن زائد غير القاموس وكلمات keywordMap.", fix: "انقل الشيفرة إلى ملف JS مشترك أو احذفها." },
+    en: { cause: "There is an extra inline script besides the translations dictionary and keywordMap.", fix: "Move the code to a shared JS file or remove it." },
+    fr: { cause: "Il y a un script en ligne supplémentaire en plus du dictionnaire et de keywordMap.", fix: "Déplacez le code dans un fichier JS partagé ou supprimez-le." } },
+  STYLESHEET_UNKNOWN: { ar: { cause: "ورقة أنماط غير ED-general-common.css و hgh-lessons.css.", fix: "احذف الرابط، أو ضع الأنماط في hgh-lessons.css." },
+    en: { cause: "A stylesheet other than ED-general-common.css and hgh-lessons.css.", fix: "Remove the link, or put the styles in hgh-lessons.css." },
+    fr: { cause: "Une feuille de style autre que ED-general-common.css et hgh-lessons.css.", fix: "Supprimez le lien, ou placez les styles dans hgh-lessons.css." } },
+  DISALLOWED_TAG: { ar: { cause: "وسم قديم أو خطر لا يستعمله النموذج.", fix: "استبدله بوسم النموذج المناسب (div, p, span…) مع فئة." },
+    en: { cause: "A deprecated or risky tag that the template never uses.", fix: "Replace it with the matching template tag (div, p, span…) plus a class." },
+    fr: { cause: "Une balise obsolète ou risquée que le modèle n'utilise jamais.", fix: "Remplacez-la par la balise du modèle adaptée (div, p, span…) avec une classe." } },
+  YEAR_TITLE_NOT_TRANSLATABLE: { ar: { cause: "عنوان السنة «{q}» ليس له data-i18n ولا مفتاح في قاموس الترجمات، فيبقى بالعربية عند التبديل إلى الإنجليزية أو الفرنسية.", fix: "في المحرر اكتب عنوان السنة بثلاث لغات (TITLE_AR: 814 ق.م | TITLE_EN: 814 BC | TITLE_FR: 814 av. J.-C.) ثم أعد التوليد؛ المولّد يضيف data-i18n والمفتاح تلقائيًا للعناوين غير الرقمية الصرفة." },
+    en: { cause: "The year title \"{q}\" has no data-i18n and no entry in the translations dictionary, so it stays Arabic when the page is switched to EN or FR.", fix: "In the editor, give the year title in all three languages (TITLE_AR: 814 ق.م | TITLE_EN: 814 BC | TITLE_FR: 814 av. J.-C.) and regenerate. The generator then adds data-i18n and the dictionary keys for every title that is not a bare number." },
+    fr: { cause: "Le titre d'année « {q} » n'a ni data-i18n ni entrée dans le dictionnaire : il reste en arabe en EN/FR.", fix: "Dans l'éditeur, donnez le titre dans les trois langues (TITLE_AR: 814 ق.م | TITLE_EN: 814 BC | TITLE_FR: 814 av. J.-C.) puis régénérez : le générateur ajoute data-i18n et les clés pour tout titre qui n'est pas un nombre seul." } },
+  LIST_ITEM_SKIPPED: { ar: { cause: "عناصر قائمة تضع data-i18n على <strong> و<span> الداخليين لا على <li>. الموقع يعرضها بشكل سليم، لكن تحويل الملف إلى نص المحرر يتجاهلها.", fix: "إن أردت إعادة توليد الدرس من المحرر فأعد كتابة هذه العناصر كنقاط «- » بنص كامل في سطر واحد لكل لغة، أو أبقِ الملف كما هو ولا تعتمد على التحويل العكسي له." },
+    en: { cause: "These list items put data-i18n on the inner <strong>/<span> instead of on the <li>. The site shows them correctly, but converting the file back to editor text skips them.", fix: "If you plan to regenerate this lesson from the editor, rewrite these items as bullet lines (one full line per language), or keep the file as is and do not rely on the reverse conversion for it." },
+    fr: { cause: "Ces éléments de liste mettent data-i18n sur les <strong>/<span> internes et non sur le <li>. Le site les affiche bien, mais la conversion vers le texte de l'éditeur les ignore.", fix: "Pour régénérer ce cours depuis l'éditeur, réécrivez-les en puces (une ligne complète par langue), ou gardez le fichier tel quel sans compter sur la conversion inverse." } },
+  DUPLICATE_ID: { ar: { cause: "المعرّف نفسه مستعمل على أكثر من عنصر، والمعرّف يجب أن يكون فريدًا.", fix: "أعطِ كل عنصر معرّفًا مختلفًا أو استعمل فئة بدلًا منه." },
+    en: { cause: "The same id is used on more than one element; ids must be unique.", fix: "Give each element a different id, or use a class instead." },
+    fr: { cause: "Le même id est utilisé sur plusieurs éléments ; un id doit être unique.", fix: "Donnez un id différent à chaque élément, ou utilisez une classe." } },
+};
+const GUIDE_LOCATE_RULES = new Set(['KEYWORD_MISSING_VERBATIM', 'KEYWORD_CASE_MISMATCH', 'KEYWORD_DUPLICATE', 'KEYWORD_CLASS_INVALID', 'DEFKEY_MISSING', 'GALLERY_SRC_PATTERN', 'YEAR_TITLE_NOT_TRANSLATABLE', 'LIST_ITEM_SKIPPED']);
+
+function guideHtml(iss, f) {
+  const g = RULE_GUIDE[iss.rule];
+  if (!g) {
+    return explain(iss.rule) ? `<div class="vmsg-explain"><strong>${esc(t('explanationLabel'))}:</strong> ${esc(explain(iss.rule))}</div>` : '';
+  }
+  const L = g[curLang] || g.en;
+  const quotes = [];
+  String(iss.text || '').replace(/"([^"]*)"/g, (m, s) => { quotes.push(s); return m; });
+  const reason = (f && f.parsed && typeof f.parsed.translationsDiag === 'string' && f.parsed.translationsDiag) || (typeof translationDiag === 'string' && translationDiag) || '—';
+  const fill = s => s.replace(/\{q2\}/g, quotes[1] || '…').replace(/\{q\}/g, quotes[0] || '…').replace(/\{reason\}/g, reason);
+  let needle = iss.find || '';
+  if (!needle && GUIDE_LOCATE_RULES.has(iss.rule)) needle = quotes[0] || '';
+  const btn = (needle && f) ? `<button type="button" class="vguide-btn" data-fid="${f.id}" data-find="${esc(needle)}">🔎 ${esc(t('locate'))}</button>` : '';
+  return `<div class="vmsg-guide">
+    <div><strong>${esc(t('causeLabel'))}:</strong> ${esc(fill(L.cause))}</div>
+    <div><strong>${esc(t('fixLabel'))}:</strong> ${esc(fill(L.fix))}</div>
+    ${btn}
+  </div>`;
+}
+
+function pvLocateText(fid, needle) {
+  selectedPreviewId = fid;
+  switchTab('preview');
+  const ta = $('#pv-code');
+  const at = ta.value.indexOf(needle);
+  if (at < 0) { pvSetStatus('⚠ ' + t('pvNotFound') + ': ' + needle, 'warn'); return; }
+  ta.focus();
+  ta.setSelectionRange(at, at + needle.length);
+  const lineNo = ta.value.slice(0, at).split('\n').length;
+  const lh = parseFloat(getComputedStyle(ta).lineHeight) || 18;
+  ta.scrollTop = Math.max(0, (lineNo - 4) * lh);
+  pvUpdateCursor();
+}
+
+Object.assign(UI_TEXT.en, { causeLabel: 'Cause', fixLabel: 'How to fix', locate: 'Locate in editor' });
+Object.assign(UI_TEXT.ar, { causeLabel: 'السبب', fixLabel: 'طريقة الإصلاح', locate: 'حدّد الموضع في المحرر' });
+Object.assign(UI_TEXT.fr, { causeLabel: 'Cause', fixLabel: 'Comment corriger', locate: 'Repérer dans l\'éditeur' });
+
+/* ═══════════════════════════════════════════════════════════
+   6. TEMPLATE VALIDATION
+   ═══════════════════════════════════════════════════════════ */
+
+
+/* ── Closest-match hint for keyword errors (added) ──────────────────────────
+   The site highlighter only wraps text that equals the keyword exactly
+   (case-sensitive, not glued to other letters). When a keyword is not found,
+   we look for the most similar text that DOES exist in the lesson body and
+   show it, so the author can copy it verbatim. */
+function kwLev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function kwStripEdge(w) {
+  return String(w).replace(/^[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+|[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+$/g, '');
+}
+function kwSameStem(a, b) {
+  const m = Math.min(a.length, b.length);
+  let n = 0;
+  while (n < m && a.charCodeAt(n) === b.charCodeAt(n)) n++;
+  const isAr = /[\u0600-\u06FF]/.test(a);
+  return n >= Math.max(isAr ? 3 : 4, Math.ceil(m * 0.6));
+}
+function kwClosestMatches(kw, corpus) {
+  const kwWords = String(kw).split(/\s+/).map(kwStripEdge).filter(Boolean);
+  if (!kwWords.length || !corpus) return [];
+  const kwLow = kwWords.map(w => w.toLowerCase());
+  const kwNorm = kwLow.join(' ');
+  const cands = new Map();
+  const lines = String(corpus).split('\n');
+  for (const line of lines) {
+    const words = line.split(/\s+/).filter(Boolean).map(kwStripEdge);
+    for (let size = Math.max(1, kwWords.length - 1); size <= kwWords.length + 1; size++) {
+      for (let i = 0; i + size <= words.length; i++) {
+        const win = words.slice(i, i + size);
+        if (win.some(w => !w)) continue;
+        const winLow = win.map(w => w.toLowerCase());
+        const winNorm = winLow.join(' ');
+        if (Math.abs(winNorm.length - kwNorm.length) > Math.max(6, kwNorm.length)) continue;
+        let ov = 0;
+        for (const k of kwLow) {
+          if (winLow.includes(k)) ov += 1;
+          else if (k.length >= 3 && winLow.some(w => w.length >= 3 && (w.includes(k) || k.includes(w) || kwSameStem(k, w)))) ov += 0.6;
+        }
+        const overlap = ov / kwLow.length;
+        const sim = 1 - kwLev(kwNorm, winNorm) / Math.max(kwNorm.length, winNorm.length, 1);
+        if (overlap === 0 && sim < 0.6) continue;
+        const score = 0.4 * sim + 0.6 * overlap;
+        const txt = win.join(' ');
+        if (score >= 0.3 && score > (cands.get(txt) || 0)) cands.set(txt, score);
+      }
+    }
+  }
+  const sorted = Array.from(cands.entries()).sort((x, y) => y[1] - x[1]);
+  const out = [];
+  for (const [txt] of sorted) {
+    if (out.some(o => o.includes(txt) || txt.includes(o))) continue;
+    out.push(txt);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+function kwExactCaseForm(kw, corpus) {
+  const at = String(corpus).toLowerCase().indexOf(String(kw).toLowerCase());
+  return at >= 0 ? String(corpus).substr(at, String(kw).length) : '';
+}
+function kwVerbatimMessage(kwText, LANG, corpus) {
+  const hints = kwClosestMatches(kwText, corpus);
+  let msg = `Keyword "${kwText}" not found verbatim in ${LANG} content.`;
+  if (hints.length) msg += ` Closest text found in the content: ${hints.map(h => '«' + h + '»').join(' / ')} — use one of these as the keyword, or reword the lesson line.`;
+  else msg += ' No similar text found: a keyword must be an exact substring of the lesson body (definition titles do not count).';
+  return msg;
+}
+function kwCaseMessage(kwText, LANG, corpus) {
+  const form = kwExactCaseForm(kwText, corpus);
+  return `Keyword "${kwText}" (${LANG}) appears only as «${form}» in the content. The highlighter is case-sensitive, so it will NOT be highlighted — write the keyword exactly as «${form}».`;
+}
+
+function validateAgainstTemplate(p) {
+  const errors = [], warnings = [];
+  const E = (rule, text, find) => errors.push({ rule, text, find: find || '' });
+  const W = (rule, text, find) => warnings.push({ rule, text, find: find || '' });
+
+  if (!p.translationsFound) E('TRANSLATIONS_MISSING', 'HGH_UI_TEXT_LESSON block not found — cannot verify EN/FR content.' + (p.translationsDiag ? ' Reason: ' + p.translationsDiag : ''));
+  if (!p.hasContainer) E('NO_CONTAINER', '.lesson-container element not found.');
+  (p.conformance || []).forEach(c => (c.sev === 'error' ? E : W)(c.rule, c.text, c.find));
+
+  // META
+  const required = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR',
+    'TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR'];
+  required.forEach(k => { if (!p.meta[k]) E('META_MISSING', `Missing META field: ${k}`); });
+
+  if (p.meta.FILENAME && !/^HGH_[a-z0-9]+_(his|geo)_lessons_mod\d+_lesson\d+(?:_part\d+)?\.html$/i.test(p.meta.FILENAME)) {
+    W('FILENAME_PATTERN', `FILENAME "${p.meta.FILENAME}" doesn't match "HGH_<yearkey>_<his|geo>_lessons_mod<N>_lesson<N>[_part<N>].html".`);
+  }
+  if (p.meta.EXERCISE_URL && !/^HGH_[a-z0-9]+_(his|geo)_exercisess_mod\d+_lesson\d+(?:_part\d+)?\.html$/i.test(p.meta.EXERCISE_URL)) {
+    W('EXERCISE_PATTERN', `EXERCISE_URL "${p.meta.EXERCISE_URL}" doesn't match "HGH_<yearkey>_<his|geo>_exercisess_mod<N>_lesson<N>[_part<N>].html".`);
+  }
+
+  [['ar','خلاصة:'],['en','Key takeaway:'],['fr','À retenir :']].forEach(([lang, prefix]) => {
+    const s = (p.meta['SUMMARY_' + lang.toUpperCase()] || '').trim();
+    if (s && !s.startsWith(prefix)) {
+      W('SUMMARY_PREFIX_MISSING', `SUMMARY_${lang.toUpperCase()} should start with "${prefix}" (currently "${s.slice(0,25)}…").`);
+    }
+  });
+
+  // CONTENT
+  const arLines = p.contentLines.filter(l => l.kind === 'line');
+  const arCount = arLines.length;
+  let enMissing = 0, frMissing = 0;
+  arLines.forEach(l => { if (!l.en) enMissing++; if (!l.fr) frMissing++; });
+  if (enMissing > 0) E('ALIGNMENT', `${enMissing} line(s) have no EN translation.`);
+  if (frMissing > 0) E('ALIGNMENT', `${frMissing} line(s) have no FR translation.`);
+
+  const seenKeys = new Map();
+  arLines.forEach((l, i) => {
+    if (!l.key) { E('CONTENT_KEY_MISSING', `Line ${i+1}: no data-i18n key.`); return; }
+    if (/^line\d+$/.test(l.key)) W('AUTO_CONTENT_KEY', `Line ${i+1}: auto key "${l.key}".`);
+    if (seenKeys.has(l.key)) {
+      E('CONTENT_KEY_DUPLICATE', `Duplicate key "${l.key}" on line ${i+1} (first on line ${seenKeys.get(l.key)}).`);
+    } else {
+      seenKeys.set(l.key, i + 1);
+    }
+  });
+
+  arLines.forEach((l, i) => {
+    if (l.attrs.roman && l.marker !== 'h2') E('ROMAN_ON_NON_H2', `Line ${i+1} (key "${l.key}"): roman= on "${l.marker}".`);
+    if (l.attrs.alpha && l.marker !== 'h3' && l.marker !== 'h4') E('ALPHA_ON_NON_H4', `Line ${i+1} (key "${l.key}"): alpha= on "${l.marker}".`);
+  });
+
+  let depth = 0;
+  p.contentLines.forEach((l, i) => {
+    if (l.kind === 'wrap-open') depth++;
+    else if (l.kind === 'wrap-close') { depth--; if (depth < 0) E('WRAPPER_EXTRA_END', `Extra ::end at position ${i+1}.`); }
+  });
+  if (depth > 0) E('WRAPPER_UNCLOSED', `${depth} ::wrap block(s) not closed.`);
+
+  if (!arLines.some(l => l.marker === 'prob')) W('MISSING_PROBLEMATIQUE', 'No "> " problematique line found.');
+  if (!p.contentLines.some(l => l.kind === 'wrap-open' && l.cls === 'lesson-intro')) W('MISSING_INTRO', '.lesson-intro wrapper not found.');
+  if (!p.contentLines.some(l => l.kind === 'wrap-open' && l.cls === 'lesson-conclusion')) W('MISSING_CONCLUSION', '.lesson-conclusion wrapper not found.');
+
+  // DEFINITIONS
+  DEF_CATEGORIES.forEach(cd => {
+    if (!p.definitions[cd.cat]) E('DEFS_CATEGORY_MISSING', `Missing category [${cd.cat.toUpperCase()}].`);
+  });
+
+  const defKeys = new Map();
+  DEF_CATEGORIES.forEach(cd => {
+    (p.definitions[cd.cat] || []).forEach(it => {
+      if (!it.key) W('DEFKEY_AUTO', `Definition in [${cd.cat.toUpperCase()}] has no explicit key.`);
+      else {
+        if (defKeys.has(it.key)) E('DEFKEY_DUPLICATE', `Duplicate def key "${it.key}".`);
+        defKeys.set(it.key, cd.cat);
+        if (cd.cat === 'years' && !/^defYear[A-Za-z0-9]+$/.test(it.key)) W('DEFKEY_YEAR_NAMING', `Year key "${it.key}" should be "defYear" followed by letters/digits only (e.g. defYear1934, defYear814, defYear5th4th, defYear1930s).`);
+        if (cd.cat !== 'years' && /^defYear\d{1,4}$/.test(it.key)) W('DEFKEY_NONYEAR_YEARLIKE', `Non-year key "${it.key}" looks like a year key.`);
+      }
+      if (cd.cat === 'years') {
+        const yt = (it.title.ar||'').trim();
+        if (!yt || yt.length > 60) W('YEAR_TITLE_NOT_NUMBER', `Year "${it.key}": title "${it.title.ar}" is empty or too long to be a year, era, decade or period label.`);
+        if (/^\d+$/.test(yt) && (it.title.ar !== it.title.en || it.title.ar !== it.title.fr)) W('YEAR_TITLE_I18N_MISMATCH', `Year "${it.key}": bare-number titles must be identical across AR/EN/FR.`);
+        if (yt && !/^[0-9\u0660-\u0669]+$/.test(yt)) ['en','fr'].forEach(lang => {
+          const v = (it.title[lang]||'').trim();
+          if (v && v === yt && /[\u0600-\u06FF]/.test(v)) W('YEAR_TITLE_NOT_TRANSLATED', `Year "${it.key}": ${lang.toUpperCase()} title is a copy of the Arabic title "${yt}" — translate it (e.g. 814 BC / 814 av. J.-C.).`);
+        });
+      }
+      ['ar','en','fr'].forEach(lang => {
+        if (!it.title[lang]) W('DEF_EMPTY_TITLE', `Def "${it.key}": empty title ${lang.toUpperCase()}.`);
+        if (!it.desc[lang]) W('DEF_EMPTY_DESC', `Def "${it.key}": empty description ${lang.toUpperCase()}.`);
+      });
+    });
+  });
+
+  // GALLERY
+  const gN = p.gallery.length;
+  if (gN === 0) W('GALLERY_EMPTY', 'No gallery items found (expected 4–8).');
+  else if (gN < 4) W('GALLERY_TOO_FEW', `${gN} gallery item(s) — expected 4–8.`);
+  else if (gN > 8) W('GALLERY_TOO_MANY', `${gN} gallery items — expected 4–8.`);
+
+  const seenSrc = new Set();
+  p.gallery.forEach((g, i) => {
+    if (!g.src) E('GALLERY_EMPTY_SRC', `Gallery item ${i+1}: empty SRC.`);
+    else if (!/^assets\d+[a-z]*\/lessons\/(history|geography)\/unit\d+\/lesson\d+\//.test(g.src)) {
+      W('GALLERY_SRC_PATTERN', `Gallery item ${i+1}: SRC "${g.src}" doesn't match "assets{N}/lessons/{subject}/unit{N}/lesson{N}/…".`);
+    }
+    if (g.src && seenSrc.has(g.src)) W('GALLERY_DUPLICATE_SRC', `Gallery item ${i+1}: duplicate SRC "${g.src}".`);
+    seenSrc.add(g.src);
+    ['ar','en','fr'].forEach(lang => {
+      if (!g.caption[lang]) W('GALLERY_EMPTY_CAPTION', `Gallery item ${i+1}: empty caption ${lang.toUpperCase()}.`);
+    });
+  });
+
+  // KEYWORDS
+  const kAr = p.keywords.ar.length, kEn = p.keywords.en.length, kFr = p.keywords.fr.length;
+  if (kAr !== kEn || kAr !== kFr) W('KEYWORD_COUNT_MISMATCH', `Keyword counts: AR=${kAr}, EN=${kEn}, FR=${kFr}.`);
+
+  const bc = p.bodyCorpus || { ar: '', en: '', fr: '' };
+  const plain = {
+    ar: arLines.map(l => stripTags(l.text)).join('\n') + '\n' + bc.ar,
+    en: arLines.map(l => stripTags(l.en || '')).join('\n') + '\n' + bc.en,
+    fr: arLines.map(l => stripTags(l.fr || '')).join('\n') + '\n' + bc.fr
+  };
+
+  ['ar','en','fr'].forEach(lang => {
+    const seen = new Set();
+    (p.keywords[lang] || []).forEach(kw => {
+      if (!kw.text) { W('KEYWORD_EMPTY_TEXT', `Empty keyword text (${lang.toUpperCase()}).`); return; }
+      if (seen.has(kw.text)) W('KEYWORD_DUPLICATE', `Duplicate keyword "${kw.text}" (${lang.toUpperCase()}).`);
+      seen.add(kw.text);
+      if (kw.cls && !VALID_CLASSES.has(kw.cls)) E('KEYWORD_CLASS_INVALID', `Invalid class "${kw.cls}" for keyword "${kw.text}" (${lang.toUpperCase()}).`);
+      if (kw.i18n && !defKeys.has(kw.i18n)) E('DEFKEY_MISSING', `Keyword "${kw.text}" (${lang.toUpperCase()}) references missing def key "${kw.i18n}".`);
+      if (kw.text && !plain[lang].includes(kw.text)) {
+        const lower = lang !== 'ar' && plain[lang].toLowerCase().includes(kw.text.toLowerCase());
+        if (lower) E('KEYWORD_CASE_MISMATCH', kwCaseMessage(kw.text, lang.toUpperCase(), plain[lang]));
+        else E('KEYWORD_MISSING_VERBATIM', kwVerbatimMessage(kw.text, lang.toUpperCase(), plain[lang]));
+      }
+    });
+  });
+
+  // STRONG asymmetry
+  arLines.forEach((l, i) => {
+    const arS = (l.text.match(/<strong>/g) || []).length;
+    const enS = ((l.en || '').match(/<strong>/g) || []).length;
+    const frS = ((l.fr || '').match(/<strong>/g) || []).length;
+    if ((arS || enS || frS) && (arS !== enS || arS !== frS)) {
+      W('STRONG_ASYMMETRY', `Line ${i+1} (key "${l.key}"): <strong> count AR=${arS}, EN=${enS}, FR=${frS}.`);
+    }
+  });
+
+  return { errors, warnings };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. BULK RECONSTRUCTION
+   ═══════════════════════════════════════════════════════════ */
+
+function lineToSourceAR(line) {
+  if (line.kind === 'wrap-open') return `::wrap ${line.cls}${line.id ? '#' + line.id : ''}`;
+  if (line.kind === 'wrap-close') return '::end';
+
+  const attrParts = [];
+  if (line.attrs.roman) attrParts.push(`roman=${line.attrs.roman}`);
+  if (line.attrs.alpha) attrParts.push(`alpha=${line.attrs.alpha}`);
+
+  let markerChars = '';
+  let prefix = '';
+  if (line.marker === 'h2') { markerChars = '# '; if (line.attrs.roman) prefix = `${line.attrs.roman}. `; }
+  else if (line.marker === 'h3') { markerChars = '## '; if (line.attrs.alpha) prefix = `${line.attrs.alpha}. `; }
+  else if (line.marker === 'h4') { markerChars = '### '; if (line.attrs.alpha) prefix = `${line.attrs.alpha}. `; }
+  else if (line.marker === 'prob') markerChars = '> ';
+  else if (line.marker === 'li') markerChars = '- ';
+  else markerChars = '';
+
+  const parts = [markerChars + prefix + line.text];
+  if (line.key) parts.push(line.key);
+  attrParts.forEach(a => parts.push(a));
+  return parts.join(' | ');
+}
+
+function buildBulkText(parsed) {
+  const lines = [];
+
+  lines.push('=== META ===');
+  META_ORDER.forEach(k => lines.push(`${k}: ${parsed.meta[k] || ''}`));
+
+  lines.push('', '=== CONTENT ===', '');
+
+  const arBlock = [], enBlock = [], frBlock = [];
+  for (const line of parsed.contentLines) {
+    if (line.kind === 'wrap-open' || line.kind === 'wrap-close') {
+      arBlock.push(lineToSourceAR(line));
+      continue;
+    }
+    arBlock.push(lineToSourceAR(line));
+    enBlock.push(line.en || '');
+    frBlock.push(line.fr || '');
+  }
+  lines.push('--- AR ---');
+  arBlock.forEach(l => lines.push(l));
+  lines.push('', '--- EN ---');
+  enBlock.forEach(l => lines.push(l));
+  lines.push('', '--- FR ---');
+  frBlock.forEach(l => lines.push(l));
+
+  lines.push('', '=== DEFINITIONS ===', '');
+  DEF_CATEGORIES.forEach(cd => {
+    lines.push(`[${cd.cat.toUpperCase()}]`);
+    const items = parsed.definitions[cd.cat] || [];
+    if (!items.length) { lines.push(''); return; }
+    items.forEach(it => {
+      lines.push(`TITLE_AR: ${it.title.ar} | TITLE_EN: ${it.title.en} | TITLE_FR: ${it.title.fr}`);
+      if (it.key) lines.push(`KEY: ${it.key}`);
+      lines.push(`DESC_AR: ${it.desc.ar} | DESC_EN: ${it.desc.en} | DESC_FR: ${it.desc.fr}`);
+      lines.push('---');
+    });
+  });
+
+  lines.push('', '=== GALLERY ===', '');
+  parsed.gallery.forEach((g, i) => {
+    lines.push(`${i+1}. SRC: ${g.src}`);
+    lines.push(`   CAP_AR: ${g.caption.ar} | CAP_EN: ${g.caption.en} | CAP_FR: ${g.caption.fr}`);
+  });
+
+  lines.push('', '=== KEYWORDS ===', '');
+  ['ar','en','fr'].forEach(lang => {
+    lines.push(`[${lang.toUpperCase()}]`);
+    (parsed.keywords[lang] || []).forEach(kw => {
+      const def = kw.i18n || '—';
+      lines.push(`${kw.text} | ${kw.cls} | ${def}`);
+    });
+    lines.push('');
+  });
+
+  return lines.join('\n');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. STATE
+   ═══════════════════════════════════════════════════════════ */
+
+const files = [];  // { id, name, size, parsed, issues, parseError }
+let nextFileId = 1;
+let selectedIssuesId = null;
+let selectedOutputId = null;
+let issuesFilter = 'all';
+
+/* ═══════════════════════════════════════════════════════════
+   9. FILE MANAGEMENT
+   ═══════════════════════════════════════════════════════════ */
+
+function addFile(file) {
+  const id = nextFileId++;
+  const entry = { id, name: file.name, size: file.size, parsed: null, issues: null, parseError: null, html: null, draft: null };
+  files.push(entry);
+  renderFiles();
+  updateSummary();
+  updateTabBadges();
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    entry.html = ev.target.result;
+    try {
+      const parsed = parseLessonHTML(ev.target.result, file.name);
+      entry.parsed = parsed;
+      const issues = validateAgainstTemplate(parsed);
+      entry.issues = issues;
+      entry.parseError = null;
+    } catch (err) {
+      entry.parsed = null;
+      entry.issues = null;
+      entry.parseError = err.message || 'Parse error';
+    }
+    renderFiles();
+    updateSummary();
+    updateTabBadges();
+    refreshSelectors();
+  };
+  reader.onerror = () => {
+    entry.parseError = 'File read failed';
+    renderFiles();
+    updateSummary();
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function addFiles(fileList) {
+  for (const f of fileList) {
+    if (!/\.html?$/i.test(f.name)) continue;
+    addFile(f);
+  }
+}
+
+function removeFile(id) {
+  const idx = files.findIndex(f => f.id === id);
+  if (idx < 0) return;
+  files.splice(idx, 1);
+  pvOnRemove(id);
+  if (selectedIssuesId === id) selectedIssuesId = files.find(f => f.issues)?.id || null;
+  if (selectedOutputId === id) selectedOutputId = files.find(f => f.parsed)?.id || null;
+  renderFiles();
+  updateSummary();
+  updateTabBadges();
+  refreshSelectors();
+  renderIssues();
+  loadIntoOutput();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. RENDERING — Files
+   ═══════════════════════════════════════════════════════════ */
+
+function renderFiles() {
+  const list = $('#file-list');
+  if (!files.length) {
+    list.innerHTML = `<p class="empty-note">${esc(t('dropHint1'))}</p>`;
+    return;
+  }
+  list.innerHTML = files.map(f => {
+    const title = f.parsed ? (f.parsed.meta.TITLE_AR || f.parsed.meta.TITLE_EN || f.name) : f.name;
+    let cls = '';
+    let statusText = '';
+    let statusCls = '';
+    let issueHtml = '';
+    let metaHtml = '';
+
+    if (f.parseError) {
+      cls = 'failed';
+      statusText = '✗ ' + t('failed');
+      statusCls = 'err';
+      issueHtml = `<div class="ferror">${esc(f.parseError)}</div>`;
+    } else if (f.issues) {
+      const eN = f.issues.errors.length;
+      const wN = f.issues.warnings.length;
+      const arLines = f.parsed.contentLines.filter(l => l.kind === 'line').length;
+      const dN = DEF_CATEGORIES.reduce((n, cd) => n + (f.parsed.definitions[cd.cat] || []).length, 0);
+      const gN = f.parsed.gallery.length;
+      const kN = f.parsed.keywords.ar.length;
+      if (eN > 0) { cls = 'has-errors'; statusText = '✗ ' + eN + ' ' + t('errors'); statusCls = 'err'; }
+      else if (wN > 0) { cls = 'has-warnings'; statusText = '⚠ ' + wN + ' ' + t('warnings'); statusCls = 'warn'; }
+      else { cls = 'clean'; statusText = '✓ ' + t('ok'); statusCls = 'ok'; }
+
+      metaHtml = `<div class="fmeta">
+        <span><strong>${arLines}</strong> ${esc(t('lines'))}</span>
+        <span><strong>${dN}</strong> ${esc(t('defs'))}</span>
+        <span><strong>${gN}</strong> ${esc(t('gallery'))}</span>
+        <span><strong>${kN}</strong> ${esc(t('kw'))}</span>
+        ${!f.parsed.translationsFound ? `<span style="color:var(--yellow)">⚠ ${esc(t('partial'))}</span>` : ''}
+      </div>`;
+
+      issueHtml = `<div class="fissues">
+        ${eN ? `<span class="ie">E: ${eN}</span>` : ''}
+        ${wN ? `<span class="iw">W: ${wN}</span>` : ''}
+        ${!eN && !wN ? `<span class="iok">${esc(t('noIssues'))}</span>` : ''}
+      </div>`;
+    }
+
+    return `<div class="file-card ${cls}" data-file-id="${f.id}">
+      <div class="file-card-head">
+        <div class="fl">
+          <div class="ftitle">${esc(truncate(title, 90))}</div>
+          <div class="fname">${esc(f.name)} · ${(f.size / 1024).toFixed(1)} KB</div>
+        </div>
+        <span class="fstatus ${statusCls}">${esc(statusText)}</span>
+      </div>
+      ${metaHtml}
+      ${issueHtml}
+      <div class="factions">
+        ${f.issues ? `<button class="primary" data-action="issues" data-id="${f.id}">⚠ ${esc(t('tabIssues'))}</button>` : ''}
+        ${f.parsed ? `<button data-action="convert" data-id="${f.id}">📤 ${esc(t('tabOutput'))}</button>` : ''}
+        ${f.html != null ? `<button data-action="preview" data-id="${f.id}">✏️ ${esc(t('tabPreview'))}</button>` : ''}
+        <button class="remove" data-action="remove" data-id="${f.id}">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('#file-list').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = parseInt(btn.dataset.id, 10);
+  if (action === 'issues') {
+    selectedIssuesId = id;
+    refreshSelectors();
+    switchTab('issues');
+    renderIssues();
+  } else if (action === 'convert') {
+    selectedOutputId = id;
+    refreshSelectors();
+    loadIntoOutput();
+    switchTab('output');
+  } else if (action === 'preview') {
+    selectedPreviewId = id;
+    switchTab('preview');
+  } else if (action === 'remove') {
+    removeFile(id);
+  }
+});
+
+function updateSummary() {
+  const total = files.length;
+  if (!total) { $('#summary').textContent = ''; return; }
+  const withErr = files.filter(f => f.issues && f.issues.errors.length).length;
+  const warnOnly = files.filter(f => f.issues && !f.issues.errors.length && f.issues.warnings.length).length;
+  const clean = files.filter(f => f.issues && !f.issues.errors.length && !f.issues.warnings.length).length;
+  const failed = files.filter(f => f.parseError).length;
+  $('#summary').innerHTML =
+    `<strong>${total}</strong> ${t('summaryFiles')}` +
+    (withErr ? ` · <span style="color:var(--red)"><strong>${withErr}</strong> ${t('summaryWithErr')}</span>` : '') +
+    (warnOnly ? ` · <span style="color:var(--yellow)"><strong>${warnOnly}</strong> ${t('summaryWarnOnly')}</span>` : '') +
+    (clean ? ` · <span style="color:var(--green)"><strong>${clean}</strong> ✓</span>` : '') +
+    (failed ? ` · <span style="color:var(--red)"><strong>${failed}</strong> ${t('failed')}</span>` : '');
+}
+
+function updateTabBadges() {
+  const issuesTab = $('#tab-issues');
+  const outputTab = $('#tab-output');
+  const badge = $('#issues-badge');
+  const parseableCount = files.filter(f => f.parsed).length;
+  $('#tab-preview').disabled = !files.some(f => f.html != null);
+  if (parseableCount) { issuesTab.disabled = false; outputTab.disabled = false; }
+  else { issuesTab.disabled = true; outputTab.disabled = true; }
+  const totalErrors = files.reduce((n, f) => n + (f.issues?.errors.length || 0), 0);
+  const totalWarnings = files.reduce((n, f) => n + (f.issues?.warnings.length || 0), 0);
+  if (totalErrors || totalWarnings) {
+    badge.style.display = '';
+    badge.textContent = totalErrors || totalWarnings;
+    badge.classList.toggle('warn', !totalErrors);
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   11. RENDERING — Issues
+   ═══════════════════════════════════════════════════════════ */
+
+function refreshSelectors() {
+  pvRefreshSelector();
+  // Issues file selector
+  const issuesSel = $('#issues-file');
+  const parseable = files.filter(f => f.issues);
+  if (!parseable.length) {
+    issuesSel.innerHTML = '<option value="">—</option>';
+  } else {
+    if (!selectedIssuesId || !parseable.some(f => f.id === selectedIssuesId)) {
+      selectedIssuesId = parseable[0].id;
+    }
+    issuesSel.innerHTML = parseable.map(f => {
+      const eN = f.issues.errors.length;
+      const wN = f.issues.warnings.length;
+      const marker = eN ? `✗${eN}` : wN ? `⚠${wN}` : '✓';
+      return `<option value="${f.id}"${f.id === selectedIssuesId ? ' selected' : ''}>${esc(marker)} ${esc(truncate(f.parsed.meta.TITLE_AR || f.name, 60))}</option>`;
+    }).join('');
+  }
+
+  // Output file selector
+  const outputSel = $('#output-file');
+  const convertible = files.filter(f => f.parsed);
+  if (!convertible.length) {
+    outputSel.innerHTML = '<option value="">—</option>';
+  } else {
+    if (!selectedOutputId || !convertible.some(f => f.id === selectedOutputId)) {
+      selectedOutputId = convertible[0].id;
+    }
+    outputSel.innerHTML = convertible.map(f =>
+      `<option value="${f.id}"${f.id === selectedOutputId ? ' selected' : ''}>${esc(truncate(f.parsed.meta.TITLE_AR || f.name, 60))}</option>`
+    ).join('');
+  }
+}
+
+$('#issues-file').addEventListener('change', e => {
+  selectedIssuesId = parseInt(e.target.value, 10) || null;
+  renderIssues();
+});
+$('#output-file').addEventListener('change', e => {
+  selectedOutputId = parseInt(e.target.value, 10) || null;
+  loadIntoOutput();
+});
+
+$$('.filter-btns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.filter-btns button').forEach(b => b.classList.toggle('active', b === btn));
+    issuesFilter = btn.dataset.filter;
+    renderIssues();
+  });
+});
+
+function renderIssues() {
+  const body = $('#issues-body');
+  const summary = $('#issues-summary');
+  const f = files.find(x => x.id === selectedIssuesId);
+  if (!f || !f.issues) {
+    summary.innerHTML = '';
+    body.innerHTML = `<p class="empty-note">${esc(t('dropHint1'))}</p>`;
+    return;
+  }
+  const eN = f.issues.errors.length;
+  const wN = f.issues.warnings.length;
+
+  summary.innerHTML = `
+    <div class="vcard ${eN ? 'err' : 'ok'}"><div class="vlabel">${esc(t('errors'))}</div><div class="vvalue">${eN}</div></div>
+    <div class="vcard ${wN ? 'warn' : 'ok'}"><div class="vlabel">${esc(t('warnings'))}</div><div class="vvalue">${wN}</div></div>
+    <div class="vcard"><div class="vlabel">${esc(t('lines'))}</div><div class="vvalue">${f.parsed.contentLines.filter(l => l.kind === 'line').length}</div></div>
+    <div class="vcard"><div class="vlabel">${esc(t('defs'))}</div><div class="vvalue">${DEF_CATEGORIES.reduce((n, cd) => n + (f.parsed.definitions[cd.cat] || []).length, 0)}</div></div>
+    <div class="vcard"><div class="vlabel">${esc(t('gallery'))}</div><div class="vvalue">${f.parsed.gallery.length}</div></div>
+    <div class="vcard"><div class="vlabel">${esc(t('kw'))}</div><div class="vvalue">${f.parsed.keywords.ar.length}</div></div>
+  `;
+
+  let html = '';
+
+  if (!f.parsed.translationsFound) {
+    html += `<div class="vmsg warn"><span class="icon">!</span><div class="vmsg-body">
+      <span class="vmsg-rule">TRANSLATIONS_MISSING</span>
+      <div class="vmsg-text">${esc(t('translationMissing'))}</div>
+      ${guideHtml({ rule: 'TRANSLATIONS_MISSING', text: '' }, f)}
+    </div></div>`;
+  }
+
+  if (issuesFilter === 'all' || issuesFilter === 'errors') {
+    html += `<div class="vsection-title">${esc(t('errorsSection'))}</div>`;
+    if (!eN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${esc(t('noErrors'))}</span></div>`;
+    for (const err of f.issues.errors) {
+      html += `<div class="vmsg error"><span class="icon">✗</span><div class="vmsg-body">
+        <span class="vmsg-rule">${esc(err.rule)}</span>
+        <div class="vmsg-text">${esc(err.text)}</div>
+        ${guideHtml(err, f)}
+      </div></div>`;
+    }
+  }
+
+  if (issuesFilter === 'all' || issuesFilter === 'warnings') {
+    html += `<div class="vsection-title">${esc(t('warningsSection'))}</div>`;
+    if (!wN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${esc(t('noWarnings'))}</span></div>`;
+    for (const w of f.issues.warnings) {
+      html += `<div class="vmsg warn"><span class="icon">!</span><div class="vmsg-body">
+        <span class="vmsg-rule">${esc(w.rule)}</span>
+        <div class="vmsg-text">${esc(w.text)}</div>
+        ${guideHtml(w, f)}
+      </div></div>`;
+    }
+  }
+
+  if (!eN && !wN && f.parsed.translationsFound) {
+    html = `<div class="vmsg ok"><span class="icon">✓</span><span>${esc(t('noIssues'))}</span></div>`;
+  }
+
+  // Verbatim log
+  html += `<div class="verbatim-toolbar">
+    <button id="btn-toggle-log">${esc(t('showLog'))}</button>
+    <button id="btn-copy-log">${esc(t('copyLog'))}</button>
+  </div>
+  <pre class="verbatim-log" id="verbatim-log" style="display:none">${esc(buildLog(f))}</pre>`;
+
+  body.innerHTML = html;
+  body.querySelectorAll('.vguide-btn').forEach(b => b.addEventListener('click', () => pvLocateText(Number(b.dataset.fid), b.dataset.find)));
+
+  $('#btn-toggle-log').addEventListener('click', () => {
+    const box = $('#verbatim-log');
+    const showing = box.style.display !== 'none';
+    box.style.display = showing ? 'none' : '';
+    $('#btn-toggle-log').textContent = showing ? t('showLog') : t('hideLog');
+  });
+  $('#btn-copy-log').addEventListener('click', () => copyText(buildLog(f), $('#btn-copy-log')));
+}
+
+function buildLog(f) {
+  const lines = [`=== ${f.name} ===`, `Errors: ${f.issues.errors.length}   Warnings: ${f.issues.warnings.length}`, '', '--- ERRORS ---'];
+  if (!f.issues.errors.length) lines.push('(none)');
+  f.issues.errors.forEach(e => lines.push(`[${e.rule}] ✗ ${e.text}`));
+  lines.push('', '--- WARNINGS ---');
+  if (!f.issues.warnings.length) lines.push('(none)');
+  f.issues.warnings.forEach(w => lines.push(`[${w.rule}] ! ${w.text}`));
+  return lines.join('\n');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   12. RENDERING — Output
+   ═══════════════════════════════════════════════════════════ */
+
+function loadIntoOutput() {
+  const f = files.find(x => x.id === selectedOutputId);
+  if (!f || !f.parsed) { $('#bulk-output').value = ''; $('#output-warn').classList.remove('show'); return; }
+  try {
+    $('#bulk-output').value = buildBulkText(f.parsed);
+    if (!f.parsed.translationsFound) {
+      $('#output-warn').textContent = '⚠ ' + t('translationMissing');
+      $('#output-warn').classList.add('show');
+    } else {
+      $('#output-warn').classList.remove('show');
+    }
+  } catch (err) {
+    $('#bulk-output').value = '❌ ' + err.message;
+    $('#output-warn').classList.remove('show');
+  }
+}
+
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = t('copied'); btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1200);
+  }
+}
+
+$('#btn-copy').addEventListener('click', () => {
+  const txt = $('#bulk-output').value;
+  if (!txt.trim()) { alert(t('emptyOutput')); return; }
+  copyText(txt, $('#btn-copy'));
+});
+
+$('#btn-download').addEventListener('click', () => {
+  const txt = $('#bulk-output').value;
+  if (!txt.trim()) { alert(t('emptyOutput')); return; }
+  const f = files.find(x => x.id === selectedOutputId);
+  const base = f && f.parsed ? (f.parsed.meta.FILENAME || f.name).replace(/\.html?$/i, '') : 'lesson';
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = base + '.bulk.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('#btn-open-generator').addEventListener('click', () => {
+  const candidates = ['مولّد الدروس.html', 'generator.html', 'lesson-generator.html'];
+  for (const c of candidates) {
+    try { const w = window.open(c, '_blank'); if (w) return; } catch {}
+  }
+  alert(t('openGenBlocked'));
+});
+
+/* ═══════════════════════════════════════════════════════════
+   13. TABS
+   ═══════════════════════════════════════════════════════════ */
+
+$$('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    const tab = btn.dataset.tab;
+    $$('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    if (tab === 'issues') renderIssues();
+    if (tab === 'output') loadIntoOutput();
+    if (tab === 'preview') pvOnShow();
+  });
+});
+function switchTab(tab) {
+  const btn = $$('.tab').find(b => b.dataset.tab === tab);
+  if (btn && !btn.disabled) btn.click();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   14. FILE INPUT / DROP
+   ═══════════════════════════════════════════════════════════ */
+
+$('#btn-pick').addEventListener('click', () => $('#file-input').click());
+$('#file-input').addEventListener('change', e => {
+  addFiles(e.target.files || []);
+  e.target.value = '';
+});
+
+const dropZone = $('#drop-zone');
+['dragenter', 'dragover'].forEach(ev => {
+  dropZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.add('dragover'); });
+});
+['dragleave', 'drop'].forEach(ev => {
+  dropZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('dragover'); });
+});
+dropZone.addEventListener('drop', e => {
+  const dt = e.dataTransfer;
+  if (dt && dt.files) addFiles(dt.files);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   15. I18N + THEME
+   ═══════════════════════════════════════════════════════════ */
+
+function applyI18n() {
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k) el.textContent = t(k);
+  });
+  renderFiles();
+  renderIssues();
+  refreshSelectors();
+  if (typeof frApplyLang === 'function') frApplyLang();
+}
+function setLang(lang) {
+  curLang = lang;
+  try { localStorage.setItem('hls-lang', lang); } catch {}
+  $('#lang-select').value = lang;
+  applyI18n();
+}
+function initLang() {
+  let lang = 'ar';
+  try { lang = localStorage.getItem('hls-lang') || 'ar'; } catch {}
+  if (!UI_TEXT[lang]) lang = 'ar';
+  curLang = lang;
+  $('#lang-select').value = lang;
+  applyI18n();
+}
+$('#lang-select').addEventListener('change', e => setLang(e.target.value));
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  $('#btn-theme').textContent = theme === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('hls-theme', theme); } catch {}
+}
+function initTheme() {
+  let th = 'light';
+  try { th = localStorage.getItem('hls-theme') || 'light'; } catch {}
+  applyTheme(th);
+}
+$('#btn-theme').addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ═══════════════════════════════════════════════════════════
+   15b. LIVE EDITOR + MULTI-LANGUAGE PREVIEW
+   Self-contained: depends only on extractTranslations / extractKeywordMap
+   (parser section) and the files[] state. The preview iframe is sandboxed
+   (allow-scripts only, no same-origin), every author <script> is removed and
+   inline on* handlers are stripped, so previewing never touches Supabase, the
+   service worker or the site's localStorage. Only the small pvRuntime()
+   below runs inside it.
+   ═══════════════════════════════════════════════════════════ */
+
+Object.assign(UI_TEXT.ar, {
+  tabPreview: "تحرير ومعاينة", pvFile: "الملف", pvLang: "لغة المعاينة", pvLayout: "التخطيط",
+  pvLayoutSplit: "جنبًا إلى جنب", pvLayoutStack: "أعلى / أسفل", pvLayoutCode: "الكود فقط", pvLayoutView: "المعاينة فقط",
+  pvLive: "تحديث فوري", pvRefresh: "🔄 تحديث", pvTheme: "🌓 سمة الصفحة",
+  pvApply: "✔ تطبيق وإعادة الفحص", pvRevert: "↩ تراجع", pvDownload: "⬇️ تحميل .html",
+  pvHint: "انقر على أي نص في المعاينة للانتقال إلى مكانه في الكود (انقر مرة أخرى للانتقال إلى القاموس).",
+  pvNoFile: "ارفع ملف درس أولاً.", pvDirty: "● تعديلات غير مطبّقة", pvClean: "✓ مطابق للملف المفحوص",
+  pvApplied: "تم التطبيق وإعادة الفحص", pvAllKeys: "كل المفاتيح موجودة", pvMissingKeys: "مفاتيح ناقصة",
+  pvNoDict: "تعذّر قراءة الترجمات", pvDiffer: "عناصر نصها العربي مختلف عن القاموس",
+  pvMatch: "موضع", pvNotFound: "لم يُعثر على المفتاح في الكود", preview: "معاينة"
+});
+Object.assign(UI_TEXT.en, {
+  tabPreview: "Edit & Preview", pvFile: "File", pvLang: "Preview language", pvLayout: "Layout",
+  pvLayoutSplit: "Side by side", pvLayoutStack: "Stacked", pvLayoutCode: "Code only", pvLayoutView: "Preview only",
+  pvLive: "Live update", pvRefresh: "🔄 Refresh", pvTheme: "🌓 Page theme",
+  pvApply: "✔ Apply & re-scan", pvRevert: "↩ Revert", pvDownload: "⬇️ Download .html",
+  pvHint: "Click any text in the preview to jump to it in the code (click again to cycle to its dictionary entries).",
+  pvNoFile: "Upload a lesson file first.", pvDirty: "● Unapplied edits", pvClean: "✓ Matches scanned file",
+  pvApplied: "Applied and re-scanned", pvAllKeys: "all keys present", pvMissingKeys: "keys missing",
+  pvNoDict: "Translations unreadable", pvDiffer: "elements whose AR text differs from the dictionary",
+  pvMatch: "Match", pvNotFound: "Key not found in the code", preview: "Preview"
+});
+Object.assign(UI_TEXT.fr, {
+  tabPreview: "Éditer et aperçu", pvFile: "Fichier", pvLang: "Langue de l'aperçu", pvLayout: "Disposition",
+  pvLayoutSplit: "Côte à côte", pvLayoutStack: "Empilé", pvLayoutCode: "Code seul", pvLayoutView: "Aperçu seul",
+  pvLive: "Mise à jour en direct", pvRefresh: "🔄 Actualiser", pvTheme: "🌓 Thème de la page",
+  pvApply: "✔ Appliquer et re-scanner", pvRevert: "↩ Annuler", pvDownload: "⬇️ Télécharger .html",
+  pvHint: "Cliquez sur un texte de l'aperçu pour aller à sa position dans le code (re-cliquez pour parcourir ses entrées du dictionnaire).",
+  pvNoFile: "Chargez d'abord un fichier de leçon.", pvDirty: "● Modifications non appliquées", pvClean: "✓ Identique au fichier analysé",
+  pvApplied: "Appliqué et re-scanné", pvAllKeys: "toutes les clés présentes", pvMissingKeys: "clés manquantes",
+  pvNoDict: "Traductions illisibles", pvDiffer: "éléments dont le texte AR diffère du dictionnaire",
+  pvMatch: "Occurrence", pvNotFound: "Clé introuvable dans le code", preview: "Aperçu"
+});
+
+let selectedPreviewId = null;
+let pvLang = 'ar';
+let pvTheme = 'light';
+let pvTimer = null;
+let pvScrollY = 0;
+let pvData = null;
+let pvDiag = '';
+let pvOccur = { key: null, idx: -1 };
+let pvStatusMsg = null;
+
+/* Runs INSIDE the sandboxed iframe (serialised with toString) — must not reference anything outside itself.
+   Mirrors the site: ED-general-translation.js (data-i18n → innerHTML if the string has tags, else textContent,
+   lang/dir on <html>) and lessons-core.js (keywordMap auto-wrap). */
+function pvRuntime() {
+  var DATA = null, ORIG = null;
+  var TAG = /<[a-z][\s\S]*>/i;
+  var KW_REJECT = '.definition-category, strong, .key-location, .key-person, .key-organization, .key-treaty, .key-event, .key-other, .key-year, script, style';
+
+  var st = document.createElement('style');
+  st.textContent = '.pv-missing{outline:2px dashed #e11d48;outline-offset:2px}' +
+    '[data-i18n]:hover{outline:1px dotted #4a7fd9;outline-offset:1px;cursor:pointer}';
+  document.head.appendChild(st);
+
+  function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function setC(el, text) { if (TAG.test(text)) el.innerHTML = text; else el.textContent = text; }
+  function plain(html) { var d = document.createElement('div'); d.innerHTML = html; return norm(d.textContent); }
+
+  function snapshot() {
+    if (ORIG) return;
+    ORIG = new Map();
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { ORIG.set(el, el.innerHTML); });
+  }
+
+  function wrapKeywords(lang) {
+    var list = DATA && DATA.kw && (DATA.kw[lang] || DATA.kw.en);
+    var root = document.querySelector('.lesson-container');
+    if (!list || !root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentElement && n.parentElement.closest(KW_REJECT) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var html = node.textContent, changed = false;
+      list.forEach(function (kw) {
+        if (!kw || !kw.text) return;
+        var esc = kw.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var re = new RegExp('(?<![\\p{L}\\p{M}\\p{N}])(' + esc + ')(?![\\p{L}\\p{M}\\p{N}])', 'gu');
+        if (re.test(html)) {
+          re.lastIndex = 0;
+          html = html.replace(re, '<strong class="' + (kw['class'] || kw.cls || 'key-other') + '"' + (kw.i18n ? ' data-i18n="' + kw.i18n + '"' : '') + '>$1</strong>');
+          changed = true;
+        }
+      });
+      if (changed) {
+        var span = document.createElement('span');
+        span.innerHTML = html;
+        node.replaceWith(span);
+      }
+    });
+  }
+
+  function apply(lang, theme, y) {
+    snapshot();
+    var dict = DATA && DATA.tr ? DATA.tr : null;
+    var d = dict ? dict[lang] : null;
+    var missing = [], differ = [];
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      if (!ORIG.has(el)) return;
+      var key = el.getAttribute('data-i18n');
+      var txt = d ? d[key] : undefined;
+      if (typeof txt === 'string') {
+        if (lang === 'ar' && plain(txt) !== plain(ORIG.get(el))) differ.push(key);
+        setC(el, txt);
+        el.classList.remove('pv-missing');
+      } else {
+        el.innerHTML = ORIG.get(el);
+        if (d && lang !== 'ar') { el.classList.add('pv-missing'); missing.push(key); }
+      }
+    });
+    ['title', 'placeholder'].forEach(function (a) {
+      document.querySelectorAll('[data-i18n-' + a + ']').forEach(function (el) {
+        var t = d && d[el.getAttribute('data-i18n-' + a)];
+        if (typeof t === 'string') el.setAttribute(a, t);
+      });
+    });
+
+    var h = document.documentElement;
+    h.lang = lang;
+    h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (theme) h.setAttribute('data-theme', theme);
+    wrapKeywords(lang);
+    if (typeof y === 'number' && y > 0) window.scrollTo(0, y);
+    parent.postMessage({ type: 'pv-status', lang: lang, noDict: !d, missing: missing, differ: differ }, '*');
+  }
+
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || m.type !== 'pv-apply') return;
+    if (m.data) DATA = m.data;
+    apply(m.lang, m.theme, m.y);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    var el = e.target.closest && e.target.closest('[data-i18n]');
+    if (a) e.preventDefault();
+    if (el) { e.preventDefault(); parent.postMessage({ type: 'pv-click', key: el.getAttribute('data-i18n') }, '*'); }
+  }, true);
+
+  var tick = false;
+  window.addEventListener('scroll', function () {
+    if (tick) return;
+    tick = true;
+    setTimeout(function () { tick = false; parent.postMessage({ type: 'pv-scroll', y: window.scrollY }, '*'); }, 150);
+  });
+
+  parent.postMessage({ type: 'pv-ready' }, '*');
+}
+
+function pvEntry() { return files.find(f => f.id === selectedPreviewId) || null; }
+function pvIsDirty(f) { return !!f && f.draft != null && f.draft !== f.html; }
+
+function pvRefreshSelector() {
+  const sel = $('#preview-file');
+  if (!sel) return;
+  const list = files.filter(f => f.html != null);
+  if (!list.length) { sel.innerHTML = '<option value="">—</option>'; selectedPreviewId = null; return; }
+  if (!selectedPreviewId || !list.some(f => f.id === selectedPreviewId)) selectedPreviewId = list[0].id;
+  sel.innerHTML = list.map(f =>
+    `<option value="${f.id}"${f.id === selectedPreviewId ? ' selected' : ''}>${pvIsDirty(f) ? '● ' : ''}${esc(truncate(f.name, 70))}</option>`
+  ).join('');
+}
+
+function pvSetStatus(text, cls) {
+  const el = $('#pv-status');
+  el.textContent = text || '';
+  el.className = 'pv-status' + (cls ? ' ' + cls : '');
+}
+
+function pvUpdateDirty() {
+  const f = pvEntry();
+  const el = $('#pv-dirty');
+  if (!f) { el.textContent = ''; el.className = 'pv-dirty'; return; }
+  const dirty = pvIsDirty(f);
+  el.textContent = dirty ? t('pvDirty') : t('pvClean');
+  el.className = 'pv-dirty' + (dirty ? ' dirty' : '');
+  $('#pv-apply').disabled = !dirty;
+  $('#pv-revert').disabled = !dirty;
+}
+
+function pvUpdateCursor() {
+  const ta = $('#pv-code');
+  const pos = ta.selectionStart || 0;
+  const before = ta.value.slice(0, pos);
+  const line = before.split('\n').length;
+  const col = pos - before.lastIndexOf('\n');
+  $('#pv-cursor').textContent = `Ln ${line}, Col ${col}`;
+}
+
+function pvLoadEditor() {
+  const f = pvEntry();
+  const ta = $('#pv-code');
+  ta.value = f ? (f.draft != null ? f.draft : (f.html || '')) : '';
+  ta.disabled = !f;
+  pvUpdateDirty();
+  pvUpdateCursor();
+}
+
+function pvBuildDoc(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  let data = null, diag = '';
+  try {
+    const tr = extractTranslations(doc);
+    if (tr) data = { tr, kw: extractKeywordMap(doc) || {} };
+    else diag = translationDiag;
+  } catch (err) { diag = err.message; }
+  pvData = data;
+  pvDiag = diag;
+
+  doc.querySelectorAll('script, link[rel~="manifest"], link[rel~="serviceworker"], base, meta[http-equiv="refresh"]').forEach(n => n.remove());
+  doc.querySelectorAll('*').forEach(el => {
+    [...el.attributes].forEach(a => { if (/^on/i.test(a.name)) el.removeAttribute(a.name); });
+  });
+  // Resolve relative CSS/images against the scanner's own folder (same approach as the Generator preview).
+  if (/^https?:|^file:/i.test(location.protocol + '//')) {
+    const baseEl = doc.createElement('base');
+    baseEl.setAttribute('href', location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, ''));
+    doc.head.insertBefore(baseEl, doc.head.firstChild);
+  }
+  const rt = doc.createElement('script');
+  rt.textContent = '(' + pvRuntime.toString() + ')();';
+  doc.body.appendChild(rt);
+  const root = doc.documentElement;
+  root.setAttribute('lang', pvLang);
+  root.setAttribute('dir', pvLang === 'ar' ? 'rtl' : 'ltr');
+  root.setAttribute('data-theme', pvTheme);
+  return '<!DOCTYPE html>\n' + root.outerHTML;
+}
+
+function pvRender() {
+  const frame = $('#pv-frame');
+  const f = pvEntry();
+  if (!f) { frame.srcdoc = ''; pvSetStatus(t('pvNoFile'), 'warn'); return; }
+  frame.srcdoc = pvBuildDoc($('#pv-code').value);
+  if (!pvData) pvSetStatus('⚠ ' + t('pvNoDict') + (pvDiag ? ' — ' + pvDiag : ''), 'warn');
+  else pvSetStatus('…', '');
+}
+
+function pvSendApply() {
+  const frame = $('#pv-frame');
+  if (!frame.contentWindow || !pvEntry()) return;
+  frame.contentWindow.postMessage({ type: 'pv-apply', data: pvData, lang: pvLang, theme: pvTheme, y: pvScrollY }, '*');
+}
+
+function pvScheduleRender() {
+  clearTimeout(pvTimer);
+  if (!$('#pv-live').checked) return;
+  pvTimer = setTimeout(pvRender, 400);
+}
+
+function pvOnShow() {
+  pvRefreshSelector();
+  pvLoadEditor();
+  pvRender();
+}
+
+function pvOnRemove(id) {
+  if (selectedPreviewId === id) selectedPreviewId = null;
+  pvRefreshSelector();
+  pvLoadEditor();
+  pvRender();
+}
+
+function pvApplyEdits() {
+  const f = pvEntry();
+  if (!f) return;
+  const html = $('#pv-code').value;
+  f.html = html;
+  f.draft = null;
+  f.size = new Blob([html]).size;
+  try {
+    f.parsed = parseLessonHTML(html, f.name);
+    f.issues = validateAgainstTemplate(f.parsed);
+    f.parseError = null;
+  } catch (err) {
+    f.parsed = null; f.issues = null; f.parseError = err.message || 'Parse error';
+  }
+  renderFiles(); updateSummary(); updateTabBadges(); refreshSelectors();
+  pvUpdateDirty();
+  pvSetStatus('✓ ' + t('pvApplied'), 'ok');
+}
+
+function pvJumpToKey(key) {
+  const ta = $('#pv-code');
+  const src = ta.value;
+  const k = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const attrRe = new RegExp('data-i18n\\s*=\\s*["\']' + k + '["\']', 'g');
+  const dictRe = new RegExp('(?:^|[\\s,{])["\']?' + k + '["\']?\\s*:', 'gm');
+  const hits = [];
+  let m;
+  while ((m = attrRe.exec(src))) hits.push({ s: m.index, e: m.index + m[0].length });
+  while ((m = dictRe.exec(src))) { const off = /^[\s,{]/.test(m[0]) ? 1 : 0; hits.push({ s: m.index + off, e: m.index + m[0].length }); }
+  if (!hits.length) { pvSetStatus('⚠ ' + t('pvNotFound') + ': ' + key, 'warn'); return; }
+  pvOccur = { key, idx: pvOccur.key === key ? (pvOccur.idx + 1) % hits.length : 0 };
+  const h = hits[pvOccur.idx];
+  ta.focus();
+  ta.setSelectionRange(h.s, h.e);
+  const line = src.slice(0, h.s).split('\n').length - 1;
+  const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20;
+  ta.scrollTop = Math.max(0, line * lh - ta.clientHeight / 3);
+  pvUpdateCursor();
+  pvSetStatus(`${t('pvMatch')} ${pvOccur.idx + 1}/${hits.length} — ${key}`, '');
+}
+
+window.addEventListener('message', e => {
+  const frame = $('#pv-frame');
+  if (!frame || e.source !== frame.contentWindow) return;
+  const m = e.data;
+  if (!m || typeof m !== 'object') return;
+  if (m.type === 'pv-ready') pvSendApply();
+  else if (m.type === 'pv-scroll') pvScrollY = m.y || 0;
+  else if (m.type === 'pv-click') pvJumpToKey(String(m.key || ''));
+  else if (m.type === 'pv-status') {
+    if (m.noDict) { pvSetStatus('⚠ ' + t('pvNoDict') + (pvDiag ? ' — ' + pvDiag : ''), 'warn'); return; }
+    if (m.lang === 'ar') {
+      if (m.differ.length) pvSetStatus(`⚠ AR: ${m.differ.length} ${t('pvDiffer')}: ${m.differ.slice(0, 6).join(', ')}${m.differ.length > 6 ? '…' : ''}`, 'warn');
+      else pvSetStatus('✓ AR — ' + t('pvAllKeys'), 'ok');
+    } else if (m.missing.length) {
+      pvSetStatus(`⚠ ${m.lang.toUpperCase()}: ${m.missing.length} ${t('pvMissingKeys')}: ${m.missing.slice(0, 6).join(', ')}${m.missing.length > 6 ? '…' : ''}`, 'warn');
+    } else pvSetStatus(`✓ ${m.lang.toUpperCase()} — ${t('pvAllKeys')}`, 'ok');
+  }
+});
+
+$('#preview-file').addEventListener('change', e => {
+  selectedPreviewId = parseInt(e.target.value, 10) || null;
+  pvLoadEditor();
+  pvRender();
+});
+$('#preview-lang').addEventListener('change', e => {
+  pvLang = e.target.value;
+  try { localStorage.setItem('hls-pv-lang', pvLang); } catch {}
+  pvSendApply();
+});
+$('#pv-layout').addEventListener('change', e => { $('#pv-split').className = 'pv-split ' + e.target.value; });
+$('#pv-theme').addEventListener('click', () => { pvTheme = pvTheme === 'dark' ? 'light' : 'dark'; pvSendApply(); });
+$('#pv-refresh').addEventListener('click', () => { clearTimeout(pvTimer); pvRender(); });
+$('#pv-live').addEventListener('change', () => { if ($('#pv-live').checked) pvRender(); });
+$('#pv-apply').addEventListener('click', pvApplyEdits);
+$('#pv-revert').addEventListener('click', () => {
+  const f = pvEntry();
+  if (!f) return;
+  f.draft = null;
+  pvLoadEditor();
+  pvRefreshSelector();
+  pvRender();
+});
+$('#pv-download').addEventListener('click', () => {
+  const f = pvEntry();
+  if (!f) return;
+  const blob = new Blob([$('#pv-code').value], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = f.name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$('#pv-code').addEventListener('input', () => {
+  const f = pvEntry();
+  if (!f) return;
+  const v = $('#pv-code').value;
+  const wasDirty = pvIsDirty(f);
+  f.draft = v === f.html ? null : v;
+  pvUpdateDirty();
+  if (wasDirty !== pvIsDirty(f)) pvRefreshSelector();
+  pvScheduleRender();
+});
+['keyup', 'click', 'focus'].forEach(ev => $('#pv-code').addEventListener(ev, pvUpdateCursor));
+$('#pv-code').addEventListener('keydown', e => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target, s = ta.selectionStart, en = ta.selectionEnd;
+    ta.setRangeText('    ', s, en, 'end');
+    ta.dispatchEvent(new Event('input'));
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (pvIsDirty(pvEntry())) pvApplyEdits();
+  }
+});
+
+function pvInit() {
+  try { const l = localStorage.getItem('hls-pv-lang'); if (l && UI_TEXT[l]) pvLang = l; } catch {}
+  $('#preview-lang').value = pvLang;
+}
+pvInit();
+
+
+
+/* ═══════════════════════════════════════════════════════════
+   15c. FIND & REPLACE (Notepad-style) for the Edit & Preview code box
+   Additive and self-contained: it only reads/edits #pv-code through the
+   browser's own editing command, so Ctrl+Z undoes every replace and the
+   existing live preview / dirty tracking react through the normal input event.
+   Ctrl+F find · Ctrl+H replace · Ctrl+G go to line · F3 / Shift+F3 next / previous
+   ═══════════════════════════════════════════════════════════ */
+
+Object.assign(UI_TEXT.en, {
+  frOpen: "🔎 Find & Replace", frReplace: "Replace", frReplaceAll: "Replace all", frCase: "Match case",
+  frWord: "Whole word", frRegex: "Regex", frGo: "Go to line", frNone: "No results", frInvalid: "Invalid pattern",
+  frFindPh: "Find…", frReplPh: "Replace with…", frLinePh: "Line #",
+  frReplaced: "{n} replaced — Ctrl+Z undoes it", frConfirmAll: "Replace {n} matches?",
+  frUndo: "Undo (Ctrl+Z)", frRedo: "Redo (Ctrl+Y)", frWrapTip: "Word wrap", frFsm: "Smaller text", frFsp: "Larger text",
+  frNoLine: "Line out of range"
+});
+Object.assign(UI_TEXT.ar, {
+  frOpen: "🔎 بحث واستبدال", frReplace: "استبدال", frReplaceAll: "استبدال الكل", frCase: "مطابقة الحالة",
+  frWord: "كلمة كاملة", frRegex: "تعبير نمطي", frGo: "اذهب إلى سطر", frNone: "لا نتائج", frInvalid: "نمط غير صالح",
+  frFindPh: "بحث…", frReplPh: "استبدال بـ…", frLinePh: "رقم السطر",
+  frReplaced: "تم استبدال {n} — Ctrl+Z للتراجع", frConfirmAll: "استبدال {n} نتيجة؟",
+  frUndo: "تراجع (Ctrl+Z)", frRedo: "إعادة (Ctrl+Y)", frWrapTip: "التفاف الأسطر", frFsm: "نص أصغر", frFsp: "نص أكبر",
+  frNoLine: "السطر خارج النطاق"
+});
+Object.assign(UI_TEXT.fr, {
+  frOpen: "🔎 Rechercher / Remplacer", frReplace: "Remplacer", frReplaceAll: "Tout remplacer", frCase: "Respecter la casse",
+  frWord: "Mot entier", frRegex: "Regex", frGo: "Aller à la ligne", frNone: "Aucun résultat", frInvalid: "Motif invalide",
+  frFindPh: "Rechercher…", frReplPh: "Remplacer par…", frLinePh: "N° de ligne",
+  frReplaced: "{n} remplacement(s) — Ctrl+Z pour annuler", frConfirmAll: "Remplacer {n} occurrences ?",
+  frUndo: "Annuler (Ctrl+Z)", frRedo: "Rétablir (Ctrl+Y)", frWrapTip: "Retour à la ligne", frFsm: "Texte plus petit", frFsp: "Texte plus grand",
+  frNoLine: "Ligne hors limites"
+});
+
+var FR = { list: [] };
+function frTa() { return $('#pv-code'); }
+function frBarOpen() { return !$('#fr-bar').hidden; }
+
+function frApplyLang() {
+  $('#fr-find').placeholder = t('frFindPh');
+  $('#fr-repl').placeholder = t('frReplPh');
+  $('#fr-line').placeholder = t('frLinePh');
+  $('#fr-undo').title = t('frUndo');
+  $('#fr-redo').title = t('frRedo');
+  $('#fr-wrap').title = t('frWrapTip');
+  $('#fr-fsm').title = t('frFsm');
+  $('#fr-fsp').title = t('frFsp');
+}
+
+function frBuild() {
+  const q = $('#fr-find').value;
+  if (!q) return { re: null, err: '' };
+  const isRe = $('#fr-regex').checked, whole = $('#fr-word').checked, cs = $('#fr-case').checked;
+  let src = isRe ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (whole) src = '(?<![\\p{L}\\p{N}_])(?:' + src + ')(?![\\p{L}\\p{N}_])';
+  try { return { re: new RegExp(src, 'g' + (cs ? '' : 'i') + (whole ? 'u' : '')), err: '' }; }
+  catch (e) { return { re: null, err: String(e.message || e) }; }
+}
+
+function frMatches(text, re) {
+  const out = [];
+  re.lastIndex = 0;
+  let m;
+  while ((m = re.exec(text)) && out.length < 5000) {
+    if (m[0].length === 0) { re.lastIndex++; continue; }
+    out.push({ s: m.index, e: m.index + m[0].length, m: m });
+  }
+  return out;
+}
+
+function frExpand(m, repl, isRe) {
+  if (!isRe) return repl;
+  return repl.replace(/\\[nt\\]|\$(\$|&|\d{1,2}|<[A-Za-z_]\w*>)/g, function (x, g) {
+    if (x === '\\n') return '\n';
+    if (x === '\\t') return '\t';
+    if (x === '\\\\') return '\\';
+    if (g === '$') return '$';
+    if (g === '&') return m[0];
+    if (g.charAt(0) === '<') return (m.groups && m.groups[g.slice(1, -1)]) || '';
+    return m[Number(g)] || '';
+  });
+}
+
+function frRefresh() {
+  const cnt = $('#fr-count');
+  const b = frBuild();
+  FR.list = [];
+  cnt.className = 'fr-count';
+  if (b.err) { cnt.textContent = t('frInvalid'); cnt.className = 'fr-count bad'; cnt.title = b.err; return b; }
+  cnt.title = '';
+  if (!b.re) { cnt.textContent = ''; return b; }
+  FR.list = frMatches(frTa().value, b.re);
+  cnt.textContent = FR.list.length ? FR.list.length + ' ✓' : t('frNone');
+  if (!FR.list.length) cnt.className = 'fr-count bad';
+  return b;
+}
+
+function frScrollTo(pos) {
+  const ta = frTa();
+  const before = ta.value.slice(0, pos);
+  const lineNo = before.split('\n').length;
+  const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20;
+  const top = (lineNo - 1) * lh;
+  if (top < ta.scrollTop + lh || top > ta.scrollTop + ta.clientHeight - 3 * lh) ta.scrollTop = Math.max(0, top - ta.clientHeight / 3);
+  if (!ta.classList.contains('wrap')) {
+    const col = pos - (before.lastIndexOf('\n') + 1);
+    const cw = parseFloat(getComputedStyle(ta).fontSize) * 0.6;
+    ta.scrollLeft = (col * cw > ta.clientWidth * 0.8) ? Math.max(0, (col - 15) * cw) : 0;
+  }
+}
+
+function frSelect(idx, keepFocusInBar) {
+  const ta = frTa(), x = FR.list[idx];
+  if (!x) return;
+  ta.focus();
+  ta.setSelectionRange(x.s, x.e);
+  frScrollTo(x.s);
+  pvUpdateCursor();
+  $('#fr-count').textContent = (idx + 1) + ' / ' + FR.list.length;
+  if (keepFocusInBar) $('#fr-find').focus();
+}
+
+function frGo(dir, keepFocusInBar) {
+  frRefresh();
+  const ta = frTa(), L = FR.list;
+  if (!L.length) return false;
+  let idx;
+  if (dir > 0) {
+    const from = ta.selectionEnd;
+    idx = L.findIndex(x => x.s >= from);
+    if (idx < 0) idx = 0;
+  } else {
+    const from = ta.selectionStart;
+    idx = -1;
+    for (let i = L.length - 1; i >= 0; i--) { if (L[i].e <= from) { idx = i; break; } }
+    if (idx < 0) idx = L.length - 1;
+  }
+  frSelect(idx, keepFocusInBar);
+  return true;
+}
+
+function frInsert(s, e, text, expected) {
+  const ta = frTa();
+  const old = ta.value;
+  const exp = expected != null ? expected : old.slice(0, s) + text + old.slice(e);
+  const st = ta.scrollTop, sl = ta.scrollLeft;
+  ta.focus();
+  ta.setSelectionRange(s, e);
+  let ok = false;
+  try { ok = text === '' ? document.execCommand('delete') : document.execCommand('insertText', false, text); } catch (_) {}
+  if (!ok || ta.value !== exp) {
+    ta.value = exp;
+    ta.setSelectionRange(s + text.length, s + text.length);
+    ta.dispatchEvent(new Event('input'));
+  }
+  ta.scrollTop = st; ta.scrollLeft = sl;
+}
+
+function frSetText(newVal) {
+  const ta = frTa(), old = ta.value;
+  if (old === newVal) return;
+  const mx = Math.min(old.length, newVal.length);
+  let s = 0;
+  while (s < mx && old.charCodeAt(s) === newVal.charCodeAt(s)) s++;
+  let eo = old.length, en = newVal.length;
+  while (eo > s && en > s && old.charCodeAt(eo - 1) === newVal.charCodeAt(en - 1)) { eo--; en--; }
+  frInsert(s, eo, newVal.slice(s, en), newVal);
+}
+
+function frReplaceOne() {
+  const ta = frTa();
+  const b = frBuild();
+  if (!b.re) return;
+  const cur = frMatches(ta.value, b.re).find(x => x.s === ta.selectionStart && x.e === ta.selectionEnd);
+  if (!cur) { frGo(1, false); return; }
+  frInsert(cur.s, cur.e, frExpand(cur.m, $('#fr-repl').value, $('#fr-regex').checked));
+  frRefresh();
+  frGo(1, false);
+}
+
+function frReplaceAll() {
+  const ta = frTa();
+  const b = frBuild();
+  if (!b.re) return;
+  const text = ta.value;
+  const L = frMatches(text, b.re);
+  if (!L.length) { frRefresh(); return; }
+  if (L.length >= 20 && !confirm(t('frConfirmAll').replace('{n}', L.length))) return;
+  const repl = $('#fr-repl').value, isRe = $('#fr-regex').checked;
+  let out = '', last = 0;
+  L.forEach(x => { out += text.slice(last, x.s) + frExpand(x.m, repl, isRe); last = x.e; });
+  out += text.slice(last);
+  frSetText(out);
+  frRefresh();
+  pvSetStatus('✓ ' + t('frReplaced').replace('{n}', L.length), '');
+}
+
+function frOpen(mode) {
+  const ta = frTa();
+  if (!ta || ta.disabled) return;
+  const bar = $('#fr-bar');
+  bar.hidden = false;
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
+  if (sel && sel.length < 120 && sel.indexOf('\n') < 0) $('#fr-find').value = sel;
+  frRefresh();
+  const target = mode === 'line' ? $('#fr-line') : (mode === 'replace' ? $('#fr-repl') : $('#fr-find'));
+  target.focus();
+  if (target.select) target.select();
+}
+
+function frClose() {
+  $('#fr-bar').hidden = true;
+  frTa().focus();
+}
+
+function frGoLine() {
+  const ta = frTa();
+  const n = parseInt($('#fr-line').value, 10);
+  const lines = ta.value.split('\n');
+  if (!n || n < 1 || n > lines.length) { pvSetStatus('⚠ ' + t('frNoLine') + ' (1–' + lines.length + ')', 'warn'); return; }
+  let pos = 0;
+  for (let i = 0; i < n - 1; i++) pos += lines[i].length + 1;
+  ta.focus();
+  ta.setSelectionRange(pos, pos + lines[n - 1].length);
+  frScrollTo(pos);
+  pvUpdateCursor();
+}
+
+function frSetWrap(on) {
+  const ta = frTa();
+  ta.classList.toggle('wrap', on);
+  ta.setAttribute('wrap', on ? 'soft' : 'off');
+  try { localStorage.setItem('hls-pv-wrap', on ? '1' : '0'); } catch {}
+}
+function frSetFont(n) {
+  n = Math.max(0, Math.min(4, n));
+  frTa().setAttribute('data-fs', String(n));
+  try { localStorage.setItem('hls-pv-fs', String(n)); } catch {}
+}
+function frUndoRedo(cmd) { frTa().focus(); try { document.execCommand(cmd); } catch (_) {} }
+
+function frInit() {
+  frApplyLang();
+  try {
+    frSetWrap(localStorage.getItem('hls-pv-wrap') === '1');
+    const fs = parseInt(localStorage.getItem('hls-pv-fs') || '1', 10);
+    frSetFont(isNaN(fs) ? 1 : fs);
+  } catch {}
+
+  $('#fr-open').addEventListener('click', () => (frBarOpen() ? frClose() : frOpen('find')));
+  $('#fr-close').addEventListener('click', frClose);
+  $('#fr-next').addEventListener('click', () => frGo(1, false));
+  $('#fr-prev').addEventListener('click', () => frGo(-1, false));
+  $('#fr-rep1').addEventListener('click', frReplaceOne);
+  $('#fr-repall').addEventListener('click', frReplaceAll);
+  $('#fr-go').addEventListener('click', frGoLine);
+  $('#fr-undo').addEventListener('click', () => frUndoRedo('undo'));
+  $('#fr-redo').addEventListener('click', () => frUndoRedo('redo'));
+  $('#fr-wrap').addEventListener('click', () => frSetWrap(!frTa().classList.contains('wrap')));
+  $('#fr-fsm').addEventListener('click', () => frSetFont(parseInt(frTa().getAttribute('data-fs') || '1', 10) - 1));
+  $('#fr-fsp').addEventListener('click', () => frSetFont(parseInt(frTa().getAttribute('data-fs') || '1', 10) + 1));
+
+  ['fr-find', 'fr-case', 'fr-word', 'fr-regex'].forEach(id => {
+    $('#' + id).addEventListener(id === 'fr-find' ? 'input' : 'change', frRefresh);
+  });
+
+  $('#fr-bar').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); frClose(); return; }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (e.target.id === 'fr-repl') frReplaceOne();
+      else if (e.target.id === 'fr-line') frGoLine();
+      else frGo(e.shiftKey ? -1 : 1, true);
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') { e.preventDefault(); $('#fr-repl').focus(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'g') { e.preventDefault(); $('#fr-line').focus(); }
+  });
+
+  frTa().addEventListener('keydown', e => {
+    const mod = e.ctrlKey || e.metaKey;
+    const k = e.key.toLowerCase();
+    if (mod && k === 'f') { e.preventDefault(); frOpen('find'); }
+    else if (mod && k === 'h') { e.preventDefault(); frOpen('replace'); }
+    else if (mod && k === 'g') { e.preventDefault(); frOpen('line'); }
+    else if (e.key === 'F3') { e.preventDefault(); if (!frBarOpen()) frOpen('find'); else frGo(e.shiftKey ? -1 : 1, false); }
+    else if (e.key === 'Escape' && frBarOpen()) { frClose(); }
+  });
+
+  let tmr = null;
+  frTa().addEventListener('input', () => {
+    if (!frBarOpen()) return;
+    clearTimeout(tmr);
+    tmr = setTimeout(frRefresh, 200);
+  });
+  $('#lang-select').addEventListener('change', frApplyLang);
+  $('#preview-file').addEventListener('change', () => { if (frBarOpen()) setTimeout(frRefresh, 50); });
+}
+frInit();
+
+
+/* ═══════════════════════════════════════════════════════════
+   16. BOOT
+   ═══════════════════════════════════════════════════════════ */
+
+function boot() {
+  initTheme();
+  initLang();
+  renderFiles();
+  updateSummary();
+  updateTabBadges();
+  refreshSelectors();
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lessonPageTitle">درس – مركز التاريخ والجغرافيا</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="ED-general-common.css">
+    <link rel="stylesheet" href="hgh-lessons.css">
+    <style>
+        :root {
+            --ED-General-color-bg: #f5f1eb; --ED-General-color-bg-secondary: #ede7df;
+            --ED-General-color-surface: #ffffff; --ED-General-color-surface-hover: #fafaf8;
+            --ED-General-color-text-primary: #1e293b; --ED-General-color-text-secondary: #5a6c7d;
+            --ED-General-color-text-tertiary: #8b9aab; --ED-General-color-border: #e2dcd4;
+            --ED-General-color-border-hover: #cbc3b8; --ED-General-color-shadow-rgb: 60, 50, 40;
+            --ED-General-color-accent-default: #4a7fd9; --ED-General-color-accent-light: #e8f1fb;
+            --ED-General-color-accent-soft: #f0f5fc;
+            --ED-General-color-header-gradient-start: #fefdfb;
+            --ED-General-color-header-gradient-mid1: #faf8f4;
+            --ED-General-color-header-gradient-mid2: #f6f3ee;
+            --ED-General-color-header-gradient-end: #f2efe8;
+            --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+            --ED-General-color-accent-rgb: 74, 127, 217; --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #7b8cb0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+            --ED-General-color-text-on-accent: #ffffff;
+            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+            --ED-General-transition-speed: 0.3s;
+            --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+            --lesson-card-radius: 18px;
+            --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+            --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="dark"] {
+            --ED-General-color-bg: #171a20; --ED-General-color-bg-secondary: #1e2129;
+            --ED-General-color-surface: #23262f; --ED-General-color-surface-hover: #2a2e38;
+            --ED-General-color-text-primary: #e2e4ea; --ED-General-color-text-secondary: #b0b5c2;
+            --ED-General-color-text-tertiary: #7d8494; --ED-General-color-border: #32353e;
+            --ED-General-color-border-hover: #454952; --ED-General-color-shadow-rgb: 0, 0, 0;
+            --ED-General-color-accent-default: #7aafff; --ED-General-color-accent-light: #1e2d45;
+            --ED-General-color-accent-soft: #1a2535;
+            --ED-General-color-header-gradient-start: #1f222d;
+            --ED-General-color-header-gradient-mid1: #1c1f29;
+            --ED-General-color-header-gradient-mid2: #191c24;
+            --ED-General-color-header-gradient-end: #171a20;
+            --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+            --ED-General-color-accent-rgb: 122, 175, 255; --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #c4d0f0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+            --ED-General-color-text-on-accent: #12151c;
+            --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+            --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+        }
+    </style>
+</head>
+<body>
+    <div id="print-header" aria-hidden="true">
+        <div class="print-header-inner">
+            <img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">
+            <span class="print-title" data-i18n="printHeaderTitle">مركز التاريخ والجغرافيا – درس</span>
+        </div>
+    </div>
+    <header id="header-container"></header>
+    <main>
+        <div class="lesson-container">
+            <div class="lesson-year-section" data-print-section="lesson" data-i18n="yearSection">الأولى ثانوي</div>
+            <div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">التاريخ / الوحدة الثانية: القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي (من 670 م إلى نهاية القرن الرابع عشر ميلادي)</div>
+            <h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">القيروان: خصائص العمارة</h1>
+
+            <!-- Introduction -->
+            <div class="lesson-intro" id="intro" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionIntro">مقدمة</h2>
+                <p data-i18n="introText">تميزت مدينة <strong class="key-location">القيروان</strong> منذ تأسيسها بتطورها العمراني وتوسعها المتواصل، فتعددت وظائفها وأشعّت بخصائصها العمرانية المميزة على كامل بلاد المغرب. وقد مثّلت القيروان مركز إشعاع عمراني ببلاد المغرب بفضل تنوع أصناف العمارة فيها وتطور خصائصها الهندسية والفنية.</p>
+                <p class="lesson-problematique" data-i18n="problematiqueText">فما هي أصناف العمارة القيروانية؟ وما هي خصائصها الهندسية والفنية؟</p>
+            </div>
+
+            <!-- Part I : Categories of Kairouan Architecture -->
+            <div class="lesson-part" id="part1" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">I</span>
+                    <span data-i18n="sectionPart1">أصناف العمارة القيروانية</span>
+                </h2>
+                <p data-i18n="part1Intro">تعددت أصناف العمارة في القيروان وتنوعت بين العمارة المدنية والعسكرية والدينية، مما يعكس تطور المدينة وتنوع وظائفها.</p>
+
+                <!-- 1. Civil architecture -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="civilArchTitle">العمارة المدنية</span>
+                </h3>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="darImaraTitle">دار الإمارة (القصبة)</span>
+                </h4>
+                <p data-i18n="darImaraText">وهي مركز السلطة والحكم، تحتل قلب المدينة وهي قريبة من <strong class="key-other">الجامع الكبير</strong> ومن <strong class="key-other">السوق</strong>، وتمثل مقر السلطة الحاكمة.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="simatTitle">السماط</span>
+                </h4>
+                <p data-i18n="simatText">وهو السوق الذي تجتمع فيه كل أنواع المتاجر والصناعات، وبلغ طوله حوالي <strong class="key-other">2230 م</strong>، فشكّل أكبر أسواق بلاد المغرب.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ج</span>.
+                    <span data-i18n="fesqiyatTitle">الفسقيات</span>
+                </h4>
+                <p data-i18n="fesqiyatText">وهي أهم تجهيزات المدينة وتوجد خارجها، وهي مرتبطة بـ<strong class="key-other">مواجل</strong> في الداخل، وأشهرها <strong class="key-other">الفسقيات</strong> التي بُنيت في عهد <strong class="key-person">إبراهيم الأغلب</strong>.</p>
+
+                <!-- 2. Military architecture -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="militaryArchTitle">العمارة العسكرية</span>
+                </h3>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="wallTitle">السور الخارجي</span>
+                </h4>
+                <p data-i18n="wallText">له وظيفة دفاعية، فهو يحيط بالمدينة ويحميها، يبلغ سمكه <strong class="key-other">6 أمتار</strong>، وتتخلله عدة أبواب أبرزها <strong class="key-other">باب أبي الربيع</strong> و<strong class="key-other">باب عبد الله</strong> و<strong class="key-other">باب تونس</strong>.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="ribatsTitle">الرباطات</span>
+                </h4>
+                <p data-i18n="ribatsText">هي منشآت بناها <strong class="key-other">الأغالبة</strong> لها طابع عسكري وتقوم بالوظيفة الدفاعية، وتوجد بالساحل للإنذار في حالات الخطر. وأبرزها <strong class="key-other">رباط مدينة سوسة</strong>، وهو قلعة مستطيلة الشكل تضم عديد الأبراج للمراقبة، وتتميز بجدران سميكة وعالية حيث أن ارتفاعها يبلغ <strong class="key-other">10 أمتار</strong>، وتوجد في أعلاها فتحات تسهل صد المهاجمين.</p>
+
+                <!-- 3. Religious architecture -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">3</span>.
+                    <span data-i18n="religiousArchTitle">العمارة الدينية</span>
+                </h3>
+                <p data-i18n="religiousArchIntro">تعتبر من أهم أصناف العمارة القيروانية، وتنقسم إلى صنفين:</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="zawiyasTitle">الزوايا</span>
+                </h4>
+                <p data-i18n="zawiyasText">وأبرزها <strong class="key-other">زاوية سيدي عبد القادر</strong> و<strong class="key-other">زاوية سيدي الصحبي</strong> (<strong class="key-person">أبو زَمْعَة البلوي</strong> – صحابي).</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="mosquesTitle">الجوامع</span>
+                </h4>
+                <p data-i18n="mosquesText">هي متعددة مثل <strong class="key-other">جامع الأبواب الثلاثة</strong> و<strong class="key-other">جامع الوردة</strong>، وأشهرها وأقدمها هو <strong class="key-other">جامع عقبة بن نافع</strong>، وهو الذي عرف عدة تحولات معمارية خلال القرنين <strong class="key-year">2</strong> و<strong class="key-year">3</strong> هجري.</p>
+            </div>
+
+            <!-- Part II : Architectural Features of the Great Mosque -->
+            <div class="lesson-part" id="part2" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">II</span>
+                    <span data-i18n="sectionPart2">الخصائص الهندسية والفنية لجامع عقبة بن نافع</span>
+                </h2>
+                <p data-i18n="part2Intro">يُعدّ جامع عقبة بن نافع أبرز معلم معماري بالقيروان، وقد جمع بين خصائص هندسية وفنية متميزة جعلته نموذجاً يحتذى في بلاد المغرب والأندلس.</p>
+
+                <!-- 1. Nature & Purpose -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="natureTitle">طبيعة البناء والغرض منه</span>
+                </h3>
+                <p data-i18n="natureText">هو جامع ومعلم عام يقوم بدور ديني حيث تقام فيه العبادات، كما يضطلع بدور تعليمي، وقد ساهم في نشر التعريب ونشر الإسلام.</p>
+
+                <!-- 2. History -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="historyTitle">تاريخ الجامع</span>
+                </h3>
+                <p data-i18n="historyText">تأسس سنة <strong class="key-year">50 هـ/670 م</strong> على يد <strong class="key-person">عقبة بن نافع</strong> (فاتح إفريقية ومؤسس القيروان) من أجل تثبيت التواجد العربي الإسلامي في شمال إفريقيا. وقد عرف الجامع عدة تحولات حيث تم هدمه وإعادة بنائه عدة مرات باستثناء <strong class="key-other">محرابه</strong>، كما أُضيفت له عدة أجزاء مثل <strong class="key-other">قبة البهو</strong>.</p>
+
+                <!-- 3. Shape & Dimensions -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">3</span>.
+                    <span data-i18n="shapeTitle">الشكل والأبعاد</span>
+                </h3>
+                <p data-i18n="shapeText">هو بناء مستطيل الشكل غير متوازي الأضلاع، يبلغ طوله <strong class="key-other">126 متراً</strong> وعرضه <strong class="key-other">77 متراً</strong>، تتخلل السور الخارجي <strong class="key-other">دعامات</strong> لدعم الحائط، وتوجد له <strong class="key-other">تسعة أبواب</strong>.</p>
+
+                <!-- 4. Materials -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">4</span>.
+                    <span data-i18n="materialsTitle">المواد المستعملة في البناء</span>
+                </h3>
+                <p data-i18n="materialsText">بُني الجامع من <strong class="key-other">الحجارة المصقولة</strong> و<strong class="key-other">الآجر المجفف</strong>، وهي مواد صلبة وقوية تعتمد في العمارة العسكرية.</p>
+
+                <!-- 5. Components -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">5</span>.
+                    <span data-i18n="componentsTitle">المكونات المعمارية لجامع عقبة</span>
+                </h3>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="sahnTitle">الصحن</span>
+                </h4>
+                <p data-i18n="sahnText">هو عبارة عن ساحة فسيحة غير مغطاة وهي مبلطة، توجد فيها <strong class="key-other">صهاريج مياه</strong> و<strong class="key-other">ساعة شمسية</strong> لتحديد مواقيت الصلاة، تحيط به <strong class="key-other">الأروقة</strong> من ثلاث جهات ذات <strong class="key-other">أقواس حدوية</strong> الشكل.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="minaretTitle">المئذنة (الصومعة)</span>
+                </h4>
+                <p data-i18n="minaretText">مربعة الشكل وتتكون من <strong class="key-other">3 طوابق</strong> وتنتهي بقبة، ويبلغ ارتفاعها <strong class="key-other">31 متراً</strong>. تبدو الصومعة كبرج مراقبة.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ج</span>.
+                    <span data-i18n="mihrabTitle">المحراب</span>
+                </h4>
+                <p data-i18n="mihrabText">هو عبارة عن تجويف في حائط القبلة، عرضه <strong class="key-other">1.90 متر</strong> وعمقه <strong class="key-other">1.60 م</strong> وقوسه حدوي الشكل تعلوه قبة. ورغم تعدد الأشغال في الجامع في مختلف الفترات فإن المحراب لم يتغير.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">د</span>.
+                    <span data-i18n="prayerHallTitle">بيت الصلاة</span>
+                </h4>
+                <p data-i18n="prayerHallText">مستطيلة الشكل تحتوي على عدد كبير من <strong class="key-other">الأعمدة</strong> ذات التيجان متنوعة الألوان والأشكال منها <strong class="key-other">الروماني</strong> و<strong class="key-other">البيزنطي</strong> و<strong class="key-other">الحفصي</strong>، ويسمى كل ممر بين صفين من الأعمدة بـ<strong class="key-other">البلاط</strong>. كما يضم بيت الصلاة <strong class="key-other">قبتان</strong>: قبة المحراب وقبة البهو. أما السقف فهو من <strong class="key-other">الخشب الرفيع</strong>.</p>
+
+                <!-- 6. Decorations -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">6</span>.
+                    <span data-i18n="decorationTitle">الزخارف والزينة</span>
+                </h3>
+                <p data-i18n="decorationText">لا توجد في جامع عقبة مظاهر فنية كثيرة لأنه متأثر بالعمارة العسكرية، حيث تنحصر الزخارف خاصة في <strong class="key-other">المحراب</strong>، وهي تعتبر من أقدم وأجمل الزخارف في جوامع المغرب، بالإضافة إلى زينة <strong class="key-other">تيجان الأعمدة</strong> و<strong class="key-other">السقف</strong>. وفي مجملها زخارف تعتمد على أشكال هندسية ونباتية مثل أوراق العنب والتين وسعف النخيل، بالإضافة إلى <strong class="key-other">الألواح الرخامية المنقوشة</strong>.</p>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="lesson-conclusion" id="conclusion" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionConclusion">خاتمة</h2>
+                <p data-i18n="conclusionText">ساهمت القيروان في نشر الحضارة العربية الإسلامية من خلال طرازها المعماري الذي تداخلت فيه الهندسة العربية الإسلامية مع أنماط معمارية أخرى، وتجلّى ذلك في جامع عقبة الذي مثّل نموذجاً تم تقليده في كل بلاد المغرب والأندلس. وقد تميزت القيروان بازدهار عمراني مميز سرعان ما انتشر في بلاد المغرب، مما يعكس الإشعاع المعماري للقيروان.</p>
+            </div>
+
+            <!-- Definitions -->
+            <div class="lesson-section" id="definitions" data-print-section="definitions">
+                <h2 class="section-title" data-i18n="sectionDefinitions">📖 تعريفات</h2>
+
+                <div class="definition-category key-persons">
+                    <h3 data-i18n="defPersons">👤 شخصيات</h3>
+                    <ul>
+                        <li><strong class="key-person" data-i18n="defUqba">عقبة بن نافع</strong>: <span data-i18n="defUqbaDesc">فاتح إفريقية ومؤسس القيروان، أسس جامع عقبة بن نافع سنة 50 هـ/670 م من أجل تثبيت التواجد العربي الإسلامي في شمال إفريقيا.</span></li>
+                        <li><strong class="key-person" data-i18n="defIbrahimAghlab">إبراهيم الأغلب</strong>: <span data-i18n="defIbrahimAghlabDesc">من أمراء الدولة الأغلبية، بُنيت في عهده أشهر الفسقيات التي تُعدّ من أهم تجهيزات المدينة المائية.</span></li>
+                        <li><strong class="key-person" data-i18n="defAbuZamaa">أبو زَمْعَة البلوي</strong>: <span data-i18n="defAbuZamaaDesc">صحابي جليل، أُقيمت باسمه زاوية سيدي الصحبي بالقيروان، وهي من أبرز الزوايا في المدينة.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-locations">
+                    <h3 data-i18n="defLocations">🌍 دول ومناطق</h3>
+                    <ul>
+                        <li><strong class="key-location" data-i18n="defKairouan">القيروان</strong>: <span data-i18n="defKairouanDesc">مدينة تونسية أسسها عقبة بن نافع سنة 50 هـ/670 م، تميزت بتطورها العمراني وتعدد مكوناتها المعمارية، وأصبحت مركز إشعاع عمراني في بلاد المغرب.</span></li>
+                        <li><strong class="key-location" data-i18n="defSousse">سوسة</strong>: <span data-i18n="defSousseDesc">مدينة ساحلية تونسية، تحتوي على رباط سوسة الذي يُعدّ من أبرز منشآت العمارة العسكرية الأغلبية.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-others">
+                    <h3 data-i18n="defOthers">📌 أخرى</h3>
+                    <ul>
+                        <li><strong class="key-other" data-i18n="defDarImara">دار الإمارة (القصبة)</strong>: <span data-i18n="defDarImaraDesc">مقر السلطة الحاكمة بالقيروان، تحتل قلب المدينة بالقرب من الجامع الكبير والسوق، وهي من أبرز مكونات العمارة المدنية.</span></li>
+                        <li><strong class="key-other" data-i18n="defSimat">السماط</strong>: <span data-i18n="defSimatDesc">السوق الكبير بالقيروان الذي تجتمع فيه كل أنواع المتاجر والصناعات، بلغ طوله حوالي 2230 متراً، ويُعدّ أكبر أسواق بلاد المغرب.</span></li>
+                        <li><strong class="key-other" data-i18n="defFesqiyat">الفسقيات</strong>: <span data-i18n="defFesqiyatDesc">منشآت مائية تُوجد خارج مدينة القيروان، وهي مرتبطة بمواجل في الداخل، وأشهرها تلك التي بُنيت في عهد إبراهيم الأغلب.</span></li>
+                        <li><strong class="key-other" data-i18n="defMajel">المواجل</strong>: <span data-i18n="defMajelDesc">خزانات تقليدية لتجميع المياه وحفظها في داخل المدينة، وهي مرتبطة بالفسقيات التي توجد خارجها.</span></li>
+                        <li><strong class="key-other" data-i18n="defWall">السور الخارجي</strong>: <span data-i18n="defWallDesc">سور دفاعي يحيط بمدينة القيروان ويحميها، يبلغ سمكه 6 أمتار، وتتخلله عدة أبواب مثل باب أبي الربيع وباب عبد الله وباب تونس.</span></li>
+                        <li><strong class="key-other" data-i18n="defRibat">الرباط</strong>: <span data-i18n="defRibatDesc">منشأة عسكرية بناها الأغالبة للوظيفة الدفاعية والإنذار في حالات الخطر، وأبرزها رباط سوسة وهو قلعة مستطيلة الشكل تضم أبراجاً للمراقبة بارتفاع 10 أمتار.</span></li>
+                        <li><strong class="key-other" data-i18n="defZawiya">الزاوية</strong>: <span data-i18n="defZawiyaDesc">منشأة دينية بالقيروان، ومن أبرزها زاوية سيدي عبد القادر وزاوية سيدي الصحبي.</span></li>
+                        <li><strong class="key-other" data-i18n="defGreatMosque">جامع عقبة بن نافع</strong>: <span data-i18n="defGreatMosqueDesc">أشهر جوامع القيروان وأقدمها، أسسه عقبة بن نافع سنة 50 هـ/670 م، وقد عرف عدة تحولات معمارية مع احتفاظه بمحرابه، ويُعدّ نموذجاً معماريًا احتُذِي في بلاد المغرب والأندلس.</span></li>
+                        <li><strong class="key-other" data-i18n="defSahn">الصحن</strong>: <span data-i18n="defSahnDesc">ساحة فسيحة غير مغطاة ومبلطة في جامع عقبة، تضم صهاريج مياه وساعة شمسية، تحيط بها الأروقة من ثلاث جهات ذات أقواس حدوية الشكل.</span></li>
+                        <li><strong class="key-other" data-i18n="defMinaret">المئذنة (الصومعة)</strong>: <span data-i18n="defMinaretDesc">برج مربع الشكل بجامع عقبة يتكون من 3 طوابق وينتهي بقبة، ويبلغ ارتفاعه 31 متراً، ويبدو كبرج مراقبة.</span></li>
+                        <li><strong class="key-other" data-i18n="defMihrab">المحراب</strong>: <span data-i18n="defMihrabDesc">تجويف في حائط القبلة بجامع عقبة، عرضه 1.90 متر وعمقه 1.60 متر وقوسه حدوي تعلوه قبة، وهو العنصر الوحيد الذي حافظ على شكله عبر مختلف الفترات.</span></li>
+                        <li><strong class="key-other" data-i18n="defPrayerHall">بيت الصلاة</strong>: <span data-i18n="defPrayerHallDesc">قاعة مستطيلة الشكل بجامع عقبة تحتوي على عدد كبير من الأعمدة ذات التيجان المتنوعة (الروماني، البيزنطي، الحفصي)، وتضم قبتين: قبة المحراب وقبة البهو، وسقفه من الخشب الرفيع.</span></li>
+                        <li><strong class="key-other" data-i18n="defBalaat">البلاط</strong>: <span data-i18n="defBalaatDesc">الممر الموجود بين كل صفين من الأعمدة في بيت الصلاة بجامع عقبة.</span></li>
+                        <li><strong class="key-other" data-i18n="defQubbatAlBahu">قبة البهو</strong>: <span data-i18n="defQubbatAlBahuDesc">إحدى القبتين الموجودتين ببيت الصلاة في جامع عقبة، وقد أُضيفت للجامع ضمن الأجزاء التي أُضيفت له على مر العصور.</span></li>
+                        <li><strong class="key-other" data-i18n="defDecorations">الزخارف</strong>: <span data-i18n="defDecorationsDesc">عناصر فنية بجامع عقبة تنحصر خاصة في المحراب وتيجان الأعمدة والسقف، وتعتمد على أشكال هندسية ونباتية مثل أوراق العنب والتين وسعف النخيل، بالإضافة إلى الألواح الرخامية المنقوشة.</span></li>
+                        <li><strong class="key-other" data-i18n="defCivilArch">العمارة المدنية</strong>: <span data-i18n="defCivilArchDesc">أحد أصناف العمارة القيروانية، ويشمل دار الإمارة والسماط والفسقيات، ويعكس الجانب الحضاري والاقتصادي للمدينة.</span></li>
+                        <li><strong class="key-other" data-i18n="defMilitaryArch">العمارة العسكرية</strong>: <span data-i18n="defMilitaryArchDesc">أحد أصناف العمارة القيروانية، ويشمل السور الخارجي والرباطات، ويهدف إلى حماية المدينة والدفاع عنها.</span></li>
+                        <li><strong class="key-other" data-i18n="defReligiousArch">العمارة الدينية</strong>: <span data-i18n="defReligiousArchDesc">أهم أصناف العمارة القيروانية، ويشمل الزوايا والجوامع، ومن أبرز نماذجه جامع عقبة بن نافع.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-box" data-print-section="lesson" data-i18n="summaryText">خلاصة: تميزت القيروان بازدهار عمراني بارز تنوعت فيه أصناف العمارة بين المدنية (دار الإمارة، السماط، الفسقيات) والعسكرية (السور، الرباطات) والدينية (الزوايا، الجوامع). ويُعدّ جامع عقبة بن نافع أبرز معلم معماري بالقيروان، إذ يجمع بين خصائص هندسية متميزة (شكل مستطيل، مئذنة مربعة، محراب حدوي) وفنية (زخارف نباتية وهندسية، تيجان متنوعة)، وقد شكّل نموذجاً احتُذِي في بلاد المغرب والأندلس.</div>
+
+            <div class="lesson-section" id="gallery" data-print-section="gallery">
+                <h2 class="section-title" data-i18n="sectionGallery">🗺️ خرائط ومعطيات مصورة</h2>
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/ouqba_mosque.jpg" alt="جامع عقبة بن نافع" data-i18n-alt="galleryAlt1" loading="lazy">
+                        <figcaption data-i18n="galleryCap1">جامع عقبة بن نافع</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/ouqba_minaret.jpg" alt="مئذنة جامع عقبة" data-i18n-alt="galleryAlt2" loading="lazy">
+                        <figcaption data-i18n="galleryCap2">مئذنة جامع عقبة (الصومعة)</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/ouqba_mihrab.jpg" alt="محراب جامع عقبة" data-i18n-alt="galleryAlt3" loading="lazy">
+                        <figcaption data-i18n="galleryCap3">محراب جامع عقبة</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/ouqba_sahn.jpg" alt="صحن جامع عقبة" data-i18n-alt="galleryAlt4" loading="lazy">
+                        <figcaption data-i18n="galleryCap4">صحن جامع عقبة</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/sousse_ribat.jpg" alt="رباط سوسة" data-i18n-alt="galleryAlt5" loading="lazy">
+                        <figcaption data-i18n="galleryCap5">رباط سوسة</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit2/lesson1/kairouan_wall_gates.jpg" alt="سور القيروان وأبوابها" data-i18n-alt="galleryAlt6" loading="lazy">
+                        <figcaption data-i18n="galleryCap6">سور القيروان وأبوابها</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ طباعة / حفظ PDF</button>
+            </div>
+            <div style="text-align:center;">
+                <a href="HGH_y1sec_his_exercisess_mod2_lesson1_part3.html" class="go-link">
+                    📝 <span data-i18n="goToExercise">الذهاب إلى التمرين</span>
+                </a>
+                <a href="index.html" class="go-link return-main-link">
+                    🏠 <span data-i18n="returnMain">العودة إلى الرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- PRINT SECTION SELECTION MODAL -->
+    <div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+        <div class="print-modal-content">
+            <h3 class="print-modal-title" id="print-modal-title">اختر الأقسام للطباعة</h3>
+            <p class="print-modal-subtitle">حدد قسمًا واحدًا أو أكثر:</p>
+            <div class="print-modal-options">
+                <label class="print-option">
+                    <input type="checkbox" id="print-lesson" checked>
+                    <span class="print-option-label">📖 الدرس</span>
+                    <span class="print-option-desc">المقدمة، الأجزاء، الخاتمة والخلاصة</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-definitions" checked>
+                    <span class="print-option-label">📚 التعريفات</span>
+                    <span class="print-option-desc">المصطلحات الأساسية، الشخصيات، الدول والمزيد</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-gallery" checked>
+                    <span class="print-option-label">🗺️ المعرض</span>
+                    <span class="print-option-desc">الصور والخرائط والروابط</span>
+                </label>
+            </div>
+            <div class="print-modal-actions">
+                <button class="print-modal-cancel" id="print-modal-cancel">إلغاء</button>
+                <button class="print-modal-confirm" id="print-modal-confirm">🖨️ طباعة المحدد</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer-container"></footer>
+    <div id="print-footer" aria-hidden="true">
+        <span data-i18n="printFooterText">© مركز التاريخ والجغرافيا</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="ED-general-translations-data.js"></script>
+    <script src="ED-general-translation.js"></script>
+    <script src="ED-general-auth.js"></script>
+    <script src="ED-general-profile.js"></script>
+    <script src="ED-general-encrypted-backup.js"></script>
+    <script src="hgh-pwa.js"></script>
+    <script src="hgh-analytics.js"></script>
+    <script src="hgh-init.js"></script>
+    <script src="lesson-gallery-modal.js"></script>
+    <script>
+        /* ══════════ LESSON-SPECIFIC TRANSLATIONS ══════════ */
+        const HGH_UI_TEXT_LESSON = {
+            en: {
+                yearSection: "1st Secondary",
+                moduleName: "History / Unit 2: Kairouan and Tunis, Centers of Arab-Islamic Civilization in the Islamic West (670 AD – end of the 14th century)",
+                lessonTitleSample: "Kairouan: Characteristics of Architecture",
+                sectionIntro: "Introduction",
+                introText: "Since its foundation, the city of Kairouan has been distinguished by its urban development and continuous expansion, so its functions multiplied and it radiated with its distinctive architectural characteristics over the whole Maghreb. Kairouan represented a center of urban influence in the Maghreb thanks to the diversity of its architectural categories and the development of its engineering and artistic characteristics.",
+                problematiqueText: "What are the categories of Kairouan architecture? And what are their engineering and artistic characteristics?",
+                sectionPart1: "Categories of Kairouan Architecture",
+                part1Intro: "Architecture in Kairouan has diversified and varied between civil, military, and religious architecture, reflecting the city's development and the diversity of its functions.",
+                civilArchTitle: "Civil Architecture",
+                darImaraTitle: "Dar al-Imara (The Kasbah)",
+                darImaraText: "It is the center of authority and governance, occupying the heart of the city, close to the Great Mosque and the market, and representing the seat of the ruling authority.",
+                simatTitle: "The Simat",
+                simatText: "It is the market where all kinds of goods and crafts gather. Its length reached about 2230 m, making it the largest market in the Maghreb.",
+                fesqiyatTitle: "The Fesqiyas",
+                fesqiyatText: "They are the most important installations of the city and are located outside it, connected to majels inside. The most famous are the fesqiyas built during the era of Ibrahim al-Aghlab.",
+                militaryArchTitle: "Military Architecture",
+                wallTitle: "The Outer Wall",
+                wallText: "It has a defensive function, surrounding the city and protecting it. Its thickness reaches 6 meters, and it is pierced by several gates, most notably Bab Abi al-Rabi, Bab Abd Allah, and Bab Tunis.",
+                ribatsTitle: "The Ribats",
+                ribatsText: "They are structures built by the Aghlabids with a military character, performing a defensive function, and located on the coast to warn in case of danger. The most prominent is the Ribat of Sousse, a rectangular fortress with several watchtowers, characterized by thick, high walls reaching 10 meters, with openings at the top to help repel attackers.",
+                religiousArchTitle: "Religious Architecture",
+                religiousArchIntro: "It is considered one of the most important categories of Kairouan architecture and is divided into two types:",
+                zawiyasTitle: "The Zawiyas",
+                zawiyasText: "The most prominent are the Zawiya of Sidi Abd al-Qadir and the Zawiya of Sidi al-Sahbi (Abu Zamaa al-Balawi – a Companion).",
+                mosquesTitle: "The Mosques",
+                mosquesText: "They are numerous, such as the Mosque of the Three Doors and the Mosque of the Rose. The most famous and oldest is the Mosque of Uqba ibn Nafi, which underwent several architectural transformations during the 2nd and 3rd Hijri centuries.",
+                sectionPart2: "Engineering and Artistic Characteristics of the Mosque of Uqba ibn Nafi",
+                part2Intro: "The Mosque of Uqba ibn Nafi is the most prominent architectural landmark in Kairouan, combining distinctive engineering and artistic characteristics that made it a model to be followed in the Maghreb and Al-Andalus.",
+                natureTitle: "Nature of the Building and Its Purpose",
+                natureText: "It is a mosque and a public landmark performing a religious role where worship is held, and it also performs an educational role, having contributed to spreading Arabization and Islam.",
+                historyTitle: "History of the Mosque",
+                historyText: "It was founded in 50 AH / 670 AD by Uqba ibn Nafi (the conqueror of Ifriqiya and founder of Kairouan) to consolidate the Arab-Islamic presence in North Africa. The mosque underwent several transformations, being demolished and rebuilt several times except for its mihrab, and several parts were added to it such as the Qubbat al-Bahu.",
+                shapeTitle: "Shape and Dimensions",
+                shapeText: "It is a rectangular building with non-parallel sides, with a length of 126 meters and a width of 77 meters. The outer wall is interspersed with buttresses to support the wall, and it has nine gates.",
+                materialsTitle: "Materials Used in Construction",
+                materialsText: "The mosque was built of polished stone and dried brick, solid and strong materials used in military architecture.",
+                componentsTitle: "Architectural Components of the Mosque of Uqba",
+                sahnTitle: "The Sahn (Courtyard)",
+                sahnText: "It is a vast uncovered courtyard paved with tiles, containing water cisterns and a sundial to determine prayer times, surrounded by porticoes on three sides with arch-shaped arches.",
+                minaretTitle: "The Minaret (The Sawma'a)",
+                minaretText: "It is square in shape, consists of 3 stories, and ends with a dome, with a height of 31 meters. The minaret looks like a watchtower.",
+                mihrabTitle: "The Mihrab",
+                mihrabText: "It is a niche in the qibla wall, with a width of 1.90 meters and a depth of 1.60 m, and its arch is arch-shaped topped with a dome. Despite the numerous works on the mosque across different periods, the mihrab has not changed.",
+                prayerHallTitle: "The Prayer Hall",
+                prayerHallText: "It is rectangular in shape and contains a large number of columns with capitals of various colors and shapes, including Roman, Byzantine, and Hafsid. Each passage between two rows of columns is called a balat. The prayer hall also contains two domes: the dome of the mihrab and the dome of the bahu. The ceiling is of thin wood.",
+                decorationTitle: "Decorations and Ornamentation",
+                decorationText: "There are not many artistic features in the Mosque of Uqba because it was influenced by military architecture, so decorations are limited especially to the mihrab, which are considered among the oldest and most beautiful decorations in the mosques of the Maghreb, in addition to the ornamentation of the capitals of the columns and the ceiling. Overall, they are decorations based on geometric and plant forms such as vine leaves, fig leaves, and palm fronds, in addition to carved marble panels.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "Kairouan contributed to spreading Arab-Islamic civilization through its architectural style in which Arab-Islamic engineering intertwined with other architectural patterns, as manifested in the Mosque of Uqba, which represented a model imitated in the whole Maghreb and Al-Andalus. Kairouan was distinguished by a remarkable urban prosperity that soon spread throughout the Maghreb, reflecting the architectural influence of Kairouan.",
+                sectionDefinitions: "📖 Definitions",
+                sectionGallery: "🗺️ Maps and Visuals",
+                defPersons: "👤 Persons",
+                defLocations: "🌍 Countries & Regions",
+                defOthers: "📌 Other",
+                defUqba: "Uqba ibn Nafi",
+                defUqbaDesc: "The conqueror of Ifriqiya and founder of Kairouan, who founded the Mosque of Uqba ibn Nafi in 50 AH / 670 AD to consolidate the Arab-Islamic presence in North Africa.",
+                defIbrahimAghlab: "Ibrahim al-Aghlab",
+                defIbrahimAghlabDesc: "One of the princes of the Aghlabid state, during whose era the most famous fesqiyas were built, one of the most important water installations of the city.",
+                defAbuZamaa: "Abu Zamaa al-Balawi",
+                defAbuZamaaDesc: "A noble Companion, after whom the Zawiya of Sidi al-Sahbi in Kairouan was named, one of the most prominent zawiyas in the city.",
+                defKairouan: "Kairouan",
+                defKairouanDesc: "A Tunisian city founded by Uqba ibn Nafi in 50 AH / 670 AD, distinguished by its urban development and the diversity of its architectural components, and which became a center of urban influence in the Maghreb.",
+                defSousse: "Sousse",
+                defSousseDesc: "A Tunisian coastal city that contains the Ribat of Sousse, one of the most prominent structures of Aghlabid military architecture.",
+                defDarImara: "Dar al-Imara (The Kasbah)",
+                defDarImaraDesc: "The seat of the ruling authority in Kairouan, occupying the heart of the city near the Great Mosque and the market, one of the most prominent components of civil architecture.",
+                defSimat: "The Simat",
+                defSimatDesc: "The great market of Kairouan where all kinds of goods and crafts gather, reaching about 2230 meters in length, considered the largest market in the Maghreb.",
+                defFesqiyat: "The Fesqiyas",
+                defFesqiyatDesc: "Water installations located outside the city of Kairouan, connected to majels inside, the most famous being those built during the era of Ibrahim al-Aghlab.",
+                defMajel: "The Majels",
+                defMajelDesc: "Traditional reservoirs for collecting and storing water inside the city, connected to the fesqiyas located outside it.",
+                defWall: "The Outer Wall",
+                defWallDesc: "A defensive wall surrounding the city of Kairouan and protecting it, with a thickness of 6 meters, pierced by several gates such as Bab Abi al-Rabi, Bab Abd Allah, and Bab Tunis.",
+                defRibat: "The Ribat",
+                defRibatDesc: "A military structure built by the Aghlabids for defensive purposes and to warn in case of danger, the most prominent being the Ribat of Sousse, a rectangular fortress with watchtowers reaching 10 meters in height.",
+                defZawiya: "The Zawiya",
+                defZawiyaDesc: "A religious installation in Kairouan, the most prominent being the Zawiya of Sidi Abd al-Qadir and the Zawiya of Sidi al-Sahbi.",
+                defGreatMosque: "The Mosque of Uqba ibn Nafi",
+                defGreatMosqueDesc: "The most famous and oldest mosque in Kairouan, founded by Uqba ibn Nafi in 50 AH / 670 AD. It underwent several architectural transformations while retaining its mihrab, and is considered an architectural model imitated in the Maghreb and Al-Andalus.",
+                defSahn: "The Sahn (Courtyard)",
+                defSahnDesc: "A vast uncovered and tiled courtyard in the Mosque of Uqba, containing water cisterns and a sundial, surrounded by porticoes on three sides with arch-shaped arches.",
+                defMinaret: "The Minaret (The Sawma'a)",
+                defMinaretDesc: "A square tower in the Mosque of Uqba consisting of 3 stories and ending with a dome, with a height of 31 meters, looking like a watchtower.",
+                defMihrab: "The Mihrab",
+                defMihrabDesc: "A niche in the qibla wall of the Mosque of Uqba, with a width of 1.90 meters and a depth of 1.60 meters, and its arch is arch-shaped topped with a dome. It is the only element that has retained its shape across different periods.",
+                defPrayerHall: "The Prayer Hall",
+                defPrayerHallDesc: "A rectangular hall in the Mosque of Uqba containing a large number of columns with varied capitals (Roman, Byzantine, Hafsid), containing two domes: the dome of the mihrab and the dome of the bahu, with a ceiling of thin wood.",
+                defBalaat: "The Balat",
+                defBalaatDesc: "The passage between each two rows of columns in the prayer hall of the Mosque of Uqba.",
+                defQubbatAlBahu: "The Qubbat al-Bahu",
+                defQubbatAlBahuDesc: "One of the two domes in the prayer hall of the Mosque of Uqba, added to the mosque among the parts added over the centuries.",
+                defDecorations: "Decorations",
+                defDecorationsDesc: "Artistic elements in the Mosque of Uqba limited especially to the mihrab, the capitals of the columns, and the ceiling, based on geometric and plant forms such as vine leaves, fig leaves, and palm fronds, in addition to carved marble panels.",
+                defCivilArch: "Civil Architecture",
+                defCivilArchDesc: "One of the categories of Kairouan architecture, including Dar al-Imara, the Simat, and the fesqiyas, reflecting the civilizational and economic aspect of the city.",
+                defMilitaryArch: "Military Architecture",
+                defMilitaryArchDesc: "One of the categories of Kairouan architecture, including the outer wall and the ribats, aimed at protecting and defending the city.",
+                defReligiousArch: "Religious Architecture",
+                defReligiousArchDesc: "The most important category of Kairouan architecture, including zawiyas and mosques, the most prominent example being the Mosque of Uqba ibn Nafi.",
+                summaryText: "Key takeaway: Kairouan was distinguished by a remarkable urban prosperity in which architectural categories diversified between civil (Dar al-Imara, the Simat, the fesqiyas), military (the wall, the ribats), and religious (the zawiyas, the mosques). The Mosque of Uqba ibn Nafi is the most prominent architectural landmark in Kairouan, combining distinctive engineering characteristics (rectangular shape, square minaret, arch-shaped mihrab) and artistic characteristics (plant and geometric decorations, varied capitals), and it formed a model imitated in the Maghreb and Al-Andalus.",
+                printButton: "🖨️ Print / Save as PDF",
+                printHeaderTitle: "History & Geography Hub – Lesson",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Go to Exercise",
+                returnMain: "Return to Main",
+                galleryAlt1: "The Mosque of Uqba ibn Nafi",
+                galleryAlt2: "The minaret of the Mosque of Uqba",
+                galleryAlt3: "The mihrab of the Mosque of Uqba",
+                galleryAlt4: "The sahn of the Mosque of Uqba",
+                galleryAlt5: "The Ribat of Sousse",
+                galleryAlt6: "The wall of Kairouan and its gates",
+                galleryCap1: "The Mosque of Uqba ibn Nafi",
+                galleryCap2: "The minaret of the Mosque of Uqba (the Sawma'a)",
+                galleryCap3: "The mihrab of the Mosque of Uqba",
+                galleryCap4: "The sahn of the Mosque of Uqba",
+                galleryCap5: "The Ribat of Sousse",
+                galleryCap6: "The wall of Kairouan and its gates"
+            },
+            fr: {
+                yearSection: "1ère secondaire",
+                moduleName: "Histoire / Unité 2 : Kairouan et Tunis, centres de rayonnement de la civilisation arabo-islamique en Occident musulman (670 – fin du XIVe siècle)",
+                lessonTitleSample: "Kairouan : caractéristiques de l'architecture",
+                sectionIntro: "Introduction",
+                introText: "Depuis sa fondation, la ville de Kairouan s'est distinguée par son développement urbain et son expansion continue, ses fonctions se sont multipliées et elle a rayonné par ses caractéristiques architecturales distinctives sur tout le Maghreb. Kairouan a représenté un centre de rayonnement urbain au Maghreb grâce à la diversité de ses catégories architecturales et au développement de ses caractéristiques techniques et artistiques.",
+                problematiqueText: "Quelles sont les catégories de l'architecture kairouanaise ? Et quelles sont leurs caractéristiques techniques et artistiques ?",
+                sectionPart1: "Les catégories de l'architecture kairouanaise",
+                part1Intro: "L'architecture à Kairouan s'est diversifiée et a varié entre architecture civile, militaire et religieuse, reflétant le développement de la ville et la diversité de ses fonctions.",
+                civilArchTitle: "L'architecture civile",
+                darImaraTitle: "Dar al-Imara (La Kasbah)",
+                darImaraText: "C'est le centre du pouvoir et du gouvernement, occupant le cœur de la ville, à proximité de la Grande Mosquée et du marché, et représentant le siège de l'autorité dirigeante.",
+                simatTitle: "Le Simat",
+                simatText: "C'est le marché où se rassemblent toutes sortes de marchandises et d'artisanats. Sa longueur atteignait environ 2230 m, ce qui en fait le plus grand marché du Maghreb.",
+                fesqiyatTitle: "Les Fesqiyas",
+                fesqiyatText: "Ce sont les installations les plus importantes de la ville, situées à l'extérieur, reliées à des majels à l'intérieur. Les plus célèbres sont les fesqiyas construites à l'époque d'Ibrahim al-Aghlab.",
+                militaryArchTitle: "L'architecture militaire",
+                wallTitle: "Le rempart extérieur",
+                wallText: "Il a une fonction défensive, entourant la ville et la protégeant. Son épaisseur atteint 6 mètres, et il est percé de plusieurs portes, notamment Bab Abi al-Rabi, Bab Abd Allah et Bab Tunis.",
+                ribatsTitle: "Les ribats",
+                ribatsText: "Ce sont des structures construites par les Aghlabides à caractère militaire, remplissant une fonction défensive et situées sur la côte pour alerter en cas de danger. Le plus célèbre est le Ribat de Sousse, une forteresse rectangulaire comprenant plusieurs tours de guet, caractérisée par des murs épais et hauts atteignant 10 mètres, avec des ouvertures au sommet pour faciliter la répulsion des assaillants.",
+                religiousArchTitle: "L'architecture religieuse",
+                religiousArchIntro: "Elle est considérée comme l'une des catégories les plus importantes de l'architecture kairouanaise et se divise en deux types :",
+                zawiyasTitle: "Les zaouïas",
+                zawiyasText: "Les plus célèbres sont la zaouïa de Sidi Abd al-Qadir et la zaouïa de Sidi al-Sahbi (Abu Zamaa al-Balawi – un Compagnon).",
+                mosquesTitle: "Les mosquées",
+                mosquesText: "Elles sont nombreuses, comme la Mosquée des Trois Portes et la Mosquée de la Rose. La plus célèbre et la plus ancienne est la Mosquée d'Uqba ibn Nafi, qui a connu plusieurs transformations architecturales au cours des IIe et IIIe siècles de l'Hégire.",
+                sectionPart2: "Les caractéristiques techniques et artistiques de la Mosquée d'Uqba ibn Nafi",
+                part2Intro: "La Mosquée d'Uqba ibn Nafi est le monument architectural le plus remarquable de Kairouan, combinant des caractéristiques techniques et artistiques distinctives qui en ont fait un modèle à imiter au Maghreb et en Al-Andalus.",
+                natureTitle: "Nature du bâtiment et sa finalité",
+                natureText: "C'est une mosquée et un monument public remplissant un rôle religieux où se déroulent les cultes, et elle remplit également un rôle éducatif, ayant contribué à diffuser l'arabisation et l'islam.",
+                historyTitle: "Histoire de la mosquée",
+                historyText: "Elle a été fondée en 50 H / 670 apr. J.-C. par Uqba ibn Nafi (le conquérant de l'Ifriqiya et fondateur de Kairouan) pour consolider la présence arabo-islamique en Afrique du Nord. La mosquée a connu plusieurs transformations, étant démolie et reconstruite plusieurs fois à l'exception de son mihrab, et plusieurs parties y ont été ajoutées comme la Qubbat al-Bahu.",
+                shapeTitle: "Forme et dimensions",
+                shapeText: "C'est un bâtiment rectangulaire aux côtés non parallèles, d'une longueur de 126 mètres et d'une largeur de 77 mètres. Le rempart extérieur est entrecoupé de contreforts pour soutenir le mur, et il possède neuf portes.",
+                materialsTitle: "Matériaux utilisés dans la construction",
+                materialsText: "La mosquée a été construite en pierre polie et en brique séchée, des matériaux solides et résistants utilisés dans l'architecture militaire.",
+                componentsTitle: "Les composantes architecturales de la Mosquée d'Uqba",
+                sahnTitle: "Le Sahn (cour)",
+                sahnText: "C'est une vaste cour non couverte et carrelée, contenant des citernes d'eau et un cadran solaire pour déterminer les heures de prière, entourée de portiques sur trois côtés avec des arcs en forme d'arc.",
+                minaretTitle: "Le minaret (la Sawma'a)",
+                minaretText: "Il est de forme carrée, se compose de 3 étages et se termine par un dôme, avec une hauteur de 31 mètres. Le minaret ressemble à une tour de guet.",
+                mihrabTitle: "Le mihrab",
+                mihrabText: "C'est une niche dans le mur de la qibla, d'une largeur de 1,90 mètre et d'une profondeur de 1,60 m, et son arc est en forme d'arc surmonté d'un dôme. Malgré les nombreux travaux sur la mosquée à différentes périodes, le mihrab n'a pas changé.",
+                prayerHallTitle: "La salle de prière",
+                prayerHallText: "Elle est de forme rectangulaire et contient un grand nombre de colonnes avec des chapiteaux de couleurs et de formes variées, dont romain, byzantin et hafside. Chaque passage entre deux rangées de colonnes est appelé un balat. La salle de prière comprend également deux dômes : le dôme du mihrab et le dôme du bahu. Le plafond est en bois mince.",
+                decorationTitle: "Décorations et ornementation",
+                decorationText: "Il n'y a pas beaucoup de manifestations artistiques dans la Mosquée d'Uqba car elle a été influencée par l'architecture militaire, de sorte que les décorations se limitent surtout au mihrab, qui sont considérées parmi les plus anciennes et les plus belles décorations des mosquées du Maghreb, en plus de l'ornementation des chapiteaux des colonnes et du plafond. Dans l'ensemble, ce sont des décorations basées sur des formes géométriques et végétales comme les feuilles de vigne, les feuilles de figuier et les palmes, en plus des panneaux de marbre sculptés.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "Kairouan a contribué à diffuser la civilisation arabo-islamique à travers son style architectural dans lequel l'ingénierie arabo-islamique s'est entremêlée avec d'autres styles architecturaux, comme cela s'est manifesté dans la Mosquée d'Uqba qui a représenté un modèle imité dans tout le Maghreb et en Al-Andalus. Kairouan s'est distinguée par une prospérité urbaine remarquable qui s'est rapidement répandue dans le Maghreb, reflétant le rayonnement architectural de Kairouan.",
+                sectionDefinitions: "📖 Définitions",
+                sectionGallery: "🗺️ Cartes et visuels",
+                defPersons: "👤 Personnalités",
+                defLocations: "🌍 Pays & régions",
+                defOthers: "📌 Autres",
+                defUqba: "Uqba ibn Nafi",
+                defUqbaDesc: "Le conquérant de l'Ifriqiya et fondateur de Kairouan, qui a fondé la Mosquée d'Uqba ibn Nafi en 50 H / 670 apr. J.-C. pour consolider la présence arabo-islamique en Afrique du Nord.",
+                defIbrahimAghlab: "Ibrahim al-Aghlab",
+                defIbrahimAghlabDesc: "L'un des princes de l'État aghlabide, à l'époque duquel ont été construites les fesqiyas les plus célèbres, l'une des installations hydrauliques les plus importantes de la ville.",
+                defAbuZamaa: "Abu Zamaa al-Balawi",
+                defAbuZamaaDesc: "Un noble Compagnon, dont le nom a été donné à la zaouïa de Sidi al-Sahbi à Kairouan, l'une des zaouïas les plus importantes de la ville.",
+                defKairouan: "Kairouan",
+                defKairouanDesc: "Une ville tunisienne fondée par Uqba ibn Nafi en 50 H / 670 apr. J.-C., distinguée par son développement urbain et la diversité de ses composantes architecturales, et devenue un centre de rayonnement urbain au Maghreb.",
+                defSousse: "Sousse",
+                defSousseDesc: "Une ville côtière tunisienne qui abrite le Ribat de Sousse, l'une des structures les plus remarquables de l'architecture militaire aghlabide.",
+                defDarImara: "Dar al-Imara (La Kasbah)",
+                defDarImaraDesc: "Le siège de l'autorité dirigeante à Kairouan, occupant le cœur de la ville près de la Grande Mosquée et du marché, l'une des composantes les plus importantes de l'architecture civile.",
+                defSimat: "Le Simat",
+                defSimatDesc: "Le grand marché de Kairouan où se rassemblent toutes sortes de marchandises et d'artisanats, atteignant environ 2230 mètres de longueur, considéré comme le plus grand marché du Maghreb.",
+                defFesqiyat: "Les Fesqiyas",
+                defFesqiyatDesc: "Installations hydrauliques situées à l'extérieur de la ville de Kairouan, reliées à des majels à l'intérieur, les plus célèbres étant celles construites à l'époque d'Ibrahim al-Aghlab.",
+                defMajel: "Les Majels",
+                defMajelDesc: "Réservoirs traditionnels pour collecter et stocker l'eau à l'intérieur de la ville, reliés aux fesqiyas situées à l'extérieur.",
+                defWall: "Le rempart extérieur",
+                defWallDesc: "Un rempart défensif entourant la ville de Kairouan et la protégeant, d'une épaisseur de 6 mètres, percé de plusieurs portes comme Bab Abi al-Rabi, Bab Abd Allah et Bab Tunis.",
+                defRibat: "Le Ribat",
+                defRibatDesc: "Une structure militaire construite par les Aghlabides à des fins défensives et pour alerter en cas de danger, la plus célèbre étant le Ribat de Sousse, une forteresse rectangulaire avec des tours de guet atteignant 10 mètres de hauteur.",
+                defZawiya: "La Zaouïa",
+                defZawiyaDesc: "Une installation religieuse à Kairouan, les plus célèbres étant la zaouïa de Sidi Abd al-Qadir et la zaouïa de Sidi al-Sahbi.",
+                defGreatMosque: "La Mosquée d'Uqba ibn Nafi",
+                defGreatMosqueDesc: "La plus célèbre et la plus ancienne mosquée de Kairouan, fondée par Uqba ibn Nafi en 50 H / 670 apr. J.-C. Elle a connu plusieurs transformations architecturales tout en conservant son mihrab, et est considérée comme un modèle architectural imité au Maghreb et en Al-Andalus.",
+                defSahn: "Le Sahn (cour)",
+                defSahnDesc: "Une vaste cour non couverte et carrelée dans la Mosquée d'Uqba, contenant des citernes d'eau et un cadran solaire, entourée de portiques sur trois côtés avec des arcs en forme d'arc.",
+                defMinaret: "Le minaret (la Sawma'a)",
+                defMinaretDesc: "Une tour carrée dans la Mosquée d'Uqba composée de 3 étages et se terminant par un dôme, d'une hauteur de 31 mètres, ressemblant à une tour de guet.",
+                defMihrab: "Le mihrab",
+                defMihrabDesc: "Une niche dans le mur de la qibla de la Mosquée d'Uqba, d'une largeur de 1,90 mètre et d'une profondeur de 1,60 mètre, et son arc est en forme d'arc surmonté d'un dôme. C'est le seul élément qui a conservé sa forme à travers les différentes périodes.",
+                defPrayerHall: "La salle de prière",
+                defPrayerHallDesc: "Une salle rectangulaire dans la Mosquée d'Uqba contenant un grand nombre de colonnes avec des chapiteaux variés (romain, byzantin, hafside), comprenant deux dômes : le dôme du mihrab et le dôme du bahu, avec un plafond en bois mince.",
+                defBalaat: "Le Balat",
+                defBalaatDesc: "Le passage entre chaque deux rangées de colonnes dans la salle de prière de la Mosquée d'Uqba.",
+                defQubbatAlBahu: "La Qubbat al-Bahu",
+                defQubbatAlBahuDesc: "L'un des deux dômes de la salle de prière de la Mosquée d'Uqba, ajouté à la mosquée parmi les parties ajoutées au cours des siècles.",
+                defDecorations: "Décorations",
+                defDecorationsDesc: "Éléments artistiques dans la Mosquée d'Uqba limités surtout au mihrab, aux chapiteaux des colonnes et au plafond, basés sur des formes géométriques et végétales comme les feuilles de vigne, les feuilles de figuier et les palmes, en plus des panneaux de marbre sculptés.",
+                defCivilArch: "L'architecture civile",
+                defCivilArchDesc: "L'une des catégories de l'architecture kairouanaise, comprenant Dar al-Imara, le Simat et les fesqiyas, reflétant l'aspect civilisationnel et économique de la ville.",
+                defMilitaryArch: "L'architecture militaire",
+                defMilitaryArchDesc: "L'une des catégories de l'architecture kairouanaise, comprenant le rempart extérieur et les ribats, visant à protéger et défendre la ville.",
+                defReligiousArch: "L'architecture religieuse",
+                defReligiousArchDesc: "La catégorie la plus importante de l'architecture kairouanaise, comprenant les zaouïas et les mosquées, l'exemple le plus remarquable étant la Mosquée d'Uqba ibn Nafi.",
+                summaryText: "À retenir : Kairouan s'est distinguée par une prospérité urbaine remarquable dans laquelle les catégories architecturales se sont diversifiées entre civile (Dar al-Imara, le Simat, les fesqiyas), militaire (le rempart, les ribats) et religieuse (les zaouïas, les mosquées). La Mosquée d'Uqba ibn Nafi est le monument architectural le plus remarquable de Kairouan, combinant des caractéristiques techniques distinctives (forme rectangulaire, minaret carré, mihrab en arc) et artistiques (décorations végétales et géométriques, chapiteaux variés), et elle a formé un modèle imité au Maghreb et en Al-Andalus.",
+                printButton: "🖨️ Imprimer / Enregistrer en PDF",
+                printHeaderTitle: "History & Geography Hub – Leçon",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Aller à l'exercice",
+                returnMain: "Retour à l'accueil",
+                galleryAlt1: "La Mosquée d'Uqba ibn Nafi",
+                galleryAlt2: "Le minaret de la Mosquée d'Uqba",
+                galleryAlt3: "Le mihrab de la Mosquée d'Uqba",
+                galleryAlt4: "Le sahn de la Mosquée d'Uqba",
+                galleryAlt5: "Le Ribat de Sousse",
+                galleryAlt6: "Le rempart de Kairouan et ses portes",
+                galleryCap1: "La Mosquée d'Uqba ibn Nafi",
+                galleryCap2: "Le minaret de la Mosquée d'Uqba (la Sawma'a)",
+                galleryCap3: "Le mihrab de la Mosquée d'Uqba",
+                galleryCap4: "Le sahn de la Mosquée d'Uqba",
+                galleryCap5: "Le Ribat de Sousse",
+                galleryCap6: "Le rempart de Kairouan et ses portes"
+            },
+            ar: {
+                yearSection: "الأولى ثانوي",
+                moduleName: "التاريخ / الوحدة الثانية: القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي (من 670 م إلى نهاية القرن الرابع عشر ميلادي)",
+                lessonTitleSample: "القيروان: خصائص العمارة",
+                sectionIntro: "مقدمة",
+                introText: "تميزت مدينة القيروان منذ تأسيسها بتطورها العمراني وتوسعها المتواصل، فتعددت وظائفها وأشعّت بخصائصها العمرانية المميزة على كامل بلاد المغرب. وقد مثّلت القيروان مركز إشعاع عمراني ببلاد المغرب بفضل تنوع أصناف العمارة فيها وتطور خصائصها الهندسية والفنية.",
+                problematiqueText: "فما هي أصناف العمارة القيروانية؟ وما هي خصائصها الهندسية والفنية؟",
+                sectionPart1: "أصناف العمارة القيروانية",
+                part1Intro: "تعددت أصناف العمارة في القيروان وتنوعت بين العمارة المدنية والعسكرية والدينية، مما يعكس تطور المدينة وتنوع وظائفها.",
+                civilArchTitle: "العمارة المدنية",
+                darImaraTitle: "دار الإمارة (القصبة)",
+                darImaraText: "وهي مركز السلطة والحكم، تحتل قلب المدينة وهي قريبة من الجامع الكبير ومن السوق، وتمثل مقر السلطة الحاكمة.",
+                simatTitle: "السماط",
+                simatText: "وهو السوق الذي تجتمع فيه كل أنواع المتاجر والصناعات، وبلغ طوله حوالي 2230 م، فشكّل أكبر أسواق بلاد المغرب.",
+                fesqiyatTitle: "الفسقيات",
+                fesqiyatText: "وهي أهم تجهيزات المدينة وتوجد خارجها، وهي مرتبطة بمواجل في الداخل، وأشهرها الفسقيات التي بُنيت في عهد إبراهيم الأغلب.",
+                militaryArchTitle: "العمارة العسكرية",
+                wallTitle: "السور الخارجي",
+                wallText: "له وظيفة دفاعية، فهو يحيط بالمدينة ويحميها، يبلغ سمكه 6 أمتار، وتتخلله عدة أبواب أبرزها باب أبي الربيع وباب عبد الله وباب تونس.",
+                ribatsTitle: "الرباطات",
+                ribatsText: "هي منشآت بناها الأغالبة لها طابع عسكري وتقوم بالوظيفة الدفاعية، وتوجد بالساحل للإنذار في حالات الخطر. وأبرزها رباط مدينة سوسة، وهو قلعة مستطيلة الشكل تضم عديد الأبراج للمراقبة، وتتميز بجدران سميكة وعالية حيث أن ارتفاعها يبلغ 10 أمتار، وتوجد في أعلاها فتحات تسهل صد المهاجمين.",
+                religiousArchTitle: "العمارة الدينية",
+                religiousArchIntro: "تعتبر من أهم أصناف العمارة القيروانية، وتنقسم إلى صنفين:",
+                zawiyasTitle: "الزوايا",
+                zawiyasText: "وأبرزها زاوية سيدي عبد القادر وزاوية سيدي الصحبي (أبو زَمْعَة البلوي – صحابي).",
+                mosquesTitle: "الجوامع",
+                mosquesText: "هي متعددة مثل جامع الأبواب الثلاثة وجامع الوردة، وأشهرها وأقدمها هو جامع عقبة بن نافع، وهو الذي عرف عدة تحولات معمارية خلال القرنين 2 و3 هجري.",
+                sectionPart2: "الخصائص الهندسية والفنية لجامع عقبة بن نافع",
+                part2Intro: "يُعدّ جامع عقبة بن نافع أبرز معلم معماري بالقيروان، وقد جمع بين خصائص هندسية وفنية متميزة جعلته نموذجاً يحتذى في بلاد المغرب والأندلس.",
+                natureTitle: "طبيعة البناء والغرض منه",
+                natureText: "هو جامع ومعلم عام يقوم بدور ديني حيث تقام فيه العبادات، كما يضطلع بدور تعليمي، وقد ساهم في نشر التعريب ونشر الإسلام.",
+                historyTitle: "تاريخ الجامع",
+                historyText: "تأسس سنة 50 هـ/670 م على يد عقبة بن نافع (فاتح إفريقية ومؤسس القيروان) من أجل تثبيت التواجد العربي الإسلامي في شمال إفريقيا. وقد عرف الجامع عدة تحولات حيث تم هدمه وإعادة بنائه عدة مرات باستثناء محرابه، كما أُضيفت له عدة أجزاء مثل قبة البهو.",
+                shapeTitle: "الشكل والأبعاد",
+                shapeText: "هو بناء مستطيل الشكل غير متوازي الأضلاع، يبلغ طوله 126 متراً وعرضه 77 متراً، تتخلل السور الخارجي دعامات لدعم الحائط، وتوجد له تسعة أبواب.",
+                materialsTitle: "المواد المستعملة في البناء",
+                materialsText: "بُني الجامع من الحجارة المصقولة والآجر المجفف، وهي مواد صلبة وقوية تعتمد في العمارة العسكرية.",
+                componentsTitle: "المكونات المعمارية لجامع عقبة",
+                sahnTitle: "الصحن",
+                sahnText: "هو عبارة عن ساحة فسيحة غير مغطاة وهي مبلطة، توجد فيها صهاريج مياه وساعة شمسية لتحديد مواقيت الصلاة، تحيط به الأروقة من ثلاث جهات ذات أقواس حدوية الشكل.",
+                minaretTitle: "المئذنة (الصومعة)",
+                minaretText: "مربعة الشكل وتتكون من 3 طوابق وتنتهي بقبة، ويبلغ ارتفاعها 31 متراً. تبدو الصومعة كبرج مراقبة.",
+                mihrabTitle: "المحراب",
+                mihrabText: "هو عبارة عن تجويف في حائط القبلة، عرضه 1.90 متر وعمقه 1.60 م وقوسه حدوي الشكل تعلوه قبة. ورغم تعدد الأشغال في الجامع في مختلف الفترات فإن المحراب لم يتغير.",
+                prayerHallTitle: "بيت الصلاة",
+                prayerHallText: "مستطيلة الشكل تحتوي على عدد كبير من الأعمدة ذات التيجان متنوعة الألوان والأشكال منها الروماني والبيزنطي والحفصي، ويسمى كل ممر بين صفين من الأعمدة بالبلاط. كما يضم بيت الصلاة قبتان: قبة المحراب وقبة البهو. أما السقف فهو من الخشب الرفيع.",
+                decorationTitle: "الزخارف والزينة",
+                decorationText: "لا توجد في جامع عقبة مظاهر فنية كثيرة لأنه متأثر بالعمارة العسكرية، حيث تنحصر الزخارف خاصة في المحراب، وهي تعتبر من أقدم وأجمل الزخارف في جوامع المغرب، بالإضافة إلى زينة تيجان الأعمدة والسقف. وفي مجملها زخارف تعتمد على أشكال هندسية ونباتية مثل أوراق العنب والتين وسعف النخيل، بالإضافة إلى الألواح الرخامية المنقوشة.",
+                sectionConclusion: "خاتمة",
+                conclusionText: "ساهمت القيروان في نشر الحضارة العربية الإسلامية من خلال طرازها المعماري الذي تداخلت فيه الهندسة العربية الإسلامية مع أنماط معمارية أخرى، وتجلّى ذلك في جامع عقبة الذي مثّل نموذجاً تم تقليده في كل بلاد المغرب والأندلس. وقد تميزت القيروان بازدهار عمراني مميز سرعان ما انتشر في بلاد المغرب، مما يعكس الإشعاع المعماري للقيروان.",
+                sectionDefinitions: "📖 تعريفات",
+                sectionGallery: "🗺️ خرائط ومعطيات مصورة",
+                defPersons: "👤 شخصيات",
+                defLocations: "🌍 دول ومناطق",
+                defOthers: "📌 أخرى",
+                defUqba: "عقبة بن نافع",
+                defUqbaDesc: "فاتح إفريقية ومؤسس القيروان، أسس جامع عقبة بن نافع سنة 50 هـ/670 م من أجل تثبيت التواجد العربي الإسلامي في شمال إفريقيا.",
+                defIbrahimAghlab: "إبراهيم الأغلب",
+                defIbrahimAghlabDesc: "من أمراء الدولة الأغلبية، بُنيت في عهده أشهر الفسقيات التي تُعدّ من أهم تجهيزات المدينة المائية.",
+                defAbuZamaa: "أبو زَمْعَة البلوي",
+                defAbuZamaaDesc: "صحابي جليل، أُقيمت باسمه زاوية سيدي الصحبي بالقيروان، وهي من أبرز الزوايا في المدينة.",
+                defKairouan: "القيروان",
+                defKairouanDesc: "مدينة تونسية أسسها عقبة بن نافع سنة 50 هـ/670 م، تميزت بتطورها العمراني وتعدد مكوناتها المعمارية، وأصبحت مركز إشعاع عمراني في بلاد المغرب.",
+                defSousse: "سوسة",
+                defSousseDesc: "مدينة ساحلية تونسية، تحتوي على رباط سوسة الذي يُعدّ من أبرز منشآت العمارة العسكرية الأغلبية.",
+                defDarImara: "دار الإمارة (القصبة)",
+                defDarImaraDesc: "مقر السلطة الحاكمة بالقيروان، تحتل قلب المدينة بالقرب من الجامع الكبير والسوق، وهي من أبرز مكونات العمارة المدنية.",
+                defSimat: "السماط",
+                defSimatDesc: "السوق الكبير بالقيروان الذي تجتمع فيه كل أنواع المتاجر والصناعات، بلغ طوله حوالي 2230 متراً، ويُعدّ أكبر أسواق بلاد المغرب.",
+                defFesqiyat: "الفسقيات",
+                defFesqiyatDesc: "منشآت مائية تُوجد خارج مدينة القيروان، وهي مرتبطة بمواجل في الداخل، وأشهرها تلك التي بُنيت في عهد إبراهيم الأغلب.",
+                defMajel: "المواجل",
+                defMajelDesc: "خزانات تقليدية لتجميع المياه وحفظها في داخل المدينة، وهي مرتبطة بالفسقيات التي توجد خارجها.",
+                defWall: "السور الخارجي",
+                defWallDesc: "سور دفاعي يحيط بمدينة القيروان ويحميها، يبلغ سمكه 6 أمتار، وتتخلله عدة أبواب مثل باب أبي الربيع وباب عبد الله وباب تونس.",
+                defRibat: "الرباط",
+                defRibatDesc: "منشأة عسكرية بناها الأغالبة للوظيفة الدفاعية والإنذار في حالات الخطر، وأبرزها رباط سوسة وهو قلعة مستطيلة الشكل تضم أبراجاً للمراقبة بارتفاع 10 أمتار.",
+                defZawiya: "الزاوية",
+                defZawiyaDesc: "منشأة دينية بالقيروان، ومن أبرزها زاوية سيدي عبد القادر وزاوية سيدي الصحبي.",
+                defGreatMosque: "جامع عقبة بن نافع",
+                defGreatMosqueDesc: "أشهر جوامع القيروان وأقدمها، أسسه عقبة بن نافع سنة 50 هـ/670 م، وقد عرف عدة تحولات معمارية مع احتفاظه بمحرابه، ويُعدّ نموذجاً معماريًا احتُذِي في بلاد المغرب والأندلس.",
+                defSahn: "الصحن",
+                defSahnDesc: "ساحة فسيحة غير مغطاة ومبلطة في جامع عقبة، تضم صهاريج مياه وساعة شمسية، تحيط بها الأروقة من ثلاث جهات ذات أقواس حدوية الشكل.",
+                defMinaret: "المئذنة (الصومعة)",
+                defMinaretDesc: "برج مربع الشكل بجامع عقبة يتكون من 3 طوابق وينتهي بقبة، ويبلغ ارتفاعه 31 متراً، ويبدو كبرج مراقبة.",
+                defMihrab: "المحراب",
+                defMihrabDesc: "تجويف في حائط القبلة بجامع عقبة، عرضه 1.90 متر وعمقه 1.60 متر وقوسه حدوي تعلوه قبة، وهو العنصر الوحيد الذي حافظ على شكله عبر مختلف الفترات.",
+                defPrayerHall: "بيت الصلاة",
+                defPrayerHallDesc: "قاعة مستطيلة الشكل بجامع عقبة تحتوي على عدد كبير من الأعمدة ذات التيجان المتنوعة (الروماني، البيزنطي، الحفصي)، وتضم قبتين: قبة المحراب وقبة البهو، وسقفه من الخشب الرفيع.",
+                defBalaat: "البلاط",
+                defBalaatDesc: "الممر الموجود بين كل صفين من الأعمدة في بيت الصلاة بجامع عقبة.",
+                defQubbatAlBahu: "قبة البهو",
+                defQubbatAlBahuDesc: "إحدى القبتين الموجودتين ببيت الصلاة في جامع عقبة، وقد أُضيفت للجامع ضمن الأجزاء التي أُضيفت له على مر العصور.",
+                defDecorations: "الزخارف",
+                defDecorationsDesc: "عناصر فنية بجامع عقبة تنحصر خاصة في المحراب وتيجان الأعمدة والسقف، وتعتمد على أشكال هندسية ونباتية مثل أوراق العنب والتين وسعف النخيل، بالإضافة إلى الألواح الرخامية المنقوشة.",
+                defCivilArch: "العمارة المدنية",
+                defCivilArchDesc: "أحد أصناف العمارة القيروانية، ويشمل دار الإمارة والسماط والفسقيات، ويعكس الجانب الحضاري والاقتصادي للمدينة.",
+                defMilitaryArch: "العمارة العسكرية",
+                defMilitaryArchDesc: "أحد أصناف العمارة القيروانية، ويشمل السور الخارجي والرباطات، ويهدف إلى حماية المدينة والدفاع عنها.",
+                defReligiousArch: "العمارة الدينية",
+                defReligiousArchDesc: "أهم أصناف العمارة القيروانية، ويشمل الزوايا والجوامع، ومن أبرز نماذجه جامع عقبة بن نافع.",
+                summaryText: "خلاصة: تميزت القيروان بازدهار عمراني بارز تنوعت فيه أصناف العمارة بين المدنية (دار الإمارة، السماط، الفسقيات) والعسكرية (السور، الرباطات) والدينية (الزوايا، الجوامع). ويُعدّ جامع عقبة بن نافع أبرز معلم معماري بالقيروان، إذ يجمع بين خصائص هندسية متميزة (شكل مستطيل، مئذنة مربعة، محراب حدوي) وفنية (زخارف نباتية وهندسية، تيجان متنوعة)، وقد شكّل نموذجاً احتُذِي في بلاد المغرب والأندلس.",
+                printButton: "🖨️ طباعة / حفظ PDF",
+                printHeaderTitle: "مركز التاريخ والجغرافيا – درس",
+                printFooterText: "© مركز التاريخ والجغرافيا",
+                goToExercise: "الذهاب إلى التمرين",
+                returnMain: "العودة إلى الرئيسية",
+                galleryAlt1: "جامع عقبة بن نافع",
+                galleryAlt2: "مئذنة جامع عقبة",
+                galleryAlt3: "محراب جامع عقبة",
+                galleryAlt4: "صحن جامع عقبة",
+                galleryAlt5: "رباط سوسة",
+                galleryAlt6: "سور القيروان وأبوابها",
+                galleryCap1: "جامع عقبة بن نافع",
+                galleryCap2: "مئذنة جامع عقبة (الصومعة)",
+                galleryCap3: "محراب جامع عقبة",
+                galleryCap4: "صحن جامع عقبة",
+                galleryCap5: "رباط سوسة",
+                galleryCap6: "سور القيروان وأبوابها"
+            }
+        };
+    </script>
+
+    <!-- ══════════ KEYWORD AUTO-WRAP MAP ══════════ -->
+    <script>
+        const keywordMap = {
+            en: [
+                { text: "Uqba ibn Nafi", class: "key-person", i18n: "defUqba" },
+                { text: "Ibrahim al-Aghlab", class: "key-person", i18n: "defIbrahimAghlab" },
+                { text: "Abu Zamaa al-Balawi", class: "key-person", i18n: "defAbuZamaa" },
+                { text: "Kairouan", class: "key-location", i18n: "defKairouan" },
+                { text: "Sousse", class: "key-location", i18n: "defSousse" },
+                { text: "Dar al-Imara", class: "key-other", i18n: "defDarImara" },
+                { text: "The Simat", class: "key-other", i18n: "defSimat" },
+                { text: "fesqiyas", class: "key-other", i18n: "defFesqiyat" },
+                { text: "majels", class: "key-other", i18n: "defMajel" },
+                { text: "The Outer Wall", class: "key-other", i18n: "defWall" },
+                { text: "Ribat", class: "key-other", i18n: "defRibat" },
+                { text: "Zawiya", class: "key-other", i18n: "defZawiya" },
+                { text: "Mosque of Uqba ibn Nafi", class: "key-other", i18n: "defGreatMosque" },
+                { text: "The Sahn", class: "key-other", i18n: "defSahn" },
+                { text: "The Minaret", class: "key-other", i18n: "defMinaret" },
+                { text: "The Mihrab", class: "key-other", i18n: "defMihrab" },
+                { text: "The Prayer Hall", class: "key-other", i18n: "defPrayerHall" },
+                { text: "balat", class: "key-other", i18n: "defBalaat" },
+                { text: "Qubbat al-Bahu", class: "key-other", i18n: "defQubbatAlBahu" },
+                { text: "Decorations", class: "key-other", i18n: "defDecorations" },
+                { text: "Civil Architecture", class: "key-other", i18n: "defCivilArch" },
+                { text: "Military Architecture", class: "key-other", i18n: "defMilitaryArch" },
+                { text: "Religious Architecture", class: "key-other", i18n: "defReligiousArch" },
+                { text: "2nd", class: "key-year", i18n: null },
+                { text: "3rd Hijri", class: "key-year", i18n: null },
+                { text: "50 AH/670 AD", class: "key-year", i18n: null }
+            ],
+            fr: [
+                { text: "Uqba ibn Nafi", class: "key-person", i18n: "defUqba" },
+                { text: "Ibrahim al-Aghlab", class: "key-person", i18n: "defIbrahimAghlab" },
+                { text: "Abu Zamaa al-Balawi", class: "key-person", i18n: "defAbuZamaa" },
+                { text: "Kairouan", class: "key-location", i18n: "defKairouan" },
+                { text: "Sousse", class: "key-location", i18n: "defSousse" },
+                { text: "Dar al-Imara", class: "key-other", i18n: "defDarImara" },
+                { text: "Le Simat", class: "key-other", i18n: "defSimat" },
+                { text: "Fesqiyas", class: "key-other", i18n: "defFesqiyat" },
+                { text: "majels", class: "key-other", i18n: "defMajel" },
+                { text: "rempart extérieur", class: "key-other", i18n: "defWall" },
+                { text: "Ribat", class: "key-other", i18n: "defRibat" },
+                { text: "zaouïa", class: "key-other", i18n: "defZawiya" },
+                { text: "Mosquée d'Uqba ibn Nafi", class: "key-other", i18n: "defGreatMosque" },
+                { text: "Sahn", class: "key-other", i18n: "defSahn" },
+                { text: "minaret", class: "key-other", i18n: "defMinaret" },
+                { text: "mihrab", class: "key-other", i18n: "defMihrab" },
+                { text: "salle de prière", class: "key-other", i18n: "defPrayerHall" },
+                { text: "balat", class: "key-other", i18n: "defBalaat" },
+                { text: "Qubbat al-Bahu", class: "key-other", i18n: "defQubbatAlBahu" },
+                { text: "Décorations", class: "key-other", i18n: "defDecorations" },
+                { text: "architecture civile", class: "key-other", i18n: "defCivilArch" },
+                { text: "architecture militaire", class: "key-other", i18n: "defMilitaryArch" },
+                { text: "architecture religieuse", class: "key-other", i18n: "defReligiousArch" },
+                { text: "IIe", class: "key-year", i18n: null },
+                { text: "IIIe siècles", class: "key-year", i18n: null },
+                { text: "50 H / 670 apr. J.-C.", class: "key-year", i18n: null }
+            ],
+            ar: [
+                { text: "عقبة بن نافع", class: "key-person", i18n: "defUqba" },
+                { text: "إبراهيم الأغلب", class: "key-person", i18n: "defIbrahimAghlab" },
+                { text: "أبو زَمْعَة البلوي", class: "key-person", i18n: "defAbuZamaa" },
+                { text: "القيروان", class: "key-location", i18n: "defKairouan" },
+                { text: "سوسة", class: "key-location", i18n: "defSousse" },
+                { text: "دار الإمارة", class: "key-other", i18n: "defDarImara" },
+                { text: "السماط", class: "key-other", i18n: "defSimat" },
+                { text: "الفسقيات", class: "key-other", i18n: "defFesqiyat" },
+                { text: "مواجل", class: "key-other", i18n: "defMajel" },
+                { text: "السور الخارجي", class: "key-other", i18n: "defWall" },
+                { text: "رباط مدينة سوسة", class: "key-other", i18n: "defRibat" },
+                { text: "زاوية سيدي عبد القادر", class: "key-other", i18n: "defZawiya" },
+                { text: "زاوية سيدي الصحبي", class: "key-other", i18n: "defZawiya" },
+                { text: "جامع عقبة بن نافع", class: "key-other", i18n: "defGreatMosque" },
+                { text: "الصحن", class: "key-other", i18n: "defSahn" },
+                { text: "المئذنة", class: "key-other", i18n: "defMinaret" },
+                { text: "الصومعة", class: "key-other", i18n: "defMinaret" },
+                { text: "المحراب", class: "key-other", i18n: "defMihrab" },
+                { text: "بيت الصلاة", class: "key-other", i18n: "defPrayerHall" },
+                { text: "البلاط", class: "key-other", i18n: "defBalaat" },
+                { text: "قبة البهو", class: "key-other", i18n: "defQubbatAlBahu" },
+                { text: "الزخارف", class: "key-other", i18n: "defDecorations" },
+                { text: "العمارة المدنية", class: "key-other", i18n: "defCivilArch" },
+                { text: "العمارة العسكرية", class: "key-other", i18n: "defMilitaryArch" },
+                { text: "العمارة الدينية", class: "key-other", i18n: "defReligiousArch" },
+                { text: "القرنين 2", class: "key-year", i18n: null },
+                { text: "3 هجري", class: "key-year", i18n: null },
+                { text: "50 هـ/670 م", class: "key-year", i18n: null }
+            ]
+        };
+    </script>
+    <script src="lessons-core.js"></script>
+</body>
+</html>

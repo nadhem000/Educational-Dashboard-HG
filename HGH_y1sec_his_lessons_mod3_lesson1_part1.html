@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lessonPageTitle">درس – مركز التاريخ والجغرافيا</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="ED-general-common.css">
+    <link rel="stylesheet" href="hgh-lessons.css">
+    <style>
+        :root {
+            --ED-General-color-bg: #f5f1eb; --ED-General-color-bg-secondary: #ede7df;
+            --ED-General-color-surface: #ffffff; --ED-General-color-surface-hover: #fafaf8;
+            --ED-General-color-text-primary: #1e293b; --ED-General-color-text-secondary: #5a6c7d;
+            --ED-General-color-text-tertiary: #8b9aab; --ED-General-color-border: #e2dcd4;
+            --ED-General-color-border-hover: #cbc3b8; --ED-General-color-shadow-rgb: 60, 50, 40;
+            --ED-General-color-accent-default: #4a7fd9; --ED-General-color-accent-light: #e8f1fb;
+            --ED-General-color-accent-soft: #f0f5fc;
+            --ED-General-color-header-gradient-start: #fefdfb;
+            --ED-General-color-header-gradient-mid1: #faf8f4;
+            --ED-General-color-header-gradient-mid2: #f6f3ee;
+            --ED-General-color-header-gradient-end: #f2efe8;
+            --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+            --ED-General-color-accent-rgb: 74, 127, 217; --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #7b8cb0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+            --ED-General-color-text-on-accent: #ffffff;
+            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+            --ED-General-transition-speed: 0.3s;
+            --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+            --lesson-card-radius: 18px;
+            --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+            --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="dark"] {
+            --ED-General-color-bg: #171a20; --ED-General-color-bg-secondary: #1e2129;
+            --ED-General-color-surface: #23262f; --ED-General-color-surface-hover: #2a2e38;
+            --ED-General-color-text-primary: #e2e4ea; --ED-General-color-text-secondary: #b0b5c2;
+            --ED-General-color-text-tertiary: #7d8494; --ED-General-color-border: #32353e;
+            --ED-General-color-border-hover: #454952; --ED-General-color-shadow-rgb: 0, 0, 0;
+            --ED-General-color-accent-default: #7aafff; --ED-General-color-accent-light: #1e2d45;
+            --ED-General-color-accent-soft: #1a2535;
+            --ED-General-color-header-gradient-start: #1f222d;
+            --ED-General-color-header-gradient-mid1: #1c1f29;
+            --ED-General-color-header-gradient-mid2: #191c24;
+            --ED-General-color-header-gradient-end: #171a20;
+            --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+            --ED-General-color-accent-rgb: 122, 175, 255; --ED-General-color-icon-sun: #e8a840;
+            --ED-General-color-icon-moon: #c4d0f0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+            --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+            --ED-General-color-text-on-accent: #12151c;
+            --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+            --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+            --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+        }
+    </style>
+</head>
+<body>
+    <div id="print-header" aria-hidden="true">
+        <div class="print-header-inner">
+            <img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">
+            <span class="print-title" data-i18n="printHeaderTitle">مركز التاريخ والجغرافيا – درس</span>
+        </div>
+    </div>
+    <header id="header-container"></header>
+    <main>
+        <div class="lesson-container">
+            <div class="lesson-year-section" data-print-section="lesson" data-i18n="yearSection">الأولى ثانوي</div>
+            <div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">التاريخ / الوحدة الثالثة: البلاد التونسية من الإصلاح إلى التحديث (من القرن التاسع عشر إلى 1987)</div>
+            <h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">الفكر الإصلاحي في تونس في القرن 19</h1>
+
+            <!-- Introduction -->
+            <div class="lesson-intro" id="intro" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionIntro">مقدمة</h2>
+                <p data-i18n="introText">كان لبروز <strong class="key-other">التيار الإصلاحي</strong> في <strong class="key-location">تونس</strong> في القرن <strong class="key-year">19</strong> الدور الريادي في تجسيد الأفكار الإصلاحية التي تهدف إلى النهوض <strong class="key-other">بالأمة الإسلامية</strong> اقتداءً بالغرب، وقد جاء هذا التيار في ظل تنامي التحديات الأوروبية وتأثر النخبة التونسية بالإصلاحات العثمانية وإصلاحات <strong class="key-person">محمد علي</strong> في مصر.</p>
+                <p class="lesson-problematique" data-i18n="problematiqueText">فما هي جذور الفكر الإصلاحي وبوادره؟ وما هي خصائص الحركة الإصلاحية في تونس في القرن 19؟</p>
+            </div>
+
+            <!-- Part I : Roots & Beginnings -->
+            <div class="lesson-part" id="part1" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">I</span>
+                    <span data-i18n="sectionPart1">جذور الفكر الإصلاحي وبوادره</span>
+                </h2>
+                <p data-i18n="part1Intro">تضافرت عدة عوامل خارجية وداخلية في بروز الفكر الإصلاحي بتونس في القرن 19، وقد تجلّت البوادر الأولى للإصلاح في عهد أحمد باي في الميدانين العسكري والاجتماعي.</p>
+
+                <!-- 1. Roots -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="rootsTitle">جذور الفكر الإصلاحي</span>
+                </h3>
+                <p data-i18n="rootsIntro">تعود جذور الفكر الإصلاحي في تونس إلى عدة عوامل خارجية، من أبرزها:</p>
+                <ul>
+                    <li data-i18n="root1"><strong class="key-other">تنامي التحديات الأوروبية</strong> في القرن 19: شنّ الغرب الأوروبي عدة حملات استعمارية مثل <strong class="key-event">حملة نابليون بونابرت</strong> على <strong class="key-location">مصر</strong> و<strong class="key-location">بلاد الشام</strong> (<strong class="key-year">1798-1801</strong>)، و<strong class="key-event">احتلال فرنسا للجزائر</strong> سنة <strong class="key-year">1830</strong>، وفرض فرنسا <strong class="key-other">لمعاهدة تجارية غير متكافئة</strong> على تونس.</li>
+                    <li data-i18n="root2"><strong class="key-other">التأثر بالإصلاحات العثمانية</strong>: عُرفت بـ<strong class="key-other">التنظيمات الخيرية</strong>، وتمثلت في <strong class="key-event">خط شريف كلخانة</strong> سنة <strong class="key-year">1839</strong> و<strong class="key-event">خط همايون</strong> سنة <strong class="key-year">1856</strong>، وهي إصلاحات تهدف إلى تطبيق <strong class="key-other">المساواة</strong>.</li>
+                    <li data-i18n="root3"><strong class="key-other">التأثر بإصلاحات محمد علي في مصر</strong> (<strong class="key-year">1805</strong>)، والتي شملت الميدان العسكري والاقتصادي والتعليم، مثل إحداث <strong class="key-other">مدرسة الهندسة</strong> إلى جانب المدارس العلمية.</li>
+                </ul>
+
+                <!-- 2. Beginnings -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="beginningsTitle">بوادر الإصلاحات</span>
+                </h3>
+                <p data-i18n="beginningsIntro">انطلقت الإصلاحات الأولى في عهد <strong class="key-person">أحمد باي</strong> (<strong class="key-year">1837-1855</strong>)، وتمثلت في:</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="militaryReformsTitle">إصلاحات عسكرية</span>
+                </h4>
+                <p data-i18n="militaryReformsText">تمثلت في تكوين <strong class="key-other">جيش نظامي عصري</strong> على النمط الأوروبي، وتأسيس <strong class="key-other">المدرسة الحربية بباردو</strong> سنة <strong class="key-year">1840</strong> لتكوين ضباط تونسيين، وهي تقدّم تعليماً عصرياً (العلوم واللغات والجغرافيا)، وقد اعتمد في ذلك على <strong class="key-other">خبراء أوروبيين</strong>.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="socialReformsTitle">إصلاحات اجتماعية</span>
+                </h4>
+                <p data-i18n="socialReformsText">تمثلت في <strong class="key-other">إلغاء العبودية</strong> على مراحل بين <strong class="key-year">1842</strong> و<strong class="key-year">1846</strong>.</p>
+            </div>
+
+            <!-- Part II : Reform Movement in the 2nd Half of the 19th Century -->
+            <div class="lesson-part" id="part2" data-print-section="lesson">
+                <h2 class="section-title">
+                    <span class="roman-number">II</span>
+                    <span data-i18n="sectionPart2">الحركة الإصلاحية في تونس في النصف الثاني من القرن 19</span>
+                </h2>
+                <p data-i18n="part2Intro">اتخذت الإصلاحات في النصف الثاني من القرن 19 توجهاً جديداً يرتكز على إصلاح الوضع السياسي للحدّ من الحكم الاستبدادي وسنّ قانون جديد يهدف إلى إرساء مبادئ الحرية والمساواة.</p>
+
+                <!-- 1. Orientations -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">1</span>.
+                    <span data-i18n="orientationsTitle">توجهاتها</span>
+                </h3>
+                <p data-i18n="orientationsText">اتخذت الإصلاحات في النصف الثاني من القرن 19 توجهاً جديداً يرتكز على <strong class="key-other">إصلاح الوضع السياسي</strong> للحدّ من <strong class="key-other">الحكم الاستبدادي</strong>، وسنّ قانون جديد يهدف إلى إرساء مبادئ <strong class="key-other">الحرية</strong> و<strong class="key-other">المساواة</strong>. ومن أبرز روّاد الإصلاح: <strong class="key-person">أحمد بن أبي الضياف</strong> و<strong class="key-person">خير الدين التونسي</strong>.</p>
+
+                <!-- 2. Main Achievements -->
+                <h3 class="sub-numeric-title">
+                    <span class="ordinal-number">2</span>.
+                    <span data-i18n="achievementsTitle">أهم الإنجازات الإصلاحية</span>
+                </h3>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">أ</span>.
+                    <span data-i18n="ahdAmanTitle">صدور عهد الأمان</span>
+                </h4>
+                <p data-i18n="ahdAmanText">صدر <strong class="key-event">عهد الأمان</strong> في عهد <strong class="key-person">محمد باي</strong> في <strong class="key-year">9 سبتمبر 1857</strong>. وقد صدر القانون تحت <strong class="key-other">ضغط القوى الأوروبية</strong>، وتضمّن <strong class="key-other">11 مادة</strong> أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، وهي تنص على <strong class="key-other">المساواة</strong> و<strong class="key-other">الحرية</strong>.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ب</span>.
+                    <span data-i18n="constitutionTitle">الإصلاحات الدستورية</span>
+                </h4>
+                <p data-i18n="constitutionText">تمثلت في إصدار <strong class="key-event">دستور 1861</strong> في عهد <strong class="key-person">محمد الصادق باي</strong>، وتضمّن <strong class="key-other">14 مادة</strong> تهدف إلى <strong class="key-other">الفصل بين السلط الثلاث</strong> والحدّ من <strong class="key-other">الحكم المطلق</strong>.</p>
+
+                <h4 class="sub-alpha-title">
+                    <span class="alpha-number">ج</span>.
+                    <span data-i18n="khayrEddineReformsTitle">إصلاحات الوزير الأكبر خير الدين</span>
+                </h4>
+                <p data-i18n="khayrEddineReformsText">شملت إصلاحات <strong class="key-person">خير الدين</strong> الميدان المالي والاقتصادي والإداري، كما شملت التعليم بإحداث <strong class="key-other">المدرسة الصادقية</strong> سنة <strong class="key-year">1875</strong> التي تقدّم تعليماً عصرياً على النمط الأوروبي، وذلك بعد إغلاق <strong class="key-other">المدرسة الحربية بباردو</strong>.</p>
+
+                <div class="summary-box-inline">
+                    <p data-i18n="frenchProtectorateText">رغم أهمية هذه الإصلاحات إلا أنها لم تمنع من انتصاب <strong class="key-event">الحماية الفرنسية</strong> بتونس سنة <strong class="key-year">1881</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="lesson-conclusion" id="conclusion" data-print-section="lesson">
+                <h2 class="section-title" data-i18n="sectionConclusion">خاتمة</h2>
+                <p data-i18n="conclusionText">مثّلت <strong class="key-other">الحركة الإصلاحية</strong> في تونس في القرن 19 منعرجاً هاماً في تاريخ تونس المعاصر، حيث ساهمت في ظهور <strong class="key-other">نواة الحركة الوطنية</strong> ضد الاستعمار الفرنسي، ورغم ما اعتراها من تعثّر في تحقيق أهدافها الكبرى، فقد تركت أثراً عميقاً في الفكر السياسي والاجتماعي التونسي.</p>
+            </div>
+
+            <!-- Definitions -->
+            <div class="lesson-section" id="definitions" data-print-section="definitions">
+                <h2 class="section-title" data-i18n="sectionDefinitions">📖 تعريفات</h2>
+
+                <div class="definition-category key-persons">
+                    <h3 data-i18n="defPersons">👤 شخصيات</h3>
+                    <ul>
+                        <li><strong class="key-person" data-i18n="defAhmedBey">أحمد باي</strong>: <span data-i18n="defAhmedBeyDesc">باي تونسي حكم بين 1837 و1855، انطلقت في عهده الإصلاحات الأولى، وتمثلت في تكوين جيش نظامي عصري على النمط الأوروبي، وتأسيس المدرسة الحربية بباردو سنة 1840، وإلغاء العبودية على مراحل بين 1842 و1846.</span></li>
+                        <li><strong class="key-person" data-i18n="defMohamedBey">محمد باي</strong>: <span data-i18n="defMohamedBeyDesc">باي تونسي، صدر في عهده عهد الأمان في 9 سبتمبر 1857 تحت ضغط القوى الأوروبية، وتضمن 11 مادة أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، ونصّت على المساواة والحرية.</span></li>
+                        <li><strong class="key-person" data-i18n="defSadiqBey">محمد الصادق باي</strong>: <span data-i18n="defSadiqBeyDesc">باي تونسي، صدر في عهده دستور 1861 الذي تضمّن 14 مادة تهدف إلى الفصل بين السلط الثلاث والحدّ من الحكم المطلق.</span></li>
+                        <li><strong class="key-person" data-i18n="defKhayrEddine">خير الدين التونسي</strong>: <span data-i18n="defKhayrEddineDesc">وزير أكبر تونسي ومن أبرز روّاد الإصلاح في النصف الثاني من القرن 19، شملت إصلاحاته الميدان المالي والاقتصادي والإداري، كما شملت التعليم بإحداث المدرسة الصادقية سنة 1875.</span></li>
+                        <li><strong class="key-person" data-i18n="defIbnAbiDiab">أحمد بن أبي الضياف</strong>: <span data-i18n="defIbnAbiDiabDesc">من أبرز روّاد الحركة الإصلاحية في تونس في النصف الثاني من القرن 19 إلى جانب خير الدين التونسي، وقد ساهم في بلورة التوجهات الإصلاحية الجديدة القائمة على إصلاح الوضع السياسي والحدّ من الحكم الاستبدادي.</span></li>
+                        <li><strong class="key-person" data-i18n="defMuhammadAli">محمد علي</strong>: <span data-i18n="defMuhammadAliDesc">والي مصر (1805)، عرفت إصلاحاته التي شملت الميدان العسكري والاقتصادي والتعليم (مثل مدرسة الهندسة والمدارس العلمية) صدى في تونس، وكانت من جذور الفكر الإصلاحي بها.</span></li>
+                        <li><strong class="key-person" data-i18n="defNapoleon">نابليون بونابرت</strong>: <span data-i18n="defNapoleonDesc">قائد عسكري فرنسي، قام بحملة استعمارية على مصر وبلاد الشام (1798-1801)، وتُعدّ هذه الحملة من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-locations">
+                    <h3 data-i18n="defLocations">🌍 دول ومناطق</h3>
+                    <ul>
+                        <li><strong class="key-location" data-i18n="defTunisia">تونس</strong>: <span data-i18n="defTunisiaDesc">البلد الذي برز فيه التيار الإصلاحي في القرن 19، وشهد عدة إصلاحات عسكرية واجتماعية وسياسية وتعليمية، قبل انتصاب الحماية الفرنسية عليه سنة 1881.</span></li>
+                        <li><strong class="key-location" data-i18n="defEgypt">مصر</strong>: <span data-i18n="defEgyptDesc">بلد عرف إصلاحات محمد علي (1805) التي شملت الميدان العسكري والاقتصادي والتعليم، كما شهد حملة نابليون بونابرت (1798-1801)، وقد كان لهذين الحدثين أثر في الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-location" data-i18n="defLevant">بلاد الشام</strong>: <span data-i18n="defLevantDesc">منطقة عربية شملتها حملة نابليون بونابرت (1798-1801) إلى جانب مصر، وهي من مظاهر تنامي التحديات الأوروبية في القرن 19.</span></li>
+                        <li><strong class="key-location" data-i18n="defAlgeria">الجزائر</strong>: <span data-i18n="defAlgeriaDesc">بلد عربي احتلته فرنسا سنة 1830، ويُعدّ احتلاله من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-location" data-i18n="defBardo">باردو</strong>: <span data-i18n="defBardoDesc">منطقة قريبة من مدينة تونس، تأسست بها المدرسة الحربية سنة 1840 لتكوين ضباط تونسيين على النمط الأوروبي، وأُغلقت قبل إحداث المدرسة الصادقية سنة 1875.</span></li>
+                        <li><strong class="key-location" data-i18n="defSadikiya">المدرسة الصادقية</strong>: <span data-i18n="defSadikiyaDesc">مدرسة أحدثها خير الدين التونسي سنة 1875 بعد إغلاق المدرسة الحربية بباردو، وتقدّم تعليماً عصرياً على النمط الأوروبي.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-events">
+                    <h3 data-i18n="defEvents">⚔️ أحداث هامة</h3>
+                    <ul>
+                        <li><strong class="key-event" data-i18n="defNapoleonCampaign">حملة نابليون بونابرت على مصر وبلاد الشام (1798-1801)</strong>: <span data-i18n="defNapoleonCampaignDesc">حملة استعمارية فرنسية على مصر وبلاد الشام، وهي من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-event" data-i18n="defAlgeriaOccupation">احتلال فرنسا للجزائر (1830)</strong>: <span data-i18n="defAlgeriaOccupationDesc">حدث استعماري فرنسي بالجزائر، ويُعدّ من مظاهر تنامي التحديات الأوروبية في القرن 19.</span></li>
+                        <li><strong class="key-event" data-i18n="defKhattSherifGulhane">خط شريف كلخانة (1839)</strong>: <span data-i18n="defKhattSherifGulhaneDesc">إصلاح عثماني ضمن التنظيمات الخيرية، يهدف إلى تطبيق المساواة، وقد تأثر به الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-event" data-i18n="defKhattHumayun">خط همايون (1856)</strong>: <span data-i18n="defKhattHumayunDesc">إصلاح عثماني ضمن التنظيمات الخيرية، يهدف إلى تطبيق المساواة، وقد تأثر به الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-event" data-i18n="defAhdAman">عهد الأمان (9 سبتمبر 1857)</strong>: <span data-i18n="defAhdAmanDesc">قانون صدر في عهد محمد باي تحت ضغط القوى الأوروبية، وتضمن 11 مادة أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، ونصّت على المساواة والحرية.</span></li>
+                        <li><strong class="key-event" data-i18n="defConstitution1861">دستور 1861</strong>: <span data-i18n="defConstitution1861Desc">دستور صدر في عهد محمد الصادق باي، وتضمن 14 مادة تهدف إلى الفصل بين السلط الثلاث والحدّ من الحكم المطلق.</span></li>
+                        <li><strong class="key-event" data-i18n="defFrenchProtectorate">الحماية الفرنسية (1881)</strong>: <span data-i18n="defFrenchProtectorateDesc">نظام الحماية الذي انتصب على تونس سنة 1881، ورغم أهمية الإصلاحات التي سبقته فإنها لم تمنع من انتصابه، وقد ساهم في ظهور نواة الحركة الوطنية ضده.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-years">
+                    <h3 data-i18n="defYears">📅 سنوات وفترات</h3>
+                    <ul>
+                        <li><strong class="key-year">1798-1801</strong>: <span data-i18n="defYear1798Desc">سنوات حملة نابليون بونابرت على مصر وبلاد الشام.</span></li>
+                        <li><strong class="key-year">1805</strong>: <span data-i18n="defYear1805Desc">سنة تولي محمد علي حكم مصر وبداية إصلاحاته التي شملت الميدان العسكري والاقتصادي والتعليم.</span></li>
+                        <li><strong class="key-year">1830</strong>: <span data-i18n="defYear1830Desc">سنة احتلال فرنسا للجزائر.</span></li>
+                        <li><strong class="key-year">1837-1855</strong>: <span data-i18n="defYear1837Desc">فترة حكم أحمد باي التي انطلقت فيها الإصلاحات الأولى بتونس.</span></li>
+                        <li><strong class="key-year">1839</strong>: <span data-i18n="defYear1839Desc">سنة صدور خط شريف كلخانة ضمن الإصلاحات العثمانية.</span></li>
+                        <li><strong class="key-year">1840</strong>: <span data-i18n="defYear1840Desc">سنة تأسيس المدرسة الحربية بباردو لتكوين ضباط تونسيين على النمط الأوروبي.</span></li>
+                        <li><strong class="key-year">1842-1846</strong>: <span data-i18n="defYear1842Desc">فترة إلغاء العبودية بتونس على مراحل.</span></li>
+                        <li><strong class="key-year">1856</strong>: <span data-i18n="defYear1856Desc">سنة صدور خط همايون ضمن الإصلاحات العثمانية.</span></li>
+                        <li><strong class="key-year">9 سبتمبر 1857</strong>: <span data-i18n="defYear1857Desc">سنة صدور عهد الأمان في عهد محمد باي.</span></li>
+                        <li><strong class="key-year">1861</strong>: <span data-i18n="defYear1861Desc">سنة صدور دستور 1861 في عهد محمد الصادق باي.</span></li>
+                        <li><strong class="key-year">1875</strong>: <span data-i18n="defYear1875Desc">سنة إحداث المدرسة الصادقية من قبل خير الدين التونسي.</span></li>
+                        <li><strong class="key-year">1881</strong>: <span data-i18n="defYear1881Desc">سنة انتصاب الحماية الفرنسية بتونس.</span></li>
+                    </ul>
+                </div>
+
+                <div class="definition-category key-others">
+                    <h3 data-i18n="defOthers">📌 أخرى</h3>
+                    <ul>
+                        <li><strong class="key-other" data-i18n="defReformMovement">الحركة الإصلاحية</strong>: <span data-i18n="defReformMovementDesc">حركة فكرية وسياسية ظهرت في تونس في القرن 19، هدفت إلى النهوض بالأمة الإسلامية وإصلاح أحوال البلاد في الميادين العسكرية والاجتماعية والسياسية والتعليمية، وقد ساهمت في ظهور نواة الحركة الوطنية ضد الاستعمار الفرنسي.</span></li>
+                        <li><strong class="key-other" data-i18n="defReformistCurrent">التيار الإصلاحي</strong>: <span data-i18n="defReformistCurrentDesc">تيار فكري برز في تونس في القرن 19، جسّد الأفكار الإصلاحية التي تهدف إلى النهوض بالأمة الإسلامية اقتداءً بالغرب، وكان له دور ريادي في تحريك عجلة الإصلاح بالبلاد.</span></li>
+                        <li><strong class="key-other" data-i18n="defIslamicNation">الأمة الإسلامية</strong>: <span data-i18n="defIslamicNationDesc">مجموع الشعوب الإسلامية، وقد كان النهوض بها هدفاً أساسياً من أهداف الحركة الإصلاحية في تونس في القرن 19.</span></li>
+                        <li><strong class="key-other" data-i18n="defTanzimat">التنظيمات الخيرية</strong>: <span data-i18n="defTanzimatDesc">إصلاحات عثمانية عُرفت بهذا الاسم، تضمّنت خط شريف كلخانة (1839) وخط همايون (1856)، وهدفت إلى تطبيق المساواة، وقد تأثر بها الفكر الإصلاحي بتونس.</span></li>
+                        <li><strong class="key-other" data-i18n="defEquality">المساواة</strong>: <span data-i18n="defEqualityDesc">مبدأ أساسي تضمنته الإصلاحات العثمانية (التنظيمات الخيرية) وعهد الأمان بتونس (1857)، ويقوم على مساواة جميع السكان في الحقوق والواجبات دون تمييز.</span></li>
+                        <li><strong class="key-other" data-i18n="defFreedom">الحرية</strong>: <span data-i18n="defFreedomDesc">مبدأ أساسي أقرّه عهد الأمان بتونس (1857) إلى جانب المساواة، ويشمل الحقوق السياسية والاجتماعية والاقتصادية.</span></li>
+                        <li><strong class="key-other" data-i18n="defModernArmy">الجيش النظامي العصري</strong>: <span data-i18n="defModernArmyDesc">جيش كوّنه أحمد باي على النمط الأوروبي، ضمن إصلاحاته العسكرية، واعتمد في تكوينه على خبراء أوروبيين.</span></li>
+                        <li><strong class="key-other" data-i18n="defMilitarySchool">المدرسة الحربية بباردو</strong>: <span data-i18n="defMilitarySchoolDesc">مدرسة أسسها أحمد باي سنة 1840 لتكوين ضباط تونسيين، وتقدّم تعليماً عصرياً يشمل العلوم واللغات والجغرافيا، وقد أُغلقت قبل إحداث المدرسة الصادقية.</span></li>
+                        <li><strong class="key-other" data-i18n="defSadikiSchool">المدرسة الصادقية</strong>: <span data-i18n="defSadikiSchoolDesc">مدرسة أحدثها خير الدين التونسي سنة 1875 بعد إغلاق المدرسة الحربية بباردو، وتقدّم تعليماً عصرياً على النمط الأوروبي.</span></li>
+                        <li><strong class="key-other" data-i18n="defSlavery">العبودية</strong>: <span data-i18n="defSlaveryDesc">نظام اجتماعي أُلغيت به تونس على مراحل بين 1842 و1846 ضمن إصلاحات أحمد باي الاجتماعية.</span></li>
+                        <li><strong class="key-other" data-i18n="defUnequalTreaty">المعاهدة التجارية غير المتكافئة</strong>: <span data-i18n="defUnequalTreatyDesc">معاهدة تجارية فرضتها فرنسا على تونس في القرن 19، وتُعدّ من مظاهر تنامي التحديات الأوروبية التي كانت من جذور الفكر الإصلاحي.</span></li>
+                        <li><strong class="key-other" data-i18n="defEuropeanPowers">القوى الأوروبية</strong>: <span data-i18n="defEuropeanPowersDesc">القوى الاستعمارية الغربية التي مارست ضغوطاً على تونس في القرن 19، وكان لتنامي تحدياتها دور في بروز الفكر الإصلاحي، كما مارست ضغطاً أدى إلى صدور عهد الأمان سنة 1857.</span></li>
+                        <li><strong class="key-other" data-i18n="defSeparationOfPowers">الفصل بين السلط الثلاث</strong>: <span data-i18n="defSeparationOfPowersDesc">مبدأ دستوري أقرّه دستور 1861، ويهدف إلى توزيع السلط التشريعية والتنفيذية والقضائية بشكل يحدّ من الحكم المطلق.</span></li>
+                        <li><strong class="key-other" data-i18n="defAbsoluteRule">الحكم المطلق</strong>: <span data-i18n="defAbsoluteRuleDesc">نظام حكم يتركّز فيه السلطان جميع السلط، وقد سعت الإصلاحات الدستورية في النصف الثاني من القرن 19 إلى الحدّ منه.</span></li>
+                        <li><strong class="key-other" data-i18n="defNationalMovement">الحركة الوطنية</strong>: <span data-i18n="defNationalMovementDesc">الحركة التي ظهرت نواتها بفضل الحركة الإصلاحية في تونس في القرن 19، وقد واجهت الاستعمار الفرنسي بعد انتصاب الحماية سنة 1881.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-box" data-print-section="lesson" data-i18n="summaryText">خلاصة: جاء الفكر الإصلاحي في تونس في القرن 19 نتيجة تنامي التحديات الأوروبية والتأثر بالإصلاحات العثمانية وإصلاحات محمد علي بمصر. وقد بدأت الإصلاحات الأولى في عهد أحمد باي (1837-1855) عسكرياً (جيش نظامي عصري، المدرسة الحربية بباردو 1840) واجتماعياً (إلغاء العبودية 1842-1846). ثم اتخذت في النصف الثاني من القرن 19 توجهاً سياسياً بصدور عهد الأمان (1857) ودستور 1861 وإصلاحات خير الدين (المدرسة الصادقية 1875)، لكنها لم تمنع انتصاب الحماية الفرنسية سنة 1881، وقد ساهمت في ظهور نواة الحركة الوطنية.</div>
+
+            <div class="lesson-section" id="gallery" data-print-section="gallery">
+                <h2 class="section-title" data-i18n="sectionGallery">🗺️ خرائط ومعطيات مصورة</h2>
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/ahmed_bey_portrait.jpg" alt="أحمد باي" data-i18n-alt="galleryAlt1" loading="lazy">
+                        <figcaption data-i18n="galleryCap1">أحمد باي</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/bardo_military_school.jpg" alt="المدرسة الحربية بباردو" data-i18n-alt="galleryAlt2" loading="lazy">
+                        <figcaption data-i18n="galleryCap2">المدرسة الحربية بباردو</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/ahd_al_aman_1857.jpg" alt="عهد الأمان 1857" data-i18n-alt="galleryAlt3" loading="lazy">
+                        <figcaption data-i18n="galleryCap3">عهد الأمان 1857</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/constitution_1861.jpg" alt="دستور 1861" data-i18n-alt="galleryAlt4" loading="lazy">
+                        <figcaption data-i18n="galleryCap4">دستور 1861</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/khayr_eddine_portrait.jpg" alt="خير الدين التونسي" data-i18n-alt="galleryAlt5" loading="lazy">
+                        <figcaption data-i18n="galleryCap5">خير الدين التونسي</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets1sec/lessons/history/unit3/lesson1/sadikiya_school.jpg" alt="المدرسة الصادقية" data-i18n-alt="galleryAlt6" loading="lazy">
+                        <figcaption data-i18n="galleryCap6">المدرسة الصادقية</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ طباعة / حفظ PDF</button>
+            </div>
+            <div style="text-align:center;">
+                <a href="HGH_y1sec_his_exercisess_mod3_lesson1_part1.html" class="go-link">
+                    📝 <span data-i18n="goToExercise">الذهاب إلى التمرين</span>
+                </a>
+                <a href="index.html" class="go-link return-main-link">
+                    🏠 <span data-i18n="returnMain">العودة إلى الرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- PRINT SECTION SELECTION MODAL -->
+    <div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+        <div class="print-modal-content">
+            <h3 class="print-modal-title" id="print-modal-title">اختر الأقسام للطباعة</h3>
+            <p class="print-modal-subtitle">حدد قسمًا واحدًا أو أكثر:</p>
+            <div class="print-modal-options">
+                <label class="print-option">
+                    <input type="checkbox" id="print-lesson" checked>
+                    <span class="print-option-label">📖 الدرس</span>
+                    <span class="print-option-desc">المقدمة، الأجزاء، الخاتمة والخلاصة</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-definitions" checked>
+                    <span class="print-option-label">📚 التعريفات</span>
+                    <span class="print-option-desc">المصطلحات الأساسية، الشخصيات، الدول والمزيد</span>
+                </label>
+                <label class="print-option">
+                    <input type="checkbox" id="print-gallery" checked>
+                    <span class="print-option-label">🗺️ المعرض</span>
+                    <span class="print-option-desc">الصور والخرائط والروابط</span>
+                </label>
+            </div>
+            <div class="print-modal-actions">
+                <button class="print-modal-cancel" id="print-modal-cancel">إلغاء</button>
+                <button class="print-modal-confirm" id="print-modal-confirm">🖨️ طباعة المحدد</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer-container"></footer>
+    <div id="print-footer" aria-hidden="true">
+        <span data-i18n="printFooterText">© مركز التاريخ والجغرافيا</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="ED-general-translations-data.js"></script>
+    <script src="ED-general-translation.js"></script>
+    <script src="ED-general-auth.js"></script>
+    <script src="ED-general-profile.js"></script>
+    <script src="ED-general-encrypted-backup.js"></script>
+    <script src="hgh-pwa.js"></script>
+    <script src="hgh-analytics.js"></script>
+    <script src="hgh-init.js"></script>
+    <script src="lesson-gallery-modal.js"></script>
+    <script>
+        /* ══════════ LESSON-SPECIFIC TRANSLATIONS ══════════ */
+        const HGH_UI_TEXT_LESSON = {
+            en: {
+                yearSection: "1st Secondary",
+                moduleName: "History / Unit 3: Tunisia from Reform to Modernization (19th Century – 1987)",
+                lessonTitleSample: "Reformist Thought in Tunisia in the 19th Century",
+                sectionIntro: "Introduction",
+                introText: "The emergence of the reformist current in Tunisia in the 19th century played a pioneering role in embodying reformist ideas aimed at advancing the Islamic nation in emulation of the West. This current emerged amid growing European challenges and the Tunisian elite's influence by the Ottoman reforms and the reforms of Muhammad Ali in Egypt.",
+                problematiqueText: "What are the roots and beginnings of reformist thought? And what are the characteristics of the reform movement in Tunisia in the 19th century?",
+                sectionPart1: "Roots and Beginnings of Reformist Thought",
+                part1Intro: "Several external and internal factors combined in the emergence of reformist thought in Tunisia in the 19th century, and the first beginnings of reform manifested during the era of Ahmed Bey in the military and social fields.",
+                rootsTitle: "Roots of Reformist Thought",
+                rootsIntro: "The roots of reformist thought in Tunisia go back to several external factors, most notably:",
+                root1: "The growth of European challenges in the 19th century: the European West launched several colonial campaigns such as Napoleon Bonaparte's campaign against Egypt and the Levant (1798-1801), France's occupation of Algeria in 1830, and France's imposition of an unequal commercial treaty on Tunisia.",
+                root2: "Influence by the Ottoman reforms: known as the charitable Tanzimat, represented in the Noble Edict of Gulhane in 1839 and the Hatt-i Humayun in 1856, reforms aimed at implementing equality.",
+                root3: "Influence by the reforms of Muhammad Ali in Egypt (1805), which covered the military, economic, and educational fields, such as establishing the School of Engineering alongside scientific schools.",
+                beginningsTitle: "Beginnings of Reforms",
+                beginningsIntro: "The first reforms began during the era of Ahmed Bey (1837-1855) and consisted of:",
+                militaryReformsTitle: "Military Reforms",
+                militaryReformsText: "Consisted of forming a modern regular army on the European model, and establishing the Bardo Military School in 1840 to train Tunisian officers, which provides modern education (sciences, languages, geography), relying in that on European experts.",
+                socialReformsTitle: "Social Reforms",
+                socialReformsText: "Consisted of abolishing slavery in stages between 1842 and 1846.",
+                sectionPart2: "The Reform Movement in Tunisia in the Second Half of the 19th Century",
+                part2Intro: "Reforms in the second half of the 19th century took a new direction based on reforming the political situation to limit authoritarian rule and enacting a new law aimed at establishing the principles of freedom and equality.",
+                orientationsTitle: "Its Orientations",
+                orientationsText: "Reforms in the second half of the 19th century took a new direction based on reforming the political situation to limit authoritarian rule and enacting a new law aimed at establishing the principles of freedom and equality. Among the most prominent pioneers of reform: Ahmad ibn Abi al-Diyaf and Khayr al-Din al-Tunisi.",
+                achievementsTitle: "Main Reform Achievements",
+                ahdAmanTitle: "Issuance of the Ahd al-Aman",
+                ahdAmanText: "The Ahd al-Aman was issued during the era of Muhammad Bey on 9 September 1857. The law was issued under pressure from the European powers and included 11 articles that established a set of political, social, and economic rights, stipulating equality and freedom.",
+                constitutionTitle: "Constitutional Reforms",
+                constitutionText: "Consisted of issuing the 1861 Constitution during the era of Muhammad al-Sadiq Bey, which included 14 articles aimed at separating the three powers and limiting absolute rule.",
+                khayrEddineReformsTitle: "Reforms of the Grand Vizier Khayr al-Din",
+                khayrEddineReformsText: "Khayr al-Din's reforms covered the financial, economic, and administrative fields, and also covered education by establishing the Sadiki School in 1875, which provides modern education on the European model, after the closure of the Bardo Military School.",
+                frenchProtectorateText: "Despite the importance of these reforms, they did not prevent the establishment of the French protectorate over Tunisia in 1881.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "The reform movement in Tunisia in the 19th century represented an important turning point in the history of modern Tunisia, as it contributed to the emergence of the nucleus of the national movement against French colonialism. Despite its setbacks in achieving its major objectives, it left a deep impact on Tunisian political and social thought.",
+                sectionDefinitions: "📖 Definitions",
+                sectionGallery: "🗺️ Maps and Visuals",
+                defPersons: "👤 Persons",
+                defLocations: "🌍 Countries & Regions",
+                defEvents: "⚔️ Key Events",
+                defYears: "📅 Years & Periods",
+                defOthers: "📌 Other",
+                defAhmedBey: "Ahmed Bey",
+                defAhmedBeyDesc: "A Tunisian Bey who ruled between 1837 and 1855. The first reforms began during his era, consisting of forming a modern regular army on the European model, establishing the Bardo Military School in 1840, and abolishing slavery in stages between 1842 and 1846.",
+                defMohamedBey: "Muhammad Bey",
+                defMohamedBeyDesc: "A Tunisian Bey during whose era the Ahd al-Aman was issued on 9 September 1857 under pressure from European powers. It included 11 articles establishing a set of political, social, and economic rights, stipulating equality and freedom.",
+                defSadiqBey: "Muhammad al-Sadiq Bey",
+                defSadiqBeyDesc: "A Tunisian Bey during whose era the 1861 Constitution was issued. It included 14 articles aimed at separating the three powers and limiting absolute rule.",
+                defKhayrEddine: "Khayr al-Din al-Tunisi",
+                defKhayrEddineDesc: "A Tunisian Grand Vizier and one of the most prominent pioneers of reform in the second half of the 19th century. His reforms covered the financial, economic, and administrative fields, and also covered education by establishing the Sadiki School in 1875.",
+                defIbnAbiDiab: "Ahmad ibn Abi al-Diyaf",
+                defIbnAbiDiabDesc: "One of the most prominent pioneers of the reform movement in Tunisia in the second half of the 19th century alongside Khayr al-Din al-Tunisi. He contributed to shaping the new reformist orientations based on reforming the political situation and limiting authoritarian rule.",
+                defMuhammadAli: "Muhammad Ali",
+                defMuhammadAliDesc: "The Wali of Egypt (1805). His reforms, which covered the military, economic, and educational fields (such as the School of Engineering and scientific schools), resonated in Tunisia and were among the roots of its reformist thought.",
+                defNapoleon: "Napoleon Bonaparte",
+                defNapoleonDesc: "A French military leader who launched a colonial campaign against Egypt and the Levant (1798-1801). This campaign is one of the manifestations of the growth of European challenges in the 19th century, which were among the roots of reformist thought in Tunisia.",
+                defTunisia: "Tunisia",
+                defTunisiaDesc: "The country in which the reformist current emerged in the 19th century and witnessed several military, social, political, and educational reforms before the establishment of the French protectorate over it in 1881.",
+                defEgypt: "Egypt",
+                defEgyptDesc: "A country that witnessed the reforms of Muhammad Ali (1805), covering the military, economic, and educational fields, and the campaign of Napoleon Bonaparte (1798-1801). Both events had an impact on reformist thought in Tunisia.",
+                defLevant: "The Levant",
+                defLevantDesc: "An Arab region included in Napoleon Bonaparte's campaign (1798-1801) alongside Egypt, one of the manifestations of the growth of European challenges in the 19th century.",
+                defAlgeria: "Algeria",
+                defAlgeriaDesc: "An Arab country occupied by France in 1830. Its occupation is one of the manifestations of the growth of European challenges in the 19th century that were among the roots of reformist thought in Tunisia.",
+                defBardo: "Bardo",
+                defBardoDesc: "An area near the city of Tunis where the Military School was established in 1840 to train Tunisian officers on the European model. It was closed before the establishment of the Sadiki School in 1875.",
+                defSadikiya: "The Sadiki School",
+                defSadikiyaDesc: "A school established by Khayr al-Din al-Tunisi in 1875 after the closure of the Bardo Military School, providing modern education on the European model.",
+                defNapoleonCampaign: "Napoleon Bonaparte's Campaign against Egypt and the Levant (1798-1801)",
+                defNapoleonCampaignDesc: "A French colonial campaign against Egypt and the Levant, one of the manifestations of the growth of European challenges in the 19th century that were among the roots of reformist thought in Tunisia.",
+                defAlgeriaOccupation: "France's Occupation of Algeria (1830)",
+                defAlgeriaOccupationDesc: "A French colonial event in Algeria, one of the manifestations of the growth of European challenges in the 19th century.",
+                defKhattSherifGulhane: "Noble Edict of Gulhane (1839)",
+                defKhattSherifGulhaneDesc: "An Ottoman reform within the charitable Tanzimat, aimed at implementing equality. Tunisian reformist thought was influenced by it.",
+                defKhattHumayun: "Hatt-i Humayun (1856)",
+                defKhattHumayunDesc: "An Ottoman reform within the charitable Tanzimat, aimed at implementing equality. Tunisian reformist thought was influenced by it.",
+                defAhdAman: "Ahd al-Aman (9 September 1857)",
+                defAhdAmanDesc: "A law issued during the era of Muhammad Bey under pressure from the European powers. It included 11 articles establishing a set of political, social, and economic rights and stipulating equality and freedom.",
+                defConstitution1861: "The 1861 Constitution",
+                defConstitution1861Desc: "A constitution issued during the era of Muhammad al-Sadiq Bey, including 14 articles aimed at separating the three powers and limiting absolute rule.",
+                defFrenchProtectorate: "The French Protectorate (1881)",
+                defFrenchProtectorateDesc: "The protectorate system established over Tunisia in 1881. Despite the importance of the reforms that preceded it, they did not prevent its establishment. It contributed to the emergence of the nucleus of the national movement against it.",
+                defYear1798Desc: "The years of Napoleon Bonaparte's campaign against Egypt and the Levant.",
+                defYear1805Desc: "The year Muhammad Ali assumed rule in Egypt and began his reforms covering the military, economic, and educational fields.",
+                defYear1830Desc: "The year of France's occupation of Algeria.",
+                defYear1837Desc: "The period of Ahmed Bey's rule during which the first reforms began in Tunisia.",
+                defYear1839Desc: "The year of the issuance of the Noble Edict of Gulhane within the Ottoman reforms.",
+                defYear1840Desc: "The year of the establishment of the Bardo Military School to train Tunisian officers on the European model.",
+                defYear1842Desc: "The period of the abolition of slavery in Tunisia in stages.",
+                defYear1856Desc: "The year of the issuance of the Hatt-i Humayun within the Ottoman reforms.",
+                defYear1857Desc: "The year of the issuance of the Ahd al-Aman during the era of Muhammad Bey.",
+                defYear1861Desc: "The year of the issuance of the 1861 Constitution during the era of Muhammad al-Sadiq Bey.",
+                defYear1875Desc: "The year of the establishment of the Sadiki School by Khayr al-Din al-Tunisi.",
+                defYear1881Desc: "The year of the establishment of the French protectorate over Tunisia.",
+                defReformMovement: "The Reform Movement",
+                defReformMovementDesc: "An intellectual and political movement that emerged in Tunisia in the 19th century, aimed at advancing the Islamic nation and reforming the country's conditions in the military, social, political, and educational fields. It contributed to the emergence of the nucleus of the national movement against French colonialism.",
+                defReformistCurrent: "The Reformist Current",
+                defReformistCurrentDesc: "An intellectual current that emerged in Tunisia in the 19th century, embodying reformist ideas aimed at advancing the Islamic nation in emulation of the West, and playing a pioneering role in moving the wheel of reform in the country.",
+                defIslamicNation: "The Islamic Nation",
+                defIslamicNationDesc: "The totality of Islamic peoples. Advancing it was a fundamental objective of the reform movement in Tunisia in the 19th century.",
+                defTanzimat: "The Charitable Tanzimat",
+                defTanzimatDesc: "Ottoman reforms known by this name, including the Noble Edict of Gulhane (1839) and the Hatt-i Humayun (1856), aimed at implementing equality. Tunisian reformist thought was influenced by them.",
+                defEquality: "Equality",
+                defEqualityDesc: "A fundamental principle included in the Ottoman reforms (charitable Tanzimat) and the Ahd al-Aman in Tunisia (1857), based on the equality of all inhabitants in rights and duties without discrimination.",
+                defFreedom: "Freedom",
+                defFreedomDesc: "A fundamental principle established by the Ahd al-Aman in Tunisia (1857) alongside equality, covering political, social, and economic rights.",
+                defModernArmy: "The Modern Regular Army",
+                defModernArmyDesc: "An army formed by Ahmed Bey on the European model within his military reforms, relying in its formation on European experts.",
+                defMilitarySchool: "The Bardo Military School",
+                defMilitarySchoolDesc: "A school established by Ahmed Bey in 1840 to train Tunisian officers, providing modern education including sciences, languages, and geography. It was closed before the establishment of the Sadiki School.",
+                defSadikiSchool: "The Sadiki School",
+                defSadikiSchoolDesc: "A school established by Khayr al-Din al-Tunisi in 1875 after the closure of the Bardo Military School, providing modern education on the European model.",
+                defSlavery: "Slavery",
+                defSlaveryDesc: "A social system abolished in Tunisia in stages between 1842 and 1846 within the social reforms of Ahmed Bey.",
+                defUnequalTreaty: "The Unequal Commercial Treaty",
+                defUnequalTreatyDesc: "A commercial treaty imposed by France on Tunisia in the 19th century, one of the manifestations of the growth of European challenges that were among the roots of reformist thought.",
+                defEuropeanPowers: "The European Powers",
+                defEuropeanPowersDesc: "The Western colonial powers that exerted pressure on Tunisia in the 19th century. The growth of their challenges contributed to the emergence of reformist thought, and they exerted pressure that led to the issuance of the Ahd al-Aman in 1857.",
+                defSeparationOfPowers: "The Separation of the Three Powers",
+                defSeparationOfPowersDesc: "A constitutional principle established by the 1861 Constitution, aimed at distributing the legislative, executive, and judicial powers in a way that limits absolute rule.",
+                defAbsoluteRule: "Absolute Rule",
+                defAbsoluteRuleDesc: "A system of rule in which the Sultan concentrates all powers. The constitutional reforms in the second half of the 19th century sought to limit it.",
+                defNationalMovement: "The National Movement",
+                defNationalMovementDesc: "The movement whose nucleus emerged thanks to the reform movement in Tunisia in the 19th century, and which confronted French colonialism after the establishment of the protectorate in 1881.",
+                summaryText: "Key takeaway: Reformist thought in Tunisia in the 19th century emerged as a result of the growth of European challenges and the influence of the Ottoman reforms and Muhammad Ali's reforms in Egypt. The first reforms began during the era of Ahmed Bey (1837-1855) militarily (a modern regular army, the Bardo Military School in 1840) and socially (abolition of slavery 1842-1846). Then, in the second half of the 19th century, they took a political direction with the issuance of the Ahd al-Aman (1857), the 1861 Constitution, and Khayr al-Din's reforms (the Sadiki School in 1875). However, they did not prevent the establishment of the French protectorate in 1881, and they contributed to the emergence of the nucleus of the national movement.",
+                printButton: "🖨️ Print / Save as PDF",
+                printHeaderTitle: "History & Geography Hub – Lesson",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Go to Exercise",
+                returnMain: "Return to Main",
+                galleryAlt1: "Ahmed Bey",
+                galleryAlt2: "The Bardo Military School",
+                galleryAlt3: "Ahd al-Aman 1857",
+                galleryAlt4: "The 1861 Constitution",
+                galleryAlt5: "Khayr al-Din al-Tunisi",
+                galleryAlt6: "The Sadiki School",
+                galleryCap1: "Ahmed Bey",
+                galleryCap2: "The Bardo Military School",
+                galleryCap3: "Ahd al-Aman 1857",
+                galleryCap4: "The 1861 Constitution",
+                galleryCap5: "Khayr al-Din al-Tunisi",
+                galleryCap6: "The Sadiki School"
+            },
+            fr: {
+                yearSection: "1ère secondaire",
+                moduleName: "Histoire / Unité 3 : La Tunisie de la réforme à la modernisation (XIXe siècle – 1987)",
+                lessonTitleSample: "La pensée réformiste en Tunisie au XIXe siècle",
+                sectionIntro: "Introduction",
+                introText: "L'émergence du courant réformiste en Tunisie au XIXe siècle a joué un rôle pionnier dans la concrétisation des idées réformistes visant à relever la nation islamique à l'imitation de l'Occident. Ce courant est apparu dans un contexte de défis européens croissants et d'influence de l'élite tunisienne par les réformes ottomanes et les réformes de Muhammad Ali en Égypte.",
+                problematiqueText: "Quelles sont les racines et les débuts de la pensée réformiste ? Et quelles sont les caractéristiques du mouvement réformiste en Tunisie au XIXe siècle ?",
+                sectionPart1: "Racines et débuts de la pensée réformiste",
+                part1Intro: "Plusieurs facteurs externes et internes se sont conjugués dans l'émergence de la pensée réformiste en Tunisie au XIXe siècle, et les premiers débuts de la réforme se sont manifestés sous le règne d'Ahmed Bey dans les domaines militaire et social.",
+                rootsTitle: "Racines de la pensée réformiste",
+                rootsIntro: "Les racines de la pensée réformiste en Tunisie remontent à plusieurs facteurs externes, dont les plus notables sont :",
+                root1: "La croissance des défis européens au XIXe siècle : l'Occident européen a lancé plusieurs campagnes coloniales comme la campagne de Napoléon Bonaparte contre l'Égypte et le Levant (1798-1801), l'occupation de l'Algérie par la France en 1830, et l'imposition par la France d'un traité commercial inégal à la Tunisie.",
+                root2: "L'influence des réformes ottomanes : connues sous le nom de Tanzimat bienfaisantes, représentées par le Noble Édit de Gulhane en 1839 et le Hatt-i Humayun en 1856, réformes visant à appliquer l'égalité.",
+                root3: "L'influence des réformes de Muhammad Ali en Égypte (1805), qui ont couvert les domaines militaire, économique et éducatif, comme la création de l'École d'ingénierie aux côtés des écoles scientifiques.",
+                beginningsTitle: "Débuts des réformes",
+                beginningsIntro: "Les premières réformes ont commencé sous le règne d'Ahmed Bey (1837-1855) et ont consisté en :",
+                militaryReformsTitle: "Réformes militaires",
+                militaryReformsText: "Elles ont consisté à former une armée régulière moderne sur le modèle européen, et à fonder l'École militaire du Bardo en 1840 pour former des officiers tunisiens, qui dispense un enseignement moderne (sciences, langues, géographie), en s'appuyant sur des experts européens.",
+                socialReformsTitle: "Réformes sociales",
+                socialReformsText: "Elles ont consisté à abolir l'esclavage par étapes entre 1842 et 1846.",
+                sectionPart2: "Le mouvement réformiste en Tunisie dans la seconde moitié du XIXe siècle",
+                part2Intro: "Les réformes de la seconde moitié du XIXe siècle ont pris une nouvelle orientation fondée sur la réforme de la situation politique pour limiter le pouvoir autoritaire et promulguer une nouvelle loi visant à établir les principes de liberté et d'égalité.",
+                orientationsTitle: "Ses orientations",
+                orientationsText: "Les réformes de la seconde moitié du XIXe siècle ont pris une nouvelle orientation fondée sur la réforme de la situation politique pour limiter le pouvoir autoritaire et promulguer une nouvelle loi visant à établir les principes de liberté et d'égalité. Parmi les pionniers les plus remarquables de la réforme : Ahmad ibn Abi al-Diyaf et Khayr al-Din al-Tunisi.",
+                achievementsTitle: "Principales réalisations réformistes",
+                ahdAmanTitle: "Promulgation de l'Ahd al-Aman",
+                ahdAmanText: "L'Ahd al-Aman a été promulgué sous le règne de Muhammad Bey le 9 septembre 1857. La loi a été promulguée sous la pression des puissances européennes et comprenait 11 articles établissant un ensemble de droits politiques, sociaux et économiques, et stipulant l'égalité et la liberté.",
+                constitutionTitle: "Réformes constitutionnelles",
+                constitutionText: "Elles ont consisté à promulguer la Constitution de 1861 sous le règne de Muhammad al-Sadiq Bey, qui comprenait 14 articles visant à séparer les trois pouvoirs et à limiter le pouvoir absolu.",
+                khayrEddineReformsTitle: "Réformes du Grand Vizir Khayr al-Din",
+                khayrEddineReformsText: "Les réformes de Khayr al-Din ont couvert les domaines financier, économique et administratif, et ont également couvert l'éducation par la création de l'École Sadiki en 1875, qui dispense un enseignement moderne sur le modèle européen, après la fermeture de l'École militaire du Bardo.",
+                frenchProtectorateText: "Malgré l'importance de ces réformes, elles n'ont pas empêché l'instauration du protectorat français en Tunisie en 1881.",
+                sectionConclusion: "Conclusion",
+                conclusionText: "Le mouvement réformiste en Tunisie au XIXe siècle a représenté un tournant important dans l'histoire de la Tunisie contemporaine, car il a contribué à l'émergence du noyau du mouvement national contre le colonialisme français. Malgré ses revers dans la réalisation de ses grands objectifs, il a laissé une empreinte profonde sur la pensée politique et sociale tunisienne.",
+                sectionDefinitions: "📖 Définitions",
+                sectionGallery: "🗺️ Cartes et visuels",
+                defPersons: "👤 Personnalités",
+                defLocations: "🌍 Pays & régions",
+                defEvents: "⚔️ Événements clés",
+                defYears: "📅 Années & Périodes",
+                defOthers: "📌 Autres",
+                defAhmedBey: "Ahmed Bey",
+                defAhmedBeyDesc: "Un bey tunisien qui a régné entre 1837 et 1855. Les premières réformes ont commencé sous son règne, consistant à former une armée régulière moderne sur le modèle européen, à fonder l'École militaire du Bardo en 1840, et à abolir l'esclavage par étapes entre 1842 et 1846.",
+                defMohamedBey: "Muhammad Bey",
+                defMohamedBeyDesc: "Un bey tunisien sous le règne duquel l'Ahd al-Aman a été promulgué le 9 septembre 1857 sous la pression des puissances européennes. Il comprenait 11 articles établissant un ensemble de droits politiques, sociaux et économiques, et stipulant l'égalité et la liberté.",
+                defSadiqBey: "Muhammad al-Sadiq Bey",
+                defSadiqBeyDesc: "Un bey tunisien sous le règne duquel la Constitution de 1861 a été promulguée. Elle comprenait 14 articles visant à séparer les trois pouvoirs et à limiter le pouvoir absolu.",
+                defKhayrEddine: "Khayr al-Din al-Tunisi",
+                defKhayrEddineDesc: "Un Grand Vizir tunisien et l'un des pionniers les plus remarquables de la réforme dans la seconde moitié du XIXe siècle. Ses réformes ont couvert les domaines financier, économique et administratif, et ont également couvert l'éducation par la création de l'École Sadiki en 1875.",
+                defIbnAbiDiab: "Ahmad ibn Abi al-Diyaf",
+                defIbnAbiDiabDesc: "L'un des pionniers les plus remarquables du mouvement réformiste en Tunisie dans la seconde moitié du XIXe siècle aux côtés de Khayr al-Din al-Tunisi. Il a contribué à façonner les nouvelles orientations réformistes fondées sur la réforme de la situation politique et la limitation du pouvoir autoritaire.",
+                defMuhammadAli: "Muhammad Ali",
+                defMuhammadAliDesc: "Le Wali d'Égypte (1805). Ses réformes, qui ont couvert les domaines militaire, économique et éducatif (comme l'École d'ingénierie et les écoles scientifiques), ont trouvé un écho en Tunisie et ont été parmi les racines de sa pensée réformiste.",
+                defNapoleon: "Napoléon Bonaparte",
+                defNapoleonDesc: "Un chef militaire français qui a lancé une campagne coloniale contre l'Égypte et le Levant (1798-1801). Cette campagne est l'une des manifestations de la croissance des défis européens au XIXe siècle, qui étaient parmi les racines de la pensée réformiste en Tunisie.",
+                defTunisia: "Tunisie",
+                defTunisiaDesc: "Le pays où le courant réformiste a émergé au XIXe siècle et qui a connu plusieurs réformes militaires, sociales, politiques et éducatives avant l'instauration du protectorat français en 1881.",
+                defEgypt: "Égypte",
+                defEgyptDesc: "Un pays qui a connu les réformes de Muhammad Ali (1805), couvrant les domaines militaire, économique et éducatif, et la campagne de Napoléon Bonaparte (1798-1801). Ces deux événements ont eu un impact sur la pensée réformiste en Tunisie.",
+                defLevant: "Le Levant",
+                defLevantDesc: "Une région arabe incluse dans la campagne de Napoléon Bonaparte (1798-1801) aux côtés de l'Égypte, l'une des manifestations de la croissance des défis européens au XIXe siècle.",
+                defAlgeria: "Algérie",
+                defAlgeriaDesc: "Un pays arabe occupé par la France en 1830. Son occupation est l'une des manifestations de la croissance des défis européens au XIXe siècle qui étaient parmi les racines de la pensée réformiste en Tunisie.",
+                defBardo: "Bardo",
+                defBardoDesc: "Une zone proche de la ville de Tunis où l'École militaire a été fondée en 1840 pour former des officiers tunisiens sur le modèle européen. Elle a été fermée avant la création de l'École Sadiki en 1875.",
+                defSadikiya: "L'École Sadiki",
+                defSadikiyaDesc: "Une école créée par Khayr al-Din al-Tunisi en 1875 après la fermeture de l'École militaire du Bardo, dispensant un enseignement moderne sur le modèle européen.",
+                defNapoleonCampaign: "La campagne de Napoléon Bonaparte contre l'Égypte et le Levant (1798-1801)",
+                defNapoleonCampaignDesc: "Une campagne coloniale française contre l'Égypte et le Levant, l'une des manifestations de la croissance des défis européens au XIXe siècle qui étaient parmi les racines de la pensée réformiste en Tunisie.",
+                defAlgeriaOccupation: "L'occupation de l'Algérie par la France (1830)",
+                defAlgeriaOccupationDesc: "Un événement colonial français en Algérie, l'une des manifestations de la croissance des défis européens au XIXe siècle.",
+                defKhattSherifGulhane: "Le Noble Édit de Gulhane (1839)",
+                defKhattSherifGulhaneDesc: "Une réforme ottomane au sein des Tanzimat bienfaisantes, visant à appliquer l'égalité. La pensée réformiste tunisienne en a été influencée.",
+                defKhattHumayun: "Le Hatt-i Humayun (1856)",
+                defKhattHumayunDesc: "Une réforme ottomane au sein des Tanzimat bienfaisantes, visant à appliquer l'égalité. La pensée réformiste tunisienne en a été influencée.",
+                defAhdAman: "L'Ahd al-Aman (9 septembre 1857)",
+                defAhdAmanDesc: "Une loi promulguée sous le règne de Muhammad Bey sous la pression des puissances européennes. Elle comprenait 11 articles établissant un ensemble de droits politiques, sociaux et économiques, et stipulant l'égalité et la liberté.",
+                defConstitution1861: "La Constitution de 1861",
+                defConstitution1861Desc: "Une constitution promulguée sous le règne de Muhammad al-Sadiq Bey, comprenant 14 articles visant à séparer les trois pouvoirs et à limiter le pouvoir absolu.",
+                defFrenchProtectorate: "Le protectorat français (1881)",
+                defFrenchProtectorateDesc: "Le régime de protectorat instauré sur la Tunisie en 1881. Malgré l'importance des réformes qui l'ont précédé, elles n'ont pas empêché son instauration. Il a contribué à l'émergence du noyau du mouvement national contre lui.",
+                defYear1798Desc: "Les années de la campagne de Napoléon Bonaparte contre l'Égypte et le Levant.",
+                defYear1805Desc: "L'année où Muhammad Ali a assumé le pouvoir en Égypte et a commencé ses réformes couvrant les domaines militaire, économique et éducatif.",
+                defYear1830Desc: "L'année de l'occupation de l'Algérie par la France.",
+                defYear1837Desc: "La période du règne d'Ahmed Bey durant laquelle les premières réformes ont commencé en Tunisie.",
+                defYear1839Desc: "L'année de la promulgation du Noble Édit de Gulhane au sein des réformes ottomanes.",
+                defYear1840Desc: "L'année de la fondation de l'École militaire du Bardo pour former des officiers tunisiens sur le modèle européen.",
+                defYear1842Desc: "La période de l'abolition de l'esclavage en Tunisie par étapes.",
+                defYear1856Desc: "L'année de la promulgation du Hatt-i Humayun au sein des réformes ottomanes.",
+                defYear1857Desc: "L'année de la promulgation de l'Ahd al-Aman sous le règne de Muhammad Bey.",
+                defYear1861Desc: "L'année de la promulgation de la Constitution de 1861 sous le règne de Muhammad al-Sadiq Bey.",
+                defYear1875Desc: "L'année de la création de l'École Sadiki par Khayr al-Din al-Tunisi.",
+                defYear1881Desc: "L'année de l'instauration du protectorat français en Tunisie.",
+                defReformMovement: "Le mouvement réformiste",
+                defReformMovementDesc: "Un mouvement intellectuel et politique apparu en Tunisie au XIXe siècle, visant à relever la nation islamique et à réformer la situation du pays dans les domaines militaire, social, politique et éducatif. Il a contribué à l'émergence du noyau du mouvement national contre le colonialisme français.",
+                defReformistCurrent: "Le courant réformiste",
+                defReformistCurrentDesc: "Un courant intellectuel apparu en Tunisie au XIXe siècle, incarnant les idées réformistes visant à relever la nation islamique à l'imitation de l'Occident, et jouant un rôle pionnier dans la mise en mouvement de la roue de la réforme dans le pays.",
+                defIslamicNation: "La nation islamique",
+                defIslamicNationDesc: "L'ensemble des peuples islamiques. La relever était un objectif fondamental du mouvement réformiste en Tunisie au XIXe siècle.",
+                defTanzimat: "Les Tanzimat bienfaisantes",
+                defTanzimatDesc: "Réformes ottomanes connues sous ce nom, comprenant le Noble Édit de Gulhane (1839) et le Hatt-i Humayun (1856), visant à appliquer l'égalité. La pensée réformiste tunisienne en a été influencée.",
+                defEquality: "L'égalité",
+                defEqualityDesc: "Un principe fondamental inclus dans les réformes ottomanes (Tanzimat bienfaisantes) et l'Ahd al-Aman en Tunisie (1857), fondé sur l'égalité de tous les habitants en droits et devoirs sans discrimination.",
+                defFreedom: "La liberté",
+                defFreedomDesc: "Un principe fondamental établi par l'Ahd al-Aman en Tunisie (1857) aux côtés de l'égalité, couvrant les droits politiques, sociaux et économiques.",
+                defModernArmy: "L'armée régulière moderne",
+                defModernArmyDesc: "Une armée formée par Ahmed Bey sur le modèle européen dans le cadre de ses réformes militaires, s'appuyant dans sa formation sur des experts européens.",
+                defMilitarySchool: "L'École militaire du Bardo",
+                defMilitarySchoolDesc: "Une école fondée par Ahmed Bey en 1840 pour former des officiers tunisiens, dispensant un enseignement moderne comprenant les sciences, les langues et la géographie. Elle a été fermée avant la création de l'École Sadiki.",
+                defSadikiSchool: "L'École Sadiki",
+                defSadikiSchoolDesc: "Une école créée par Khayr al-Din al-Tunisi en 1875 après la fermeture de l'École militaire du Bardo, dispensant un enseignement moderne sur le modèle européen.",
+                defSlavery: "L'esclavage",
+                defSlaveryDesc: "Un système social aboli en Tunisie par étapes entre 1842 et 1846 dans le cadre des réformes sociales d'Ahmed Bey.",
+                defUnequalTreaty: "Le traité commercial inégal",
+                defUnequalTreatyDesc: "Un traité commercial imposé par la France à la Tunisie au XIXe siècle, l'une des manifestations de la croissance des défis européens qui étaient parmi les racines de la pensée réformiste.",
+                defEuropeanPowers: "Les puissances européennes",
+                defEuropeanPowersDesc: "Les puissances coloniales occidentales qui ont exercé des pressions sur la Tunisie au XIXe siècle. La croissance de leurs défis a contribué à l'émergence de la pensée réformiste, et elles ont exercé une pression qui a conduit à la promulgation de l'Ahd al-Aman en 1857.",
+                defSeparationOfPowers: "La séparation des trois pouvoirs",
+                defSeparationOfPowersDesc: "Un principe constitutionnel établi par la Constitution de 1861, visant à répartir les pouvoirs législatif, exécutif et judiciaire d'une manière qui limite le pouvoir absolu.",
+                defAbsoluteRule: "Le pouvoir absolu",
+                defAbsoluteRuleDesc: "Un système de gouvernement dans lequel le Sultan concentre tous les pouvoirs. Les réformes constitutionnelles de la seconde moitié du XIXe siècle ont cherché à le limiter.",
+                defNationalMovement: "Le mouvement national",
+                defNationalMovementDesc: "Le mouvement dont le noyau a émergé grâce au mouvement réformiste en Tunisie au XIXe siècle, et qui a affronté le colonialisme français après l'instauration du protectorat en 1881.",
+                summaryText: "À retenir : La pensée réformiste en Tunisie au XIXe siècle est apparue à la suite de la croissance des défis européens et de l'influence des réformes ottomanes et des réformes de Muhammad Ali en Égypte. Les premières réformes ont commencé sous le règne d'Ahmed Bey (1837-1855) sur le plan militaire (une armée régulière moderne, l'École militaire du Bardo en 1840) et social (abolition de l'esclavage 1842-1846). Puis, dans la seconde moitié du XIXe siècle, elles ont pris une orientation politique avec la promulgation de l'Ahd al-Aman (1857), la Constitution de 1861 et les réformes de Khayr al-Din (l'École Sadiki en 1875). Cependant, elles n'ont pas empêché l'instauration du protectorat français en 1881, et elles ont contribué à l'émergence du noyau du mouvement national.",
+                printButton: "🖨️ Imprimer / Enregistrer en PDF",
+                printHeaderTitle: "History & Geography Hub – Leçon",
+                printFooterText: "© History & Geography Hub",
+                goToExercise: "Aller à l'exercice",
+                returnMain: "Retour à l'accueil",
+                galleryAlt1: "Ahmed Bey",
+                galleryAlt2: "L'École militaire du Bardo",
+                galleryAlt3: "Ahd al-Aman 1857",
+                galleryAlt4: "La Constitution de 1861",
+                galleryAlt5: "Khayr al-Din al-Tunisi",
+                galleryAlt6: "L'École Sadiki",
+                galleryCap1: "Ahmed Bey",
+                galleryCap2: "L'École militaire du Bardo",
+                galleryCap3: "Ahd al-Aman 1857",
+                galleryCap4: "La Constitution de 1861",
+                galleryCap5: "Khayr al-Din al-Tunisi",
+                galleryCap6: "L'École Sadiki"
+            },
+            ar: {
+                yearSection: "الأولى ثانوي",
+                moduleName: "التاريخ / الوحدة الثالثة: البلاد التونسية من الإصلاح إلى التحديث (من القرن التاسع عشر إلى 1987)",
+                lessonTitleSample: "الفكر الإصلاحي في تونس في القرن 19",
+                sectionIntro: "مقدمة",
+                introText: "كان لبروز التيار الإصلاحي في تونس في القرن 19 الدور الريادي في تجسيد الأفكار الإصلاحية التي تهدف إلى النهوض بالأمة الإسلامية اقتداءً بالغرب، وقد جاء هذا التيار في ظل تنامي التحديات الأوروبية وتأثر النخبة التونسية بالإصلاحات العثمانية وإصلاحات محمد علي في مصر.",
+                problematiqueText: "فما هي جذور الفكر الإصلاحي وبوادره؟ وما هي خصائص الحركة الإصلاحية في تونس في القرن 19؟",
+                sectionPart1: "جذور الفكر الإصلاحي وبوادره",
+                part1Intro: "تضافرت عدة عوامل خارجية وداخلية في بروز الفكر الإصلاحي بتونس في القرن 19، وقد تجلّت البوادر الأولى للإصلاح في عهد أحمد باي في الميدانين العسكري والاجتماعي.",
+                rootsTitle: "جذور الفكر الإصلاحي",
+                rootsIntro: "تعود جذور الفكر الإصلاحي في تونس إلى عدة عوامل خارجية، من أبرزها:",
+                root1: "تنامي التحديات الأوروبية في القرن 19: شنّ الغرب الأوروبي عدة حملات استعمارية مثل حملة نابليون بونابرت على مصر وبلاد الشام (1798-1801)، واحتلال فرنسا للجزائر سنة 1830، وفرض فرنسا لمعاهدة تجارية غير متكافئة على تونس.",
+                root2: "التأثر بالإصلاحات العثمانية: عُرفت بالتنظيمات الخيرية، وتمثلت في خط شريف كلخانة سنة 1839 وخط همايون سنة 1856، وهي إصلاحات تهدف إلى تطبيق المساواة.",
+                root3: "التأثر بإصلاحات محمد علي في مصر (1805)، والتي شملت الميدان العسكري والاقتصادي والتعليم، مثل إحداث مدرسة الهندسة إلى جانب المدارس العلمية.",
+                beginningsTitle: "بوادر الإصلاحات",
+                beginningsIntro: "انطلقت الإصلاحات الأولى في عهد أحمد باي (1837-1855)، وتمثلت في:",
+                militaryReformsTitle: "إصلاحات عسكرية",
+                militaryReformsText: "تمثلت في تكوين جيش نظامي عصري على النمط الأوروبي، وتأسيس المدرسة الحربية بباردو سنة 1840 لتكوين ضباط تونسيين، وهي تقدّم تعليماً عصرياً (العلوم واللغات والجغرافيا)، وقد اعتمد في ذلك على خبراء أوروبيين.",
+                socialReformsTitle: "إصلاحات اجتماعية",
+                socialReformsText: "تمثلت في إلغاء العبودية على مراحل بين 1842 و1846.",
+                sectionPart2: "الحركة الإصلاحية في تونس في النصف الثاني من القرن 19",
+                part2Intro: "اتخذت الإصلاحات في النصف الثاني من القرن 19 توجهاً جديداً يرتكز على إصلاح الوضع السياسي للحدّ من الحكم الاستبدادي وسنّ قانون جديد يهدف إلى إرساء مبادئ الحرية والمساواة.",
+                orientationsTitle: "توجهاتها",
+                orientationsText: "اتخذت الإصلاحات في النصف الثاني من القرن 19 توجهاً جديداً يرتكز على إصلاح الوضع السياسي للحدّ من الحكم الاستبدادي، وسنّ قانون جديد يهدف إلى إرساء مبادئ الحرية والمساواة. ومن أبرز روّاد الإصلاح: أحمد بن أبي الضياف وخير الدين التونسي.",
+                achievementsTitle: "أهم الإنجازات الإصلاحية",
+                ahdAmanTitle: "صدور عهد الأمان",
+                ahdAmanText: "صدر عهد الأمان في عهد محمد باي في 9 سبتمبر 1857. وقد صدر القانون تحت ضغط القوى الأوروبية، وتضمّن 11 مادة أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، وهي تنص على المساواة والحرية.",
+                constitutionTitle: "الإصلاحات الدستورية",
+                constitutionText: "تمثلت في إصدار دستور 1861 في عهد محمد الصادق باي، وتضمّن 14 مادة تهدف إلى الفصل بين السلط الثلاث والحدّ من الحكم المطلق.",
+                khayrEddineReformsTitle: "إصلاحات الوزير الأكبر خير الدين",
+                khayrEddineReformsText: "شملت إصلاحات خير الدين الميدان المالي والاقتصادي والإداري، كما شملت التعليم بإحداث المدرسة الصادقية سنة 1875 التي تقدّم تعليماً عصرياً على النمط الأوروبي، وذلك بعد إغلاق المدرسة الحربية بباردو.",
+                frenchProtectorateText: "رغم أهمية هذه الإصلاحات إلا أنها لم تمنع من انتصاب الحماية الفرنسية بتونس سنة 1881.",
+                sectionConclusion: "خاتمة",
+                conclusionText: "مثّلت الحركة الإصلاحية في تونس في القرن 19 منعرجاً هاماً في تاريخ تونس المعاصر، حيث ساهمت في ظهور نواة الحركة الوطنية ضد الاستعمار الفرنسي، ورغم ما اعتراها من تعثّر في تحقيق أهدافها الكبرى، فقد تركت أثراً عميقاً في الفكر السياسي والاجتماعي التونسي.",
+                sectionDefinitions: "📖 تعريفات",
+                sectionGallery: "🗺️ خرائط ومعطيات مصورة",
+                defPersons: "👤 شخصيات",
+                defLocations: "🌍 دول ومناطق",
+                defEvents: "⚔️ أحداث هامة",
+                defYears: "📅 سنوات وفترات",
+                defOthers: "📌 أخرى",
+                defAhmedBey: "أحمد باي",
+                defAhmedBeyDesc: "باي تونسي حكم بين 1837 و1855، انطلقت في عهده الإصلاحات الأولى، وتمثلت في تكوين جيش نظامي عصري على النمط الأوروبي، وتأسيس المدرسة الحربية بباردو سنة 1840، وإلغاء العبودية على مراحل بين 1842 و1846.",
+                defMohamedBey: "محمد باي",
+                defMohamedBeyDesc: "باي تونسي، صدر في عهده عهد الأمان في 9 سبتمبر 1857 تحت ضغط القوى الأوروبية، وتضمن 11 مادة أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، ونصّت على المساواة والحرية.",
+                defSadiqBey: "محمد الصادق باي",
+                defSadiqBeyDesc: "باي تونسي، صدر في عهده دستور 1861 الذي تضمّن 14 مادة تهدف إلى الفصل بين السلط الثلاث والحدّ من الحكم المطلق.",
+                defKhayrEddine: "خير الدين التونسي",
+                defKhayrEddineDesc: "وزير أكبر تونسي ومن أبرز روّاد الإصلاح في النصف الثاني من القرن 19، شملت إصلاحاته الميدان المالي والاقتصادي والإداري، كما شملت التعليم بإحداث المدرسة الصادقية سنة 1875.",
+                defIbnAbiDiab: "أحمد بن أبي الضياف",
+                defIbnAbiDiabDesc: "من أبرز روّاد الحركة الإصلاحية في تونس في النصف الثاني من القرن 19 إلى جانب خير الدين التونسي، وقد ساهم في بلورة التوجهات الإصلاحية الجديدة القائمة على إصلاح الوضع السياسي والحدّ من الحكم الاستبدادي.",
+                defMuhammadAli: "محمد علي",
+                defMuhammadAliDesc: "والي مصر (1805)، عرفت إصلاحاته التي شملت الميدان العسكري والاقتصادي والتعليم (مثل مدرسة الهندسة والمدارس العلمية) صدى في تونس، وكانت من جذور الفكر الإصلاحي بها.",
+                defNapoleon: "نابليون بونابرت",
+                defNapoleonDesc: "قائد عسكري فرنسي، قام بحملة استعمارية على مصر وبلاد الشام (1798-1801)، وتُعدّ هذه الحملة من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.",
+                defTunisia: "تونس",
+                defTunisiaDesc: "البلد الذي برز فيه التيار الإصلاحي في القرن 19، وشهد عدة إصلاحات عسكرية واجتماعية وسياسية وتعليمية، قبل انتصاب الحماية الفرنسية عليه سنة 1881.",
+                defEgypt: "مصر",
+                defEgyptDesc: "بلد عرف إصلاحات محمد علي (1805) التي شملت الميدان العسكري والاقتصادي والتعليم، كما شهد حملة نابليون بونابرت (1798-1801)، وقد كان لهذين الحدثين أثر في الفكر الإصلاحي بتونس.",
+                defLevant: "بلاد الشام",
+                defLevantDesc: "منطقة عربية شملتها حملة نابليون بونابرت (1798-1801) إلى جانب مصر، وهي من مظاهر تنامي التحديات الأوروبية في القرن 19.",
+                defAlgeria: "الجزائر",
+                defAlgeriaDesc: "بلد عربي احتلته فرنسا سنة 1830، ويُعدّ احتلاله من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.",
+                defBardo: "باردو",
+                defBardoDesc: "منطقة قريبة من مدينة تونس، تأسست بها المدرسة الحربية سنة 1840 لتكوين ضباط تونسيين على النمط الأوروبي، وأُغلقت قبل إحداث المدرسة الصادقية سنة 1875.",
+                defSadikiya: "المدرسة الصادقية",
+                defSadikiyaDesc: "مدرسة أحدثها خير الدين التونسي سنة 1875 بعد إغلاق المدرسة الحربية بباردو، وتقدّم تعليماً عصرياً على النمط الأوروبي.",
+                defNapoleonCampaign: "حملة نابليون بونابرت على مصر وبلاد الشام (1798-1801)",
+                defNapoleonCampaignDesc: "حملة استعمارية فرنسية على مصر وبلاد الشام، وهي من مظاهر تنامي التحديات الأوروبية في القرن 19 التي كانت من جذور الفكر الإصلاحي بتونس.",
+                defAlgeriaOccupation: "احتلال فرنسا للجزائر (1830)",
+                defAlgeriaOccupationDesc: "حدث استعماري فرنسي بالجزائر، ويُعدّ من مظاهر تنامي التحديات الأوروبية في القرن 19.",
+                defKhattSherifGulhane: "خط شريف كلخانة (1839)",
+                defKhattSherifGulhaneDesc: "إصلاح عثماني ضمن التنظيمات الخيرية، يهدف إلى تطبيق المساواة، وقد تأثر به الفكر الإصلاحي بتونس.",
+                defKhattHumayun: "خط همايون (1856)",
+                defKhattHumayunDesc: "إصلاح عثماني ضمن التنظيمات الخيرية، يهدف إلى تطبيق المساواة، وقد تأثر به الفكر الإصلاحي بتونس.",
+                defAhdAman: "عهد الأمان (9 سبتمبر 1857)",
+                defAhdAmanDesc: "قانون صدر في عهد محمد باي تحت ضغط القوى الأوروبية، وتضمن 11 مادة أقرّت جملة من الحقوق السياسية والاجتماعية والاقتصادية، ونصّت على المساواة والحرية.",
+                defConstitution1861: "دستور 1861",
+                defConstitution1861Desc: "دستور صدر في عهد محمد الصادق باي، وتضمن 14 مادة تهدف إلى الفصل بين السلط الثلاث والحدّ من الحكم المطلق.",
+                defFrenchProtectorate: "الحماية الفرنسية (1881)",
+                defFrenchProtectorateDesc: "نظام الحماية الذي انتصب على تونس سنة 1881، ورغم أهمية الإصلاحات التي سبقته فإنها لم تمنع من انتصابه، وقد ساهم في ظهور نواة الحركة الوطنية ضده.",
+                defYear1798Desc: "سنوات حملة نابليون بونابرت على مصر وبلاد الشام.",
+                defYear1805Desc: "سنة تولي محمد علي حكم مصر وبداية إصلاحاته التي شملت الميدان العسكري والاقتصادي والتعليم.",
+                defYear1830Desc: "سنة احتلال فرنسا للجزائر.",
+                defYear1837Desc: "فترة حكم أحمد باي التي انطلقت فيها الإصلاحات الأولى بتونس.",
+                defYear1839Desc: "سنة صدور خط شريف كلخانة ضمن الإصلاحات العثمانية.",
+                defYear1840Desc: "سنة تأسيس المدرسة الحربية بباردو لتكوين ضباط تونسيين على النمط الأوروبي.",
+                defYear1842Desc: "فترة إلغاء العبودية بتونس على مراحل.",
+                defYear1856Desc: "سنة صدور خط همايون ضمن الإصلاحات العثمانية.",
+                defYear1857Desc: "سنة صدور عهد الأمان في عهد محمد باي.",
+                defYear1861Desc: "سنة صدور دستور 1861 في عهد محمد الصادق باي.",
+                defYear1875Desc: "سنة إحداث المدرسة الصادقية من قبل خير الدين التونسي.",
+                defYear1881Desc: "سنة انتصاب الحماية الفرنسية بتونس.",
+                defReformMovement: "الحركة الإصلاحية",
+                defReformMovementDesc: "حركة فكرية وسياسية ظهرت في تونس في القرن 19، هدفت إلى النهوض بالأمة الإسلامية وإصلاح أحوال البلاد في الميادين العسكرية والاجتماعية والسياسية والتعليمية، وقد ساهمت في ظهور نواة الحركة الوطنية ضد الاستعمار الفرنسي.",
+                defReformistCurrent: "التيار الإصلاحي",
+                defReformistCurrentDesc: "تيار فكري برز في تونس في القرن 19، جسّد الأفكار الإصلاحية التي تهدف إلى النهوض بالأمة الإسلامية اقتداءً بالغرب، وكان له دور ريادي في تحريك عجلة الإصلاح بالبلاد.",
+                defIslamicNation: "الأمة الإسلامية",
+                defIslamicNationDesc: "مجموع الشعوب الإسلامية، وقد كان النهوض بها هدفاً أساسياً من أهداف الحركة الإصلاحية في تونس في القرن 19.",
+                defTanzimat: "التنظيمات الخيرية",
+                defTanzimatDesc: "إصلاحات عثمانية عُرفت بهذا الاسم، تضمّنت خط شريف كلخانة (1839) وخط همايون (1856)، وهدفت إلى تطبيق المساواة، وقد تأثر بها الفكر الإصلاحي بتونس.",
+                defEquality: "المساواة",
+                defEqualityDesc: "مبدأ أساسي تضمنته الإصلاحات العثمانية (التنظيمات الخيرية) وعهد الأمان بتونس (1857)، ويقوم على مساواة جميع السكان في الحقوق والواجبات دون تمييز.",
+                defFreedom: "الحرية",
+                defFreedomDesc: "مبدأ أساسي أقرّه عهد الأمان بتونس (1857) إلى جانب المساواة، ويشمل الحقوق السياسية والاجتماعية والاقتصادية.",
+                defModernArmy: "الجيش النظامي العصري",
+                defModernArmyDesc: "جيش كوّنه أحمد باي على النمط الأوروبي، ضمن إصلاحاته العسكرية، واعتمد في تكوينه على خبراء أوروبيين.",
+                defMilitarySchool: "المدرسة الحربية بباردو",
+                defMilitarySchoolDesc: "مدرسة أسسها أحمد باي سنة 1840 لتكوين ضباط تونسيين، وتقدّم تعليماً عصرياً يشمل العلوم واللغات والجغرافيا، وقد أُغلقت قبل إحداث المدرسة الصادقية.",
+                defSadikiSchool: "المدرسة الصادقية",
+                defSadikiSchoolDesc: "مدرسة أحدثها خير الدين التونسي سنة 1875 بعد إغلاق المدرسة الحربية بباردو، وتقدّم تعليماً عصرياً على النمط الأوروبي.",
+                defSlavery: "العبودية",
+                defSlaveryDesc: "نظام اجتماعي أُلغيت به تونس على مراحل بين 1842 و1846 ضمن إصلاحات أحمد باي الاجتماعية.",
+                defUnequalTreaty: "المعاهدة التجارية غير المتكافئة",
+                defUnequalTreatyDesc: "معاهدة تجارية فرضتها فرنسا على تونس في القرن 19، وتُعدّ من مظاهر تنامي التحديات الأوروبية التي كانت من جذور الفكر الإصلاحي.",
+                defEuropeanPowers: "القوى الأوروبية",
+                defEuropeanPowersDesc: "القوى الاستعمارية الغربية التي مارست ضغوطاً على تونس في القرن 19، وكان لتنامي تحدياتها دور في بروز الفكر الإصلاحي، كما مارست ضغطاً أدى إلى صدور عهد الأمان سنة 1857.",
+                defSeparationOfPowers: "الفصل بين السلط الثلاث",
+                defSeparationOfPowersDesc: "مبدأ دستوري أقرّه دستور 1861، ويهدف إلى توزيع السلط التشريعية والتنفيذية والقضائية بشكل يحدّ من الحكم المطلق.",
+                defAbsoluteRule: "الحكم المطلق",
+                defAbsoluteRuleDesc: "نظام حكم يتركّز فيه السلطان جميع السلط، وقد سعت الإصلاحات الدستورية في النصف الثاني من القرن 19 إلى الحدّ منه.",
+                defNationalMovement: "الحركة الوطنية",
+                defNationalMovementDesc: "الحركة التي ظهرت نواتها بفضل الحركة الإصلاحية في تونس في القرن 19، وقد واجهت الاستعمار الفرنسي بعد انتصاب الحماية سنة 1881.",
+                summaryText: "خلاصة: جاء الفكر الإصلاحي في تونس في القرن 19 نتيجة تنامي التحديات الأوروبية والتأثر بالإصلاحات العثمانية وإصلاحات محمد علي بمصر. وقد بدأت الإصلاحات الأولى في عهد أحمد باي (1837-1855) عسكرياً (جيش نظامي عصري، المدرسة الحربية بباردو 1840) واجتماعياً (إلغاء العبودية 1842-1846). ثم اتخذت في النصف الثاني من القرن 19 توجهاً سياسياً بصدور عهد الأمان (1857) ودستور 1861 وإصلاحات خير الدين (المدرسة الصادقية 1875)، لكنها لم تمنع انتصاب الحماية الفرنسية سنة 1881، وقد ساهمت في ظهور نواة الحركة الوطنية.",
+                printButton: "🖨️ طباعة / حفظ PDF",
+                printHeaderTitle: "مركز التاريخ والجغرافيا – درس",
+                printFooterText: "© مركز التاريخ والجغرافيا",
+                goToExercise: "الذهاب إلى التمرين",
+                returnMain: "العودة إلى الرئيسية",
+                galleryAlt1: "أحمد باي",
+                galleryAlt2: "المدرسة الحربية بباردو",
+                galleryAlt3: "عهد الأمان 1857",
+                galleryAlt4: "دستور 1861",
+                galleryAlt5: "خير الدين التونسي",
+                galleryAlt6: "المدرسة الصادقية",
+                galleryCap1: "أحمد باي",
+                galleryCap2: "المدرسة الحربية بباردو",
+                galleryCap3: "عهد الأمان 1857",
+                galleryCap4: "دستور 1861",
+                galleryCap5: "خير الدين التونسي",
+                galleryCap6: "المدرسة الصادقية"
+            }
+        };
+    </script>
+
+    <!-- ══════════ KEYWORD AUTO-WRAP MAP ══════════ -->
+    <script>
+        const keywordMap = {
+            en: [
+                { text: "Ahmed Bey", class: "key-person", i18n: "defAhmedBey" },
+                { text: "Muhammad Bey", class: "key-person", i18n: "defMohamedBey" },
+                { text: "Muhammad al-Sadiq Bey", class: "key-person", i18n: "defSadiqBey" },
+                { text: "Khayr al-Din al-Tunisi", class: "key-person", i18n: "defKhayrEddine" },
+                { text: "Ahmad ibn Abi al-Diyaf", class: "key-person", i18n: "defIbnAbiDiab" },
+                { text: "Muhammad Ali", class: "key-person", i18n: "defMuhammadAli" },
+                { text: "Napoleon Bonaparte", class: "key-person", i18n: "defNapoleon" },
+                { text: "Tunisia", class: "key-location", i18n: "defTunisia" },
+                { text: "Egypt", class: "key-location", i18n: "defEgypt" },
+                { text: "the Levant", class: "key-location", i18n: "defLevant" },
+                { text: "Algeria", class: "key-location", i18n: "defAlgeria" },
+                { text: "Bardo", class: "key-location", i18n: "defBardo" },
+                { text: "Sadiki School", class: "key-location", i18n: "defSadikiya" },
+                { text: "Napoleon Bonaparte's campaign", class: "key-event", i18n: "defNapoleonCampaign" },
+                { text: "France's occupation of Algeria", class: "key-event", i18n: "defAlgeriaOccupation" },
+                { text: "Noble Edict of Gulhane", class: "key-event", i18n: "defKhattSherifGulhane" },
+                { text: "Hatt-i Humayun", class: "key-event", i18n: "defKhattHumayun" },
+                { text: "Ahd al-Aman", class: "key-event", i18n: "defAhdAman" },
+                { text: "1861 Constitution", class: "key-event", i18n: "defConstitution1861" },
+                { text: "French protectorate", class: "key-event", i18n: "defFrenchProtectorate" },
+                { text: "reform movement", class: "key-other", i18n: "defReformMovement" },
+                { text: "reformist current", class: "key-other", i18n: "defReformistCurrent" },
+                { text: "Islamic nation", class: "key-other", i18n: "defIslamicNation" },
+                { text: "charitable Tanzimat", class: "key-other", i18n: "defTanzimat" },
+                { text: "equality", class: "key-other", i18n: "defEquality" },
+                { text: "freedom", class: "key-other", i18n: "defFreedom" },
+                { text: "modern regular army", class: "key-other", i18n: "defModernArmy" },
+                { text: "Bardo Military School", class: "key-other", i18n: "defMilitarySchool" },
+                { text: "slavery", class: "key-other", i18n: "defSlavery" },
+                { text: "unequal commercial treaty", class: "key-other", i18n: "defUnequalTreaty" },
+                { text: "European powers", class: "key-other", i18n: "defEuropeanPowers" },
+                { text: "separation of the three powers", class: "key-other", i18n: "defSeparationOfPowers" },
+                { text: "absolute rule", class: "key-other", i18n: "defAbsoluteRule" },
+                { text: "national movement", class: "key-other", i18n: "defNationalMovement" },
+                { text: "1798-1801", class: "key-year", i18n: null },
+                { text: "1805", class: "key-year", i18n: null },
+                { text: "1830", class: "key-year", i18n: null },
+                { text: "1837-1855", class: "key-year", i18n: null },
+                { text: "1839", class: "key-year", i18n: null },
+                { text: "1840", class: "key-year", i18n: null },
+                { text: "1842-1846", class: "key-year", i18n: null },
+                { text: "1856", class: "key-year", i18n: null },
+                { text: "9 September 1857", class: "key-year", i18n: null },
+                { text: "1861", class: "key-year", i18n: null },
+                { text: "1875", class: "key-year", i18n: null },
+                { text: "1881", class: "key-year", i18n: null }
+            ],
+            fr: [
+                { text: "Ahmed Bey", class: "key-person", i18n: "defAhmedBey" },
+                { text: "Muhammad Bey", class: "key-person", i18n: "defMohamedBey" },
+                { text: "Muhammad al-Sadiq Bey", class: "key-person", i18n: "defSadiqBey" },
+                { text: "Khayr al-Din al-Tunisi", class: "key-person", i18n: "defKhayrEddine" },
+                { text: "Ahmad ibn Abi al-Diyaf", class: "key-person", i18n: "defIbnAbiDiab" },
+                { text: "Muhammad Ali", class: "key-person", i18n: "defMuhammadAli" },
+                { text: "Napoléon Bonaparte", class: "key-person", i18n: "defNapoleon" },
+                { text: "Tunisie", class: "key-location", i18n: "defTunisia" },
+                { text: "Égypte", class: "key-location", i18n: "defEgypt" },
+                { text: "le Levant", class: "key-location", i18n: "defLevant" },
+                { text: "Algérie", class: "key-location", i18n: "defAlgeria" },
+                { text: "Bardo", class: "key-location", i18n: "defBardo" },
+                { text: "École Sadiki", class: "key-location", i18n: "defSadikiya" },
+                { text: "campagne de Napoléon Bonaparte", class: "key-event", i18n: "defNapoleonCampaign" },
+                { text: "occupation de l'Algérie par la France", class: "key-event", i18n: "defAlgeriaOccupation" },
+                { text: "Noble Édit de Gulhane", class: "key-event", i18n: "defKhattSherifGulhane" },
+                { text: "Hatt-i Humayun", class: "key-event", i18n: "defKhattHumayun" },
+                { text: "Ahd al-Aman", class: "key-event", i18n: "defAhdAman" },
+                { text: "Constitution de 1861", class: "key-event", i18n: "defConstitution1861" },
+                { text: "protectorat français", class: "key-event", i18n: "defFrenchProtectorate" },
+                { text: "mouvement réformiste", class: "key-other", i18n: "defReformMovement" },
+                { text: "courant réformiste", class: "key-other", i18n: "defReformistCurrent" },
+                { text: "nation islamique", class: "key-other", i18n: "defIslamicNation" },
+                { text: "Tanzimat bienfaisantes", class: "key-other", i18n: "defTanzimat" },
+                { text: "égalité", class: "key-other", i18n: "defEquality" },
+                { text: "liberté", class: "key-other", i18n: "defFreedom" },
+                { text: "armée régulière moderne", class: "key-other", i18n: "defModernArmy" },
+                { text: "École militaire du Bardo", class: "key-other", i18n: "defMilitarySchool" },
+                { text: "esclavage", class: "key-other", i18n: "defSlavery" },
+                { text: "traité commercial inégal", class: "key-other", i18n: "defUnequalTreaty" },
+                { text: "puissances européennes", class: "key-other", i18n: "defEuropeanPowers" },
+                { text: "séparation des trois pouvoirs", class: "key-other", i18n: "defSeparationOfPowers" },
+                { text: "pouvoir absolu", class: "key-other", i18n: "defAbsoluteRule" },
+                { text: "mouvement national", class: "key-other", i18n: "defNationalMovement" },
+                { text: "1798-1801", class: "key-year", i18n: null },
+                { text: "1805", class: "key-year", i18n: null },
+                { text: "1830", class: "key-year", i18n: null },
+                { text: "1837-1855", class: "key-year", i18n: null },
+                { text: "1839", class: "key-year", i18n: null },
+                { text: "1840", class: "key-year", i18n: null },
+                { text: "1842-1846", class: "key-year", i18n: null },
+                { text: "1856", class: "key-year", i18n: null },
+                { text: "9 septembre 1857", class: "key-year", i18n: null },
+                { text: "1861", class: "key-year", i18n: null },
+                { text: "1875", class: "key-year", i18n: null },
+                { text: "1881", class: "key-year", i18n: null }
+            ],
+            ar: [
+                { text: "أحمد باي", class: "key-person", i18n: "defAhmedBey" },
+                { text: "محمد باي", class: "key-person", i18n: "defMohamedBey" },
+                { text: "محمد الصادق باي", class: "key-person", i18n: "defSadiqBey" },
+                { text: "خير الدين التونسي", class: "key-person", i18n: "defKhayrEddine" },
+                { text: "أحمد بن أبي الضياف", class: "key-person", i18n: "defIbnAbiDiab" },
+                { text: "محمد علي", class: "key-person", i18n: "defMuhammadAli" },
+                { text: "نابليون بونابرت", class: "key-person", i18n: "defNapoleon" },
+                { text: "تونس", class: "key-location", i18n: "defTunisia" },
+                { text: "مصر", class: "key-location", i18n: "defEgypt" },
+                { text: "بلاد الشام", class: "key-location", i18n: "defLevant" },
+                { text: "الجزائر", class: "key-location", i18n: "defAlgeria" },
+                { text: "باردو", class: "key-location", i18n: "defBardo" },
+                { text: "المدرسة الصادقية", class: "key-location", i18n: "defSadikiya" },
+                { text: "حملة نابليون بونابرت", class: "key-event", i18n: "defNapoleonCampaign" },
+                { text: "احتلال فرنسا للجزائر", class: "key-event", i18n: "defAlgeriaOccupation" },
+                { text: "خط شريف كلخانة", class: "key-event", i18n: "defKhattSherifGulhane" },
+                { text: "خط همايون", class: "key-event", i18n: "defKhattHumayun" },
+                { text: "عهد الأمان", class: "key-event", i18n: "defAhdAman" },
+                { text: "دستور 1861", class: "key-event", i18n: "defConstitution1861" },
+                { text: "الحماية الفرنسية", class: "key-event", i18n: "defFrenchProtectorate" },
+                { text: "الحركة الإصلاحية", class: "key-other", i18n: "defReformMovement" },
+                { text: "التيار الإصلاحي", class: "key-other", i18n: "defReformistCurrent" },
+                { text: "الأمة الإسلامية", class: "key-other", i18n: "defIslamicNation" },
+                { text: "التنظيمات الخيرية", class: "key-other", i18n: "defTanzimat" },
+                { text: "المساواة", class: "key-other", i18n: "defEquality" },
+                { text: "الحرية", class: "key-other", i18n: "defFreedom" },
+                { text: "جيش نظامي عصري", class: "key-other", i18n: "defModernArmy" },
+                { text: "المدرسة الحربية بباردو", class: "key-other", i18n: "defMilitarySchool" },
+                { text: "العبودية", class: "key-other", i18n: "defSlavery" },
+                { text: "معاهدة تجارية غير متكافئة", class: "key-other", i18n: "defUnequalTreaty" },
+                { text: "القوى الأوروبية", class: "key-other", i18n: "defEuropeanPowers" },
+                { text: "الفصل بين السلط الثلاث", class: "key-other", i18n: "defSeparationOfPowers" },
+                { text: "الحكم المطلق", class: "key-other", i18n: "defAbsoluteRule" },
+                { text: "الحركة الوطنية", class: "key-other", i18n: "defNationalMovement" },
+                { text: "1798-1801", class: "key-year", i18n: null },
+                { text: "1805", class: "key-year", i18n: null },
+                { text: "1830", class: "key-year", i18n: null },
+                { text: "1837-1855", class: "key-year", i18n: null },
+                { text: "1839", class: "key-year", i18n: null },
+                { text: "1840", class: "key-year", i18n: null },
+                { text: "1842-1846", class: "key-year", i18n: null },
+                { text: "1856", class: "key-year", i18n: null },
+                { text: "9 سبتمبر 1857", class: "key-year", i18n: null },
+                { text: "1861", class: "key-year", i18n: null },
+                { text: "1875", class: "key-year", i18n: null },
+                { text: "1881", class: "key-year", i18n: null }
+            ]
+        };
+    </script>
+    <script src="lessons-core.js"></script>
+</body>
+</html>

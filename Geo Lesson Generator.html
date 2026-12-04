@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد دروس الجغرافيا – مركز التاريخ والجغرافيا</title>
+<link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="ED-general-common.css">
+<link rel="stylesheet" href="hgh-lessons.css">
+<style>
+/* ═══════════════ THEME ═══════════════ */
+:root, [data-theme="light"] {
+  --bg: #f5f1eb; --bg2: #ede7df; --surface: #ffffff; --surface-hover: #fafaf8;
+  --text: #1e293b; --text2: #5a6c7d; --text3: #8b9aab; --border: #e2dcd4; --border-hover: #cbc3b8;
+  --accent: #4a7fd9; --accent-light: #e8f1fb; --accent-soft: #f0f5fc; --on-accent: #ffffff;
+  --green: #1f8a63; --red: #c62828; --yellow: #9a6b00; --code-bg: #faf8f4;
+  --shadow: 0 2px 12px rgba(60,50,40,0.05);
+}
+[data-theme="dark"] {
+  --bg: #171a20; --bg2: #1e2129; --surface: #23262f; --surface-hover: #2a2e38;
+  --text: #e2e4ea; --text2: #b0b5c2; --text3: #7d8494; --border: #32353e; --border-hover: #454952;
+  --accent: #7aafff; --accent-light: #1e2d45; --accent-soft: #1a2535; --on-accent: #12151c;
+  --green: #4ec9a1; --red: #ef6f6f; --yellow: #e8c454; --code-bg: #13161b;
+  --shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; font-size: 14px; }
+
+.tool-container { max-width: 1500px; margin: 0 auto; padding: 1rem; }
+.tool-topbar { position: sticky; top: 0; z-index: 100; background: var(--surface);
+  border-bottom: 1px solid var(--border); padding: 0.7rem 1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  margin: -1rem -1rem 1rem; }
+.tool-topbar h1 { margin: 0; font-size: 1.15rem; }
+.tool-topbar-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.tool-topbar select, .tool-topbar button { font-family: inherit; }
+.tool-topbar .theme-btn { background: var(--surface-hover); border: 1px solid var(--border);
+  padding: 0.5rem 0.7rem; border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--text); }
+.tool-topbar .theme-btn:hover { background: var(--border); }
+.tool-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tool-tab { padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.88rem;
+  font-family: inherit; transition: all 0.15s; }
+.tool-tab:hover { background: var(--surface-hover); }
+.tool-tab.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tool-tab .badge { display: inline-block; margin-inline-start: 0.35rem; padding: 1px 6px;
+  border-radius: 8px; background: rgba(239,111,111,0.2); color: var(--red); font-weight: 700; font-size: 0.7rem; }
+.tool-panel { display: none; }
+.tool-panel.active { display: block; }
+
+.tool-field { margin-bottom: 1rem; }
+.tool-field > label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+.tool-input, .tool-textarea, .tool-select { width: 100%; padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; }
+.tool-input:focus, .tool-textarea:focus, .tool-select:focus { outline: none; border-color: var(--accent); }
+.tool-input.readonly { background: var(--bg2); color: var(--text2); cursor: not-allowed; }
+.tool-textarea { min-height: 140px; resize: vertical; font-family: 'Courier New', monospace;
+  font-size: 0.85rem; line-height: 1.5; }
+.tool-lang-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+@media (max-width: 900px) { .tool-lang-grid { grid-template-columns: 1fr; } }
+.tool-lang-grid > div { display: flex; flex-direction: column; }
+.tool-lang-grid label { font-size: 0.72rem; color: var(--text2); margin-bottom: 0.2rem; font-weight: 500; }
+.tool-btn { padding: 0.55rem 1rem; border: none; border-radius: 8px; background: var(--accent);
+  color: var(--on-accent); cursor: pointer; font-size: 0.9rem; font-family: inherit; font-weight: 500; }
+.tool-btn:hover { opacity: 0.9; }
+.tool-btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+.tool-btn-secondary:hover { background: var(--border); }
+.tool-btn-danger { background: var(--red); color: #fff; padding: 0.3rem 0.6rem;
+  font-size: 0.8rem; border-radius: 6px; border: none; cursor: pointer; font-family: inherit; }
+.tool-hint { font-size: 0.85rem; color: var(--text2); background: var(--accent-soft);
+  border-radius: 8px; padding: 0.7rem 1rem; margin-bottom: 1rem; line-height: 1.7; }
+.tool-hint code { background: var(--surface); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.8rem; }
+.tool-counter { font-size: 0.8rem; color: var(--text2); margin-top: 0.4rem; padding: 0.4rem 0.7rem;
+  background: var(--bg2); border-radius: 6px; display: inline-block; }
+.tool-counter.bad { color: var(--red); background: rgba(239,111,111,0.1); }
+.tool-counter.good { color: var(--green); background: rgba(78,201,161,0.1); }
+.tool-info-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+
+#bulk-import-text { min-height: 380px; font-family: 'Courier New', monospace; font-size: 0.8rem; }
+.bulk-status { padding: 0.7rem 1rem; border-radius: 8px; margin-top: 0.8rem; font-size: 0.9rem; }
+.bulk-status.ok { background: rgba(78,201,161,0.15); border: 1px solid var(--green); color: var(--green); }
+.bulk-status.err { background: rgba(224,90,90,0.15); border: 1px solid var(--red); color: var(--red); }
+.mode-row { display: flex; gap: 1rem; align-items: center; margin: 0.5rem 0; font-size: 0.9rem; flex-wrap: wrap; }
+.mode-row label { display: flex; gap: 0.3rem; align-items: center; cursor: pointer; }
+
+#content-ar { min-height: 360px; direction: rtl; }
+#content-en, #content-fr { min-height: 360px; direction: ltr; }
+.marker-inserts { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.marker-inserts button { padding: 0.3rem 0.6rem; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.78rem;
+  cursor: pointer; }
+.marker-inserts button:hover { background: var(--surface-hover); }
+
+/* Enhanced alignment preview with real heading styles */
+.alignment-preview { margin-top: 1rem; border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden; max-height: 340px; overflow-y: auto; }
+.alignment-preview table { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+.alignment-preview thead th { background: var(--bg2); padding: 6px 10px; text-align: start;
+  font-size: 0.7rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border); }
+.alignment-preview td { padding: 5px 10px; border-bottom: 1px solid rgba(128,128,128,0.08);
+  vertical-align: top; word-wrap: break-word; }
+.alignment-preview tr.mismatch td { background: rgba(239,111,111,0.1); }
+.alignment-preview tr.wrapper td { background: var(--accent-soft); color: var(--accent);
+  font-family: monospace; font-size: 0.75rem; }
+.alignment-preview tr.row-h2 td { background: var(--accent-soft); font-weight: 700; font-size: 0.9rem; }
+.alignment-preview tr.row-h3 td:first-child { font-weight: 700; border-bottom: 1px solid var(--accent-light); }
+.alignment-preview tr.row-h4 td:first-child { font-weight: 600; color: var(--text2);
+  border-inline-start: 3px solid var(--accent-light); padding-inline-start: 0.5rem; }
+.alignment-preview tr.row-prob td:first-child { background: rgba(232,196,84,0.15);
+  color: var(--yellow); font-style: italic; }
+.alignment-preview tr.row-li td:first-child::before { content: "• "; color: var(--text3); }
+.alignment-preview .roman-number, .alignment-preview .ordinal-number, .alignment-preview .alpha-number {
+  display: inline-block; font-family: monospace; font-size: 0.7rem;
+  padding: 0 5px; border-radius: 4px; margin-inline-end: 4px; font-weight: 700;
+}
+.alignment-preview .roman-number { background: var(--accent); color: var(--on-accent); }
+.alignment-preview .ordinal-number { background: #5a6c7d; color: #fff; }
+.alignment-preview .alpha-number { background: rgba(107,77,138,0.15); color: #6b4d8a; }
+
+.def-category { border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
+  margin-bottom: 1rem; background: var(--surface); }
+.def-category h3 { margin: 0 0 0.8rem; font-size: 1rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.def-class-hint { font-size: 0.75rem; color: var(--text3); font-weight: normal; }
+.def-purity-ok, .def-purity-warn { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px;
+  font-family: monospace; font-weight: normal; }
+.def-purity-ok { background: rgba(78,201,161,0.15); color: var(--green); }
+.def-purity-warn { background: rgba(232,196,84,0.15); color: var(--yellow); }
+.def-item, .gallery-item-editor { border: 1px dashed var(--border); border-radius: 8px;
+  padding: 0.8rem; margin-bottom: 0.8rem; background: var(--bg2); }
+.def-item.dup-key { border-color: var(--red); border-style: solid; }
+.def-item-head, .gallery-item-head { display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; }
+.def-item-head strong, .gallery-item-head strong { font-size: 0.8rem; color: var(--text2); }
+.def-item .tool-lang-grid textarea { min-height: 70px; }
+.def-key-input { font-family: monospace; font-size: 0.8rem; max-width: 200px; }
+.def-key-effective { font-size: 0.7rem; color: var(--text3); font-family: monospace; }
+.def-key-effective.auto { color: var(--yellow); }
+
+.gallery-item-editor.dup-src { border-color: var(--red); border-style: solid; }
+.gallery-preview { width: 60px; height: 45px; object-fit: cover; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--bg); }
+.gallery-src-row { display: flex; gap: 0.5rem; align-items: center; }
+.gallery-src-row .tool-input { flex: 1; }
+.paste-paths-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.8rem; margin-bottom: 1rem; }
+.paste-paths-box textarea { min-height: 100px; font-family: monospace; font-size: 0.8rem; }
+
+.kw-grid { display: grid; grid-template-columns: 2fr 2fr 2fr 1.2fr 1.5fr auto;
+  gap: 0.35rem; align-items: center; }
+@media (max-width: 1100px) { .kw-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+  .kw-grid > *:nth-child(n+4) { grid-column: span 3; } }
+.kw-header { font-size: 0.72rem; color: var(--text2); font-weight: 600; text-transform: uppercase;
+  padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border); margin-bottom: 0.3rem; }
+.kw-row { display: contents; }
+.kw-row > .tool-input { font-size: 0.85rem; }
+.kw-row > .tool-input.bad { border-color: var(--red); background: rgba(239,111,111,0.08); }
+.kw-row > .tool-input.good { border-color: var(--green); }
+.kw-empty-note { font-size: 0.85rem; color: var(--text3); font-style: italic; text-align: center; padding: 1rem; }
+
+.validation-summary { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.vcard { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; min-width: 110px; }
+.vcard .vlabel { font-size: 0.68rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+.vcard .vvalue { font-size: 1.5rem; font-weight: 700; font-family: monospace; margin-top: 4px; }
+.vcard.ok .vvalue { color: var(--green); }
+.vcard.err .vvalue { color: var(--red); }
+.vcard.warn .vvalue { color: var(--yellow); }
+.vsection-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text2); margin: 18px 0 8px; font-family: monospace; }
+.vmsg { padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 6px;
+  display: flex; gap: 10px; align-items: flex-start; word-break: break-word; }
+.vmsg.error { background: rgba(239,111,111,0.1); border-left: 3px solid var(--red); }
+.vmsg.warn { background: rgba(232,196,84,0.1); border-left: 3px solid var(--yellow); }
+.vmsg.ok { background: rgba(78,201,161,0.1); border-left: 3px solid var(--green); color: var(--green); }
+.vmsg .icon { font-family: monospace; font-weight: 700; flex-shrink: 0; }
+.vmsg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vmsg-rule { display: inline-block; align-self: flex-start; font-family: monospace;
+  font-size: 0.68rem; padding: 1px 6px; border-radius: 3px;
+  background: rgba(74,127,217,0.15); color: var(--accent); font-weight: 700; }
+.vmsg-text { font-family: monospace; font-size: 0.78rem; }
+.vmsg-explain { font-size: 0.82rem; color: var(--text2); border-top: 1px dashed var(--border);
+  padding-top: 4px; margin-top: 2px; }
+.vmsg-explain strong { color: var(--text); }
+.verbatim-log { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px; font-family: monospace; font-size: 0.75rem; white-space: pre-wrap;
+  word-break: break-word; max-height: 400px; overflow: auto; margin: 12px 0; line-height: 1.5; }
+.log-toolbar { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+
+.output-toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; align-items: center; }
+.output-toolbar button { padding: 0.5rem 0.9rem; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+.output-toolbar button.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.output-toolbar .modified-badge { font-size: 0.75rem; color: var(--yellow); background: rgba(232,196,84,0.15);
+  padding: 3px 8px; border-radius: 6px; display: none; }
+.output-toolbar .modified-badge.show { display: inline-block; }
+#output-textarea { min-height: 500px; font-family: 'Courier New', monospace; font-size: 0.8rem; direction: ltr; }
+#output-preview { width: 100%; min-height: 600px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+
+.preview-warning { background: rgba(232,196,84,0.15); border: 1px solid var(--yellow);
+  color: var(--yellow); padding: 0.6rem 1rem; border-radius: 8px; margin-bottom: 0.5rem;
+  font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.preview-warning .link-btn { background: none; border: none; color: var(--accent);
+  text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-overlay[hidden] { display: none; }
+.modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.2rem 1.4rem; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto;
+  box-shadow: var(--shadow); }
+.modal-box h3 { margin: 0 0 0.5rem; }
+.modal-box .modal-sub { color: var(--text2); font-size: 0.9rem; margin-bottom: 1rem; }
+.modal-box .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end;
+  margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.modal-issues { max-height: 40vh; overflow-y: auto; margin-bottom: 0.5rem;
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem; background: var(--bg2); }
+.empty-note { color: var(--text3); font-style: italic; font-size: 0.85rem; padding: 4px 0; }
+details > summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header id="header-container"></header>
+<main>
+  <div class="tool-container">
+    <div class="tool-topbar">
+      <h1>🛠️ <span data-i18n="toolTitle">مولّد الدروس</span></h1>
+      <div class="tool-topbar-actions">
+        <select id="lang-select" class="tool-select" style="width:auto" title="UI Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <button class="theme-btn" id="btn-theme" title="Toggle theme">🌙</button>
+        <button class="tool-btn" id="btn-generate" data-i18n="btnGenerate">🔄 توليد HTML</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-download" data-i18n="btnDownload">⬇️ تحميل الملف</button>
+      </div>
+    </div>
+
+    <div class="tool-tabs">
+      <button class="tool-tab active" data-tab="import"><span data-i18n="tabImport">📥 استيراد شامل</span></button>
+      <button class="tool-tab" data-tab="meta"><span data-i18n="tabMeta">📋 معلومات الدرس</span></button>
+      <button class="tool-tab" data-tab="content"><span data-i18n="tabContent">📝 المحتوى</span></button>
+      <button class="tool-tab" data-tab="definitions"><span data-i18n="tabDefs">📚 التعريفات</span></button>
+      <button class="tool-tab" data-tab="gallery"><span data-i18n="tabGallery">🗺️ المعرض</span></button>
+      <button class="tool-tab" data-tab="keywords"><span data-i18n="tabKeywords">🔑 الكلمات المفتاحية</span></button>
+      <button class="tool-tab" data-tab="validation"><span data-i18n="tabValidation">✅ التحقق</span> <span class="badge" id="tab-err-badge" style="display:none">0</span></button>
+      <button class="tool-tab" data-tab="output"><span data-i18n="tabOutput">📤 الإخراج</span></button>
+    </div>
+
+    <div class="tool-panel active" id="panel-import">
+      <div class="tool-hint" data-i18n="importHint"></div>
+      <textarea class="tool-textarea" id="bulk-import-text" dir="ltr" placeholder="=== META ===&#10;YEAR_AR: ...&#10;..."></textarea>
+      <div class="mode-row">
+        <label><input type="radio" name="import-mode" value="replace" checked> <span data-i18n="modeReplace">استبدال كامل</span></label>
+        <label><input type="radio" name="import-mode" value="merge"> <span data-i18n="modeMerge">دمج</span></label>
+      </div>
+      <div style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="tool-btn" id="btn-bulk-import" data-i18n="btnImport">📥 استيراد</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-bulk-clear" data-i18n="btnClearBulk">🗑️ مسح</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-export-bulk" data-i18n="btnExportBulk">📤 تصدير كـ Bulk</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-export-json" data-i18n="btnExportJson">💾 حفظ كـ JSON</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-import-json" data-i18n="btnImportJson">📂 تحميل JSON</button>
+        <input type="file" id="json-file-input" accept=".json" style="display:none">
+      </div>
+      <div id="bulk-status"></div>
+    </div>
+
+    <div class="tool-panel" id="panel-meta">
+      <div class="tool-field"><label data-i18n="lblYear">السنة الدراسية</label>
+        <div class="tool-lang-grid">
+          <div><label>AR</label><input class="tool-input" id="meta-year-ar"></div>
+          <div><label>EN</label><input class="tool-input" id="meta-year-en"></div>
+          <div><label>FR</label><input class="tool-input" id="meta-year-fr"></div>
+        </div>
+      </div>
+      <div class="tool-field"><label data-i18n="lblModule">المحور</label>
+        <div class="tool-lang-grid">
+          <div><label>AR</label><input class="tool-input" id="meta-module-ar"></div>
+          <div><label>EN</label><input class="tool-input" id="meta-module-en"></div>
+          <div><label>FR</label><input class="tool-input" id="meta-module-fr"></div>
+        </div>
+      </div>
+      <div class="tool-field"><label data-i18n="lblTitle">عنوان الدرس</label>
+        <div class="tool-lang-grid">
+          <div><label>AR</label><input class="tool-input" id="meta-title-ar"></div>
+          <div><label>EN</label><input class="tool-input" id="meta-title-en"></div>
+          <div><label>FR</label><input class="tool-input" id="meta-title-fr"></div>
+        </div>
+      </div>
+      <div class="tool-field"><label data-i18n="lblSummary">الخلاصة</label>
+        <div class="tool-lang-grid">
+          <div><label>AR</label><textarea class="tool-textarea" style="min-height:90px" id="meta-summary-ar"></textarea></div>
+          <div><label>EN</label><textarea class="tool-textarea" style="min-height:90px" id="meta-summary-en"></textarea></div>
+          <div><label>FR</label><textarea class="tool-textarea" style="min-height:90px" id="meta-summary-fr"></textarea></div>
+        </div>
+      </div>
+      <div class="tool-field" style="border-top:1px solid var(--border); padding-top:1rem;">
+        <label data-i18n="lblAutoUrls">توليد تلقائي للروابط</label>
+        <div class="mode-row">
+          <label><input type="checkbox" id="auto-derive" checked> <span data-i18n="autoDeriveEnable">مفعّل</span></label>
+        </div>
+        <div class="tool-lang-grid" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr;">
+          <div><label data-i18n="lblYearKey">Year key</label>
+            <select class="tool-select" id="url-yearkey">
+              <option value="y05">y05</option><option value="y06">y06</option>
+              <option value="y07">y07</option><option value="y08">y08</option>
+              <option value="y09">y09</option><option value="y1sec">y1sec</option>
+              <option value="y2sec">y2sec</option><option value="y3sec">y3sec</option>
+            </select>
+          </div>
+          <div><label data-i18n="lblSubject">Subject</label>
+            <select class="tool-select" id="url-subject">
+              <option value="his">his</option><option value="geo">geo</option>
+            </select>
+          </div>
+          <div><label data-i18n="lblModNum">Module #</label>
+            <input class="tool-input" id="url-module" type="number" min="1" value="1">
+          </div>
+          <div><label data-i18n="lblLessonNum">Lesson #</label>
+            <input class="tool-input" id="url-lesson" type="number" min="1" value="1">
+          </div>
+          <div><label data-i18n="lblPartNum">Part (opt.)</label>
+            <input class="tool-input" id="url-part" type="number" min="1" placeholder="—">
+          </div>
+        </div>
+      </div>
+      <div class="tool-field"><label data-i18n="lblExercise">رابط التمرين</label>
+        <input class="tool-input" id="meta-exercise">
+      </div>
+      <div class="tool-field"><label data-i18n="lblFilename">اسم الملف</label>
+        <input class="tool-input" id="meta-filename">
+      </div>
+      <div class="tool-info-row">
+        <button class="tool-btn tool-btn-secondary" id="btn-reset-meta" data-i18n="btnResetMeta">↺ إعادة تعيين</button>
+      </div>
+    </div>
+
+    <div class="tool-panel" id="panel-content">
+      <div class="tool-hint" id="content-hint"></div>
+      <div class="marker-inserts" id="marker-inserts">
+        <button data-insert="# ">#</button>
+        <button data-insert="## ">##</button>
+        <button data-insert="### ">###</button>
+        <button data-insert="> ">&gt;</button>
+        <button data-insert="- ">-</button>
+        <button data-insert="* ">*</button>
+        <button data-insert="::wrap lesson-part#part1&#10;">::wrap</button>
+        <button data-insert="::end&#10;">::end</button>
+      </div>
+      <div class="tool-lang-grid">
+        <div><label data-i18n="lblContentAr">AR</label><textarea class="tool-textarea" id="content-ar"></textarea></div>
+        <div><label data-i18n="lblContentEn">EN</label><textarea class="tool-textarea" id="content-en"></textarea></div>
+        <div><label data-i18n="lblContentFr">FR</label><textarea class="tool-textarea" id="content-fr"></textarea></div>
+      </div>
+      <div class="tool-info-row">
+        <div class="tool-counter" id="content-counter"></div>
+        <button class="tool-btn tool-btn-secondary" id="btn-materialize-keys" data-i18n="btnMaterialize">🏷️ إظهار المفاتيح</button>
+      </div>
+      <div class="alignment-preview" id="alignment-preview"></div>
+    </div>
+
+    <div class="tool-panel" id="panel-definitions">
+      <p class="tool-hint" data-i18n="defsHint"></p>
+      <div id="def-categories"></div>
+    </div>
+
+    <div class="tool-panel" id="panel-gallery">
+      <p class="tool-hint" data-i18n="galleryHint"></p>
+      <details class="paste-paths-box">
+        <summary data-i18n="pastePathsSummary">لصق مسارات</summary>
+        <textarea class="tool-textarea" id="paste-paths-text" placeholder="assets1sec/lessons/geography/unit1/lesson1/img1.jpg"></textarea>
+        <button class="tool-btn tool-btn-secondary" id="btn-add-paths" style="margin-top:0.4rem" data-i18n="btnAddPaths">إضافة</button>
+      </details>
+      <div id="gallery-items"></div>
+      <button class="tool-btn" id="btn-add-gallery" data-i18n="btnAddGallery">+ إضافة صورة</button>
+    </div>
+
+    <div class="tool-panel" id="panel-keywords">
+      <div class="tool-hint" data-i18n="keywordsHint"></div>
+      <div class="tool-info-row" style="margin-bottom:1rem">
+        <button class="tool-btn tool-btn-secondary" id="btn-autofill-kw" data-i18n="btnAutoFill">✨ ملء من التعريفات</button>
+        <button class="tool-btn" id="btn-add-keyword" data-i18n="btnAddKeyword">+ إضافة</button>
+      </div>
+      <div id="kw-editor"></div>
+    </div>
+
+    <div class="tool-panel" id="panel-validation">
+      <div id="validation-body"></div>
+    </div>
+
+    <div class="tool-panel" id="panel-output">
+      <div class="output-toolbar">
+        <button id="btn-view-source" class="active" data-i18n="viewSource">📄 المصدر</button>
+        <button id="btn-view-preview" data-i18n="viewPreview">👁️ معاينة</button>
+        <span class="modified-badge" id="modified-badge">✎ <span data-i18n="modifiedBadge">تم التعديل</span></span>
+        <span style="flex:1"></span>
+        <button id="btn-preview-theme" title="Toggle preview theme" style="display:none">🌙</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-copy-out" data-i18n="btnCopyOut">📋 نسخ</button>
+        <button class="tool-btn tool-btn-secondary" id="btn-open-tab" data-i18n="btnOpenTab">↗ فتح في تبويب</button>
+        <button class="tool-btn" id="btn-download-out" data-i18n="btnDownloadOut">⬇️ تحميل</button>
+      </div>
+      <div class="preview-warning" id="preview-warning" style="display:none">
+        ⚠️ <span data-i18n="previewApprox">معاينة تقريبية — تعذر تحميل ملفات CSS (file://).</span>
+        <button class="link-btn" id="btn-load-css-1" data-i18n="loadCssBtn">تحميل ملفات CSS</button>
+        <span data-i18n="orDownload">أو حمّل للمعاينة الدقيقة.</span>
+      </div>
+      <textarea class="tool-textarea" id="output-textarea" dir="ltr" spellcheck="false"></textarea>
+      <iframe id="output-preview" style="display:none"></iframe>
+      <input type="file" id="css-file-input" accept=".css" multiple style="display:none">
+    </div>
+  </div>
+</main>
+<footer id="footer-container"></footer>
+
+<div class="modal-overlay" id="gate-modal" hidden>
+  <div class="modal-box">
+    <h3 id="gate-title"></h3>
+    <div class="modal-sub" id="gate-sub"></div>
+    <div class="modal-issues" id="gate-issues"></div>
+    <div class="modal-actions">
+      <button class="tool-btn tool-btn-secondary" id="gate-cancel" data-i18n="btnCancel">إلغاء</button>
+      <button class="tool-btn" id="gate-proceed" data-i18n="btnProceedAnyway">توليد على أي حال</button>
+    </div>
+  </div>
+</div>
+
+<script src="ED-general-translations-data.js"></script>
+<script src="ED-general-translation.js"></script>
+<script src="hgh-init.js"></script>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   1. CONSTANTS
+   ═══════════════════════════════════════════════════════════ */
+
+// ⚠ IMPORTANT: THEME_CSS must be kept in sync with the
+// :root / [data-theme="dark"] blocks in hgh-lessons.css.
+// When you edit one, edit the other.
+const THEME_CSS = `:root {
+  --ED-General-color-bg: #f5f1eb; --ED-General-color-bg-secondary: #ede7df;
+  --ED-General-color-surface: #ffffff; --ED-General-color-surface-hover: #fafaf8;
+  --ED-General-color-text-primary: #1e293b; --ED-General-color-text-secondary: #5a6c7d;
+  --ED-General-color-text-tertiary: #8b9aab; --ED-General-color-border: #e2dcd4;
+  --ED-General-color-border-hover: #cbc3b8; --ED-General-color-shadow-rgb: 60, 50, 40;
+  --ED-General-color-accent-default: #4a7fd9; --ED-General-color-accent-light: #e8f1fb;
+  --ED-General-color-accent-soft: #f0f5fc;
+  --ED-General-color-header-gradient-start: #fefdfb;
+  --ED-General-color-header-gradient-mid1: #faf8f4;
+  --ED-General-color-header-gradient-mid2: #f6f3ee;
+  --ED-General-color-header-gradient-end: #f2efe8;
+  --ED-General-color-header-accent-gradient-stop: rgba(180, 160, 140, 0.5);
+  --ED-General-color-accent-rgb: 74, 127, 217; --ED-General-color-icon-sun: #e8a840;
+  --ED-General-color-icon-moon: #7b8cb0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+  --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35);
+  --ED-General-color-text-on-accent: #ffffff;
+  --ED-General-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  --ED-General-transition-speed: 0.3s;
+  --lesson-accent-gradient: linear-gradient(135deg, #4a7fd9 0%, #6da0f0 50%, #3b6dc5 100%);
+  --lesson-card-radius: 18px;
+  --lesson-card-shadow: 0 2px 12px rgba(var(--ED-General-color-shadow-rgb), 0.05);
+  --lesson-card-shadow-hover: 0 6px 24px rgba(var(--ED-General-color-shadow-rgb), 0.1);
+  --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+  --lesson-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="dark"] {
+  --ED-General-color-bg: #171a20; --ED-General-color-bg-secondary: #1e2129;
+  --ED-General-color-surface: #23262f; --ED-General-color-surface-hover: #2a2e38;
+  --ED-General-color-text-primary: #e2e4ea; --ED-General-color-text-secondary: #b0b5c2;
+  --ED-General-color-text-tertiary: #7d8494; --ED-General-color-border: #32353e;
+  --ED-General-color-border-hover: #454952; --ED-General-color-shadow-rgb: 0, 0, 0;
+  --ED-General-color-accent-default: #7aafff; --ED-General-color-accent-light: #1e2d45;
+  --ED-General-color-accent-soft: #1a2535;
+  --ED-General-color-header-gradient-start: #1f222d;
+  --ED-General-color-header-gradient-mid1: #1c1f29;
+  --ED-General-color-header-gradient-mid2: #191c24;
+  --ED-General-color-header-gradient-end: #171a20;
+  --ED-General-color-header-accent-gradient-stop: rgba(160, 175, 200, 0.4);
+  --ED-General-color-accent-rgb: 122, 175, 255; --ED-General-color-icon-sun: #e8a840;
+  --ED-General-color-icon-moon: #c4d0f0; --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3);
+  --ED-General-color-icon-moon-glow: rgba(180, 195, 235, 0.35);
+  --ED-General-color-text-on-accent: #12151c;
+  --lesson-accent-gradient: linear-gradient(135deg, #7aafff 0%, #9dc7ff 50%, #5e95e8 100%);
+  --lesson-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  --lesson-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --lesson-border-subtle: 1px solid var(--ED-General-color-border);
+}`;
+
+// Fallback CSS — compact approximation of hgh-lessons.css for file:// preview
+const GEO_CSS = `
+.definition-category.key-concepts { border-top-color: #b45309; }
+[data-theme="dark"] .definition-category.key-concepts { border-top-color: #fbbf24; }
+
+.key-concept {
+	background-color: rgba(180, 83, 9, 0.1);
+	color: #b45309;
+	font-weight: 700;
+	padding: 0.15em 0.45em;
+	border-radius: 5px;
+	border-inline-start: 3px solid #b45309;
+	border-bottom: 1px solid rgba(180, 83, 9, 0.3);
+	transition: all var(--lesson-transition);
+	white-space: nowrap;
+}
+.key-concept:hover {
+	background-color: rgba(180, 83, 9, 0.18);
+	box-shadow: 0 2px 8px rgba(180, 83, 9, 0.15);
+}
+[data-theme="dark"] .key-concept {
+	background-color: rgba(251, 191, 36, 0.12);
+	color: #fbbf24;
+	border-inline-start-color: #fbbf24;
+	border-bottom-color: rgba(251, 191, 36, 0.3);
+}
+.definition-category li strong.key-concept { white-space: normal !important; }
+
+
+.key-figures-box {
+	margin: 1.2rem 0;
+	padding: 0.9rem 1.2rem;
+	border-radius: 12px;
+	background: var(--ED-General-color-accent-soft);
+	border: 1px solid var(--ED-General-color-border);
+	border-inline-start: 4px solid var(--ED-General-color-accent-default);
+}
+.key-figures-title {
+	margin: 0 0 0.6rem;
+	font-weight: 700;
+	color: var(--ED-General-color-text-primary);
+}
+.key-figures-box ul {
+	margin: 0;
+	padding-inline-start: 1.4rem;
+}
+.key-figures-box li { margin: 0.3rem 0; line-height: 1.7; }
+
+
+.lesson-table-wrap {
+	margin: 1.2rem 0;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+table.lesson-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	background: var(--ED-General-color-surface);
+	color: var(--ED-General-color-text-primary);
+}
+table.lesson-table caption {
+	caption-side: top;
+	text-align: start;
+	font-weight: 700;
+	padding: 0 0 0.5rem;
+}
+table.lesson-table th,
+table.lesson-table td {
+	border: 1px solid var(--ED-General-color-border);
+	padding: 0.55rem 0.8rem;
+	text-align: start;
+	vertical-align: top;
+	line-height: 1.6;
+}
+table.lesson-table thead th {
+	background: var(--ED-General-color-accent-soft);
+	font-weight: 700;
+	white-space: nowrap;
+}
+table.lesson-table tbody th {
+	background: var(--ED-General-color-bg-secondary);
+	font-weight: 600;
+}
+table.lesson-table tbody tr:hover td,
+table.lesson-table tbody tr:hover th { background: var(--ED-General-color-surface-hover); }
+
+@media (max-width: 600px) {
+	table.lesson-table { font-size: 0.88em; }
+	table.lesson-table th, table.lesson-table td { padding: 0.45rem 0.55rem; }
+}
+.definition-category.key-concepts { border-top-color: #b45309; }
+`;
+
+const PREVIEW_FALLBACK_CSS = `
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f1eb; color: #1e293b; line-height: 1.7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+[data-theme="dark"] body { background: #171a20; color: #e2e4ea; }
+[dir="rtl"] { direction: rtl; text-align: right; }
+.lesson-container { max-width: 960px; margin: 2rem auto; padding: 2rem;
+  background: #ffffff; border-radius: 20px; border: 1px solid #e2dcd4;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  box-shadow: 0 8px 40px rgba(60,50,40,0.07); }
+[data-theme="dark"] .lesson-container { background: #23262f; border-color: #32353e; }
+[dir="rtl"] .lesson-container { border-right: 4px solid rgba(192,57,43,0.35); padding-right: 2.5rem; }
+.lesson-year-section { display: inline-block; font-size: 0.85rem; font-weight: 700;
+  color: #4a7fd9; background: #f0f5fc; border: 1px solid #e8f1fb;
+  border-radius: 20px; padding: 0.35rem 1rem; margin-bottom: 0.75rem; }
+.lesson-module { display: inline-block; font-size: 0.8rem; font-weight: 600;
+  color: #4a7fd9; background: #f0f5fc; border-radius: 20px;
+  padding: 0.4rem 1rem; margin-bottom: 0.6rem; border: 1px solid #e8f1fb; }
+[data-theme="dark"] .lesson-year-section,
+[data-theme="dark"] .lesson-module { color: #7aafff; background: #1a2535; border-color: #1e2d45; }
+.lesson-title { font-size: 2.2rem; font-weight: 800; color: #1e293b;
+  margin: 0.3rem 0 1.5rem; line-height: 1.2; }
+[data-theme="dark"] .lesson-title { color: #e2e4ea; }
+.section-title { color: #4a7fd9; border-bottom: 2px solid #e8f1fb;
+  padding-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 1rem; }
+[data-theme="dark"] .section-title { color: #7aafff; border-color: #1e2d45; }
+.sub-numeric-title { font-size: 1.2rem; font-weight: 700; color: inherit;
+  margin: 1.2rem 0 0.5rem; border-bottom: 2px solid #e8f1fb; padding: 0.3rem 0; }
+[data-theme="dark"] .sub-numeric-title { border-color: #1e2d45; }
+.sub-alpha-title { font-size: 1.1rem; font-weight: 600; color: #5a6c7d;
+  margin: 1rem 0 0.4rem; border-left: 3px solid #e8f1fb; padding-left: 0.7rem; }
+[dir="rtl"] .sub-alpha-title { border-left: 0; border-right: 3px solid #e8f1fb;
+  padding-left: 0; padding-right: 0.7rem; }
+[data-theme="dark"] .sub-alpha-title { color: #b0b5c2; border-color: #1e2d45; }
+.roman-number { display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; background: linear-gradient(135deg,#4a7fd9 0%,#6da0f0 50%,#3b6dc5 100%);
+  min-width: 2em; height: 2em; border-radius: 50%; margin-right: 0.5rem; padding: 0 0.3em; }
+[dir="rtl"] .roman-number { margin-right: 0; margin-left: 0.5rem; }
+.ordinal-number { display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; background: #5a6c7d; min-width: 1.8em; height: 1.8em;
+  border-radius: 6px; margin-right: 0.4rem; padding: 0 0.3em; }
+[dir="rtl"] .ordinal-number { margin-right: 0; margin-left: 0.4rem; }
+.alpha-number { display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-style: italic; color: #6b4d8a; background: rgba(107,77,138,0.1);
+  min-width: 1.8em; height: 1.8em; border-radius: 50%; border: 2px solid rgba(107,77,138,0.35);
+  margin-right: 0.4rem; padding: 0 0.3em; }
+[dir="rtl"] .alpha-number { margin-right: 0; margin-left: 0.4rem; }
+.lesson-intro, .lesson-conclusion { background: #f0f5fc;
+  border-left: 5px solid #4a7fd9; padding: 1.2rem 1.6rem;
+  border-radius: 0 12px 12px 0; margin: 1.5rem 0; color: #5a6c7d; }
+[dir="rtl"] .lesson-intro, [dir="rtl"] .lesson-conclusion {
+  border-left: 0; border-right: 5px solid #4a7fd9; border-radius: 12px 0 0 12px; }
+.lesson-conclusion { border-left-color: #10b981; background: rgba(16,185,129,0.05); }
+[dir="rtl"] .lesson-conclusion { border-right-color: #10b981; }
+.lesson-intro .section-title::before { content: '📖 '; }
+.lesson-conclusion .section-title::before { content: '💡 '; }
+.lesson-problematique { background: #f8f4e8; border-right: 3px solid #e8c454;
+  padding: 10px 14px; font-style: italic; color: #7a6520; border-radius: 4px; }
+.summary-box { background: linear-gradient(135deg,#f0f5fc 0%,rgba(74,127,217,0.06) 100%);
+  border: 2px dashed #e8f1fb; border-radius: 12px; padding: 1.2rem 1.6rem; margin: 1.5rem 0; }
+.summary-box::before { content: '📌 '; font-size: 1.1rem; }
+.definition-category { background: #ede7df; border-radius: 14px; padding: 1.2rem 1.4rem;
+  margin: 1rem 0; border-top: 4px solid transparent; }
+.definition-category h3 { margin: 0 0 0.8rem; font-size: 1.1rem; font-weight: 700; }
+.definition-category.key-locations { border-top-color: #2d6a4f; }
+.definition-category.key-persons { border-top-color: #b45309; }
+.definition-category.key-organizations { border-top-color: #1d4ed8; }
+.definition-category.key-treaties { border-top-color: #9333ea; }
+.definition-category.key-events { border-top-color: #be123c; }
+.definition-category.key-others { border-top-color: #475569; }
+.definition-category.key-years { border-top-color: #0d9488; }
+.definition-category ul { list-style: none; padding: 0; margin: 0; }
+.definition-category li { margin-bottom: 0.5rem; padding: 0.3rem 0.5rem; line-height: 1.55; }
+.key-person, .key-location, .key-event, .key-year, .key-treaty, .key-organization, .key-other {
+  padding: 0.1em 0.4em; border-radius: 4px; font-weight: 700; }
+.key-location { background: rgba(45,106,79,0.1); color: #2d6a4f; }
+.key-person { background: rgba(180,83,9,0.1); color: #b45309; }
+.key-organization { background: rgba(29,78,216,0.1); color: #1d4ed8; }
+.key-treaty { background: rgba(147,51,234,0.1); color: #9333ea; }
+.key-event { background: rgba(190,18,60,0.1); color: #be123c; }
+.key-other { background: rgba(71,85,105,0.1); color: #475569; }
+.key-year { background: rgba(13,148,136,0.1); color: #0d9488; font-family: "SF Mono","Consolas",monospace; }
+.key-year::before { content: '🕐 '; font-size: 0.75em; opacity: 0.7; }
+.gallery { display: flex; flex-wrap: wrap; gap: 1rem; }
+.gallery figure { margin: 0; background: #fafaf8; border-radius: 10px;
+  border: 1px solid #e2dcd4; overflow: hidden; max-width: 220px; }
+.gallery img { width: 100%; height: 120px; object-fit: cover; display: block; background: #e2dcd4; }
+.gallery figcaption { padding: 0.5rem; font-size: 0.8rem; text-align: center; }
+.print-button { display: inline-block; padding: 0.7rem 1.8rem;
+  background: linear-gradient(135deg,#4a7fd9 0%,#6da0f0 50%,#3b6dc5 100%);
+  color: #fff; border: none; border-radius: 30px; cursor: pointer;
+  font-weight: 700; font-size: 1rem; margin-top: 1rem; }
+.go-link { display: inline-block; text-decoration: none; background: #ede7df;
+  color: #1e293b; padding: 0.6rem 1.5rem; border-radius: 30px; font-weight: 600; margin-top: 0.8rem; }
+[dir="rtl"] ul { padding-right: 2rem; padding-left: 0; }
+`;
+
+const FIXED_TRANSLATIONS = {
+  en: { lessonPageTitle: "Lesson – History & Geography Hub", printButton: "🖨️ Print / Save as PDF",
+    printHeaderTitle: "History & Geography Hub – Lesson", printFooterText: "© History & Geography Hub",
+    goToExercise: "Go to Exercise", returnMain: "Return to Main",
+    printModalTitle: "Select Sections to Print", printModalSubtitle: "Choose one or more sections to include:",
+    printOptionLesson: "📖 Lesson", printOptionLessonDesc: "Introduction, parts, conclusion and summary",
+    printOptionDefinitions: "📚 Definitions",
+    printOptionDefinitionsDesc: "Key terms, concepts, places, years, organizations and treaties",
+    printOptionGallery: "🗺️ Gallery", printOptionGalleryDesc: "Images and maps",
+    printModalCancel: "Cancel", printModalConfirm: "🖨️ Print Selected",
+    sectionDefinitions: "📖 Definitions", sectionGallery: "🗺️ Maps and Visuals",
+    defPersons: "👤 Persons", defLocations: "🌍 Countries and Regions", defEvents: "⚔️ Key Events",
+    defYears: "📅 Years and Periods", defTreaty: "📜 Treaties",
+    defOrganizations: "🏢 Organizations and Institutions", defOthers: "📌 Other", defConcepts: "💡 Concepts and Terms" },
+  fr: { lessonPageTitle: "Leçon – History & Geography Hub", printButton: "🖨️ Imprimer / Enregistrer en PDF",
+    printHeaderTitle: "History & Geography Hub – Leçon", printFooterText: "© History & Geography Hub",
+    goToExercise: "Aller à l'exercice", returnMain: "Retour à l'accueil",
+    printModalTitle: "Sélectionner les sections à imprimer",
+    printModalSubtitle: "Choisissez une ou plusieurs sections à inclure :",
+    printOptionLesson: "📖 Leçon", printOptionLessonDesc: "Introduction, parties, conclusion et résumé",
+    printOptionDefinitions: "📚 Définitions",
+    printOptionDefinitionsDesc: "Termes clés, concepts, lieux, années, organisations et traités",
+    printOptionGallery: "🗺️ Galerie", printOptionGalleryDesc: "Images et cartes",
+    printModalCancel: "Annuler", printModalConfirm: "🖨️ Imprimer la sélection",
+    sectionDefinitions: "📖 Définitions", sectionGallery: "🗺️ Cartes et visuels",
+    defPersons: "👤 Personnes", defLocations: "🌍 Pays et régions", defEvents: "⚔️ Événements clés",
+    defYears: "📅 Années et périodes", defTreaty: "📜 Traités",
+    defOrganizations: "🏢 Organisations et institutions", defOthers: "📌 Autres", defConcepts: "💡 Concepts et termes" },
+  ar: { lessonPageTitle: "درس – مركز التاريخ والجغرافيا", printButton: "🖨️ طباعة / حفظ PDF",
+    printHeaderTitle: "مركز التاريخ والجغرافيا – درس", printFooterText: "© مركز التاريخ والجغرافيا",
+    goToExercise: "الذهاب إلى التمرين", returnMain: "العودة إلى الرئيسية",
+    printModalTitle: "اختر الأقسام للطباعة", printModalSubtitle: "حدد قسمًا واحدًا أو أكثر:",
+    printOptionLesson: "📖 الدرس", printOptionLessonDesc: "المقدمة، الأجزاء، الخاتمة والخلاصة",
+    printOptionDefinitions: "📚 التعريفات",
+    printOptionDefinitionsDesc: "المصطلحات، المفاهيم، الأماكن، السنوات، المنظمات والمعاهدات",
+    printOptionGallery: "🗺️ المعرض", printOptionGalleryDesc: "الصور والخرائط",
+    printModalCancel: "إلغاء", printModalConfirm: "🖨️ طباعة المحدد",
+    sectionDefinitions: "📖 تعريفات", sectionGallery: "🗺️ خرائط ومعطيات مصورة",
+    defPersons: "👤 شخصيات", defLocations: "🌍 دول ومناطق", defEvents: "⚔️ أحداث هامة",
+    defYears: "📅 سنوات وفترات", defTreaty: "📜 معاهدات",
+    defOrganizations: "🏢 منظمات ومؤسسات", defOthers: "📌 أخرى", defConcepts: "💡 مفاهيم ومصطلحات" }
+};
+
+const DEF_CATEGORIES = [
+  { cat: 'persons', cls: 'key-persons', itemCls: 'key-person', headerKey: 'defPersons', label: '👤 شخصيات' },
+  { cat: 'locations', cls: 'key-locations', itemCls: 'key-location', headerKey: 'defLocations', label: '🌍 دول ومناطق' },
+  { cat: 'years', cls: 'key-years', itemCls: 'key-year', headerKey: 'defYears', label: '📅 سنوات وفترات' },
+  { cat: 'concepts', cls: 'key-concepts', itemCls: 'key-concept', headerKey: 'defConcepts', label: '💡 مفاهيم ومصطلحات' },
+  { cat: 'organizations', cls: 'key-organizations', itemCls: 'key-organization', headerKey: 'defOrganizations', label: '🏢 منظمات ومؤسسات' },
+  { cat: 'treaties', cls: 'key-treaties', itemCls: 'key-treaty', headerKey: 'defTreaty', label: '📜 معاهدات واتفاقيات' },
+  { cat: 'others', cls: 'key-others', itemCls: 'key-other', headerKey: 'defOthers', label: '📌 أخرى' }
+];
+
+const KEYWORD_CLASS_OPTIONS = [
+  { value: 'key-person', label: 'شخصية' },
+  { value: 'key-location', label: 'مكان' },
+  { value: 'key-year', label: 'سنة' },
+  { value: 'key-concept', label: 'مفهوم' },
+  { value: 'key-organization', label: 'منظمة' },
+  { value: 'key-treaty', label: 'معاهدة' },
+  { value: 'key-other', label: 'أخرى' }
+];
+
+const VALID_CLASSES = new Set(['key-person','key-location','key-year','key-concept','key-organization','key-treaty','key-other']);
+const KEY_REGEX = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+const PRINT_MODAL_HTML = `<!-- PRINT SECTION SELECTION MODAL -->
+<div id="print-modal" class="print-modal-overlay" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+    <div class="print-modal-content">
+        <h3 class="print-modal-title" id="print-modal-title" data-i18n="printModalTitle">اختر الأقسام للطباعة</h3>
+        <p class="print-modal-subtitle" data-i18n="printModalSubtitle">حدد قسمًا واحدًا أو أكثر:</p>
+        <div class="print-modal-options">
+            <label class="print-option">
+                <input type="checkbox" id="print-lesson" checked>
+                <span class="print-option-label" data-i18n="printOptionLesson">📖 الدرس</span>
+                <span class="print-option-desc" data-i18n="printOptionLessonDesc">المقدمة، الأجزاء، الخاتمة والخلاصة</span>
+            </label>
+            <label class="print-option">
+                <input type="checkbox" id="print-definitions" checked>
+                <span class="print-option-label" data-i18n="printOptionDefinitions">📚 التعريفات</span>
+                <span class="print-option-desc" data-i18n="printOptionDefinitionsDesc">المصطلحات، الشخصيات، الأحداث، السنوات، المعاهدات والمنظمات</span>
+            </label>
+            <label class="print-option">
+                <input type="checkbox" id="print-gallery" checked>
+                <span class="print-option-label" data-i18n="printOptionGallery">🗺️ المعرض</span>
+                <span class="print-option-desc" data-i18n="printOptionGalleryDesc">الصور والخرائط</span>
+            </label>
+        </div>
+        <div class="print-modal-actions">
+            <button class="print-modal-cancel" id="print-modal-cancel" data-i18n="printModalCancel">إلغاء</button>
+            <button class="print-modal-confirm" id="print-modal-confirm" data-i18n="printModalConfirm">🖨️ طباعة المحدد</button>
+        </div>
+    </div>
+</div>`;
+
+const SCRIPT_BLOCK = `<!-- Scripts -->
+    <script src="ED-general-translations-data.js"><\/script>
+    <script src="ED-general-translation.js"><\/script>
+    <script src="ED-general-auth.js"><\/script>
+    <script src="ED-general-profile.js"><\/script>
+    <script src="ED-general-encrypted-backup.js"><\/script>
+    <script src="hgh-pwa.js"><\/script>
+    <script src="hgh-analytics.js"><\/script>
+    <script src="hgh-init.js"><\/script>
+    <script src="lesson-gallery-modal.js"><\/script>
+    <script src="lessons-core.js"><\/script>`;
+
+/* ═══════════════════════════════════════════════════════════
+   2. UI TEXT
+   ═══════════════════════════════════════════════════════════ */
+
+const UI_TEXT = {
+  ar: {
+    toolTitle: "مولّد دروس الجغرافيا", btnGenerate: "🔄 توليد HTML", btnDownload: "⬇️ تحميل الملف",
+    tabImport: "📥 استيراد شامل", tabMeta: "📋 معلومات الدرس", tabContent: "📝 المحتوى",
+    tabDefs: "📚 التعريفات", tabGallery: "🗺️ المعرض", tabKeywords: "🔑 الكلمات المفتاحية",
+    tabValidation: "✅ التحقق", tabOutput: "📤 الإخراج",
+    importHint: "الصق النص الكامل الذي ينتجه الذكاء الاصطناعي ثم اضغط استيراد.",
+    modeReplace: "استبدال كامل", modeMerge: "دمج",
+    btnImport: "📥 استيراد", btnClearBulk: "🗑️ مسح", btnExportBulk: "📤 تصدير كـ Bulk",
+    btnExportJson: "💾 حفظ كـ JSON", btnImportJson: "📂 تحميل JSON",
+    lblYear: "السنة الدراسية", lblModule: "المحور", lblTitle: "عنوان الدرس",
+    lblSummary: "الخلاصة", lblExercise: "رابط التمرين", lblFilename: "اسم الملف",
+    lblAutoUrls: "توليد تلقائي للروابط", autoDeriveEnable: "مفعّل",
+    lblYearKey: "Year key", lblSubject: "Subject", lblModNum: "Module #", lblLessonNum: "Lesson #", lblPartNum: "Part (اختياري)",
+    btnResetMeta: "↺ إعادة تعيين",
+    contentHint: "العلامات: # → h2 · ## → h3 · ### → h4 · > إشكالية · - قائمة · * نقطة تفصيلية · ::wrap/::end أغلفة.",
+    lblContentAr: "AR", lblContentEn: "EN", lblContentFr: "FR",
+    btnMaterialize: "🏷️ إظهار المفاتيح",
+    defsHint: "لكل عنصر: عنوان + وصف. المفتاح يُستعمل في الكلمات المفتاحية.",
+    galleryHint: "أضف صوراً وخرائط.",
+    pastePathsSummary: "لصق مسارات", btnAddPaths: "إضافة",
+    btnAddGallery: "+ إضافة صورة", btnAddKeyword: "+ إضافة",
+    keywordsHint: "كل صف = كلمة بثلاث لغات. الحقول الحمراء = غير موجودة حرفياً في المحتوى.",
+    btnAutoFill: "✨ ملء من التعريفات",
+    viewSource: "📄 المصدر", viewPreview: "👁️ معاينة", modifiedBadge: "تم التعديل",
+    btnCopyOut: "📋 نسخ", btnOpenTab: "↗ فتح في تبويب", btnDownloadOut: "⬇️ تحميل",
+    gateTitle: "⚠️ تم كشف أخطاء", btnCancel: "إلغاء", btnProceedAnyway: "توليد على أي حال",
+    btnProceedDownload: "تحميل على أي حال",
+    vErrors: "أخطاء", vWarnings: "تحذيرات",
+    errorsSection: "الأخطاء", warningsSection: "التحذيرات",
+    noErrors: "لا توجد أخطاء.", noWarnings: "لا توجد تحذيرات.",
+    showVerbatim: "إظهار السجل الحرفي", hideVerbatim: "إخفاء السجل", copyLog: "نسخ السجل",
+    explanationLabel: "الشرح", copied: "تم النسخ!",
+    confirmOverwrite: "سيتم استبدال المحتوى. متابعة؟",
+    resetMetaConfirm: "إعادة تعيين؟",
+    statusImported: "تم الاستيراد: {defs} تعريف، {gal} صورة، {kws} كلمة. أسطر AR={ar} | EN={en} | FR={fr}",
+    statusImportedBad: "استيراد مع تحذير: أسطر غير متطابقة AR={ar} | EN={en} | FR={fr}",
+    statusNoText: "لا يوجد نص.", errorsFound: "أخطاء", warningsFound: "تحذيرات",
+    alignLine: "AR={ar} | EN={en} | FR={fr}",
+    alignmentMismatch: "⚠️ الأسطر غير متطابقة",
+    autoKeyEffective: "(مفتاح تلقائي)",
+    yearPureOK: "✓ سنة صافية", yearPureWarn: "⚠️ ليست رقماً", yearPureMissing: "لا سنوات",
+    noKeywords: "لا كلمات مفتاحية.", noDefs: "لا تعريفات.",
+    gateErrorsCount: "{n} أخطاء — الدرس المُولَّد قد يحتوي مشاكل.",
+    gateWarningsCount: "{n} تحذيرات",
+    openTabBlocked: "افتح يدوياً.",
+    keywordPlaceholderAr: "نص", keywordPlaceholderEn: "text", keywordPlaceholderFr: "texte",
+    lblClass: "الفئة", lblDefKey: "مفتاح التعريف", lblNoDef: "— بدون —",
+    previewApprox: "معاينة تقريبية — تعذر تحميل ملفات CSS (file://).",
+    loadCssBtn: "تحميل ملفات CSS",
+    orDownload: "أو حمّل للمعاينة الدقيقة.",
+    cssLoaded: "تم تحميل ملفات CSS بنجاح."
+  },
+  en: {
+    toolTitle: "Geography Lesson Generator", btnGenerate: "🔄 Generate HTML", btnDownload: "⬇️ Download",
+    tabImport: "📥 Bulk Import", tabMeta: "📋 Meta", tabContent: "📝 Content",
+    tabDefs: "📚 Definitions", tabGallery: "🗺️ Gallery", tabKeywords: "🔑 Keywords",
+    tabValidation: "✅ Validation", tabOutput: "📤 Output",
+    importHint: "Paste the full AI output then click Import.",
+    modeReplace: "Full replace", modeMerge: "Merge",
+    btnImport: "📥 Import", btnClearBulk: "🗑️ Clear", btnExportBulk: "📤 Export as Bulk",
+    btnExportJson: "💾 Save as JSON", btnImportJson: "📂 Load JSON",
+    lblYear: "Year", lblModule: "Module", lblTitle: "Title",
+    lblSummary: "Summary", lblExercise: "Exercise URL", lblFilename: "Filename",
+    lblAutoUrls: "Auto-derive URLs", autoDeriveEnable: "Enabled",
+    lblYearKey: "Year key", lblSubject: "Subject", lblModNum: "Module #", lblLessonNum: "Lesson #", lblPartNum: "Part (opt.)",
+    btnResetMeta: "↺ Reset",
+    contentHint: "Markers: # → h2 · ## → h3 · ### → h4 · > problematique · - bullet · * fine-grained point · ::wrap/::end wrappers.",
+    lblContentAr: "AR", lblContentEn: "EN", lblContentFr: "FR",
+    btnMaterialize: "🏷️ Materialize keys",
+    defsHint: "Each item: title + description. Key used in keywords.",
+    galleryHint: "Add images/maps.",
+    pastePathsSummary: "Paste paths", btnAddPaths: "Add",
+    btnAddGallery: "+ Add image", btnAddKeyword: "+ Add",
+    keywordsHint: "Each row = one keyword in 3 languages. Red = not found verbatim in content.",
+    btnAutoFill: "✨ Fill from definitions",
+    viewSource: "📄 Source", viewPreview: "👁️ Preview", modifiedBadge: "Modified",
+    btnCopyOut: "📋 Copy", btnOpenTab: "↗ Open in tab", btnDownloadOut: "⬇️ Download",
+    gateTitle: "⚠️ Errors detected", btnCancel: "Cancel", btnProceedAnyway: "Generate anyway",
+    btnProceedDownload: "Download anyway",
+    vErrors: "Errors", vWarnings: "Warnings",
+    errorsSection: "Errors", warningsSection: "Warnings",
+    noErrors: "No errors.", noWarnings: "No warnings.",
+    showVerbatim: "Show verbatim log", hideVerbatim: "Hide log", copyLog: "Copy log",
+    explanationLabel: "Explanation", copied: "Copied!",
+    confirmOverwrite: "Current content will be replaced. Continue?",
+    resetMetaConfirm: "Reset meta?",
+    statusImported: "Imported: {defs} defs, {gal} images, {kws} keywords. Lines AR={ar} | EN={en} | FR={fr}",
+    statusImportedBad: "Imported with warning: mismatched lines AR={ar} | EN={en} | FR={fr}",
+    statusNoText: "No text.", errorsFound: "errors", warningsFound: "warnings",
+    alignLine: "AR={ar} | EN={en} | FR={fr}",
+    alignmentMismatch: "⚠️ Lines not aligned",
+    autoKeyEffective: "(auto)",
+    yearPureOK: "✓ pure year", yearPureWarn: "⚠️ not pure", yearPureMissing: "no years",
+    noKeywords: "No keywords.", noDefs: "No definitions.",
+    gateErrorsCount: "{n} errors — generated lesson may have issues.",
+    gateWarningsCount: "{n} warnings",
+    openTabBlocked: "Open manually.",
+    keywordPlaceholderAr: "نص", keywordPlaceholderEn: "text", keywordPlaceholderFr: "texte",
+    lblClass: "Class", lblDefKey: "Def key", lblNoDef: "— none —",
+    previewApprox: "Approximate preview — CSS files couldn't be loaded (file://).",
+    loadCssBtn: "Load CSS files",
+    orDownload: "Or Download for exact view.",
+    cssLoaded: "CSS files loaded."
+  },
+  fr: {
+    toolTitle: "Générateur de leçons de géographie", btnGenerate: "🔄 Générer HTML", btnDownload: "⬇️ Télécharger",
+    tabImport: "📥 Import", tabMeta: "📋 Méta", tabContent: "📝 Contenu",
+    tabDefs: "📚 Définitions", tabGallery: "🗺️ Galerie", tabKeywords: "🔑 Mots-clés",
+    tabValidation: "✅ Validation", tabOutput: "📤 Sortie",
+    importHint: "Collez la sortie de l'IA puis cliquez Importer.",
+    modeReplace: "Remplacement", modeMerge: "Fusion",
+    btnImport: "📥 Importer", btnClearBulk: "🗑️ Effacer", btnExportBulk: "📤 Export Bulk",
+    btnExportJson: "💾 JSON", btnImportJson: "📂 JSON",
+    lblYear: "Année", lblModule: "Module", lblTitle: "Titre",
+    lblSummary: "Résumé", lblExercise: "URL exercice", lblFilename: "Fichier",
+    lblAutoUrls: "URLs auto", autoDeriveEnable: "Activé",
+    lblYearKey: "Year key", lblSubject: "Subject", lblModNum: "Module #", lblLessonNum: "Leçon #", lblPartNum: "Partie (opt.)",
+    btnResetMeta: "↺ Réinitialiser",
+    contentHint: "Marqueurs : # → h2 · ## → h3 · ### → h4 · > problématique · - puce · * point détaillé · ::wrap/::end.",
+    lblContentAr: "AR", lblContentEn: "EN", lblContentFr: "FR",
+    btnMaterialize: "🏷️ Matérialiser clés",
+    defsHint: "Chaque élément : titre + description.",
+    galleryHint: "Ajoutez images/cartes.",
+    pastePathsSummary: "Coller chemins", btnAddPaths: "Ajouter",
+    btnAddGallery: "+ Image", btnAddKeyword: "+ Ajouter",
+    keywordsHint: "Chaque ligne = mot-clé en 3 langues. Rouge = introuvable.",
+    btnAutoFill: "✨ Remplir depuis déf",
+    viewSource: "📄 Source", viewPreview: "👁️ Aperçu", modifiedBadge: "Modifié",
+    btnCopyOut: "📋 Copier", btnOpenTab: "↗ Onglet", btnDownloadOut: "⬇️ Télécharger",
+    gateTitle: "⚠️ Erreurs détectées", btnCancel: "Annuler", btnProceedAnyway: "Générer quand même",
+    btnProceedDownload: "Télécharger quand même",
+    vErrors: "Erreurs", vWarnings: "Avertissements",
+    errorsSection: "Erreurs", warningsSection: "Avertissements",
+    noErrors: "Aucune erreur.", noWarnings: "Aucun avertissement.",
+    showVerbatim: "Journal verbatim", hideVerbatim: "Masquer", copyLog: "Copier",
+    explanationLabel: "Explication", copied: "Copié !",
+    confirmOverwrite: "Le contenu sera remplacé. Continuer ?",
+    resetMetaConfirm: "Réinitialiser ?",
+    statusImported: "Importé : {defs} déf, {gal} images, {kws} mots-clés. Lignes AR={ar} | EN={en} | FR={fr}",
+    statusImportedBad: "Importé avec avertissement : lignes non alignées AR={ar} | EN={en} | FR={fr}",
+    statusNoText: "Aucun texte.", errorsFound: "erreurs", warningsFound: "avertissements",
+    alignLine: "AR={ar} | EN={en} | FR={fr}",
+    alignmentMismatch: "⚠️ Lignes non alignées",
+    autoKeyEffective: "(auto)",
+    yearPureOK: "✓ année pure", yearPureWarn: "⚠️ pas pure", yearPureMissing: "aucune",
+    noKeywords: "Aucun mot-clé.", noDefs: "Aucune définition.",
+    gateErrorsCount: "{n} erreurs — la leçon peut avoir des problèmes.",
+    gateWarningsCount: "{n} avertissements",
+    openTabBlocked: "Ouvrir manuellement.",
+    keywordPlaceholderAr: "نص", keywordPlaceholderEn: "text", keywordPlaceholderFr: "texte",
+    lblClass: "Classe", lblDefKey: "Clé def", lblNoDef: "— aucune —",
+    previewApprox: "Aperçu approximatif — CSS non chargé (file://).",
+    loadCssBtn: "Charger les CSS",
+    orDownload: "Ou téléchargez pour un aperçu exact.",
+    cssLoaded: "CSS chargés."
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   3. RULE EXPLANATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+const RULE_EXPLANATIONS = {
+  BLOCK_SYNTAX: {
+    en: "A block line must be exactly \"::wrap CLASS#ID\", \"::figures ID\", \"::table ID\" or \"::end\"."
+  },
+  BLOCK_ID_DUPLICATE: {
+    en: "Block ids become HTML ids, so each must be unique in the lesson."
+  },
+  BLOCK_NESTED: {
+    en: "::figures and ::table blocks cannot contain other blocks. Close them with ::end before opening the next block.",
+    ar: "لا يمكن وضع كتل داخل ::figures أو ::table. أغلقها بـ ::end قبل فتح كتلة جديدة.",
+    fr: "Les blocs ::figures et ::table ne peuvent pas en contenir d'autres. Fermez-les avec ::end avant d'ouvrir le suivant."
+  },
+  FIGURES_STRUCTURE: {
+    en: "A ::figures block is: one plain title line, then only \"- value+unit: indicator year\" items, then ::end."
+  },
+  FIGURES_EMPTY: {
+    en: "A ::figures block needs at least one \"- \" item. Remove it or add the key statistics."
+  },
+  FIGURE_ITEM_FORMAT: {
+    en: "Each key figure must follow \"<value + unit>: <indicator> <year>\", e.g. \"3.9%: GDP growth rate in 2024.\".",
+    ar: "يجب أن يتبع كل رقم مفتاحي الصيغة «القيمة + الوحدة: المؤشر السنة»، مثل «3.9%: نسبة نمو الناتج الداخلي الخام سنة 2024.».",
+    fr: "Chaque chiffre clé suit le modèle « valeur + unité : indicateur année », p. ex. « 3,9 % : taux de croissance du PIB en 2024. »."
+  },
+  FIGURE_NO_YEAR: {
+    en: "A statistic without a year is useless in geography: always state the year (or period) of measurement in the same line.",
+    ar: "الإحصائية دون سنة لا قيمة لها في الجغرافيا: اذكر دائماً سنة (أو فترة) القياس في السطر نفسه.",
+    fr: "Une statistique sans année est inutilisable en géographie : indiquez toujours l'année (ou la période) de mesure dans la même ligne."
+  },
+  TABLE_STRUCTURE: {
+    en: "A ::table block is: caption line, header row \"^ a ¦ b ¦ c\", then body rows \"~ a ¦ b ¦ c\" (each with a KEY), then ::end.",
+    ar: "كتلة ::table: سطر العنوان، ثم صف الرأس \"^ أ ¦ ب ¦ ج\"، ثم صفوف \"~ أ ¦ ب ¦ ج\" (لكل صف KEY)، ثم ::end.",
+    fr: "Un bloc ::table : ligne de légende, ligne d'en-tête \"^ a ¦ b ¦ c\", puis lignes \"~ a ¦ b ¦ c\" (chacune avec une KEY), puis ::end."
+  },
+  TABLE_NO_HEADER: {
+    en: "The line after the caption must be the header row starting with \"^ \"."
+  },
+  TABLE_ROW_OUTSIDE: {
+    en: "Lines starting with \"^ \" or \"~ \" are table rows and must sit inside a ::table … ::end block."
+  },
+  TABLE_KEY_MISSING: {
+    en: "Every table row needs a KEY (| compareRow1). The generator derives one key per cell from it: compareRow1C1, compareRow1C2 …"
+  },
+  TABLE_KEY_COLLISION: {
+    en: "A derived cell key (ROWKEY + C + column number) clashes with another key. Rename the row key."
+  },
+  TABLE_COLUMNS: {
+    en: "All rows of a table must have the same number of cells as the header. Cells are separated by ¦ (not |).",
+    ar: "يجب أن يساوي عدد خلايا كل صف عدد خلايا الرأس. تُفصل الخلايا بالرمز ¦ (وليس |).",
+    fr: "Toutes les lignes doivent avoir autant de cellules que l'en-tête. Les cellules sont séparées par ¦ (et non |)."
+  },
+  TABLE_EMPTY_CELL: {
+    en: "Empty cells break the layout and the translation alignment. Write \"—\" when a value does not exist."
+  },
+  TABLE_CELL_ALIGNMENT: {
+    en: "The EN and FR row must have the same number of ¦-separated cells as the AR row, in the same order.",
+    ar: "يجب أن يحتوي سطر EN وFR على عدد خلايا مفصولة بـ ¦ يساوي سطر AR وبالترتيب نفسه.",
+    fr: "La ligne EN et FR doit avoir le même nombre de cellules séparées par ¦ que la ligne AR, dans le même ordre."
+  },
+  TABLE_TOO_WIDE: {
+    en: "More than 5 columns is unreadable on a phone. Split the table or drop columns."
+  },
+  ARABIC_INDIC_DIGITS: {
+    en: "Use Latin digits (0-9) everywhere, also in Arabic text: keyword matching and statistics rely on them.",
+    ar: "استعمل الأرقام اللاتينية (0-9) في كل مكان بما في ذلك النص العربي، فمطابقة الكلمات المفتاحية والإحصائيات تعتمد عليها.",
+    fr: "Utilisez les chiffres latins (0-9) partout, y compris dans le texte arabe : la correspondance des mots-clés en dépend."
+  },
+  DEF_UNKNOWN_CATEGORY: {
+    en: "Allowed definition headings: [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. There is no [EVENTS] in geography.",
+    ar: "عناوين التعريفات المسموح بها: [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. لا يوجد [EVENTS] في الجغرافيا.",
+    fr: "Rubriques autorisées : [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. Il n'y a pas de [EVENTS] en géographie."
+  },
+  GEO_SUBJECT_MISMATCH: {
+    en: "This editor is for geography. Use \"_geo_\" in the file names (e.g. HGH_y3sec_secEco_geo_lessons_mod1_lesson6.html)."
+  },
+  GALLERY_COUNT: {
+    en: "A geography gallery needs 4–8 items: location map, thematic map(s), a chart/graph, and a photo if useful."
+  },
+  GALLERY_NAME_FORMAT: {
+    en: "Use lowercase snake_case file names that describe the content, ending in .jpg/.png/.webp."
+  },
+  ALIGNMENT: { en: "AR/EN/FR blocks must have the same number of effective lines.", ar: "يجب أن تحتوي كتل AR/EN/FR على نفس عدد الأسطر.", fr: "Les blocs AR/EN/FR doivent avoir le même nombre de lignes." },
+  CONTENT_KEY_INVALID: { en: "Content key must be a valid identifier.", ar: "مفتاح المحتوى غير صالح.", fr: "Clé de contenu invalide." },
+  CONTENT_KEY_DUPLICATE: { en: "Duplicate content key.", ar: "مفتاح مكرر.", fr: "Clé en double." },
+  ROMAN_ON_NON_H2: { en: "roman= only valid on '# '.", ar: "roman= صالح فقط على '# '.", fr: "roman= valide uniquement sur '# '." },
+  ALPHA_ON_NON_H4: { en: "alpha= only valid on '## ' or '### '.", ar: "alpha= صالح فقط على '## ' أو '### '.", fr: "alpha= valide uniquement sur '## ' ou '### '." },
+  INDENT_REDUNDANT: { en: "'###' already implies indent.", ar: "'###' تعني الإزاحة.", fr: "'###' implique l'indentation." },
+  H4_ALPHA_LETTERED: { en: "'## ' with lettered alpha won't be h3.", ar: "'## ' مع alpha حرفي لن يكون h3.", fr: "'## ' avec alpha lettré ne sera pas h3." },
+  H4INDENT_ALPHA_NUMERIC: { en: "'### ' with numeric alpha renders as h4, not h3.", ar: "'### ' مع alpha رقمي يُنتج h4 وليس h3.", fr: "'### ' avec alpha numérique produit un h4, pas h3." },
+  WRAPPER_EXTRA_END: { en: "::end without matching ::wrap.", ar: "::end دون ::wrap.", fr: "::end sans ::wrap." },
+  WRAPPER_UNCLOSED: { en: "::wrap not closed.", ar: "::wrap مفتوح بدون إغلاق.", fr: "::wrap non fermé." },
+  KEYWORD_COUNT_MISMATCH: { en: "Keyword counts differ.", ar: "عدد الكلمات يختلف.", fr: "Le nombre de mots-clés diffère." },
+  KEYWORD_DUPLICATE: { en: "Duplicate keyword.", ar: "كلمة مكررة.", fr: "Mot-clé en double." },
+  KEYWORD_CLASS_INVALID: { en: "Invalid keyword class.", ar: "فئة غير مسموحة.", fr: "Classe invalide." },
+  KEYWORD_CASE_MISMATCH: { en: "The keyword appears in the content only with a different letter case. This is an ERROR: the site highlighter is case-sensitive, so the keyword will not be highlighted or linked to its definition. Write the keyword exactly as it appears in the content (or change the content).", ar: "تظهر الكلمة المفتاحية في المحتوى بحالة أحرف مختلفة فقط. هذا خطأ: فالتمييز بين الحروف الكبيرة والصغيرة مفعّل في التلوين، فلن تُبرز الكلمة ولن تُربط بتعريفها. اكتبها تماماً كما في المحتوى (أو عدّل المحتوى).", fr: "Le mot-clé n'apparaît dans le contenu qu'avec une casse différente. C'est une ERREUR : le surlignage du site est sensible à la casse, le mot-clé ne sera ni surligné ni relié à sa définition. Écrivez-le exactement comme dans le contenu (ou modifiez le contenu)." },
+  KEYWORD_MISSING_VERBATIM: { en: "A keyword must be an EXACT, case-sensitive substring of the lesson body in the same language (same letters, diacritics, digits and spacing). It is not taken from DEFINITIONS: a definition title such as \"Founding of Carthage (814 BC)\" is not a source for keywords. Copy the words that really appear in the content (e.g. \"founded in 814 BC\"), or reword the content line so it contains the keyword. The error message shows the closest text found.", ar: "يجب أن تكون الكلمة المفتاحية جزءاً نصياً مطابقاً تماماً (مع حساسية الحروف) لنص الدرس بالجزء نفسه من اللغة (نفس الحروف والتشكيل والأرقام والمسافات). ولا تؤخذ من التعريفات: فعنوان تعريف مثل «تأسيس قرطاج (814 ق.م)» ليس مصدراً للكلمات المفتاحية. انسخ الكلمات الموجودة فعلاً في المحتوى (مثل «تأسست قرطاج»)، أو عدّل سطر المحتوى ليتضمن الكلمة. تعرض رسالة الخطأ أقرب نص وُجد.", fr: "Un mot-clé doit être une sous-chaîne EXACTE (sensible à la casse) du corps de la leçon dans la même langue (mêmes lettres, diacritiques, chiffres et espaces). Il ne provient pas des DÉFINITIONS : un titre de définition comme « Fondation de Carthage (814 av. J.-C.) » n'est pas une source de mots-clés. Recopiez les mots qui figurent réellement dans le contenu (p. ex. « fondée en 814 av. J.-C. »), ou reformulez la ligne pour qu'elle contienne le mot-clé. Le message d'erreur indique le texte le plus proche trouvé." },
+  DEFKEY_MISSING: { en: "Definition key missing.", ar: "مفتاح تعريف مفقود.", fr: "Clé de définition manquante." },
+  DEFKEY_INVALID: { en: "Invalid def key.", ar: "مفتاح تعريف غير صالح.", fr: "Clé invalide." },
+  DEFKEY_DUPLICATE: { en: "Duplicate def key.", ar: "مفتاح تعريف مكرر.", fr: "Clé en double." },
+  DEFKEY_AUTO: { en: "Auto key (defN) — add explicit KEY: for stability.", ar: "مفتاح تلقائي.", fr: "Clé auto." },
+  DEFKEY_YEAR_NAMING: { en: "Year keys must start with defYear followed by letters or digits: defYear1934, defYear814 (3 digits), defYear5th4th (centuries), defYear1930s (decade), defYearLate3rd. The number of digits is free; era (BC/AD/Hijri) belongs in the title, not the key.", ar: "مفتاح السنة يبدأ بـ defYear ثم حروف أو أرقام: defYear1934، defYear814، defYear5th4th (قرون)، defYear1930s (عقد). عدد الأرقام حر، والحقبة (ق.م / م / هـ) تُكتب في العنوان لا في المفتاح.", fr: "La clé d'année commence par defYear suivi de lettres ou chiffres : defYear1934, defYear814, defYear5th4th (siècles), defYear1930s (décennie). Le nombre de chiffres est libre ; l'ère (av./apr. J.-C., hégire) va dans le titre, pas dans la clé." },
+  DEFKEY_NONYEAR_YEARLIKE: { en: "Non-year uses year-like key.", ar: "تعريف غير سنة بمفتاح سنة.", fr: "Non-année avec clé d'année." },
+  YEAR_TITLE_NOT_NUMBER: { en: "A year title may be a number with any digits (814), a number with an era (814 ق.م, 196 BC, 1445 هـ), a decade, a century or a period in words. It is flagged only when empty or longer than 60 characters (likely a sentence).", ar: "عنوان السنة قد يكون رقماً بأي عدد من الخانات، أو رقماً مع حقبة (814 ق.م، 1445 هـ)، أو عقداً أو قرناً أو فترة بالكلمات. يُنبَّه فقط إذا كان فارغاً أو أطول من 60 حرفاً (يشبه جملة).", fr: "Un titre d'année peut être un nombre de n'importe quelle longueur, un nombre avec ère (196 av. J.-C., 1445 H), une décennie, un siècle ou une période en toutes lettres. Alerte seulement s'il est vide ou dépasse 60 caractères (probablement une phrase)." },
+  YEAR_TITLE_I18N_MISMATCH: { en: "Only BARE-NUMBER year titles (e.g. 1949) must be identical in AR/EN/FR; for those the generator omits data-i18n. Titles with an era or words (814 ق.م / 814 BC / 814 av. J.-C.) are translated per language.", ar: "عناوين السنوات المجرّدة (رقم فقط مثل 1949) هي التي يجب أن تتطابق في AR/EN/FR، وعندها يحذف المولّد data-i18n. أما العناوين التي فيها حقبة أو كلمات (814 ق.م / 814 BC / 814 av. J.-C.) فتُترجم بكل لغة.", fr: "Seuls les titres d'année NUS (p. ex. 1949) doivent être identiques en AR/EN/FR ; le générateur omet alors data-i18n. Les titres avec ère ou mots (814 ق.م / 814 BC / 814 av. J.-C.) sont traduits par langue." },
+  YEAR_TITLE_NOT_TRANSLATED: { en: "A year title that is not a bare number (e.g. \"814 ق.م\", a century, a period) must be written in each language: \"814 BC\" in EN and \"814 av. J.-C.\" in FR. If EN/FR are empty or just copy the Arabic text, the title stays Arabic when the page language is switched. Only bare digits (e.g. 1949) are identical in all three.", ar: "عنوان السنة الذي ليس رقماً مجرداً (مثل «814 ق.م» أو قرن أو فترة) يجب كتابته بكل لغة: «814 BC» بالإنجليزية و«814 av. J.-C.» بالفرنسية. إذا كان EN/FR فارغاً أو منسوخاً من العربية يبقى العنوان عربياً عند تغيير اللغة. الأرقام المجردة فقط (مثل 1949) تتطابق في اللغات الثلاث.", fr: "Un titre d'année qui n'est pas un simple nombre (p. ex. « 814 ق.م », un siècle, une période) doit être écrit dans chaque langue : « 814 BC » en EN et « 814 av. J.-C. » en FR. Si EN/FR sont vides ou copient l'arabe, le titre reste en arabe au changement de langue. Seuls les nombres nus (p. ex. 1949) sont identiques dans les trois langues." },
+  DEF_EMPTY_TITLE: { en: "Empty definition title.", ar: "عنوان تعريف فارغ.", fr: "Titre vide." },
+  DEF_EMPTY_DESC: { en: "Empty description.", ar: "وصف فارغ.", fr: "Description vide." },
+  KEYWORD_EMPTY_TEXT: { en: "Empty keyword text.", ar: "نص كلمة فارغ.", fr: "Texte vide." },
+  META_MISSING: { en: "Required META field missing.", ar: "حقل META مفقود.", fr: "Champ META manquant." },
+  FILENAME_PATTERN: { en: "FILENAME pattern mismatch.", ar: "نمط FILENAME.", fr: "Modèle FILENAME." },
+  EXERCISE_PATTERN: { en: "EXERCISE_URL pattern mismatch.", ar: "نمط EXERCISE_URL.", fr: "Modèle EXERCISE_URL." },
+  GALLERY_EMPTY_SRC: { en: "Empty gallery SRC.", ar: "SRC فارغ.", fr: "SRC vide." },
+  GALLERY_SRC_PATTERN: { en: "Gallery SRC pattern mismatch.", ar: "نمط SRC.", fr: "Modèle SRC." },
+  GALLERY_EMPTY_CAPTION: { en: "Empty caption.", ar: "تعليق فارغ.", fr: "Légende vide." },
+  AUTO_CONTENT_KEY: { en: "Line uses auto lineN — add a key.", ar: "مفتاح تلقائي lineN.", fr: "Clé auto lineN." },
+  MISSING_PROBLEMATIQUE: { en: "No '> ' problematique line.", ar: "لا سطر إشكالية.", fr: "Pas de problématique." },
+  SUMMARY_PREFIX_MISSING: { en: "Summary prefix wrong.", ar: "بادئة الخلاصة غير صحيحة.", fr: "Préfixe résumé incorrect." },
+  DUPLICATE_TRANSLATION_KEY: { en: "Two lines share a key.", ar: "سطران بنفس المفتاح.", fr: "Deux lignes, même clé." },
+  GALLERY_DUPLICATE_SRC: { en: "Duplicate SRC.", ar: "مسار مكرر.", fr: "SRC en double." },
+  STRONG_ASYMMETRY: { en: "<strong> count mismatched across languages.", ar: "<strong> غير متطابق.", fr: "<strong> déséquilibré." }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   4. STATE
+   ═══════════════════════════════════════════════════════════ */
+
+const state = {
+  meta: {
+    year:    { ar: 'التاسعة أساسي', en: '9th Basic', fr: '9ème de base' },
+    module:  { ar: '', en: '', fr: '' },
+    title:   { ar: '', en: '', fr: '' },
+    summary: { ar: '', en: '', fr: '' },
+    exerciseUrl: '', filename: ''
+  },
+  content: { ar: '', en: '', fr: '' },
+  definitions: {}, gallery: [], keywords: { ar: [], en: [], fr: [] }
+};
+DEF_CATEGORIES.forEach(cd => { state.definitions[cd.cat] = []; });
+let defKeyCounter = 0;
+
+// Preview CSS state (for file:// fallback)
+const previewCSS = { common: '', lessons: '', loaded: false, approximate: false };
+let previewTheme = 'light';
+
+/* ═══════════════════════════════════════════════════════════
+   5. HELPERS
+   ═══════════════════════════════════════════════════════════ */
+
+let curLang = 'ar';
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function t(key) { return (UI_TEXT[curLang] && UI_TEXT[curLang][key]) || UI_TEXT.en[key] || UI_TEXT.ar[key] || key; }
+function tf(key, vars) { let s = t(key); if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k])); return s; }
+function explain(rule) { const e = RULE_EXPLANATIONS[rule]; if (!e) return ''; return e[curLang] || e.en || ''; }
+function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escScript(json) { return json.replace(/<\/script/gi, '<\\/script'); }
+function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function stripLeadingPrefix(text, prefix) { if (!prefix) return text; return text.replace(new RegExp('^' + escapeRegex(prefix) + '\\.?\\s*'), ''); }
+function stripTags(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+function safeHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>')
+    .replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>')
+    .replace(/&lt;br\s*\/?&gt;/g, '<br>');
+}
+function isWrapperLine(line) { const tr = line.trim(); return /^::(wrap|figures|table)(\s|$)/.test(tr) || /^::end\s*$/.test(tr); }
+function parseWrapperLine(line) {
+  const tr = line.trim();
+  if (/^::end\s*$/.test(tr)) return { type: 'close' };
+  let m = tr.match(/^::wrap\s+([\w-]+)(?:#([\w-]+))?$/);
+  if (m) return { type: 'open', kind: 'wrap', cls: m[1], id: m[2] || '' };
+  m = tr.match(/^::(figures|table)\s+([\w-]+)$/);
+  if (m) return { type: 'open', kind: m[1], cls: m[1] === 'figures' ? 'key-figures-box' : 'lesson-table-wrap', id: m[2] };
+  return null;
+}
+function splitCells(s) { return String(s).split('¦').map(c => c.trim()); }
+function getExistingDefKeys() {
+  const out = new Set();
+  DEF_CATEGORIES.forEach(cd => { (state.definitions[cd.cat] || []).forEach(it => { if (it._key) out.add(it._key); }); });
+  return out;
+}
+function nextDefKey() { const existing = getExistingDefKeys(); do { defKeyCounter++; } while (existing.has('def' + defKeyCounter)); return 'def' + defKeyCounter; }
+function parseContentLine(raw) {
+  const segments = raw.split('|').map(s => s.trim());
+  let mainPart = segments[0];
+  const keys = [], attrs = {};
+  for (let i = 1; i < segments.length; i++) {
+    const s = segments[i];
+    if (!s) continue;
+    if (s.includes('=')) { const [k, v] = s.split('=').map(x => x.trim()); if (k) attrs[k] = v; }
+    else if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) { keys.push(s); }
+  }
+  const key = keys[0] || null;
+  let marker = 'plain', text = mainPart;
+  if (mainPart.startsWith('### ')) { marker = 'h4indent'; text = mainPart.slice(4); }
+  else if (mainPart.startsWith('## ')) { marker = 'h4'; text = mainPart.slice(3); }
+  else if (mainPart.startsWith('# ')) { marker = 'h2'; text = mainPart.slice(2); }
+  else if (mainPart.startsWith('> ')) { marker = 'prob'; text = mainPart.slice(2); }
+  else if (mainPart.startsWith('- ')) { marker = 'li'; text = mainPart.slice(2); }
+  else if (mainPart.startsWith('^ ')) { marker = 'thead'; text = mainPart.slice(2); }
+  else if (mainPart.startsWith('~ ')) { marker = 'trow'; text = mainPart.slice(2); }
+  if (attrs.alpha) text = stripLeadingPrefix(text, attrs.alpha);
+  if (attrs.roman) text = stripLeadingPrefix(text, attrs.roman);
+  return { marker, text, key, attrs };
+}
+function plainContentText(lang) {
+  if (lang === 'ar') return state.content.ar.split('\n').filter(l => l.trim() && !isWrapperLine(l)).map(l => stripTags(parseContentLine(l).text)).join('\n').replace(/¦/g, '\n');
+  return state.content[lang].split('\n').filter(l => l.trim()).map(stripTags).join('\n').replace(/¦/g, '\n');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. TABS
+   ═══════════════════════════════════════════════════════════ */
+
+$$('.tool-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    $$('.tool-tab').forEach(b => b.classList.toggle('active', b === btn));
+    $$('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    if (tab === 'validation') renderValidation();
+    if (tab === 'content') renderAlignmentPreview();
+    if (tab === 'output') refreshOutputPreview();
+  });
+});
+function switchTab(tab) { const btn = $$('.tool-tab').find(b => b.dataset.tab === tab); if (btn) btn.click(); }
+
+/* ═══════════════════════════════════════════════════════════
+   7. I18N + THEME
+   ═══════════════════════════════════════════════════════════ */
+
+function applyI18n() {
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (k) el.textContent = t(k); });
+  const ch = $('#content-hint'); if (ch) ch.textContent = t('contentHint');
+}
+function setLang(lang) {
+  curLang = lang;
+  try { localStorage.setItem('lfe-gen-lang', lang); } catch {}
+  $('#lang-select').value = lang;
+  applyI18n();
+  renderDefinitions(); renderGallery(); renderKeywords();
+  updateContentCounter(); renderAlignmentPreview(); renderValidation();
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  $('#btn-theme').textContent = theme === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('lfe-gen-theme', theme); } catch {}
+}
+function initTheme() { let th = 'light'; try { th = localStorage.getItem('lfe-gen-theme') || 'light'; } catch {} applyTheme(th); }
+function initLang() { let lang = 'ar'; try { lang = localStorage.getItem('lfe-gen-lang') || 'ar'; } catch {} if (!UI_TEXT[lang]) lang = 'ar'; curLang = lang; $('#lang-select').value = lang; applyI18n(); }
+$('#btn-theme').addEventListener('click', () => { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+$('#lang-select').addEventListener('change', e => setLang(e.target.value));
+
+/* ═══════════════════════════════════════════════════════════
+   8. PERSISTENCE
+   ═══════════════════════════════════════════════════════════ */
+
+let saveTimer = null;
+function saveState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { const data = JSON.parse(JSON.stringify(state)); data._v = 1; localStorage.setItem('lfe-geo-gen-state', JSON.stringify(data)); } catch {}
+  }, 400);
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem('lfe-geo-gen-state');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || !data.meta) return false;
+    if (data.meta) Object.assign(state.meta, data.meta);
+    if (data.content) Object.assign(state.content, data.content);
+    if (data.gallery && Array.isArray(data.gallery)) state.gallery = data.gallery;
+    if (data.keywords) ['ar','en','fr'].forEach(l => { state.keywords[l] = Array.isArray(data.keywords[l]) ? data.keywords[l] : []; });
+    DEF_CATEGORIES.forEach(cd => { state.definitions[cd.cat] = (data.definitions && Array.isArray(data.definitions[cd.cat])) ? data.definitions[cd.cat] : []; });
+    defKeyCounter = 0;
+    DEF_CATEGORIES.forEach(cd => state.definitions[cd.cat].forEach(it => { const m = (it._key || '').match(/^def(\d+)$/); if (m) defKeyCounter = Math.max(defKeyCounter, parseInt(m[1], 10)); }));
+    return true;
+  } catch { return false; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9. CONTENT COUNTER + ALIGNMENT PREVIEW
+   ═══════════════════════════════════════════════════════════ */
+
+function updateContentCounter() {
+  const ar = state.content.ar.split('\n').filter(l => l.trim() && !isWrapperLine(l)).length;
+  const en = state.content.en.split('\n').filter(l => l.trim()).length;
+  const fr = state.content.fr.split('\n').filter(l => l.trim()).length;
+  const el = $('#content-counter');
+  const ok = ar === en && ar === fr;
+  el.className = 'tool-counter ' + (ok ? 'good' : 'bad');
+  el.textContent = tf('alignLine', { ar, en, fr }) + (ok ? ' ✓' : ' — ' + t('alignmentMismatch'));
+}
+
+function renderAlignmentPreview() {
+  const cont = $('#alignment-preview');
+  if (!cont) return;
+  const arLines = state.content.ar.split('\n').filter(l => l.trim());
+  const enLines = state.content.en.split('\n').filter(l => l.trim());
+  const frLines = state.content.fr.split('\n').filter(l => l.trim());
+  if (!arLines.length && !enLines.length && !frLines.length) { cont.innerHTML = ''; return; }
+  let html = '<table><thead><tr><th>AR</th><th>EN</th><th>FR</th></tr></thead><tbody>';
+  let enIdx = 0, frIdx = 0;
+  for (const raw of arLines) {
+    const w = parseWrapperLine(raw);
+    if (w) {
+      const lbl = w.type === 'open' ? (w.kind === 'wrap' ? `::wrap ${w.cls}${w.id ? '#' + w.id : ''}` : `::${w.kind} ${w.id}`) : '::end';
+      html += `<tr class="wrapper"><td colspan="3">${escAttr(lbl)}</td></tr>`;
+      continue;
+    }
+    const p = parseContentLine(raw);
+    const enText = enLines[enIdx++] || '';
+    const frText = frLines[frIdx++] || '';
+    const mismatch = !enText || !frText;
+    // Prefixes
+    let prefixHtml = '';
+    if (p.attrs.roman) prefixHtml += `<span class="roman-number">${escAttr(p.attrs.roman)}</span>`;
+    if (p.attrs.alpha) {
+      const isNumeric = /^\d+$/.test(p.attrs.alpha);
+      prefixHtml += `<span class="${isNumeric ? 'ordinal-number' : 'alpha-number'}">${escAttr(p.attrs.alpha)}</span>`;
+    }
+    // Row class
+    let rowClass = '';
+    if (p.marker === 'h2') rowClass = 'row-h2';
+    else if (p.marker === 'h4') rowClass = 'row-h3';
+    else if (p.marker === 'h4indent') rowClass = 'row-h4';
+    else if (p.marker === 'prob') rowClass = 'row-prob';
+    else if (p.marker === 'li') rowClass = 'row-li';
+    else if (p.marker === 'thead' || p.marker === 'trow') rowClass = 'row-li';
+    const cellView = x => (p.marker === 'thead' ? '^ ' : p.marker === 'trow' ? '~ ' : '') + safeHtml(x).replace(/¦/g, ' ¦ ');
+    html += `<tr class="${rowClass}${mismatch ? ' mismatch' : ''}">`;
+    html += `<td dir="rtl">${prefixHtml}${cellView(p.text)}</td>`;
+    html += `<td dir="ltr">${cellView(enText)}</td>`;
+    html += `<td dir="ltr">${cellView(frText)}</td>`;
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. DEFINITIONS
+   ═══════════════════════════════════════════════════════════ */
+
+function renderDefinitions() {
+  const container = $('#def-categories'); if (!container) return;
+  const keyCount = {};
+  DEF_CATEGORIES.forEach(cd => (state.definitions[cd.cat]||[]).forEach(it => { if (it._key) keyCount[it._key] = (keyCount[it._key]||0)+1; }));
+  container.innerHTML = DEF_CATEGORIES.map(cd => {
+    const items = state.definitions[cd.cat] || [];
+    let purityBadge = '';
+    if (cd.cat === 'years') {
+      if (!items.length) purityBadge = `<span class="def-purity-warn">${t('yearPureMissing')}</span>`;
+      else {
+        const allPure = items.every(it => /^\d+$/.test((it.title.ar||'').trim()) && it.title.ar.trim() === it.title.en.trim() && it.title.ar.trim() === it.title.fr.trim());
+        purityBadge = allPure ? `<span class="def-purity-ok">${t('yearPureOK')}</span>` : `<span class="def-purity-warn">${t('yearPureWarn')}</span>`;
+      }
+    }
+    const itemsHTML = items.map(item => {
+      const k = item._key; const isDup = k && keyCount[k] > 1; const isAuto = !k;
+      return `<div class="def-item ${isDup ? 'dup-key' : ''}" data-key="${escAttr(k||'')}" data-cat="${cd.cat}">
+        <div class="def-item-head">
+          <input class="tool-input def-key-input" data-field="_key" value="${escAttr(k||'')}" placeholder="auto">
+          <span class="def-key-effective ${isAuto ? 'auto' : ''}">${isAuto ? t('autoKeyEffective') : '#' + escAttr(k)}${isDup ? ' ⚠' : ''}</span>
+          <button class="tool-btn-danger def-remove" type="button">✕</button>
+        </div>
+        <div class="tool-lang-grid" style="margin-bottom:0.4rem">
+          <div><label>AR</label><input class="tool-input" data-field="title" data-lang="ar" value="${escAttr(item.title.ar)}"></div>
+          <div><label>EN</label><input class="tool-input" data-field="title" data-lang="en" value="${escAttr(item.title.en)}"></div>
+          <div><label>FR</label><input class="tool-input" data-field="title" data-lang="fr" value="${escAttr(item.title.fr)}"></div>
+        </div>
+        <div class="tool-lang-grid">
+          <div><label>AR</label><textarea class="tool-textarea" data-field="desc" data-lang="ar">${escAttr(item.desc.ar)}</textarea></div>
+          <div><label>EN</label><textarea class="tool-textarea" data-field="desc" data-lang="en">${escAttr(item.desc.en)}</textarea></div>
+          <div><label>FR</label><textarea class="tool-textarea" data-field="desc" data-lang="fr">${escAttr(item.desc.fr)}</textarea></div>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="def-category" data-cat="${cd.cat}">
+      <h3>${cd.label} <span class="def-class-hint">(${cd.itemCls})</span> ${purityBadge}</h3>
+      <div class="def-items">${itemsHTML || `<p class="empty-note">${t('noDefs')}</p>`}</div>
+      <button class="tool-btn def-add-btn" type="button" data-cat="${cd.cat}">+</button>
+    </div>`;
+  }).join('');
+}
+$('#def-categories').addEventListener('click', e => {
+  const addBtn = e.target.closest('.def-add-btn');
+  if (addBtn) { state.definitions[addBtn.dataset.cat].push({ _key: nextDefKey(), title: {ar:'',en:'',fr:''}, desc: {ar:'',en:'',fr:''} }); renderDefinitions(); renderKeywords(); saveState(); return; }
+  const rmBtn = e.target.closest('.def-remove');
+  if (rmBtn) { const itemEl = rmBtn.closest('.def-item'); state.definitions[itemEl.dataset.cat] = state.definitions[itemEl.dataset.cat].filter(x => (x._key||'') !== itemEl.dataset.key); renderDefinitions(); renderKeywords(); saveState(); }
+});
+$('#def-categories').addEventListener('input', e => {
+  const itemEl = e.target.closest('.def-item'); if (!itemEl) return;
+  const cat = itemEl.dataset.cat, oldKey = itemEl.dataset.key, field = e.target.dataset.field, lang = e.target.dataset.lang;
+  const item = state.definitions[cat].find(x => (x._key||'') === oldKey); if (!item) return;
+  if (field === '_key') { const nk = e.target.value.trim(); itemEl.dataset.key = nk; if (nk) item._key = nk; saveState(); renderKeywords(); return; }
+  if (!field || !lang) return;
+  item[field][lang] = e.target.value; saveState();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   11. GALLERY
+   ═══════════════════════════════════════════════════════════ */
+
+function renderGallery() {
+  const container = $('#gallery-items'); if (!container) return;
+  const srcCount = {}; state.gallery.forEach(g => { if (g.src) srcCount[g.src] = (srcCount[g.src]||0)+1; });
+  container.innerHTML = state.gallery.map((g, i) => {
+    const isDup = g.src && srcCount[g.src] > 1;
+    const preview = g.src ? `<img class="gallery-preview" src="${escAttr(g.src)}" alt="" onerror="this.style.opacity=0.2">` : `<div class="gallery-preview" style="display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:10px">?</div>`;
+    return `<div class="gallery-item-editor ${isDup ? 'dup-src' : ''}" data-idx="${i}">
+      <div class="gallery-item-head"><strong>#${i+1}${isDup ? ' ⚠' : ''}</strong><button class="tool-btn-danger gallery-remove" type="button">✕</button></div>
+      <div class="tool-field" style="margin-bottom:0.4rem"><label style="font-size:0.75rem">SRC</label>
+        <div class="gallery-src-row">${preview}<input class="tool-input" data-field="src" value="${escAttr(g.src)}" dir="ltr"></div>
+      </div>
+      <div class="tool-lang-grid">
+        <div><label>AR</label><input class="tool-input" data-field="caption" data-lang="ar" value="${escAttr(g.caption.ar)}"></div>
+        <div><label>EN</label><input class="tool-input" data-field="caption" data-lang="en" value="${escAttr(g.caption.en)}"></div>
+        <div><label>FR</label><input class="tool-input" data-field="caption" data-lang="fr" value="${escAttr(g.caption.fr)}"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+$('#btn-add-gallery').addEventListener('click', () => { state.gallery.push({ src:'', caption:{ar:'',en:'',fr:''} }); renderGallery(); saveState(); });
+$('#gallery-items').addEventListener('click', e => { const rm = e.target.closest('.gallery-remove'); if (!rm) return; state.gallery.splice(parseInt(rm.closest('.gallery-item-editor').dataset.idx, 10), 1); renderGallery(); saveState(); });
+$('#gallery-items').addEventListener('input', e => {
+  const el = e.target.closest('.gallery-item-editor'); if (!el) return;
+  const idx = parseInt(el.dataset.idx, 10), field = e.target.dataset.field, lang = e.target.dataset.lang;
+  if (field === 'src') state.gallery[idx].src = e.target.value;
+  else if (field === 'caption' && lang) state.gallery[idx].caption[lang] = e.target.value;
+  saveState();
+});
+$('#btn-add-paths').addEventListener('click', () => {
+  const paths = ($('#paste-paths-text').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+  paths.forEach(p => state.gallery.push({ src: p, caption: {ar:'',en:'',fr:''} }));
+  $('#paste-paths-text').value = ''; renderGallery(); saveState();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   12. KEYWORDS
+   ═══════════════════════════════════════════════════════════ */
+
+function getAvailableDefKeys() {
+  const out = [];
+  DEF_CATEGORIES.forEach(cd => (state.definitions[cd.cat]||[]).forEach(it => { const title = it.title.ar || it.title.en || it.title.fr || '(—)'; out.push({ key: it._key, label: `${it._key} — ${title}` }); }));
+  return out;
+}
+function renderKeywords() {
+  const container = $('#kw-editor'); if (!container) return;
+  const maxLen = Math.max(state.keywords.ar.length, state.keywords.en.length, state.keywords.fr.length);
+  if (maxLen === 0) { container.innerHTML = `<p class="kw-empty-note">${t('noKeywords')}</p>`; return; }
+  const defKeys = getAvailableDefKeys();
+  const plain = { ar: plainContentText('ar'), en: plainContentText('en'), fr: plainContentText('fr') };
+  const clsOpts = KEYWORD_CLASS_OPTIONS.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+  const i18nOpts = `<option value="">${t('lblNoDef')}</option>` + defKeys.map(d => `<option value="${escAttr(d.key)}">${escAttr(d.label)}</option>`).join('');
+  let html = '<div class="kw-grid">';
+  html += `<div class="kw-header">AR</div><div class="kw-header">EN</div><div class="kw-header">FR</div>`;
+  html += `<div class="kw-header">${t('lblClass')}</div><div class="kw-header">${t('lblDefKey')}</div><div></div>`;
+  for (let i = 0; i < maxLen; i++) {
+    const ar = state.keywords.ar[i] || { text:'', cls:'key-other', i18n:'' };
+    const en = state.keywords.en[i] || { text:'', cls:'key-other', i18n:'' };
+    const fr = state.keywords.fr[i] || { text:'', cls:'key-other', i18n:'' };
+    const arOK = !ar.text || plain.ar.includes(ar.text);
+    const enOK = !en.text || plain.en.includes(en.text);
+    const frOK = !fr.text || plain.fr.includes(fr.text);
+    html += `<div class="kw-row" data-idx="${i}">`;
+    html += `<input class="tool-input kw-text ${arOK?'good':'bad'}" data-lang="ar" dir="rtl" value="${escAttr(ar.text)}" placeholder="${escAttr(t('keywordPlaceholderAr'))}">`;
+    html += `<input class="tool-input kw-text ${enOK?'good':'bad'}" data-lang="en" dir="ltr" value="${escAttr(en.text)}" placeholder="${escAttr(t('keywordPlaceholderEn'))}">`;
+    html += `<input class="tool-input kw-text ${frOK?'good':'bad'}" data-lang="fr" dir="ltr" value="${escAttr(fr.text)}" placeholder="${escAttr(t('keywordPlaceholderFr'))}">`;
+    html += `<select class="tool-select kw-class">${clsOpts}</select>`;
+    html += `<select class="tool-select kw-i18n">${i18nOpts}</select>`;
+    html += `<button class="tool-btn-danger kw-remove" type="button">✕</button></div>`;
+  }
+  html += '</div>';
+  container.innerHTML = html;
+  $$('.kw-row', container).forEach((row, i) => {
+    const ar = state.keywords.ar[i] || { cls:'key-other', i18n:'' };
+    $('.kw-class', row).value = ar.cls || 'key-other';
+    $('.kw-i18n', row).value = ar.i18n || '';
+  });
+}
+$('#btn-add-keyword').addEventListener('click', () => { ['ar','en','fr'].forEach(lang => state.keywords[lang].push({ text:'', cls:'key-other', i18n:'' })); renderKeywords(); saveState(); });
+$('#kw-editor').addEventListener('click', e => { const rm = e.target.closest('.kw-remove'); if (!rm) return; const idx = parseInt(rm.closest('.kw-row').dataset.idx, 10); ['ar','en','fr'].forEach(lang => state.keywords[lang].splice(idx, 1)); renderKeywords(); saveState(); });
+$('#kw-editor').addEventListener('input', e => {
+  const row = e.target.closest('.kw-row'); if (!row) return;
+  const idx = parseInt(row.dataset.idx, 10);
+  if (e.target.classList.contains('kw-text')) {
+    const lang = e.target.dataset.lang;
+    while (state.keywords[lang].length <= idx) state.keywords[lang].push({ text:'', cls:'key-other', i18n:'' });
+    state.keywords[lang][idx].text = e.target.value;
+    const plain = plainContentText(lang);
+    const ok = !e.target.value || plain.includes(e.target.value);
+    e.target.classList.toggle('bad', !ok); e.target.classList.toggle('good', ok);
+    saveState();
+  }
+});
+$('#kw-editor').addEventListener('change', e => {
+  const row = e.target.closest('.kw-row'); if (!row) return;
+  const idx = parseInt(row.dataset.idx, 10);
+  if (e.target.classList.contains('kw-class') || e.target.classList.contains('kw-i18n')) {
+    const field = e.target.classList.contains('kw-class') ? 'cls' : 'i18n';
+    ['ar','en','fr'].forEach(lang => { while (state.keywords[lang].length <= idx) state.keywords[lang].push({ text:'', cls:'key-other', i18n:'' }); state.keywords[lang][idx][field] = e.target.value; });
+    saveState();
+  }
+});
+$('#btn-autofill-kw').addEventListener('click', () => {
+  DEF_CATEGORIES.forEach(cd => (state.definitions[cd.cat]||[]).forEach(it => {
+    const exists = ['ar','en','fr'].some(lang => state.keywords[lang].some(kw => kw.i18n === it._key));
+    if (exists) return;
+    ['ar','en','fr'].forEach(lang => state.keywords[lang].push({ text: it.title[lang] || it.title.ar, cls: cd.itemCls, i18n: it._key }));
+  }));
+  renderKeywords(); saveState();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   13. META / URL
+   ═══════════════════════════════════════════════════════════ */
+
+function deriveUrls() {
+  if (!$('#auto-derive').checked) return;
+  const yk = $('#url-yearkey').value, subj = $('#url-subject').value;
+  const mod = parseInt($('#url-module').value, 10) || 1;
+  const les = parseInt($('#url-lesson').value, 10) || 1;
+  const partVal = $('#url-part').value;
+  const partSuffix = partVal ? '_part' + parseInt(partVal, 10) : '';
+  const base = `HGH_${yk}_${subj}`;
+  state.meta.filename = `${base}_lessons_mod${mod}_lesson${les}${partSuffix}.html`;
+  state.meta.exerciseUrl = `${base}_exercisess_mod${mod}_lesson${les}${partSuffix}.html`;
+  $('#meta-filename').value = state.meta.filename;
+  $('#meta-exercise').value = state.meta.exerciseUrl;
+  $('#meta-filename').classList.add('readonly');
+  $('#meta-exercise').classList.add('readonly');
+  saveState();
+}
+function updateAutoDeriveState() {
+  const on = $('#auto-derive').checked;
+  $('#meta-filename').classList.toggle('readonly', on);
+  $('#meta-exercise').classList.toggle('readonly', on);
+  if (on) deriveUrls();
+}
+['url-yearkey','url-subject','url-module','url-lesson','url-part'].forEach(id => { $('#' + id).addEventListener('input', deriveUrls); $('#' + id).addEventListener('change', deriveUrls); });
+$('#auto-derive').addEventListener('change', updateAutoDeriveState);
+
+function collectState() {
+  ['ar','en','fr'].forEach(lang => {
+    state.meta.year[lang]    = $('#meta-year-' + lang).value.trim();
+    state.meta.module[lang]  = $('#meta-module-' + lang).value.trim();
+    state.meta.title[lang]   = $('#meta-title-' + lang).value.trim();
+    state.meta.summary[lang] = $('#meta-summary-' + lang).value.trim();
+    state.content[lang]      = $('#content-' + lang).value;
+  });
+  if (!$('#auto-derive').checked) { state.meta.exerciseUrl = $('#meta-exercise').value.trim(); state.meta.filename = $('#meta-filename').value.trim() || 'lesson.html'; }
+  saveState();
+}
+function pushStateToUI() {
+  ['ar','en','fr'].forEach(lang => {
+    $('#meta-year-' + lang).value = state.meta.year[lang] || '';
+    $('#meta-module-' + lang).value = state.meta.module[lang] || '';
+    $('#meta-title-' + lang).value = state.meta.title[lang] || '';
+    $('#meta-summary-' + lang).value = state.meta.summary[lang] || '';
+    $('#content-' + lang).value = state.content[lang] || '';
+  });
+  $('#meta-exercise').value = state.meta.exerciseUrl || '';
+  $('#meta-filename').value = state.meta.filename || '';
+  updateContentCounter(); renderAlignmentPreview();
+}
+$('#btn-reset-meta').addEventListener('click', () => {
+  if (!confirm(t('resetMetaConfirm'))) return;
+  state.meta.year = { ar:'', en:'', fr:'' }; state.meta.module = { ar:'', en:'', fr:'' };
+  state.meta.title = { ar:'', en:'', fr:'' }; state.meta.summary = { ar:'', en:'', fr:'' };
+  state.meta.exerciseUrl = ''; state.meta.filename = '';
+  pushStateToUI(); saveState();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   14. BULK
+   ═══════════════════════════════════════════════════════════ */
+
+function parsePipeSegments(line) {
+  const out = { ar: '', en: '', fr: '' };
+  for (const part of line.split('|')) {
+    const m = part.trim().match(/^(?:TITLE_|DESC_|CAP_)?(AR|EN|FR):\s*([\s\S]*)$/i);
+    if (m) out[m[1].toLowerCase()] = m[2].trim();
+  }
+  return out;
+}
+function parseBulk(text) {
+  text = text.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '');
+  const result = { meta:{}, content:{ar:[],en:[],fr:[]}, definitions:{}, gallery:[], keywords:{ar:[],en:[],fr:[]} };
+  DEF_CATEGORIES.forEach(cd => { result.definitions[cd.cat] = []; });
+  let section = null, sub = null;
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    const secM = line.match(/^===\s*(\w+)\s*===$/);
+    if (secM) { section = secM[1].toUpperCase(); sub = null; continue; }
+    if (section === 'META') { const m = line.match(/^([A-Z_]+):\s*(.*)$/); if (m) result.meta[m[1]] = m[2].trim(); continue; }
+    if (section === 'CONTENT') {
+      const lm = line.match(/^---\s*(AR|EN|FR)\s*---$/);
+      if (lm) { sub = lm[1].toLowerCase(); continue; }
+      if (sub) result.content[sub].push(raw); continue;
+    }
+    if (section === 'DEFINITIONS') {
+      const cm = line.match(/^\[(\w+)\]$/);
+      if (cm) { sub = cm[1].toLowerCase(); if (!result.definitions[sub]) result.definitions[sub] = []; continue; }
+      if (line === '---' || line === '—') continue;
+      if (!sub) continue;
+      const arr = result.definitions[sub];
+      if (line.startsWith('TITLE_')) { const p = parsePipeSegments(line); arr.push({ customKey:'', title:p, desc:{ar:'',en:'',fr:''} }); }
+      else if (line.startsWith('KEY:')) { if (arr.length) arr[arr.length-1].customKey = line.slice(4).trim(); }
+      else if (line.startsWith('DESC_')) { if (arr.length) arr[arr.length-1].desc = parsePipeSegments(line); }
+      continue;
+    }
+    if (section === 'GALLERY') {
+      const sm = raw.match(/^\s*(\d+)\.\s*SRC:\s*(.*)$/);
+      if (sm) { result.gallery.push({ n: parseInt(sm[1],10), src: sm[2].trim(), caption:{ar:'',en:'',fr:''} }); continue; }
+      if (line.startsWith('CAP_') && result.gallery.length) { result.gallery[result.gallery.length-1].caption = parsePipeSegments(line); }
+      continue;
+    }
+    if (section === 'KEYWORDS') {
+      const lm = line.match(/^\[(AR|EN|FR)\]$/);
+      if (lm) { sub = lm[1].toLowerCase(); continue; }
+      if (!sub) continue;
+      const parts = line.split('|').map(s => s.trim());
+      const i18nRaw = parts[2] || '';
+      const i18n = (i18nRaw === '—' || i18nRaw === '-' || i18nRaw === '') ? '' : i18nRaw;
+      result.keywords[sub].push({ text: parts[0] || '', cls: parts[1] || 'key-other', i18n });
+    }
+  }
+  return result;
+}
+
+function applyBulkImport(parsed, mode) {
+  const droppedCats = Object.keys(parsed.definitions || {}).filter(c => !DEF_CATEGORIES.some(cd => cd.cat === c) && (parsed.definitions[c] || []).length);
+  if (droppedCats.length) alert('⚠️ Unknown definition categories ignored: ' + droppedCats.map(c => '[' + c.toUpperCase() + ']').join(', ') + '\nAllowed: ' + DEF_CATEGORIES.map(cd => '[' + cd.cat.toUpperCase() + ']').join(' '));
+  const isMerge = mode === 'merge';
+  const nonEmpty = v => !!v;
+  const m = parsed.meta;
+  ['YEAR','MODULE','TITLE','SUMMARY'].forEach(base => {
+    const keyAR = base + '_AR';
+    if (!isMerge || nonEmpty(m[keyAR])) {
+      state.meta[base.toLowerCase()].ar = m[keyAR] || '';
+      state.meta[base.toLowerCase()].en = m[base + '_EN'] || '';
+      state.meta[base.toLowerCase()].fr = m[base + '_FR'] || '';
+    }
+  });
+  if (!isMerge || nonEmpty(m.EXERCISE_URL)) state.meta.exerciseUrl = m.EXERCISE_URL || '';
+  if (!isMerge || nonEmpty(m.FILENAME)) state.meta.filename = m.FILENAME || '';
+  ['ar','en','fr'].forEach(lang => {
+    const block = parsed.content[lang] || [];
+    if (!isMerge || block.some(l => l.trim())) state.content[lang] = block.join('\n');
+  });
+  DEF_CATEGORIES.forEach(cd => {
+    const items = parsed.definitions[cd.cat] || [];
+    if (!isMerge || items.length) {
+      state.definitions[cd.cat] = [];
+      items.forEach(item => {
+        const key = item.customKey || nextDefKey();
+        const m2 = (item.customKey || '').match(/^def(\d+)$/);
+        if (m2) defKeyCounter = Math.max(defKeyCounter, parseInt(m2[1], 10));
+        state.definitions[cd.cat].push({ _key: key, title: { ar: item.title.ar||'', en: item.title.en||'', fr: item.title.fr||'' }, desc: { ar: item.desc.ar||'', en: item.desc.en||'', fr: item.desc.fr||'' } });
+      });
+    }
+  });
+  if (!isMerge || parsed.gallery.length) {
+    state.gallery = parsed.gallery.map(g => ({ src: g.src, caption: { ar: g.caption.ar||'', en: g.caption.en||'', fr: g.caption.fr||'' } }));
+  }
+  ['ar','en','fr'].forEach(lang => {
+    const list = parsed.keywords[lang] || [];
+    if (!isMerge || list.length) state.keywords[lang] = list.map(kw => ({ text: kw.text, cls: kw.cls, i18n: kw.i18n }));
+  });
+  pushStateToUI(); renderDefinitions(); renderGallery(); renderKeywords(); saveState();
+}
+$('#btn-bulk-import').addEventListener('click', () => {
+  const txt = $('#bulk-import-text').value;
+  const status = $('#bulk-status');
+  status.className = 'bulk-status'; status.textContent = '';
+  if (!txt.trim()) { status.classList.add('err'); status.textContent = t('statusNoText'); return; }
+  const mode = ($$('input[name="import-mode"]').find(r => r.checked) || {}).value || 'replace';
+  try {
+    const parsed = parseBulk(txt);
+    applyBulkImport(parsed, mode);
+    const defCount = DEF_CATEGORIES.reduce((n, cd) => n + state.definitions[cd.cat].length, 0);
+    const arContent = state.content.ar.split('\n').filter(l => l.trim() && !isWrapperLine(l)).length;
+    const enContent = state.content.en.split('\n').filter(l => l.trim()).length;
+    const frContent = state.content.fr.split('\n').filter(l => l.trim()).length;
+    if (arContent !== enContent || arContent !== frContent) {
+      status.classList.add('err'); status.textContent = tf('statusImportedBad', { ar: arContent, en: enContent, fr: frContent });
+    } else {
+      status.classList.add('ok'); status.textContent = tf('statusImported', { defs: defCount, gal: state.gallery.length, kws: state.keywords.ar.length, ar: arContent, en: enContent, fr: frContent });
+    }
+    const v = validateState();
+    if (v.errors.length) switchTab('validation'); else switchTab('meta');
+  } catch (err) { status.classList.add('err'); status.textContent = '❌ ' + err.message; console.error(err); }
+});
+$('#btn-bulk-clear').addEventListener('click', () => { $('#bulk-import-text').value = ''; $('#bulk-status').className = 'bulk-status'; $('#bulk-status').textContent = ''; });
+
+function buildBulkBlock() {
+  const lines = [];
+  lines.push('=== META ===');
+  const metaOrder = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR','TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR','EXERCISE_URL','FILENAME'];
+  const map = { YEAR_AR: state.meta.year.ar, YEAR_EN: state.meta.year.en, YEAR_FR: state.meta.year.fr, MODULE_AR: state.meta.module.ar, MODULE_EN: state.meta.module.en, MODULE_FR: state.meta.module.fr, TITLE_AR: state.meta.title.ar, TITLE_EN: state.meta.title.en, TITLE_FR: state.meta.title.fr, SUMMARY_AR: state.meta.summary.ar, SUMMARY_EN: state.meta.summary.en, SUMMARY_FR: state.meta.summary.fr, EXERCISE_URL: state.meta.exerciseUrl, FILENAME: state.meta.filename };
+  for (const k of metaOrder) if (map[k] !== undefined) lines.push(`${k}: ${map[k]}`);
+  lines.push('', '=== CONTENT ===', '');
+  lines.push('--- AR ---');
+  state.content.ar.split('\n').forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- EN ---');
+  state.content.en.split('\n').forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- FR ---');
+  state.content.fr.split('\n').forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '=== DEFINITIONS ===', '');
+  DEF_CATEGORIES.forEach(cd => {
+    lines.push(`[${cd.cat.toUpperCase()}]`);
+    const items = state.definitions[cd.cat] || [];
+    if (!items.length) { lines.push(''); return; }
+    items.forEach(it => {
+      lines.push(`TITLE_AR: ${it.title.ar} | TITLE_EN: ${it.title.en} | TITLE_FR: ${it.title.fr}`);
+      if (it._key) lines.push(`KEY: ${it._key}`);
+      lines.push(`DESC_AR: ${it.desc.ar} | DESC_EN: ${it.desc.en} | DESC_FR: ${it.desc.fr}`);
+      lines.push('---');
+    });
+  });
+  lines.push('', '=== GALLERY ===', '');
+  state.gallery.forEach((g, i) => {
+    lines.push(`${i+1}. SRC: ${g.src}`);
+    lines.push(`   CAP_AR: ${g.caption.ar} | CAP_EN: ${g.caption.en} | CAP_FR: ${g.caption.fr}`);
+  });
+  lines.push('', '=== KEYWORDS ===', '');
+  ['ar','en','fr'].forEach(lang => {
+    lines.push(`[${lang.toUpperCase()}]`);
+    state.keywords[lang].forEach(kw => { const def = kw.i18n || '—'; lines.push(`${kw.text} | ${kw.cls} | ${def}`); });
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+$('#btn-export-bulk').addEventListener('click', async () => {
+  const txt = buildBulkBlock();
+  try { await navigator.clipboard.writeText(txt); alert(t('copied')); }
+  catch { $('#bulk-import-text').value = txt; switchTab('import'); alert(t('copied')); }
+});
+$('#btn-export-json').addEventListener('click', () => {
+  const data = JSON.parse(JSON.stringify(state));
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = (state.meta.filename || 'lesson').replace(/\.html$/, '') + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('#btn-import-json').addEventListener('click', () => $('#json-file-input').click());
+$('#json-file-input').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || !data.meta) throw new Error('Invalid');
+      Object.assign(state.meta, data.meta);
+      Object.assign(state.content, data.content || { ar:'', en:'', fr:'' });
+      state.gallery = Array.isArray(data.gallery) ? data.gallery : [];
+      ['ar','en','fr'].forEach(l => { state.keywords[l] = (data.keywords && Array.isArray(data.keywords[l])) ? data.keywords[l] : []; });
+      DEF_CATEGORIES.forEach(cd => { state.definitions[cd.cat] = (data.definitions && Array.isArray(data.definitions[cd.cat])) ? data.definitions[cd.cat] : []; });
+      pushStateToUI(); renderDefinitions(); renderGallery(); renderKeywords(); saveState();
+      switchTab('meta');
+    } catch (err) { alert('❌ ' + err.message); }
+  };
+  reader.readAsText(f); e.target.value = '';
+});
+
+/* ═══════════════════════════════════════════════════════════
+   15. VALIDATION
+   ═══════════════════════════════════════════════════════════ */
+
+function collectContentLines() {
+  const out = []; let autoIdx = 0;
+  for (const raw of state.content.ar.split('\n')) {
+    if (!raw.trim() || isWrapperLine(raw)) continue;
+    const p = parseContentLine(raw);
+    out.push({ key: p.key || ('line' + (++autoIdx)), auto: !p.key, raw, marker: p.marker, attrs: p.attrs, text: p.text });
+  }
+  return out;
+}
+function collectDefEntries() {
+  const out = [];
+  DEF_CATEGORIES.forEach(cd => (state.definitions[cd.cat]||[]).forEach((item, i) => {
+    out.push({ key: item._key || ('auto-def' + (out.length+1)), cat: cd.cat, item, index: i, auto: !item._key });
+  }));
+  return out;
+}
+
+/* ── Closest-match hint for keyword errors (added) ──────────────────────────
+   The site highlighter only wraps text that equals the keyword exactly
+   (case-sensitive, not glued to other letters). When a keyword is not found,
+   we look for the most similar text that DOES exist in the lesson body and
+   show it, so the author can copy it verbatim. */
+function kwLev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function kwStripEdge(w) {
+  return String(w).replace(/^[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+|[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+$/g, '');
+}
+function kwSameStem(a, b) {
+  const m = Math.min(a.length, b.length);
+  let n = 0;
+  while (n < m && a.charCodeAt(n) === b.charCodeAt(n)) n++;
+  const isAr = /[\u0600-\u06FF]/.test(a);
+  return n >= Math.max(isAr ? 3 : 4, Math.ceil(m * 0.6));
+}
+function kwClosestMatches(kw, corpus) {
+  const kwWords = String(kw).split(/\s+/).map(kwStripEdge).filter(Boolean);
+  if (!kwWords.length || !corpus) return [];
+  const kwLow = kwWords.map(w => w.toLowerCase());
+  const kwNorm = kwLow.join(' ');
+  const cands = new Map();
+  const lines = String(corpus).split('\n');
+  for (const line of lines) {
+    const words = line.split(/\s+/).filter(Boolean).map(kwStripEdge);
+    for (let size = Math.max(1, kwWords.length - 1); size <= kwWords.length + 1; size++) {
+      for (let i = 0; i + size <= words.length; i++) {
+        const win = words.slice(i, i + size);
+        if (win.some(w => !w)) continue;
+        const winLow = win.map(w => w.toLowerCase());
+        const winNorm = winLow.join(' ');
+        if (Math.abs(winNorm.length - kwNorm.length) > Math.max(6, kwNorm.length)) continue;
+        let ov = 0;
+        for (const k of kwLow) {
+          if (winLow.includes(k)) ov += 1;
+          else if (k.length >= 3 && winLow.some(w => w.length >= 3 && (w.includes(k) || k.includes(w) || kwSameStem(k, w)))) ov += 0.6;
+        }
+        const overlap = ov / kwLow.length;
+        const sim = 1 - kwLev(kwNorm, winNorm) / Math.max(kwNorm.length, winNorm.length, 1);
+        if (overlap === 0 && sim < 0.6) continue;
+        const score = 0.4 * sim + 0.6 * overlap;
+        const txt = win.join(' ');
+        if (score >= 0.3 && score > (cands.get(txt) || 0)) cands.set(txt, score);
+      }
+    }
+  }
+  const sorted = Array.from(cands.entries()).sort((x, y) => y[1] - x[1]);
+  const out = [];
+  for (const [txt] of sorted) {
+    if (out.some(o => o.includes(txt) || txt.includes(o))) continue;
+    out.push(txt);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+function kwExactCaseForm(kw, corpus) {
+  const at = String(corpus).toLowerCase().indexOf(String(kw).toLowerCase());
+  return at >= 0 ? String(corpus).substr(at, String(kw).length) : '';
+}
+function kwVerbatimMessage(kwText, LANG, corpus) {
+  const hints = kwClosestMatches(kwText, corpus);
+  let msg = `Keyword "${kwText}" not found verbatim in ${LANG} content.`;
+  if (hints.length) msg += ` Closest text found in the content: ${hints.map(h => '«' + h + '»').join(' / ')} — use one of these as the keyword, or reword the lesson line.`;
+  else msg += ' No similar text found: a keyword must be an exact substring of the lesson body (definition titles do not count).';
+  return msg;
+}
+function kwCaseMessage(kwText, LANG, corpus) {
+  const form = kwExactCaseForm(kwText, corpus);
+  return `Keyword "${kwText}" (${LANG}) appears only as «${form}» in the content. The highlighter is case-sensitive, so it will NOT be highlighted — write the keyword exactly as «${form}».`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GEOGRAPHY BLOCKS — ::figures (key figures) and ::table
+   ═══════════════════════════════════════════════════════════ */
+
+function validateBlocks(parsed, pushErr, pushWarn) {
+  const arAll = parsed.content.ar.filter(l => l.trim());
+  const enEff = parsed.content.en.filter(l => l.trim());
+  const frEff = parsed.content.fr.filter(l => l.trim());
+  const allKeys = new Set();
+  for (const raw of arAll) {
+    if (isWrapperLine(raw)) continue;
+    const k = parseContentLine(raw).key;
+    if (k) allKeys.add(k);
+  }
+  const seenIds = new Set();
+  const stack = [];
+  let eff = -1;
+  const finish = b => {
+    if (b.kind === 'figures' && b.items === 0) {
+      pushErr('FIGURES_EMPTY', `::figures "${b.id}" has no "- " items.`);
+    }
+    if (b.kind === 'table') {
+      if (!b.header && !b.hdrErr) pushErr('TABLE_NO_HEADER', `::table "${b.id}" has no header row ("^ cell ¦ cell …").`);
+      else if (b.header && b.rows < 1) pushErr('TABLE_STRUCTURE', `::table "${b.id}" has a header but no body rows ("~ cell ¦ cell …").`);
+      if (b.cols > 5) pushWarn('TABLE_TOO_WIDE', `::table "${b.id}" has ${b.cols} columns — more than 5 is hard to read on a phone.`);
+    }
+  };
+  for (const raw of arAll) {
+    if (isWrapperLine(raw)) {
+      const w = parseWrapperLine(raw);
+      if (!w) {
+        pushErr('BLOCK_SYNTAX', `Malformed block line "${raw.trim().slice(0, 60)}" — expected "::wrap CLASS#ID", "::figures ID" or "::table ID".`);
+        continue;
+      }
+      if (w.type === 'open') {
+        if (w.id) {
+          if (seenIds.has(w.id)) pushErr('BLOCK_ID_DUPLICATE', `Block id "${w.id}" is used more than once.`);
+          seenIds.add(w.id);
+        }
+        const inBlock = stack.some(b => b.kind === 'figures' || b.kind === 'table');
+        if (inBlock) {
+          pushErr('BLOCK_NESTED', `"${raw.trim().slice(0, 50)}" is inside a ::figures / ::table block — blocks cannot be nested.`);
+          stack.push({ kind: 'other' });
+        } else if (w.kind === 'figures' || w.kind === 'table') {
+          stack.push({ kind: w.kind, id: w.id, n: 0, items: 0, rows: 0, cols: 0, header: false, hdrErr: false });
+        } else {
+          stack.push({ kind: 'other' });
+        }
+      } else {
+        const b = stack.pop();
+        if (b) finish(b);
+      }
+      continue;
+    }
+    eff++;
+    const p = parseContentLine(raw);
+    if (/[\u0660-\u0669]/.test(raw)) {
+      pushWarn('ARABIC_INDIC_DIGITS', `Arabic-Indic digits found in AR line "${stripTags(p.text).slice(0, 50)}" — use Latin digits (2024).`);
+    }
+    const top = stack.length ? stack[stack.length - 1] : null;
+    if (!top || (top.kind !== 'figures' && top.kind !== 'table')) {
+      if (p.marker === 'thead' || p.marker === 'trow') {
+        pushErr('TABLE_ROW_OUTSIDE', `Table row "${raw.trim().slice(0, 50)}" is outside a ::table block.`);
+      }
+      continue;
+    }
+    const n = top.n++;
+    const label = stripTags(p.text).slice(0, 40);
+    if (top.kind === 'figures') {
+      if (n === 0) {
+        if (p.marker !== 'plain') pushErr('FIGURES_STRUCTURE', `::figures "${top.id}": the first line must be a plain title line (no marker) — found "${label}".`);
+        continue;
+      }
+      if (p.marker !== 'li') {
+        pushErr('FIGURES_STRUCTURE', `::figures "${top.id}": after the title only "- " items are allowed — found "${label}".`);
+        continue;
+      }
+      top.items++;
+      const txt = stripTags(p.text);
+      if (!/\d/.test(txt) || !/[:：]/.test(txt)) {
+        pushWarn('FIGURE_ITEM_FORMAT', `Figure "${txt.slice(0, 50)}" should read "<value + unit>: <indicator> <year>" (a digit and ":" are expected).`);
+      } else if (!/(?:^|[^0-9])(?:1[5-9]\d{2}|20\d{2})(?![0-9])/.test(txt)) {
+        pushWarn('FIGURE_NO_YEAR', `Figure "${txt.slice(0, 50)}" has no year/period — every statistic must say when it was measured.`);
+      }
+      continue;
+    }
+    /* table */
+    if (n === 0) {
+      if (p.marker !== 'plain') pushErr('TABLE_STRUCTURE', `::table "${top.id}": the first line must be a plain caption line — found "${label}".`);
+      continue;
+    }
+    if (n === 1) {
+      if (p.marker !== 'thead') {
+        pushErr('TABLE_NO_HEADER', `::table "${top.id}": the second line must be the header row ("^ cell ¦ cell …") — found "${label}".`);
+        top.hdrErr = true;
+        continue;
+      }
+      top.header = true;
+    } else {
+      if (p.marker !== 'trow') {
+        pushErr('TABLE_STRUCTURE', `::table "${top.id}": after the header only "~ " body rows are allowed — found "${label}".`);
+        continue;
+      }
+      top.rows++;
+    }
+    const cells = splitCells(p.text);
+    if (!p.key) {
+      pushErr('TABLE_KEY_MISSING', `::table "${top.id}": row "${label}" has no KEY — cell keys are derived from it (KEY + C1, C2 …).`);
+    } else {
+      for (let j = 1; j <= cells.length; j++) {
+        if (allKeys.has(p.key + 'C' + j)) pushErr('TABLE_KEY_COLLISION', `Row key "${p.key}": derived cell key "${p.key}C${j}" is already used by another line.`);
+      }
+    }
+    if (!top.cols) top.cols = cells.length;
+    else if (cells.length !== top.cols) {
+      pushErr('TABLE_COLUMNS', `::table "${top.id}": row "${p.key || label}" has ${cells.length} cells but the header has ${top.cols}.`);
+    }
+    cells.forEach((c, j) => {
+      if (!c) pushWarn('TABLE_EMPTY_CELL', `::table "${top.id}": row "${p.key || label}", cell ${j + 1} is empty — write "—" when there is no data.`);
+    });
+    [['EN', enEff[eff]], ['FR', frEff[eff]]].forEach(([L, line]) => {
+      if (line === undefined) return;
+      const c2 = splitCells(line).length;
+      if (c2 !== cells.length) {
+        pushErr('TABLE_CELL_ALIGNMENT', `::table "${top.id}": row "${p.key || label}" has ${cells.length} AR cells but ${c2} in ${L}.`);
+      }
+    });
+  }
+  stack.forEach(b => finish(b));
+}
+
+function validateState() {
+  const errors = [], warnings = [];
+  const E = (rule, text) => errors.push({ rule, text });
+  const W = (rule, text) => warnings.push({ rule, text });
+  const arLines = state.content.ar.split('\n');
+  const enLines = state.content.en.split('\n').filter(l => l.trim());
+  const frLines = state.content.fr.split('\n').filter(l => l.trim());
+  const arEff = arLines.filter(l => l.trim() && !isWrapperLine(l)).length;
+  if (arEff !== enLines.length || arEff !== frLines.length) E('ALIGNMENT', `Content alignment: AR=${arEff}, EN=${enLines.length}, FR=${frLines.length}.`);
+  const cLines = collectContentLines();
+  const seenContentKeys = new Map();
+  for (const ck of cLines) {
+    if (!ck.auto) {
+      if (!KEY_REGEX.test(ck.key)) E('CONTENT_KEY_INVALID', `Content key "${ck.key}" not valid.`);
+      if (seenContentKeys.has(ck.key)) E('CONTENT_KEY_DUPLICATE', `Duplicate content key "${ck.key}".`);
+      seenContentKeys.set(ck.key, true);
+    } else W('AUTO_CONTENT_KEY', `Line without key: "${ck.raw.slice(0,60)}…" (auto "${ck.key}").`);
+  }
+  for (const ck of cLines) {
+    if (ck.attrs.roman && ck.marker !== 'h2') E('ROMAN_ON_NON_H2', `roman= on "${ck.marker}".`);
+    if (ck.attrs.alpha && ck.marker !== 'h4' && ck.marker !== 'h4indent') E('ALPHA_ON_NON_H4', `alpha= on "${ck.marker}".`);
+    if (ck.marker === 'h4indent' && ck.attrs.indent !== undefined && ck.attrs.indent !== '1') W('INDENT_REDUNDANT', `"###" with indent=${ck.attrs.indent}.`);
+    if (ck.marker === 'h4' && ck.attrs.alpha !== undefined && !/^\d+$/.test(ck.attrs.alpha)) W('H4_ALPHA_LETTERED', `"## ${ck.text.slice(0,40)}…" lettered alpha.`);
+    if (ck.marker === 'h4indent' && ck.attrs.alpha !== undefined && /^\d+$/.test(ck.attrs.alpha)) W('H4INDENT_ALPHA_NUMERIC', `"### ${ck.text.slice(0,40)}…" numeric alpha.`);
+  }
+  let depth = 0;
+  for (const raw of arLines) { if (!raw.trim()) continue; const w = parseWrapperLine(raw); if (!w) continue; if (w.type === 'open') depth++; else if (w.type === 'close') { depth--; if (depth < 0) E('WRAPPER_EXTRA_END', 'Extra ::end.'); } }
+  if (depth > 0) E('WRAPPER_UNCLOSED', `${depth} ::wrap not closed.`);
+  if (depth < 0) E('WRAPPER_EXTRA_END', `${Math.abs(depth)} extra ::end.`);
+  validateBlocks({ content: { ar: arLines, en: enLines, fr: frLines } }, E, W);
+  if (!arLines.some(l => l.trim().startsWith('> '))) W('MISSING_PROBLEMATIQUE', 'No "> " problematique line.');
+  [['ar','خلاصة:'],['en','Key takeaway:'],['fr','À retenir :']].forEach(([lang, prefix]) => {
+    const s = (state.meta.summary[lang] || '').trim();
+    if (s && !s.startsWith(prefix)) W('SUMMARY_PREFIX_MISSING', `SUMMARY_${lang.toUpperCase()} should start with "${prefix}".`);
+  });
+  const kAr = state.keywords.ar.length, kEn = state.keywords.en.length, kFr = state.keywords.fr.length;
+  if (kAr !== kEn || kAr !== kFr) W('KEYWORD_COUNT_MISMATCH', `Keyword counts differ — AR=${kAr}, EN=${kEn}, FR=${kFr}.`);
+  ['ar','en','fr'].forEach(lang => { const seen = new Set(); state.keywords[lang].forEach(kw => { if (!kw.text) return; if (seen.has(kw.text)) W('KEYWORD_DUPLICATE', `Duplicate keyword in ${lang.toUpperCase()}: "${kw.text}".`); seen.add(kw.text); }); });
+  ['ar','en','fr'].forEach(lang => state.keywords[lang].forEach(kw => { if (kw.cls && !VALID_CLASSES.has(kw.cls)) E('KEYWORD_CLASS_INVALID', `Invalid class "${kw.cls}" (${lang.toUpperCase()}).`); }));
+  const plain = { ar: plainContentText('ar'), en: plainContentText('en'), fr: plainContentText('fr') };
+  ['ar','en','fr'].forEach(lang => state.keywords[lang].forEach(kw => {
+    if (!kw.text) return;
+    if (!plain[lang].includes(kw.text)) {
+      const lower = lang !== 'ar' && plain[lang].toLowerCase().includes(kw.text.toLowerCase());
+      if (lower) E('KEYWORD_CASE_MISMATCH', kwCaseMessage(kw.text, lang.toUpperCase(), plain[lang]));
+      else E('KEYWORD_MISSING_VERBATIM', kwVerbatimMessage(kw.text, lang.toUpperCase(), plain[lang]));
+    }
+  }));
+  const defEntries = collectDefEntries();
+  const defKeySet = new Set(defEntries.map(d => d.key));
+  ['ar','en','fr'].forEach(lang => state.keywords[lang].forEach(kw => { if (kw.i18n && kw.i18n !== '—' && !defKeySet.has(kw.i18n)) E('DEFKEY_MISSING', `Keyword "${kw.text}" (${lang.toUpperCase()}) → missing key "${kw.i18n}".`); }));
+  const seenDef = new Set();
+  defEntries.forEach(dk => {
+    if (!dk.auto) {
+      if (!KEY_REGEX.test(dk.key)) E('DEFKEY_INVALID', `Def key "${dk.key}" invalid.`);
+      if (seenDef.has(dk.key)) E('DEFKEY_DUPLICATE', `Duplicate def key "${dk.key}".`);
+      seenDef.add(dk.key);
+    } else W('DEFKEY_AUTO', `Auto key in [${dk.cat.toUpperCase()}].`);
+  });
+  defEntries.forEach(dk => {
+    if (dk.auto) return;
+    if (dk.cat === 'years' && !/^defYear[A-Za-z0-9]+$/.test(dk.key)) W('DEFKEY_YEAR_NAMING', `Year key "${dk.key}" should be defYear + letters/digits (e.g. defYear1934, defYear814, defYear5th4th, defYear1930s).`);
+    if (dk.cat !== 'years' && /^defYear\d{1,4}$/.test(dk.key)) W('DEFKEY_NONYEAR_YEARLIKE', `Non-year key "${dk.key}" looks like year.`);
+  });
+  defEntries.forEach(dk => {
+    if (dk.cat !== 'years') return;
+    const tl = (dk.item.title.ar||'').trim();
+    if (!tl || tl.length > 60) W('YEAR_TITLE_NOT_NUMBER', `Year "${dk.key}": "${tl}" is empty or too long for a year/era/period label.`);
+    if (/^\d+$/.test(tl) && (dk.item.title.ar !== dk.item.title.en || dk.item.title.ar !== dk.item.title.fr)) W('YEAR_TITLE_I18N_MISMATCH', `Year "${dk.key}": bare-number titles must be identical.`);
+  });
+  defEntries.forEach(dk => {
+    if (dk.cat !== 'years') return;
+    const tl = (dk.item.title.ar||'').trim();
+    if (!tl || /^[0-9\u0660-\u0669]+$/.test(tl)) return;
+    ['en','fr'].forEach(lang => {
+      const v = (dk.item.title[lang]||'').trim();
+      if (v && v === tl && /[\u0600-\u06FF]/.test(v)) W('YEAR_TITLE_NOT_TRANSLATED', `Year "${dk.key}": ${lang.toUpperCase()} title is a copy of the Arabic title "${tl}" — translate it (e.g. 814 BC / 814 av. J.-C.).`);
+    });
+  });
+  defEntries.forEach(dk => ['ar','en','fr'].forEach(lang => {
+    if (!dk.item.title[lang]) W('DEF_EMPTY_TITLE', `Def "${dk.key}": empty title ${lang.toUpperCase()}.`);
+    if (!dk.item.desc[lang]) W('DEF_EMPTY_DESC', `Def "${dk.key}": empty desc ${lang.toUpperCase()}.`);
+  }));
+  ['ar','en','fr'].forEach(lang => state.keywords[lang].forEach(kw => { if (!kw.text) W('KEYWORD_EMPTY_TEXT', `Empty keyword ${lang.toUpperCase()}.`); }));
+  const required = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR','TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR','EXERCISE_URL','FILENAME'];
+  const metaValues = { YEAR_AR: state.meta.year.ar, YEAR_EN: state.meta.year.en, YEAR_FR: state.meta.year.fr, MODULE_AR: state.meta.module.ar, MODULE_EN: state.meta.module.en, MODULE_FR: state.meta.module.fr, TITLE_AR: state.meta.title.ar, TITLE_EN: state.meta.title.en, TITLE_FR: state.meta.title.fr, SUMMARY_AR: state.meta.summary.ar, SUMMARY_EN: state.meta.summary.en, SUMMARY_FR: state.meta.summary.fr, EXERCISE_URL: state.meta.exerciseUrl, FILENAME: state.meta.filename };
+  required.forEach(k => { if (!metaValues[k]) E('META_MISSING', `Missing META field: ${k}`); });
+  if (state.meta.filename && !/^HGH_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_geo_lessons_mod\d+_lesson\d+(?:_part\d+)?\.html$/.test(state.meta.filename)) W('FILENAME_PATTERN', `FILENAME "${state.meta.filename}" pattern mismatch.`);
+  if (state.meta.exerciseUrl && !/^HGH_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_geo_exercisess_mod\d+_lesson\d+(?:_part\d+)?\.html$/.test(state.meta.exerciseUrl)) W('EXERCISE_PATTERN', `EXERCISE_URL "${state.meta.exerciseUrl}" pattern mismatch.`);
+  const srcCount = {}; state.gallery.forEach(g => { if (g.src) srcCount[g.src] = (srcCount[g.src]||0)+1; });
+  [['FILENAME', state.meta.filename], ['EXERCISE_URL', state.meta.exerciseUrl]].forEach(([f, v]) => { if (v && /_his_/.test(v)) E('GEO_SUBJECT_MISMATCH', `${f} "${v}" contains "_his_" — this is the geography generator; use "_geo_".`); });
+  const gCount = state.gallery.filter(g => (g.src || '').trim()).length;
+  if (gCount < 4 || gCount > 8) W('GALLERY_COUNT', `${gCount} gallery item(s) — geography lessons need 4–8 maps, charts or photos.`);
+  state.gallery.forEach((g, i) => {
+    if (!g.src) E('GALLERY_EMPTY_SRC', `Gallery #${i+1} empty SRC.`);
+    else if (!/^assets\d+[A-Za-z0-9]*\/lessons\/geography\/unit\d+\/lesson\d+\//.test(g.src)) W('GALLERY_SRC_PATTERN', `Gallery #${i+1} SRC pattern mismatch.`);
+    if (g.src && !/\/[a-z0-9]+(?:_[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/.test(g.src)) W('GALLERY_NAME_FORMAT', `Gallery #${i+1}: file name should be lowercase snake_case with an image extension.`);
+    if (g.src && srcCount[g.src] > 1) W('GALLERY_DUPLICATE_SRC', `Gallery #${i+1} duplicate SRC.`);
+    ['ar','en','fr'].forEach(lang => { if (!g.caption[lang]) W('GALLERY_EMPTY_CAPTION', `Gallery #${i+1} empty caption ${lang.toUpperCase()}.`); });
+  });
+  const arEffLines = arLines.filter(l => l.trim() && !isWrapperLine(l));
+  let enI = 0, frI = 0;
+  for (const raw of arEffLines) {
+    const p = parseContentLine(raw);
+    const enText = enLines[enI++] || '';
+    const frText = frLines[frI++] || '';
+    const arCount = (p.text.match(/<strong>/g) || []).length, enCount = (enText.match(/<strong>/g) || []).length, frCount = (frText.match(/<strong>/g) || []).length;
+    if ((arCount !== enCount || arCount !== frCount) && (arCount || enCount || frCount)) W('STRONG_ASYMMETRY', `Line "${p.text.slice(0,40)}…": strong AR=${arCount}, EN=${enCount}, FR=${frCount}.`);
+  }
+  const allKeys = new Map();
+  cLines.forEach(ck => { if (ck.key) allKeys.set(ck.key, (allKeys.get(ck.key)||0)+1); });
+  allKeys.forEach((count, k) => { if (count > 1) E('DUPLICATE_TRANSLATION_KEY', `Translation key "${k}" used ${count} times.`); });
+  return { errors, warnings, counts: { arEff, enEff: enLines.length, frEff: frLines.length, kAr, kEn, kFr, contentLines: cLines.length, defs: defEntries.length, gallery: state.gallery.length } };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   16. VALIDATION RENDER
+   ═══════════════════════════════════════════════════════════ */
+
+function renderValidation() {
+  const cont = $('#validation-body'); if (!cont) return;
+  const v = validateState();
+  const eN = v.errors.length, wN = v.warnings.length;
+  let html = '<div class="validation-summary">';
+  html += `<div class="vcard ${eN ? 'err' : 'ok'}"><div class="vlabel">${t('vErrors')}</div><div class="vvalue">${eN}</div></div>`;
+  html += `<div class="vcard ${wN ? 'warn' : 'ok'}"><div class="vlabel">${t('vWarnings')}</div><div class="vvalue">${wN}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">AR</div><div class="vvalue">${v.counts.arEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">EN</div><div class="vvalue">${v.counts.enEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">FR</div><div class="vvalue">${v.counts.frEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">Defs</div><div class="vvalue">${v.counts.defs}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">Gallery</div><div class="vvalue">${v.counts.gallery}</div></div>`;
+  html += '</div>';
+  html += `<div class="log-toolbar"><button class="tool-btn tool-btn-secondary" id="btn-toggle-log">${t('showVerbatim')}</button><button class="tool-btn tool-btn-secondary" id="btn-copy-log">${t('copyLog')}</button></div>`;
+  html += `<pre class="verbatim-log" id="verbatim-log" style="display:none">${escAttr(buildVerbatimLog(v))}</pre>`;
+  html += `<div class="vsection-title">${t('errorsSection')}</div>`;
+  if (!eN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${t('noErrors')}</span></div>`;
+  for (const e of v.errors) { html += `<div class="vmsg error"><span class="icon">✗</span><div class="vmsg-body"><span class="vmsg-rule">${escAttr(e.rule)}</span><div class="vmsg-text">${escAttr(e.text)}</div>${explain(e.rule) ? `<div class="vmsg-explain"><strong>${t('explanationLabel')}:</strong> ${escAttr(explain(e.rule))}</div>` : ''}</div></div>`; }
+  html += `<div class="vsection-title">${t('warningsSection')}</div>`;
+  if (!wN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${t('noWarnings')}</span></div>`;
+  for (const w of v.warnings) { html += `<div class="vmsg warn"><span class="icon">!</span><div class="vmsg-body"><span class="vmsg-rule">${escAttr(w.rule)}</span><div class="vmsg-text">${escAttr(w.text)}</div>${explain(w.rule) ? `<div class="vmsg-explain"><strong>${t('explanationLabel')}:</strong> ${escAttr(explain(w.rule))}</div>` : ''}</div></div>`; }
+  cont.innerHTML = html;
+  $('#btn-toggle-log').addEventListener('click', () => { const box = $('#verbatim-log'); const showing = box.style.display !== 'none'; box.style.display = showing ? 'none' : ''; $('#btn-toggle-log').textContent = showing ? t('showVerbatim') : t('hideVerbatim'); });
+  $('#btn-copy-log').addEventListener('click', () => copyToClipboard(buildVerbatimLog(v)));
+  const badge = $('#tab-err-badge');
+  if (eN > 0) { badge.textContent = eN; badge.style.display = ''; } else badge.style.display = 'none';
+}
+function buildVerbatimLog(v) {
+  const lines = ['=== VALIDATION LOG ===', `Errors: ${v.errors.length}   Warnings: ${v.warnings.length}`, '', '--- ERRORS ---'];
+  if (!v.errors.length) lines.push('(none)');
+  v.errors.forEach(e => lines.push(`[${e.rule}] ✗ ${e.text}`));
+  lines.push('', '--- WARNINGS ---');
+  if (!v.warnings.length) lines.push('(none)');
+  v.warnings.forEach(w => lines.push(`[${w.rule}] ! ${w.text}`));
+  return lines.join('\n');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   17. GENERATE HTML
+   ═══════════════════════════════════════════════════════════ */
+
+function renderTableBlock(tb, translations) {
+  const cellHTML = (tag, scope, row, j) => {
+    const ck = row.key + 'C' + (j + 1);
+    ['ar','en','fr'].forEach(L => { const v = row[L][j]; translations[L][ck] = safeHtml(v !== undefined && v !== '' ? v : (row.ar[j] || '')); });
+    return `<${tag}${scope ? ` scope="${scope}"` : ''} data-i18n="${escAttr(ck)}">${safeHtml(row.ar[j] || '')}</${tag}>`;
+  };
+  let h = `<div class="lesson-table-wrap"${tb.id ? ` id="${escAttr(tb.id)}"` : ''} data-print-section="lesson"><table class="lesson-table">`;
+  if (tb.caption) h += `<caption data-i18n="${escAttr(tb.caption.key)}">${tb.caption.text}</caption>`;
+  if (tb.head) h += '<thead><tr>' + tb.head.ar.map((_, j) => cellHTML('th', 'col', tb.head, j)).join('') + '</tr></thead>';
+  h += '<tbody>' + tb.rows.map(r => '<tr>' + r.ar.map((_, j) => cellHTML(j === 0 ? 'th' : 'td', j === 0 ? 'row' : '', r, j)).join('') + '</tr>').join('') + '</tbody></table></div>';
+  return h;
+}
+
+function generateHTML() {
+  collectState();
+  const translations = { en: Object.assign({}, FIXED_TRANSLATIONS.en), fr: Object.assign({}, FIXED_TRANSLATIONS.fr), ar: Object.assign({}, FIXED_TRANSLATIONS.ar) };
+  ['ar','en','fr'].forEach(lang => {
+    translations[lang].yearSection = state.meta.year[lang] || state.meta.year.ar;
+    translations[lang].moduleName = state.meta.module[lang] || state.meta.module.ar;
+    translations[lang].lessonTitleSample = state.meta.title[lang] || state.meta.title.ar;
+    translations[lang].summaryText = state.meta.summary[lang] || state.meta.summary.ar;
+  });
+  const arLines = state.content.ar.split('\n');
+  const enFiltered = state.content.en.split('\n').filter(l => l.trim());
+  const frFiltered = state.content.fr.split('\n').filter(l => l.trim());
+  const contentParts = []; const wrapperStack = []; let inUL = false; let enIdx = 0, frIdx = 0, autoIdx = 0; const kindStack = []; let tbl = null;
+  const flushUL = () => { if (inUL) { contentParts.push('</ul>'); inUL = false; } };
+  for (const arRaw of arLines) {
+    if (!arRaw.trim()) continue;
+    const wrap = parseWrapperLine(arRaw);
+    if (wrap) {
+      flushUL();
+      if (wrap.type === 'open') {
+        const idAttr = wrap.id ? ` id="${escAttr(wrap.id)}"` : '';
+        kindStack.push(wrap.kind); wrapperStack.push(true);
+        if (wrap.kind === 'table') tbl = { id: wrap.id, caption: null, head: null, rows: [] };
+        else contentParts.push(`<div class="${escAttr(wrap.cls)}"${idAttr} data-print-section="lesson">`);
+      } else if (wrapperStack.length) {
+        const k = kindStack.pop(); wrapperStack.pop();
+        if (k === 'table' && tbl) { contentParts.push(renderTableBlock(tbl, translations)); tbl = null; }
+        else contentParts.push('</div>');
+      }
+      continue;
+    }
+    const parsed = parseContentLine(arRaw);
+    const key = parsed.key || ('line' + (++autoIdx));
+    const enText = enFiltered[enIdx++] || parsed.text;
+    const frText = frFiltered[frIdx++] || parsed.text;
+    const safeText = safeHtml(parsed.text), safeEn = safeHtml(enText), safeFr = safeHtml(frText);
+    if (tbl) {
+      const rowObj = { key, ar: splitCells(parsed.text), en: splitCells(enText), fr: splitCells(frText) };
+      if (parsed.marker === 'thead') tbl.head = rowObj;
+      else if (parsed.marker === 'trow') tbl.rows.push(rowObj);
+      else if (!tbl.caption) { tbl.caption = { key, text: safeText }; translations.ar[key] = safeText; translations.en[key] = safeEn; translations.fr[key] = safeFr; }
+      continue;
+    }
+    translations.ar[key] = safeText; translations.en[key] = safeEn; translations.fr[key] = safeFr;
+    const attrStr = `data-i18n="${escAttr(key)}"`;
+    if (parsed.marker === 'li') { if (!inUL) { contentParts.push('<ul>'); inUL = true; } contentParts.push(`<li ${attrStr}>${safeText}</li>`); continue; }
+    flushUL();
+    if (parsed.marker === 'h2') {
+      const hasRoman = parsed.attrs.roman !== undefined;
+      if (hasRoman) contentParts.push(`<h2 class="section-title"><span class="roman-number">${escAttr(parsed.attrs.roman)}</span> <span ${attrStr}>${safeText}</span></h2>`);
+      else contentParts.push(`<h2 class="section-title" ${attrStr}>${safeText}</h2>`);
+      continue;
+    }
+    if (parsed.marker === 'h4' || parsed.marker === 'h4indent') {
+      const hasAlpha = parsed.attrs.alpha !== undefined;
+      const isNumeric = hasAlpha && /^\d+$/.test(parsed.attrs.alpha);
+      const isIndent = parsed.marker === 'h4indent' || parsed.attrs.indent === '1' || parsed.attrs.indent === 'true';
+      if (hasAlpha && isNumeric && !isIndent) contentParts.push(`<h3 class="sub-numeric-title"><span class="ordinal-number">${escAttr(parsed.attrs.alpha)}</span>. <span ${attrStr}>${safeText}</span></h3>`);
+      else if (hasAlpha) contentParts.push(`<h4 class="sub-alpha-title"><span class="alpha-number">${escAttr(parsed.attrs.alpha)}</span>. <span ${attrStr}>${safeText}</span></h4>`);
+      else contentParts.push(`<h4 class="sub-alpha-title" ${attrStr}>${safeText}</h4>`);
+      continue;
+    }
+    if (parsed.marker === 'prob') { contentParts.push(`<p class="lesson-problematique" ${attrStr}>${safeText}</p>`); continue; }
+    if (kindStack.length && kindStack[kindStack.length - 1] === 'figures') contentParts.push(`<p class="key-figures-title" ${attrStr}>${safeText}</p>`);
+    else contentParts.push(`<p ${attrStr}>${safeText}</p>`);
+  }
+  flushUL();
+  while (wrapperStack.length) { const k = kindStack.pop(); wrapperStack.pop(); if (k === 'table' && tbl) { contentParts.push(renderTableBlock(tbl, translations)); tbl = null; } else contentParts.push('</div>'); }
+  const contentHTML = contentParts.map(l => '            ' + l).join('\n');
+  const defSections = [];
+  DEF_CATEGORIES.forEach(cd => {
+    const items = state.definitions[cd.cat] || [];
+    if (!items.length) return;
+    const liHTML = items.map(item => {
+      const titleKey = item._key || ('autoDef' + Math.random().toString(36).slice(2,8));
+      const descKey = titleKey + 'Desc';
+      ['ar','en','fr'].forEach(lang => { translations[lang][titleKey] = safeHtml(item.title[lang] || item.title.ar); translations[lang][descKey] = safeHtml(item.desc[lang] || item.desc.ar); });
+      const isPureNumberYear = cd.cat === 'years' && /^\d+$/.test(item.title.ar.trim()) && item.title.ar.trim() === item.title.en.trim() && item.title.ar.trim() === item.title.fr.trim();
+      const titleHTML = isPureNumberYear ? `<strong class="${cd.itemCls}">${safeHtml(item.title.ar)}</strong>` : `<strong class="${cd.itemCls}" data-i18n="${escAttr(titleKey)}">${safeHtml(item.title.ar)}</strong>`;
+      return `      <li>${titleHTML}: <span data-i18n="${escAttr(descKey)}">${safeHtml(item.desc.ar)}</span></li>`;
+    }).join('\n');
+    defSections.push(`    <div class="definition-category ${cd.cls}">
+      <h3 data-i18n="${cd.headerKey}">${FIXED_TRANSLATIONS.ar[cd.headerKey]}</h3>
+      <ul>
+${liHTML}
+      </ul>
+    </div>`);
+  });
+  const definitionsHTML = defSections.join('\n');
+  const galleryItems = state.gallery.filter(g => (g.src || '').trim());
+  const galleryHTML = galleryItems.map((g, i) => {
+    const n = i + 1;
+    const capKey = 'galleryCap' + n, altKey = 'galleryAlt' + n;
+    ['ar','en','fr'].forEach(lang => { translations[lang][capKey] = safeHtml(g.caption[lang] || g.caption.ar); translations[lang][altKey] = safeHtml(g.caption[lang] || g.caption.ar); });
+    return `      <figure class="gallery-item">
+        <img src="${escAttr(g.src)}" alt="${escAttr(g.caption.ar)}" data-i18n-alt="${altKey}" loading="lazy">
+        <figcaption data-i18n="${capKey}">${safeHtml(g.caption.ar)}</figcaption>
+      </figure>`;
+  }).join('\n');
+  const keywordMap = { en: [], fr: [], ar: [] };
+  ['ar','en','fr'].forEach(lang => { keywordMap[lang] = (state.keywords[lang] || []).filter(k => (k.text || '').trim()).map(k => ({ text: k.text, class: k.cls || 'key-other', i18n: (k.i18n && k.i18n !== '—') ? k.i18n : null })); });
+  const translationsJSON = escScript(JSON.stringify(translations, null, 2));
+  const keywordJSON = escScript(JSON.stringify(keywordMap, null, 2));
+  return `<!DOCTYPE html>
+<html lang="ar" data-theme="light" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lessonPageTitle">درس – مركز التاريخ والجغرافيا</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-96x96.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="ED-general-common.css">
+    <link rel="stylesheet" href="hgh-lessons.css">
+    <style>
+${THEME_CSS}
+    </style>
+</head>
+<body>
+    <div id="print-header" aria-hidden="true"><div class="print-header-inner"><img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32"><span class="print-title" data-i18n="printHeaderTitle">مركز التاريخ والجغرافيا – درس</span></div></div>
+    <header id="header-container"></header>
+    <main>
+        <div class="lesson-container">
+            <div class="lesson-year-section" data-print-section="lesson" data-i18n="yearSection">${safeHtml(state.meta.year.ar)}</div>
+            <div class="lesson-module" data-print-section="lesson" data-i18n="moduleName">${safeHtml(state.meta.module.ar)}</div>
+            <h1 class="lesson-title" data-print-section="lesson" data-i18n="lessonTitleSample">${safeHtml(state.meta.title.ar)}</h1>
+
+${contentHTML}
+
+            <div class="lesson-section" id="definitions" data-print-section="definitions">
+                <h2 class="section-title" data-i18n="sectionDefinitions">📖 تعريفات</h2>
+${definitionsHTML}
+            </div>
+
+            <div class="summary-box" data-print-section="lesson" data-i18n="summaryText">${safeHtml(state.meta.summary.ar)}</div>
+
+            <div class="lesson-section" id="gallery" data-print-section="gallery">
+                <h2 class="section-title" data-i18n="sectionGallery">🗺️ خرائط ومعطيات مصورة</h2>
+                <div class="gallery">
+${galleryHTML}
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="print-button" onclick="openPrintModal();" data-i18n="printButton">🖨️ طباعة / حفظ PDF</button>
+            </div>
+            <div style="text-align:center;">
+                <a href="${escAttr(state.meta.exerciseUrl)}" class="go-link">📝 <span data-i18n="goToExercise">الذهاب إلى التمرين</span></a>
+                <a href="index.html" class="go-link return-main-link">🏠 <span data-i18n="returnMain">العودة إلى الرئيسية</span></a>
+            </div>
+        </div>
+    </main>
+
+${PRINT_MODAL_HTML}
+
+    <footer id="footer-container"></footer>
+    <div id="print-footer" aria-hidden="true"><span data-i18n="printFooterText">© مركز التاريخ والجغرافيا</span></div>
+
+${SCRIPT_BLOCK}
+    <script>
+        const HGH_UI_TEXT_LESSON = ${translationsJSON};
+    <\/script>
+    <script>
+        const keywordMap = ${keywordJSON};
+    <\/script>
+</body>
+</html>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   18. ACTIONS
+   ═══════════════════════════════════════════════════════════ */
+
+let lastGeneratedOutput = null;
+let pendingAction = null;
+
+function copyToClipboard(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  fallbackCopy(text); return Promise.resolve();
+}
+function fallbackCopy(text) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} document.body.removeChild(ta); }
+
+function showGate(v, action) {
+  pendingAction = action;
+  const modal = $('#gate-modal'), sub = $('#gate-sub'), issues = $('#gate-issues'), title = $('#gate-title'), proceed = $('#gate-proceed');
+  const eN = v.errors.length, wN = v.warnings.length;
+  title.textContent = t('gateTitle');
+  sub.textContent = tf('gateErrorsCount', { n: eN }) + (wN ? ' · ' + tf('gateWarningsCount', { n: wN }) : '');
+  proceed.textContent = action === 'download' ? t('btnProceedDownload') : t('btnProceedAnyway');
+  let html = '';
+  for (const e of v.errors) html += `<div class="vmsg error"><span class="icon">✗</span><div class="vmsg-body"><span class="vmsg-rule">${escAttr(e.rule)}</span><div class="vmsg-text">${escAttr(e.text)}</div>${explain(e.rule) ? `<div class="vmsg-explain"><strong>${t('explanationLabel')}:</strong> ${escAttr(explain(e.rule))}</div>` : ''}</div></div>`;
+  for (const w of v.warnings) html += `<div class="vmsg warn"><span class="icon">!</span><div class="vmsg-body"><span class="vmsg-rule">${escAttr(w.rule)}</span><div class="vmsg-text">${escAttr(w.text)}</div>${explain(w.rule) ? `<div class="vmsg-explain"><strong>${t('explanationLabel')}:</strong> ${escAttr(explain(w.rule))}</div>` : ''}</div></div>`;
+  issues.innerHTML = html;
+  modal.hidden = false;
+}
+function hideGate() { $('#gate-modal').hidden = true; pendingAction = null; }
+$('#gate-cancel').addEventListener('click', hideGate);
+$('#gate-modal').addEventListener('click', e => { if (e.target.id === 'gate-modal') hideGate(); });
+$('#gate-proceed').addEventListener('click', () => { const action = pendingAction; hideGate(); if (action === 'generate') doGenerateNow(); else if (action === 'download') doDownloadNow(); });
+function requestGenerate() { const v = validateState(); if (v.errors.length) showGate(v, 'generate'); else doGenerateNow(); }
+function requestDownload() { const v = validateState(); if (v.errors.length) showGate(v, 'download'); else doDownloadNow(); }
+
+function doGenerateNow() {
+  const prev = $('#output-textarea').value;
+  if (prev.trim() && lastGeneratedOutput !== null && prev !== lastGeneratedOutput) { if (!confirm(t('confirmOverwrite'))) return; }
+  try {
+    const html = generateHTML();
+    $('#output-textarea').value = html;
+    lastGeneratedOutput = html;
+    updateModifiedBadge();
+    switchTab('output');
+    refreshOutputPreview();
+  } catch (err) { alert('❌ ' + err.message); console.error(err); }
+}
+function doDownloadNow() {
+  collectState();
+  let html = $('#output-textarea').value;
+  if (!html.trim()) { html = generateHTML(); $('#output-textarea').value = html; lastGeneratedOutput = html; updateModifiedBadge(); }
+  const filename = state.meta.filename || 'lesson.html';
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('#btn-generate').addEventListener('click', requestGenerate);
+$('#btn-download').addEventListener('click', requestDownload);
+$('#btn-download-out').addEventListener('click', requestDownload);
+$('#btn-copy-out').addEventListener('click', async () => { const ta = $('#output-textarea'); if (!ta.value.trim()) doGenerateNow(); await copyToClipboard(ta.value); alert(t('copied')); });
+
+// Open in new tab — uses document.write so it works under file://
+$('#btn-open-tab').addEventListener('click', () => {
+  let html = $('#output-textarea').value;
+  if (!html.trim()) { html = generateHTML(); $('#output-textarea').value = html; lastGeneratedOutput = html; updateModifiedBadge(); }
+  // Inject <base> so relative CSS/asset paths resolve against the generator's directory
+  if (!/<base\s/i.test(html)) {
+    const baseUrl = location.href.replace(/[^/]*$/, '');
+    html = html.replace(/<head>/i, `<head>\n    <base href="${baseUrl}">`);
+  }
+  const win = window.open('', '_blank');
+  if (!win) { alert(t('openTabBlocked')); return; }
+  try { win.document.open(); win.document.write(html); win.document.close(); }
+  catch (err) { alert('❌ ' + err.message); win.close(); }
+});
+
+/* Output view + preview */
+let outputView = 'source';
+function setOutputView(mode) {
+  outputView = mode;
+  $('#btn-view-source').classList.toggle('active', mode === 'source');
+  $('#btn-view-preview').classList.toggle('active', mode === 'preview');
+  $('#output-textarea').style.display = mode === 'source' ? '' : 'none';
+  $('#output-preview').style.display = mode === 'preview' ? '' : 'none';
+  $('#btn-preview-theme').style.display = mode === 'preview' ? '' : 'none';
+  if (mode === 'preview') refreshOutputPreview();
+}
+
+function refreshOutputPreview() {
+  if (outputView !== 'preview') return;
+  let html = $('#output-textarea').value;
+  if (!html.trim()) { $('#output-preview').srcdoc = '<!doctype html><body style="font-family:sans-serif;padding:1rem;color:#888"><em>—</em></body>'; return; }
+  // Inline CSS
+  if (previewCSS.loaded) {
+    html = html
+      .replace(/<link[^>]*href="ED-general-common\.css"[^>]*>/gi, `<style data-src="ED-general-common.css">${previewCSS.common}</style>`)
+      .replace(/<link[^>]*href="hgh-lessons\.css"[^>]*>/gi, `<style data-src="hgh-lessons.css">${previewCSS.lessons}${GEO_CSS}</style>`);
+  } else {
+    html = html
+      .replace(/<link[^>]*href="ED-general-common\.css"[^>]*>/gi, '')
+      .replace(/<link[^>]*href="hgh-lessons\.css"[^>]*>/gi, `<style data-src="fallback">${previewCSS.lessons}${GEO_CSS}</style>`);
+  }
+  // Apply theme
+  if (previewTheme === 'dark') html = html.replace(/data-theme="light"/g, 'data-theme="dark"');
+  $('#output-preview').srcdoc = html;
+  $('#preview-warning').style.display = previewCSS.approximate ? '' : 'none';
+}
+
+function updateModifiedBadge() {
+  const cur = $('#output-textarea').value;
+  const mod = lastGeneratedOutput !== null && cur !== lastGeneratedOutput;
+  $('#modified-badge').classList.toggle('show', mod);
+}
+$('#btn-view-source').addEventListener('click', () => setOutputView('source'));
+$('#btn-view-preview').addEventListener('click', () => setOutputView('preview'));
+$('#output-textarea').addEventListener('input', () => { updateModifiedBadge(); refreshOutputPreview(); });
+
+// Preview theme toggle
+$('#btn-preview-theme').addEventListener('click', () => {
+  previewTheme = previewTheme === 'light' ? 'dark' : 'light';
+  $('#btn-preview-theme').textContent = previewTheme === 'dark' ? '☀️' : '🌙';
+  refreshOutputPreview();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   19. PREVIEW CSS LOADER
+   ═══════════════════════════════════════════════════════════ */
+
+async function loadPreviewCSS() {
+  // Try localStorage cache first (manual upload from previous session)
+  try {
+    const cached = localStorage.getItem('lfe-gen-preview-css');
+    if (cached) {
+      const obj = JSON.parse(cached);
+      if (obj.common && obj.lessons) {
+        previewCSS.common = obj.common;
+        previewCSS.lessons = obj.lessons;
+        previewCSS.loaded = true;
+        previewCSS.approximate = false;
+        return;
+      }
+    }
+  } catch {}
+
+  // Try fetch (works on http(s) and file:// in Firefox)
+  try {
+    const [c, l] = await Promise.all([
+      fetch('ED-general-common.css').then(r => { if (!r.ok) throw new Error('common'); return r.text(); }),
+      fetch('hgh-lessons.css').then(r => { if (!r.ok) throw new Error('lessons'); return r.text(); })
+    ]);
+    if (c.length < 100 || l.length < 100) throw new Error('empty');
+    previewCSS.common = c;
+    previewCSS.lessons = l;
+    previewCSS.loaded = true;
+    previewCSS.approximate = false;
+    try { localStorage.setItem('lfe-gen-preview-css', JSON.stringify({ common: c, lessons: l })); } catch {}
+    return;
+  } catch (err) {
+    console.warn('[preview] CSS fetch failed (file:// mode or missing files):', err);
+  }
+
+  // Fallback: approximation
+  previewCSS.common = '';
+  previewCSS.lessons = PREVIEW_FALLBACK_CSS;
+  previewCSS.loaded = false;
+  previewCSS.approximate = true;
+}
+
+// Manual CSS upload for file:// mode
+function setupManualCSSLoad() {
+  const input = $('#css-file-input');
+  const trigger = () => input.click();
+  $('#btn-load-css-1').addEventListener('click', trigger);
+  input.addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let commonText = previewCSS.common;
+    let lessonsText = previewCSS.lessons;
+    for (const f of files) {
+      const txt = await f.text();
+      if (f.name === 'ED-general-common.css') commonText = txt;
+      else if (f.name === 'hgh-lessons.css') lessonsText = txt;
+    }
+    if (commonText && lessonsText && lessonsText.length > 100) {
+      previewCSS.common = commonText;
+      previewCSS.lessons = lessonsText;
+      previewCSS.loaded = true;
+      previewCSS.approximate = false;
+      try { localStorage.setItem('lfe-gen-preview-css', JSON.stringify({ common: commonText, lessons: lessonsText })); } catch {}
+      refreshOutputPreview();
+      alert(t('cssLoaded'));
+    }
+    e.target.value = '';
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   20. CONTENT EDITOR EXTRAS
+   ═══════════════════════════════════════════════════════════ */
+
+['content-ar','content-en','content-fr'].forEach(id => {
+  $('#' + id).addEventListener('input', () => {
+    state.content[id.replace('content-', '')] = $('#' + id).value;
+    updateContentCounter(); renderAlignmentPreview(); saveState();
+  });
+});
+$('#marker-inserts').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-insert]'); if (!btn) return;
+  const ta = $('#content-ar'); const ins = btn.dataset.insert;
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  ta.value = ta.value.slice(0, start) + ins + ta.value.slice(end);
+  ta.selectionStart = ta.selectionEnd = start + ins.length;
+  ta.focus();
+  state.content.ar = ta.value;
+  updateContentCounter(); renderAlignmentPreview(); saveState();
+});
+$('#btn-materialize-keys').addEventListener('click', () => {
+  const lines = state.content.ar.split('\n');
+  let autoIdx = 0;
+  const out = lines.map(raw => {
+    const tr = raw.trim(); if (!tr || isWrapperLine(raw)) return raw;
+    const p = parseContentLine(raw); if (p.key) return raw;
+    const key = 'line' + (++autoIdx);
+    return raw.replace(/\s*$/, '') + ' | ' + key;
+  });
+  state.content.ar = out.join('\n');
+  $('#content-ar').value = state.content.ar;
+  updateContentCounter(); renderAlignmentPreview(); saveState();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   21. KEYBOARD SHORTCUTS
+   ═══════════════════════════════════════════════════════════ */
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); requestDownload(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); requestGenerate(); }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   22. BOOT
+   ═══════════════════════════════════════════════════════════ */
+
+async function boot() {
+  initTheme();
+  initLang();
+  const restored = loadState();
+  pushStateToUI();
+  renderDefinitions(); renderGallery(); renderKeywords();
+  updateContentCounter(); renderAlignmentPreview(); updateAutoDeriveState();
+  if (state.meta.filename) {
+    const m = state.meta.filename.match(/^HGH_([a-z0-9]+)_(his|geo)_lessons_mod(\d+)_lesson(\d+)(?:_part(\d+))?\.html$/);
+    if (m) { $('#url-yearkey').value = m[1]; $('#url-subject').value = m[2]; $('#url-module').value = m[3]; $('#url-lesson').value = m[4]; $('#url-part').value = m[5] || ''; }
+  }
+  await loadPreviewCSS();
+  setupManualCSSLoad();
+  if (previewCSS.approximate) $('#preview-warning').style.display = '';
+  if (restored) setTab('meta');
+}
+boot();
+</script>
+</body>
+</html>

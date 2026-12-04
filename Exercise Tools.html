@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise Tools – History &amp; Geography (Format Editor · Generator · Scanner)</title>
+<style>
+:root{--bg:#f5f1eb;--bg2:#ede7df;--surface:#fff;--text:#1e293b;--text2:#5a6c7d;--border:#e2dcd4;--accent:#4a7fd9;--accent-soft:#e8f1fb;--err:#c0392b;--warn:#b7791f;--ok:#219653;--shadow:0 6px 24px rgba(60,50,40,.08)}
+@media (prefers-color-scheme: dark){:root{--bg:#171a20;--bg2:#1e2129;--surface:#23262f;--text:#e2e4ea;--text2:#b0b5c2;--border:#32353e;--accent:#7aafff;--accent-soft:#1e2d45;--err:#ff7b6b;--warn:#f0b955;--ok:#5fd38d;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Noto Sans","Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);padding:.8rem 1.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;position:sticky;top:0;z-index:10}
+header.top h1{font-size:1.15rem;margin:0}
+header.top .grow{flex:1}
+label.sel{font-size:.85rem;color:var(--text2);display:flex;gap:.4rem;align-items:center}
+select,input[type=text]{padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:.9rem}
+nav.tabs{display:flex;gap:.3rem;padding:.8rem 1.2rem 0;flex-wrap:wrap}
+.tab{border:1px solid var(--border);border-bottom:none;background:var(--bg2);color:var(--text2);padding:.55rem 1.1rem;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;font-size:.92rem}
+.tab.active{background:var(--surface);color:var(--accent)}
+.panel{display:none;background:var(--surface);border:1px solid var(--border);margin:0 1.2rem 2rem;padding:1.2rem;border-radius:0 12px 12px 12px;box-shadow:var(--shadow)}
+.panel.active{display:block}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:.5rem .9rem;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:.3rem .55rem;font-size:.78rem;font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+textarea.code{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;border:1px solid var(--border);border-radius:10px;padding:.7rem;background:var(--bg);color:var(--text);resize:vertical;unicode-bidi:plaintext}
+#bulk{min-height:560px}
+.pill{display:inline-block;padding:.15rem .6rem;border-radius:99px;font-size:.78rem;font-weight:700;border:1px solid var(--border);background:var(--bg2)}
+.pill.err{color:var(--err);border-color:var(--err)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.info{color:var(--accent);border-color:var(--accent)}.pill.okp{color:var(--ok);border-color:var(--ok)}
+.counts{display:flex;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap}
+ul.issues{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+ul.issues li{padding:.35rem .5rem;border-radius:6px;font-size:.84rem;border-left:4px solid var(--border);margin-bottom:.25rem;background:var(--bg)}
+ul.issues li.error{border-left-color:var(--err)}ul.issues li.warn{border-left-color:var(--warn)}ul.issues li.info{border-left-color:var(--accent)}
+ul.issues li.jump{cursor:pointer}ul.issues li.jump:hover{background:var(--accent-soft)}
+.ln{color:var(--text2);font-size:.75rem;font-family:ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--err);font-weight:600}.muted{color:var(--text2)}
+ol.outline{list-style:none;padding:0;margin:.4rem 0}
+ol.outline li{padding:.35rem .5rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.3rem;cursor:pointer;background:var(--bg)}
+ol.outline li:hover{background:var(--accent-soft)}
+ol.outline .n{display:inline-block;min-width:1.5rem;height:1.5rem;line-height:1.5rem;text-align:center;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;margin-inline-end:.3rem}
+h2{font-size:1rem;margin:.2rem 0 .5rem}h3{font-size:.95rem;margin:.2rem 0}
+details{margin:.6rem 0;border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table.guide{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:.6rem}
+table.guide td,table.guide th{border:1px solid var(--border);padding:.4rem .5rem;vertical-align:top;text-align:left}
+code{background:var(--bg2);padding:.05rem .3rem;border-radius:4px;font-size:.85em}
+table.kv{border-collapse:collapse;font-size:.88rem}table.kv td{padding:.25rem .8rem .25rem 0;vertical-align:top}table.kv td:first-child{color:var(--text2);white-space:nowrap}
+#previewWrap{display:none;margin-top:1rem}
+#previewFrame{width:100%;height:760px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.card{border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}.chip{border:1px solid var(--border);border-radius:99px;padding:.1rem .6rem;font-size:.8rem;background:var(--surface)}
+#dropzone{border:2px dashed var(--border);border-radius:12px;padding:1.4rem;text-align:center;color:var(--text2);margin:.6rem 0}
+#dropzone.over{border-color:var(--accent);background:var(--accent-soft)}
+#promptWrap{display:none;margin-top:.6rem}
+.note{font-size:.82rem;color:var(--text2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>📚 Exercise Tools <small class="muted">History &amp; Geography</small></h1>
+  <label class="sel">Subject
+    <select id="subject">
+      <option value="auto">Auto-detect</option>
+      <option value="his">History</option>
+      <option value="geo">Geography</option>
+    </select>
+  </label>
+  <span id="statusPill" class="pill">–</span>
+  <span class="grow"></span>
+  <span class="note" id="saveInfo"></span>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="editor">① Format Editor</button>
+  <button class="tab" data-tab="generator">② Generator</button>
+  <button class="tab" data-tab="scanner">③ Scanner</button>
+</nav>
+
+<section class="panel active" id="tab-editor">
+  <p class="note">One tool for <b>history and geography</b> exercises. Write (or paste from the AI) only the exercise blocks you need — each block is optional, any order, any number. The page numbers them automatically.</p>
+  <div class="row">
+    <button class="btn" id="btnExample">Load full example</button>
+    <button class="btn ghost" id="btnMeta">Add META header</button>
+    <button class="btn ghost" id="btnClear">Clear</button>
+    <button class="btn ghost" id="btnPrompt">Copy AI prompt</button>
+  </div>
+  <div class="row" id="insertBtns"><span class="note">Insert block:</span></div>
+  <div id="promptWrap">
+    <div class="row"><b>AI prompt</b> <span class="note">(already copied)</span> <button class="btn small ghost" id="btnPromptClose">Close</button></div>
+    <textarea class="code" id="promptBox" rows="14" readonly></textarea>
+  </div>
+  <div class="grid">
+    <div>
+      <p id="metaInfo" class="note"></p>
+      <textarea class="code" id="bulk" spellcheck="false" placeholder="=== META ===&#10;SUBJECT: geo&#10;YEAR_KEY: y1sec&#10;…&#10;=== EXERCISES ===&#10;::definitions&#10;…&#10;::end"></textarea>
+    </div>
+    <div>
+      <h2>Validation</h2>
+      <div id="issuesBox"></div>
+      <h2>Outline</h2>
+      <div id="outlineBox"></div>
+    </div>
+  </div>
+  <details>
+    <summary>Format guide (generated from the validator)</summary>
+    <p class="note"><b>META</b> (single lines): <code>SUBJECT</code> his|geo (or use the selector / auto-detect from file names), <code>YEAR_KEY</code>, <code>MODULE</code>, <code>LESSON</code>, <code>PART</code> (optional), <code>YEAR_AR/EN/FR</code>, <code>TITLE_AR/EN/FR</code>; optional <code>LESSON_URL</code>, <code>ASSET_DIR</code>, <code>FILENAME</code>. File name: <code>HGH_&lt;year&gt;_&lt;his|geo&gt;_exercisess_mod&lt;N&gt;_lesson&lt;N&gt;[_part&lt;N&gt;].html</code>; images default to <code>assets&lt;year&gt;/exercises/&lt;history|geography&gt;/unit&lt;N&gt;/lesson&lt;N&gt;/</code>.</p>
+    <p class="note">Every text field exists three times: <code>NAME_AR</code>, <code>NAME_EN</code>, <code>NAME_FR</code>. A value can continue on the next lines. One-line items use <code>¦</code> as separator. Blocks run from <code>::type</code> to <code>::end</code>.</p>
+    <table class="guide"><thead><tr><th>Block</th><th>Fields</th><th>Notes</th></tr></thead><tbody id="guideBody"></tbody></table>
+  </details>
+</section>
+
+<section class="panel" id="tab-generator">
+  <p class="note">Builds the exercise page from the text of the Format Editor. Nothing is stored on a server.</p>
+  <div class="row">
+    <button class="btn" id="btnBuild">Rebuild</button>
+    <button class="btn" id="btnDownload" disabled>⬇ Download .html</button>
+    <button class="btn ghost" id="btnCopyHtml" disabled>Copy HTML</button>
+    <button class="btn ghost" id="btnPreview" disabled>Preview</button>
+  </div>
+  <div id="genSummary"></div>
+  <h2>Findings</h2>
+  <div id="genIssues"></div>
+  <div id="previewWrap">
+    <h2>Preview <span class="note">(answers may ask you to sign in, as on the site; relative CSS/JS load only when this tool sits in the site folder)</span></h2>
+    <iframe id="previewFrame"></iframe>
+  </div>
+  <details><summary>Generated HTML</summary><textarea class="code" id="genCode" rows="18" readonly></textarea></details>
+</section>
+
+<section class="panel" id="tab-scanner">
+  <p class="note">Reads finished exercise pages (history <i>or</i> geography), checks them and rebuilds the bulk text so you can edit and regenerate them. The subject is detected from the file name, the lesson link and the image folders.</p>
+  <div id="dropzone">Drop one or more exercise <code>.html</code> files here, or
+    <input type="file" id="fileIn" accept=".html,.htm" multiple>
+  </div>
+  <details><summary>…or paste the HTML of a page</summary>
+    <div class="row"><input type="text" id="pasteName" placeholder="file name (e.g. HGH_y1sec_geo_exercisess_mod1_lesson1.html)" style="min-width:320px"> <button class="btn" id="btnScanPaste">Scan pasted HTML</button></div>
+    <textarea class="code" id="pasteHtml" rows="8"></textarea>
+  </details>
+  <div id="scanOut"></div>
+</section>
+
+<script>
+const FRAME = {"style": "\u003cstyle>\r\n        :root {\r\n            --ED-General-color-bg: #f5f1eb;\r\n            --ED-General-color-bg-secondary: #ede7df;\r\n            --ED-General-color-surface: #ffffff;\r\n            --ED-General-color-surface-hover: #fafaf8;\r\n            --ED-General-color-text-primary: #1e293b;\r\n            --ED-General-color-text-secondary: #5a6c7d;\r\n            --ED-General-color-text-tertiary: #8b9aab;\r\n            --ED-General-color-border: #e2dcd4;\r\n            --ED-General-color-border-hover: #cbc3b8;\r\n            --ED-General-color-shadow-rgb: 60, 50, 40;\r\n            --ED-General-color-accent-default: #4a7fd9;\r\n            --ED-General-color-accent-light: #e8f1fb;\r\n            --ED-General-color-accent-soft: #f0f5fc;\r\n            --ED-General-color-header-gradient-start: #fefdfb;\r\n            --ED-General-color-header-gradient-mid1: #faf8f4;\r\n            --ED-General-color-header-gradient-mid2: #f6f3ee;\r\n            --ED-General-color-header-gradient-end: #f2efe8;\r\n            --ED-General-color-header-accent-gradient-stop: rgba(180,160,140,0.5);\r\n            --ED-General-color-accent-rgb: 74,127,217;\r\n            --ED-General-color-icon-sun: #e8a840;\r\n            --ED-General-color-icon-moon: #7b8cb0;\r\n            --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);\r\n            --ED-General-color-icon-moon-glow: rgba(122,143,176,0.35);\r\n            --ED-General-color-text-on-accent: #ffffff;\r\n            --ED-General-font-stack: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\r\n            --ED-General-transition-speed: 0.3s;\r\n        }\r\n        [data-theme=\"dark\"] {\r\n            --ED-General-color-bg: #171a20;\r\n            --ED-General-color-bg-secondary: #1e2129;\r\n            --ED-General-color-surface: #23262f;\r\n            --ED-General-color-surface-hover: #2a2e38;\r\n            --ED-General-color-text-primary: #e2e4ea;\r\n            --ED-General-color-text-secondary: #b0b5c2;\r\n            --ED-General-color-text-tertiary: #7d8494;\r\n            --ED-General-color-border: #32353e;\r\n            --ED-General-color-border-hover: #454952;\r\n            --ED-General-color-shadow-rgb: 0,0,0;\r\n            --ED-General-color-accent-default: #7aafff;\r\n            --ED-General-color-accent-light: #1e2d45;\r\n            --ED-General-color-accent-soft: #1a2535;\r\n            --ED-General-color-header-gradient-start: #1f222d;\r\n            --ED-General-color-header-gradient-mid1: #1c1f29;\r\n            --ED-General-color-header-gradient-mid2: #191c24;\r\n            --ED-General-color-header-gradient-end: #171a20;\r\n            --ED-General-color-header-accent-gradient-stop: rgba(160,175,200,0.4);\r\n            --ED-General-color-accent-rgb: 122,175,255;\r\n            --ED-General-color-icon-sun: #e8a840;\r\n            --ED-General-color-icon-moon: #c4d0f0;\r\n            --ED-General-color-icon-sun-glow: rgba(232,168,64,0.3);\r\n            --ED-General-color-icon-moon-glow: rgba(180,195,235,0.35);\r\n            --ED-General-color-text-on-accent: #12151c;\r\n        }\r\n        [dir=\"rtl\"] { direction: rtl; text-align: right; }\r\n        body { margin:0; font-family:var(--ED-General-font-stack); background:var(--ED-General-color-bg); color:var(--ED-General-color-text-primary); }\r\n        .exercise-container { font-family:\"Times New Roman\",Times,Georgia,Merriweather,serif; max-width:900px; margin:2rem auto; padding:2rem; background:var(--ED-General-color-surface); border-radius:16px; border:1px solid var(--ED-General-color-border); }\r\n        .print-button { display:block; width:fit-content; margin:2rem auto 0; padding:0.6rem 1.2rem; background:var(--ED-General-color-accent-default); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold; }\r\n        .go-link-container { text-align:center; margin-top:1.5rem; }\r\n        .go-link { text-decoration:none; display:inline-block; padding:0.5rem 1rem; background:var(--ED-General-color-bg-secondary); border-radius:8px; }\r\n        .hidden-old-print { display:none; }\r\n        #auth-warning { display:none; color:var(--ED-General-color-text-secondary); font-size:0.85rem; margin-bottom:1rem; }\r\n        #print-modal { display:none; }\r\n\r\n        /* ══════ PRINT MODAL STYLES ══════ */\r\n        .print-modal-overlay {\r\n            position: fixed;\r\n            top: 0; left: 0; right: 0; bottom: 0;\r\n            background: rgba(0,0,0,0.55);\r\n            backdrop-filter: blur(6px);\r\n            -webkit-backdrop-filter: blur(6px);\r\n            z-index: 99999;\r\n            display: flex;\r\n            align-items: center;\r\n            justify-content: center;\r\n            animation: pmFadeIn 0.25s ease-out;\r\n            padding: 1rem;\r\n        }\r\n        @keyframes pmFadeIn { from { opacity: 0; } to { opacity: 1; } }\r\n        .print-modal-content {\r\n            background: var(--ED-General-color-surface);\r\n            border-radius: 20px;\r\n            padding: 2rem 2.2rem;\r\n            max-width: 480px;\r\n            width: 100%;\r\n            box-shadow: 0 20px 60px rgba(0,0,0,0.3);\r\n            border: 1px solid var(--ED-General-color-border);\r\n            animation: pmSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);\r\n        }\r\n        @keyframes pmSlideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }\r\n        .print-modal-title { margin: 0 0 0.3rem 0; font-size: 1.4rem; font-weight: 750; }\r\n        .print-modal-subtitle { margin: 0 0 1.5rem 0; font-size: 0.9rem; color: var(--ED-General-color-text-tertiary); }\r\n        .print-modal-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.8rem; }\r\n        .print-option {\r\n            display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem;\r\n            border-radius: 14px; cursor: pointer; border: 2px solid var(--ED-General-color-border);\r\n            background: var(--ED-General-color-bg-secondary); transition: all 0.2s ease; user-select: none;\r\n        }\r\n        .print-option.disabled-option { opacity: 0.5; pointer-events: none; background: var(--ED-General-color-bg-secondary); border-color: var(--ED-General-color-border); }\r\n        .print-option:not(.disabled-option):hover { border-color: var(--ED-General-color-accent-default); background: var(--ED-General-color-accent-soft); }\r\n        .print-option:has(input:checked) { border-color: var(--ED-General-color-accent-default); background: var(--ED-General-color-accent-soft); box-shadow: 0 0 0 4px rgba(var(--ED-General-color-accent-rgb), 0.1); }\r\n        .print-option input[type=\"radio\"] { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 2px solid var(--ED-General-color-border-hover); border-radius: 50%; flex-shrink: 0; cursor: pointer; background: var(--ED-General-color-surface); }\r\n        .print-option input[type=\"radio\"]:checked { background: var(--ED-General-color-accent-default); border-color: var(--ED-General-color-accent-default); }\r\n        .print-option input[type=\"radio\"]:checked::after { content: ''; position: absolute; left: 6px; top: 6px; width: 6px; height: 6px; background: #fff; border-radius: 50%; }\r\n        .print-option-label { font-weight: 700; font-size: 1rem; }\r\n        .print-option-desc { font-size: 0.82rem; color: var(--ED-General-color-text-tertiary); margin-left: auto; }\r\n        [dir=\"rtl\"] .print-option-desc { margin-left: 0; margin-right: auto; }\r\n        .print-modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; }\r\n        .print-modal-cancel, .print-modal-confirm { padding: 0.7rem 1.6rem; border-radius: 25px; font-weight: 650; font-size: 0.95rem; cursor: pointer; }\r\n        .print-modal-cancel { background: transparent; border: 2px solid var(--ED-General-color-border); color: var(--ED-General-color-text-secondary); }\r\n        .print-modal-confirm { background: linear-gradient(135deg, #4a7fd9, #3b6dc5); color: #fff; border: none; box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3); }\r\n        /* ══════ PRINT‑ONLY HEADER / FOOTER (hidden on screen) ══════ */\r\n        .print-header-content, .print-footer-content { display: none; }\r\n        @media print {\r\n            html, body { color-scheme: light !important; background: #ffffff !important; color: #000000 !important; }\r\n            :root, [data-theme=\"dark\"] {\r\n                color-scheme: light !important;\r\n                --ED-General-color-bg: #ffffff !important;\r\n                --ED-General-color-bg-secondary: #f5f5f5 !important;\r\n                --ED-General-color-surface: #ffffff !important;\r\n                --ED-General-color-surface-hover: #fafafa !important;\r\n                --ED-General-color-text-primary: #000000 !important;\r\n                --ED-General-color-text-secondary: #333333 !important;\r\n                --ED-General-color-text-tertiary: #666666 !important;\r\n                --ED-General-color-border: #cccccc !important;\r\n                --ED-General-color-border-hover: #999999 !important;\r\n                --ED-General-color-accent-default: #1a1a1a !important;\r\n                --ED-General-color-accent-light: #e8e8e8 !important;\r\n                --ED-General-color-accent-soft: #f0f0f0 !important;\r\n                --ED-General-color-accent-rgb: 26, 26, 26 !important;\r\n                --ED-General-color-text-on-accent: #ffffff !important;\r\n                --ED-General-color-shadow-rgb: 0,0,0 !important;\r\n                --ED-General-color-header-gradient-start: #ffffff !important;\r\n                --ED-General-color-header-gradient-mid1: #fafafa !important;\r\n                --ED-General-color-header-gradient-mid2: #f5f5f5 !important;\r\n                --ED-General-color-header-gradient-end: #eeeeee !important;\r\n                --ED-General-color-header-accent-gradient-stop: rgba(0, 0, 0, 0.15) !important;\r\n                --ED-General-color-icon-sun: #e8a840 !important;\r\n                --ED-General-color-icon-moon: #7b8cb0 !important;\r\n                --ED-General-color-icon-sun-glow: rgba(232, 168, 64, 0.3) !important;\r\n                --ED-General-color-icon-moon-glow: rgba(122, 143, 176, 0.35) !important;\r\n            }\r\n            @page { margin-top: 80px; margin-bottom: 60px; @top-center { content: element(printHeader); } @bottom-center { content: element(printFooter); } }\r\n            .print-header-content { display:block !important; position: running(printHeader); text-align:left; border-bottom:2px solid #000; padding:0.6rem 1.5rem; background:#fff; font-size:1.1rem; font-weight:700; width:100%; box-sizing:border-box; }\r\n            .print-header-content .print-header-inner { display:flex; align-items:center; gap:0.6rem; }\r\n            .print-header-content img { width:28px; height:28px; }\r\n            .print-footer-content { display:block !important; position: running(printFooter); text-align:center; border-top:1px solid #000; padding:0.4rem 1.5rem; background:#fff; font-size:0.85rem; color:#333; width:100%; box-sizing:border-box; }\r\n            #print-header, #print-footer { display:none !important; }\r\n            body { background:#fff; color:#000; font-size:11pt; margin:0; }\r\n            .exercise-container { box-shadow:none; border:1px solid #ccc; margin:0; padding:1.5rem; border-radius:0; max-width:100%; background:#fff; }\r\n            .print-button, .go-link, .go-link-container, .hgh-exercices-type1-button, .hgh-exercices-type2-button, .hgh-exercices-type3-tabToHistogram-button, .hgh-exercices-type4-analyseParagraph-button, .hgh-exercices-type5-articleWriting-button, .hgh-exercices-type6-timeline-button, header, footer, #header-container, #footer-container, .ED-General-header, .ED-General-footer, .ED-General-offline-banner, .ED-General-update-banner, #enableNotifications, #enablePeriodicSync, #installBtn, #themeToggle, #langSelect, #welcome-bar, #connection-status, #gallery-zoom-modal, .gzm-controls, #print-modal, .print-modal-overlay, .print-modal-content, .print-modal-actions, .print-modal-cancel, .print-modal-confirm, .hidden-old-print { display:none !important; }\r\n            .hgh-exercices-type3-tabToHistogram-bar { -webkit-print-color-adjust:exact; print-color-adjust:exact; color-adjust:exact; border:1px solid #000; box-sizing:border-box; }\r\n            .hgh-exercices-type6-timeline-canvas { background:#ffffff !important; border:1px solid #ccc; -webkit-print-color-adjust:exact; print-color-adjust:exact; }\r\n            .hgh-exercices-type6-timeline-canvas-container { background:#ffffff; }\r\n            .hgh-exercices-type6-timeline-answer { background:#f5f5f5; }\r\n            .hgh-exercices-type1-answer.visible, .hgh-exercices-type2-answer.visible, .hgh-exercices-type3-tabToHistogram-answer.visible, .hgh-exercices-type4-analyseParagraph-answer.visible, .hgh-exercices-type5-articleWriting-answer.visible, .hgh-exercices-type6-timeline-answer.visible { display:block; }\r\n            .hgh-exercices-type1-answer, .hgh-exercices-type2-answer, .hgh-exercices-type3-tabToHistogram-answer, .hgh-exercices-type4-analyseParagraph-answer, .hgh-exercices-type5-articleWriting-answer, .hgh-exercices-type6-timeline-answer { display:none; }\r\n            a { color:#000; text-decoration:underline; }\r\n        }\r\n    \u003c/style>", "modal": "\u003cdiv id=\"print-modal\" class=\"print-modal-overlay\" aria-hidden=\"true\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"print-modal-title\">\r\n        \u003cdiv class=\"print-modal-content\">\r\n            \u003ch3 class=\"print-modal-title\" id=\"print-modal-title\" data-i18n=\"printModalTitle\">خيارات الطباعة\u003c/h3>\r\n            \u003cp class=\"print-modal-subtitle\" data-i18n=\"printModalSubtitle\">اختر كيفية طباعة التمرين:\u003c/p>\r\n            \u003cdiv class=\"print-modal-options\">\r\n                \u003clabel class=\"print-option\" id=\"option-questions-only\">\r\n                    \u003cinput type=\"radio\" name=\"printOption\" value=\"questions-only\" checked>\r\n                    \u003cspan class=\"print-option-label\" data-i18n=\"printOptionQuestionsOnly\">📝 الأسئلة فقط\u003c/span>\r\n                    \u003cspan class=\"print-option-desc\" data-i18n=\"printOptionQuestionsOnlyDesc\">طباعة بدون إجابات\u003c/span>\r\n                \u003c/label>\r\n                \u003clabel class=\"print-option\" id=\"option-with-answers\">\r\n                    \u003cinput type=\"radio\" name=\"printOption\" value=\"with-answers\">\r\n                    \u003cspan class=\"print-option-label\" data-i18n=\"printOptionWithAnswers\">✅ الأسئلة مع الإجابات\u003c/span>\r\n                    \u003cspan class=\"print-option-desc\" data-i18n=\"printOptionWithAnswersDesc\">ستظهر الإجابات (يتطلب تسجيل الدخول)\u003c/span>\r\n                \u003c/label>\r\n            \u003c/div>\r\n            \u003cdiv id=\"auth-warning\" data-i18n=\"authWarningPrint\">⚠️ يجب عليك تسجيل الدخول للطباعة مع الإجابات.\u003c/div>\r\n            \u003cdiv class=\"print-modal-actions\">\r\n                \u003cbutton class=\"print-modal-cancel\" id=\"print-modal-cancel\" data-i18n=\"printModalCancel\">إلغاء\u003c/button>\r\n                \u003cbutton class=\"print-modal-confirm\" id=\"print-modal-confirm\" data-i18n=\"printModalConfirm\">🖨️ طباعة\u003c/button>\r\n            \u003c/div>\r\n        \u003c/div>\r\n    \u003c/div>", "scripts": ["\u003cscript src=\"ED-general-translations-data.js\">\u003c/script>", "\u003cscript src=\"ED-general-translation.js\">\u003c/script>", "\u003cscript src=\"ED-general-auth.js\">\u003c/script>", "\u003cscript src=\"ED-general-profile.js\">\u003c/script>", "\u003cscript src=\"ED-general-encrypted-backup.js\">\u003c/script>", "\u003cscript src=\"hgh-pwa.js\">\u003c/script>", "\u003cscript src=\"hgh-analytics.js\">\u003c/script>", "\u003cscript src=\"hgh-init.js\">\u003c/script>", "\u003cscript src=\"lesson-gallery-modal.js\">\u003c/script>", "\u003cscript src=\"hgh-exercises-core.js\">\u003c/script>"], "shared": "const HGH_UI_TEXT_SHARED = {\r\n            en: {\r\n                appTitle: \"History & Geography Hub\",\r\n                lessonPageTitle: \"Lesson\",\r\n                exercisePageTitle: \"Exercise\",\r\n                goToExercise: \"Go to Exercise\",\r\n                goToLesson: \"Go to Lesson\",\r\n                returnMain: \"Return to Main\",\r\n                \"printModalTitle\": \"Print Options\",\r\n                \"printModalSubtitle\": \"Choose how you want to print the exercise:\",\r\n                \"printOptionQuestionsOnly\": \"📝 Questions Only\",\r\n                \"printOptionQuestionsOnlyDesc\": \"Print without answers\",\r\n                \"printOptionWithAnswers\": \"✅ Questions with Answers\",\r\n                \"printOptionWithAnswersDesc\": \"Answers will be shown (requires sign‑in)\",\r\n                \"authWarningPrint\": \"⚠️ You must be signed in to print with answers.\",\r\n                \"printModalCancel\": \"Cancel\",\r\n                \"printModalConfirm\": \"🖨️ Print\",\r\n                welcomeMessage: \"Welcome to History & Geography Hub\",\r\n                onlineStatus: \"Online\",\r\n                offlineStatus: \"Offline\",\r\n                installBtn: \"📲 Install App\",\r\n                themeToggleTitle: \"Dark/Light Theme\",\r\n                offlineBanner: \"You are offline. Some features may be unavailable.\",\r\n                updateNotification: \"A new version is available.\",\r\n                updateReloadBtn: \"Reload\",\r\n                enablePeriodicSyncBtn: \"Enable Background Updates\",\r\n                disablePeriodicSyncBtn: \"Disable Background Updates\",\r\n                enableNotificationsBtn: \"Enable Notifications\",\r\n                footer: {\r\n                    version: \"version '0.0.1'\",\r\n                    confidentiality: \"Confidentiality Politics\",\r\n                    terms: \"Terms of Use\",\r\n                    contact: \"Contact\",\r\n                    developer: \"developed by: Mejri Ziad.\",\r\n                    hosted: \"Hosted on Github and Netlify.\",\r\n                    rateLabel: \"Rate this app\"\r\n                },\r\n                auth: {\r\n                    signIn: \"Sign in\", signUp: \"Create account\", signOut: \"Sign out\",\r\n                    emailPlaceholder: \"Email\", passwordPlaceholder: \"Password\",\r\n                    cancel: \"Cancel\", continue: \"Continue\",\r\n                    switchToSignUp: \"Create an account\", switchToSignIn: \"Already have an account? Sign in\",\r\n                    forgotPassword: \"Forgot password?\", forgotPasswordSent: \"Password reset email sent.\",\r\n                    forgotPasswordError: \"Failed to send reset email.\",\r\n                    profile: {\r\n                        button: \"Profile\", buttonTitle: \"View and edit your profile\", title: \"My Profile\",\r\n                        loading: \"Loading profile…\", saveChanges: \"Save Changes\", completeTitle: \"Complete your profile\",\r\n                        usernamePlaceholder: \"Username\", avatarLabel: \"Choose an avatar\", uploadAvatar: \"📷 Upload\",\r\n                        removeAvatar: \"✕ Remove\", createAnimatedAvatar: \"Create animated avatar\",\r\n                        experimentalNote: \"still experimental\", professionLabel: \"Profession\",\r\n                        studentOption: \"Student\", teacherOption: \"Teacher\", otherOption: \"Other\",\r\n                        classLabel: \"Class / Grade\", birthdayLabel: \"Birthday\", languageLabel: \"Preferred language\",\r\n                        langEnglish: \"English\", langFrench: \"Français\", langArabic: \"العربية\",\r\n                        modeLabel: \"Preferred mode\", modeLight: \"Light\", modeDark: \"Dark\",\r\n                        howKnowLabel: \"How did you get to know the site?\",\r\n                        howFriend: \"From a friend\", howSocial: \"Social media\", howSearch: \"Search engine\", howOther: \"Other\",\r\n                        saveContinue: \"Save & Continue\", back: \"Back\",\r\n                        usernameRequired: \"Please enter a username.\", professionRequired: \"Please select a profession.\",\r\n                        grade7: \"7th grade\", grade8: \"8th grade\", grade9: \"9th grade\", grade10: \"10th grade\",\r\n                        grade11: \"11th grade\", grade12: \"12th grade\",\r\n                        saving: \"Saving…\", saveSuccess: \"Profile saved successfully!\", loadError: \"Failed to load profile.\",\r\n                        imageTooLarge: \"Image must be smaller than 5 MB.\",\r\n                        imageProcessError: \"Failed to process image. Please try a different one.\", saveError: \"Failed to save profile.\"\r\n                    }\r\n                },\r\n                programs: { history: \"History\", geography: \"Geography\", modules: \"modules\", lessons: \"lessons\" }\r\n            },\r\n            fr: {\r\n                appTitle: \"Hub d'Histoire et Géographie\",\r\n                lessonPageTitle: \"Leçon\",\r\n                exercisePageTitle: \"Exercice\",\r\n                goToExercise: \"Aller à l'exercice\",\r\n                goToLesson: \"Aller à la leçon\",\r\n                returnMain: \"Retour à l'accueil\",\r\n                \"printModalTitle\": \"Options d'impression\",\r\n                \"printModalSubtitle\": \"Choisissez comment imprimer l'exercice :\",\r\n                \"printOptionQuestionsOnly\": \"📝 Questions uniquement\",\r\n                \"printOptionQuestionsOnlyDesc\": \"Imprimer sans les réponses\",\r\n                \"printOptionWithAnswers\": \"✅ Questions avec réponses\",\r\n                \"printOptionWithAnswersDesc\": \"Les réponses seront affichées (connexion requise)\",\r\n                \"authWarningPrint\": \"⚠️ Vous devez être connecté pour imprimer avec les réponses.\",\r\n                \"printModalCancel\": \"Annuler\",\r\n                \"printModalConfirm\": \"🖨️ Imprimer\",\r\n                welcomeMessage: \"Bienvenue sur History & Geography Hub\",\r\n                onlineStatus: \"En ligne\", offlineStatus: \"Hors ligne\",\r\n                installBtn: \"📲 Installer l'application\", themeToggleTitle: \"Thème Sombre/Clair\",\r\n                offlineBanner: \"Vous êtes hors ligne. Certaines fonctionnalités peuvent être indisponibles.\",\r\n                updateNotification: \"Une nouvelle version est disponible.\", updateReloadBtn: \"Recharger\",\r\n                enablePeriodicSyncBtn: \"Activer les mises à jour en arrière-plan\",\r\n                disablePeriodicSyncBtn: \"Désactiver les mises à jour en arrière-plan\",\r\n                enableNotificationsBtn: \"Activer les notifications\",\r\n                footer: {\r\n                    version: \"version '0.0.1'\", confidentiality: \"Politique de confidentialité\",\r\n                    terms: \"Conditions d'utilisation\", contact: \"Contact\",\r\n                    developer: \"développé par : Mejri Ziad.\", hosted: \"Hébergé sur Github et Netlify.\",\r\n                    rateLabel: \"Noter cette application\"\r\n                },\r\n                auth: {\r\n                    signIn: \"Se connecter\", signUp: \"Créer un compte\", signOut: \"Se déconnecter\",\r\n                    emailPlaceholder: \"Email\", passwordPlaceholder: \"Mot de passe\",\r\n                    cancel: \"Annuler\", continue: \"Continuer\",\r\n                    switchToSignUp: \"Créer un compte\", switchToSignIn: \"Vous avez déjà un compte ? Connectez-vous\",\r\n                    forgotPassword: \"Mot de passe oublié ?\", forgotPasswordSent: \"Email de réinitialisation envoyé.\",\r\n                    forgotPasswordError: \"Échec de l'envoi de l'email de réinitialisation.\",\r\n                    profile: {\r\n                        button: \"Profil\", buttonTitle: \"Voir et modifier votre profil\", title: \"Mon Profil\",\r\n                        loading: \"Chargement du profil…\", saveChanges: \"Enregistrer les modifications\",\r\n                        completeTitle: \"Complétez votre profil\", usernamePlaceholder: \"Nom d'utilisateur\",\r\n                        avatarLabel: \"Choisissez un avatar\", uploadAvatar: \"📷 Télécharger\", removeAvatar: \"✕ Supprimer\",\r\n                        createAnimatedAvatar: \"Créer un avatar animé\", experimentalNote: \"encore expérimental\",\r\n                        professionLabel: \"Profession\", studentOption: \"Élève\", teacherOption: \"Enseignant\", otherOption: \"Autre\",\r\n                        classLabel: \"Classe / Niveau\", birthdayLabel: \"Date de naissance\", languageLabel: \"Langue préférée\",\r\n                        modeLabel: \"Mode préféré\", lightOption: \"Clair\", darkOption: \"Sombre\",\r\n                        howKnowLabel: \"Comment avez-vous connu le site ?\",\r\n                        howFriend: \"Par un ami\", howSocial: \"Réseaux sociaux\", howSearch: \"Moteur de recherche\", howOther: \"Autre\",\r\n                        saveContinue: \"Enregistrer et continuer\", back: \"Retour\",\r\n                        usernameRequired: \"Veuillez entrer un nom d'utilisateur.\",\r\n                        professionRequired: \"Veuillez sélectionner une profession.\",\r\n                        grade7: \"5ème\", grade8: \"4ème\", grade9: \"3ème\", grade10: \"Seconde\", grade11: \"Première\", grade12: \"Terminale\",\r\n                        saving: \"Enregistrement…\", saveSuccess: \"Profil enregistré avec succès !\",\r\n                        loadError: \"Échec du chargement du profil.\",\r\n                        imageTooLarge: \"L'image doit faire moins de 5 Mo.\",\r\n                        imageProcessError: \"Échec du traitement de l'image. Veuillez en essayer une autre.\",\r\n                        saveError: \"Échec de l'enregistrement du profil.\"\r\n                    }\r\n                },\r\n                programs: { history: \"Histoire\", geography: \"Géographie\", modules: \"modules\", lessons: \"leçons\" }\r\n            },\r\n            ar: {\r\n                appTitle: \"مركز التاريخ والجغرافيا\",\r\n                lessonPageTitle: \"درس\", exercisePageTitle: \"تمرين\",\r\n                goToExercise: \"الذهاب إلى التمرين\", goToLesson: \"الذهاب إلى الدرس\",\r\n                returnMain: \"العودة إلى الرئيسية\",\r\n                \"printModalTitle\": \"خيارات الطباعة\",\r\n                \"printModalSubtitle\": \"اختر كيفية طباعة التمرين:\",\r\n                \"printOptionQuestionsOnly\": \"📝 الأسئلة فقط\",\r\n                \"printOptionQuestionsOnlyDesc\": \"طباعة بدون إجابات\",\r\n                \"printOptionWithAnswers\": \"✅ الأسئلة مع الإجابات\",\r\n                \"printOptionWithAnswersDesc\": \"ستظهر الإجابات (يتطلب تسجيل الدخول)\",\r\n                \"authWarningPrint\": \"⚠️ يجب عليك تسجيل الدخول للطباعة مع الإجابات.\",\r\n                \"printModalCancel\": \"إلغاء\", \"printModalConfirm\": \"🖨️ طباعة\",\r\n                welcomeMessage: \"مرحبًا بك في مركز التاريخ والجغرافيا\",\r\n                onlineStatus: \"متصل\", offlineStatus: \"غير متصل\",\r\n                installBtn: \"📲 تثبيت التطبيق\", themeToggleTitle: \"المظهر الداكن/الفاتح\",\r\n                offlineBanner: \"أنت غير متصل. قد لا تتوفر بعض الميزات.\",\r\n                updateNotification: \"نسخة جديدة متاحة.\", updateReloadBtn: \"إعادة التحميل\",\r\n                enablePeriodicSyncBtn: \"تفعيل التحديثات في الخلفية\",\r\n                disablePeriodicSyncBtn: \"تعطيل التحديثات في الخلفية\",\r\n                enableNotificationsBtn: \"تفعيل الإشعارات\",\r\n                footer: {\r\n                    version: \"الإصدار '0.0.1'\", confidentiality: \"سياسة الخصوصية\",\r\n                    terms: \"شروط الاستخدام\", contact: \"اتصل بنا\",\r\n                    developer: \"طور بواسطة: ماجري زياد.\", hosted: \"مستضاف على Github و Netlify.\",\r\n                    rateLabel: \"قيّم هذا التطبيق\"\r\n                },\r\n                auth: {\r\n                    signIn: \"تسجيل الدخول\", signUp: \"إنشاء حساب\", signOut: \"تسجيل الخروج\",\r\n                    emailPlaceholder: \"البريد الإلكتروني\", passwordPlaceholder: \"كلمة المرور\",\r\n                    cancel: \"إلغاء\", continue: \"متابعة\",\r\n                    switchToSignUp: \"إنشاء حساب\", switchToSignIn: \"هل لديك حساب بالفعل؟ تسجيل الدخول\",\r\n                    forgotPassword: \"نسيت كلمة المرور؟\", forgotPasswordSent: \"تم إرسال بريد إعادة تعيين كلمة المرور.\",\r\n                    forgotPasswordError: \"فشل إرسال بريد إعادة التعيين.\",\r\n                    profile: {\r\n                        button: \"الملف الشخصي\", buttonTitle: \"عرض وتعديل ملفك الشخصي\", title: \"ملفي الشخصي\",\r\n                        loading: \"جارٍ تحميل الملف الشخصي…\", saveChanges: \"حفظ التغييرات\", completeTitle: \"أكمل ملفك الشخصي\",\r\n                        usernamePlaceholder: \"اسم المستخدم\", avatarLabel: \"اختر صورة رمزية\", uploadAvatar: \"📷 رفع\",\r\n                        removeAvatar: \"✕ إزالة\", createAnimatedAvatar: \"إنشاء صورة رمزية متحركة\",\r\n                        experimentalNote: \"لا يزال تجريبيًا\", professionLabel: \"المهنة\",\r\n                        studentOption: \"طالب\", teacherOption: \"معلم\", otherOption: \"أخرى\",\r\n                        classLabel: \"الصف / المستوى\", birthdayLabel: \"تاريخ الميلاد\", languageLabel: \"اللغة المفضلة\",\r\n                        modeLabel: \"الوضع المفضل\", lightOption: \"فاتح\", darkOption: \"داكن\",\r\n                        howKnowLabel: \"كيف تعرفت على الموقع؟\",\r\n                        howFriend: \"من صديق\", howSocial: \"وسائل التواصل الاجتماعي\", howSearch: \"محرك بحث\", howOther: \"أخرى\",\r\n                        saveContinue: \"حفظ ومتابعة\", back: \"رجوع\",\r\n                        usernameRequired: \"يرجى إدخال اسم مستخدم.\", professionRequired: \"يرجى اختيار مهنة.\",\r\n                        grade7: \"الصف السابع\", grade8: \"الصف الثامن\", grade9: \"الصف التاسع\", grade10: \"الصف العاشر\",\r\n                        grade11: \"الصف الحادي عشر\", grade12: \"الصف الثاني عشر\",\r\n                        saving: \"جارٍ الحفظ…\", saveSuccess: \"تم حفظ الملف الشخصي بنجاح!\",\r\n                        loadError: \"فشل تحميل الملف الشخصي.\",\r\n                        imageTooLarge: \"يجب أن يكون حجم الصورة أقل من 5 ميغابايت.\",\r\n                        imageProcessError: \"فشلت معالجة الصورة. يرجى تجربة صورة أخرى.\",\r\n                        saveError: \"فشل حفظ الملف الشخصي.\"\r\n                    }\r\n                },\r\n                programs: { history: \"تاريخ\", geography: \"جغرافيا\", modules: \"وحدات\", lessons: \"دروس\" }\r\n            }\r\n        };", "pre": "\u003c!DOCTYPE html>\r\n\u003chtml lang=\"ar\" data-theme=\"light\" dir=\"rtl\">\r\n\u003chead>\r\n    \u003cmeta charset=\"UTF-8\">\r\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    \u003ctitle data-i18n=\"exercisePageTitle\">تمارين – قرطاج: المؤسسات السياسية والديانة\u003c/title>\r\n    \u003clink rel=\"icon\" type=\"image/x-icon\" href=\"assets/icons/icon-96x96.png\">\r\n    \u003clink rel=\"manifest\" href=\"/manifest.json\">\r\n    \u003clink rel=\"stylesheet\" href=\"ED-general-common.css\">\r\n    \u003clink rel=\"stylesheet\" href=\"hgh-exercices.css\">\r\n    "};
+
+/* ============================================================
+   CORE: constants, helpers, parser, spec, validation
+   ============================================================ */
+const LANGS = ['ar','en','fr'];
+const SEP = '¦';
+const TYPE_INFO = {
+  definitions:{no:1, icon:'📖', label:'Definitions'},
+  document:   {no:2, icon:'🗺️', label:'Document / map / image'},
+  histogram:  {no:3, icon:'📊', label:'Table → histogram'},
+  analyse:    {no:4, icon:'📝', label:'Analyse + paragraph'},
+  article:    {no:5, icon:'✍️', label:'Write an article'},
+  timeline:   {no:6, icon:'🕰️', label:'Timeline'},
+  fill:       {no:7, icon:'✏️', label:'Fill in the blanks'},
+  match:      {no:8, icon:'🔗', label:'Match columns'},
+  mcq:        {no:9, icon:'✅', label:'Multiple choice'},
+  pie:        {no:10, icon:'🥧', label:'Circular / semi-circular diagram'},
+  line:       {no:11, icon:'📈', label:'Line graph'},
+  present:    {no:12, icon:'📜', label:'Present a document'}
+};
+const NEEDS_ADDITIONS_CSS = ['fill','match','mcq','pie','line','present'];
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function jsLit(v){ return JSON.stringify(v).replace(/<\//g,'<\\/').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'); }
+function hasArabic(s){ return /[\u0600-\u06FF]/.test(s||''); }
+function hasLatinWord(s){ return /[A-Za-z]{4,}/.test((s||'').replace(/<[^>]*>/g,'')); }
+function normLines(v){ return String(v==null?'':v).split('\n').map(x=>x.trim()).filter(x=>x.length).join('\n'); }
+function parseNumList(s){ return String(s||'').split(/[,;،\s]+/).map(x=>x.trim()).filter(x=>x.length).map(x=>Number(x.replace(',','.'))); }
+function splitSep(s){ return String(s==null?'':s).split(SEP).map(x=>x.trim()); }
+
+/* ---------- parser ---------- */
+const FIELD_RE = /^([A-Z][A-Z0-9_]*):(?:[ \t]?(.*))?$/;
+
+function parseBulk(text){
+  const out = {meta:{}, blocks:[], issues:[]};
+  const lines = String(text||'').replace(/\r\n?/g,'\n').split('\n');
+  let section = null, cur = null, last = null;
+  const iss = (level, line, msg) => out.issues.push({level:level, line:line, msg:msg});
+  for (let i=0;i<lines.length;i++){
+    const ln = i+1, s = lines[i].trim();
+    if (/^```/.test(s)) continue;
+    let m = s.match(/^===\s*(META|EXERCISES)\s*===$/i);
+    if (m){ section = m[1].toUpperCase(); if (cur){ iss('error', cur.line, 'Block ::'+cur.type+' is not closed with ::end before the next section'); cur = null; } last = null; continue; }
+    if (s.indexOf('::') === 0){
+      const mm = s.match(/^::([A-Za-z]+)\s*$/);
+      if (!mm){ iss('error', ln, 'Malformed block line "'+s+'" (expected ::type or ::end)'); continue; }
+      const name = mm[1].toLowerCase();
+      if (name === 'end'){
+        if (!cur) iss('error', ln, '::end without an open block'); 
+        cur = null; last = null; continue;
+      }
+      if (cur) iss('error', ln, 'Block ::'+name+' starts before ::end of ::'+cur.type+' (line '+cur.line+')');
+      cur = {type:name, fields:[], line:ln, unknown:!TYPE_INFO[name]};
+      if (cur.unknown) iss('error', ln, 'Unknown exercise type ::'+name+' (allowed: '+Object.keys(TYPE_INFO).join(', ')+')');
+      out.blocks.push(cur); last = null; continue;
+    }
+    if (!s) continue;
+    m = s.match(FIELD_RE);
+    if (cur){
+      if (m){ const f = [m[1], (m[2]||'').trim(), ln]; cur.fields.push(f); last = f; }
+      else if (last){ last[1] += '\n' + s; }
+      else iss('warn', ln, 'Stray text inside ::'+cur.type+' before any field: "'+s.slice(0,40)+'"');
+      continue;
+    }
+    if (section === 'META' || (!section && m)){
+      if (m){ out.meta[m[1]] = (m[2]||'').trim(); }
+      else iss('warn', ln, 'Stray text in META: "'+s.slice(0,40)+'"');
+      continue;
+    }
+    iss('warn', ln, 'Text outside any block ignored: "'+s.slice(0,40)+'"');
+  }
+  if (cur) iss('error', cur.line, 'Block ::'+cur.type+' is not closed (missing ::end)');
+  return out;
+}
+
+/* ---------- field helpers ---------- */
+function fget(b,k){ for (let i=0;i<b.fields.length;i++){ if (b.fields[i][0]===k) return b.fields[i][1]; } return null; }
+function fall(b,k){ return b.fields.filter(f=>f[0]===k).map(f=>f[1]); }
+function trio(b,p){ return {ar:fget(b,p+'_AR'), en:fget(b,p+'_EN'), fr:fget(b,p+'_FR')}; }
+function gtrio(g,p){ return {ar:g[p+'_AR'], en:g[p+'_EN'], fr:g[p+'_FR']}; }
+function trioFull(t){ return !!(t && t.ar && t.en && t.fr); }
+function expand(prefixes){ const r=[]; (prefixes||[]).forEach(p=>LANGS.forEach(l=>r.push(p+'_'+l.toUpperCase()))); return r; }
+
+/* ---------- format spec ---------- */
+const SPEC = {
+  definitions:{ req:['Q'], opt:[], singles:[], repeat:[],
+    group:{starter:'TERM_AR', req:['TERM','DEF'], opt:[], singles:[], min:1, name:'term/definition'} },
+  document:{ req:['Q'], opt:['IMAGE_ALT','ANSWER_IMAGE_ALT','ANSWER'], singles:['IMAGE','ANSWER_IMAGE'], repeat:[], group:null },
+  histogram:{ req:['Q','COL1','COL2','CHART_TITLE'], opt:['TABLE_SOURCE','CHART_SOURCE','SCALE','KEY_LABEL'], singles:['MAX','STEPS'], repeat:[],
+    group:{starter:'ITEM_AR', req:['ITEM'], opt:[], singles:['VALUE'], min:2, name:'ITEM/VALUE row'} },
+  analyse:{ req:['Q','ANALYSE','PARAGRAPH'], opt:[], singles:[], repeat:[], group:null },
+  article:{ req:['Q','ANALYSE','PLAN','PRODUCTION'], opt:[], singles:[], repeat:[], group:null },
+  timeline:{ req:['Q','TITLE'], opt:['ANSWER'], singles:['START','END','SCALE_YEARS'], repeat:[],
+    group:{starter:'EVENT', req:['LABEL'], opt:['SUB'], singles:['EVENT'], min:2, name:'EVENT'} },
+  fill:{ req:['Q','TEXT'], opt:[], singles:[], repeat:['WORD'], group:null },
+  match:{ req:['Q'], opt:['COLA','COLB'], singles:[], repeat:['PAIR'], group:null },
+  mcq:{ req:['Q'], opt:['ANSWER'], singles:[], repeat:['OPTION'], group:null },
+  pie:{ req:['Q','COL1','COL2','TITLE'], opt:['NOTE','UNIT','SCALE','SOURCE','FORMULA'], singles:['MODE','DONUT'], repeat:[],
+    group:{starter:'ITEM_AR', req:['ITEM'], opt:[], singles:['VALUE'], min:2, name:'ITEM/VALUE row'} },
+  line:{ req:['Q','COL1','TITLE','XLABEL','YLABEL'], opt:['NOTE','UNIT','SCALE','SOURCE'], singles:['X','YMIN','YMAX','YSTEP'], repeat:[],
+    group:{starter:'SERIES_AR', req:['SERIES'], opt:[], singles:['VALUES'], min:1, name:'SERIES/VALUES'} },
+  present:{ req:['Q','DOC','TYPE','TITLE','SOURCE','SUBJECT','PARAGRAPH'], opt:['CITE'], singles:[], repeat:[],
+    group:{starter:'POINT_AR', req:['POINT'], opt:[], singles:[], min:1, name:'POINT'} }
+};
+
+function groupNames(gs){ return expand(gs.req.concat(gs.opt||[])).concat(gs.singles||[]); }
+function allowedNames(type){
+  const sp = SPEC[type]; if (!sp) return [];
+  let a = expand(sp.req.concat(sp.opt)).concat(sp.singles).concat(sp.repeat);
+  if (sp.group) a = a.concat(groupNames(sp.group));
+  return a;
+}
+function groupsOf(b){
+  const gs = SPEC[b.type].group; if (!gs) return [];
+  const names = groupNames(gs); const res = []; let g = null;
+  b.fields.forEach(f=>{
+    if (f[0] === gs.starter){ g = {_line:f[2]}; res.push(g); }
+    if (!g) return;
+    if (names.indexOf(f[0])>=0 && g[f[0]]===undefined) g[f[0]] = f[1];
+  });
+  return res;
+}
+
+/* ---------- meta ---------- */
+function normSubject(v){
+  v = String(v||'').trim().toLowerCase();
+  if (!v) return '';
+  if (v==='his' || v==='history' || v==='h' || v==='histoire' || v==='تاريخ') return 'his';
+  if (v==='geo' || v==='geography' || v==='g' || v==='géographie' || v==='geographie' || v==='جغرافيا') return 'geo';
+  return '?';
+}
+function detectSubject(meta){
+  const hay = [meta.FILENAME, meta.LESSON_URL, meta.ASSET_DIR].join(' ');
+  let m = hay.match(/_(his|geo)_/i); if (m) return m[1].toLowerCase();
+  m = hay.match(/\/(history|geography)\//i); if (m) return m[1].toLowerCase()==='history' ? 'his' : 'geo';
+  return '';
+}
+function assetKeyFor(yk){
+  const m = String(yk).match(/^y(\d+)(sec)?(?:_sec([A-Za-z]+))?$/i);
+  if (!m) return String(yk).replace(/^y/i,'');
+  const num = String(parseInt(m[1],10));
+  if (m[3]) return num + m[3].toLowerCase();
+  if (m[2]) return num + 'sec';
+  return m[1];
+}
+function resolveMeta(meta, sel){
+  const r = {issues:[], ok:true};
+  const iss = (level,msg)=>r.issues.push({level:level, line:0, msg:msg});
+  const metaSubj = normSubject(meta.SUBJECT);
+  const detected = detectSubject(meta);
+  if (metaSubj === '?') iss('error','SUBJECT must be his or geo (got "'+meta.SUBJECT+'")');
+  let subj = '';
+  if (sel === 'his' || sel === 'geo'){
+    subj = sel;
+    const other = (metaSubj && metaSubj!=='?') ? metaSubj : detected;
+    if (other && other !== sel) iss('warn','Subject selector is "'+sel+'" but the text says "'+other+'" – the selector wins.');
+  } else {
+    subj = (metaSubj && metaSubj!=='?') ? metaSubj : detected;
+    if (!subj) iss('error','Subject unknown: choose History/Geography in the selector, or add SUBJECT: his|geo in META.');
+    else if (!metaSubj) iss('info','Subject auto-detected from file/asset names: '+subj+'.');
+  }
+  r.subject = subj;
+  const yk = (meta.YEAR_KEY||'').trim();
+  if (!yk) iss('error','META: YEAR_KEY missing (e.g. y1sec, y3sec_secEco).');
+  else if (!/^y\d+(sec)?(_sec[A-Za-z]+)?$/.test(yk)) iss('warn','YEAR_KEY "'+yk+'" does not look like y09 / y1sec / y3sec_secEco.');
+  const mod = (meta.MODULE||'').trim(), les = (meta.LESSON||'').trim(), part = (meta.PART||'').trim();
+  if (!/^\d+$/.test(mod)) iss('error','META: MODULE must be a number.');
+  if (!/^\d+$/.test(les)) iss('error','META: LESSON must be a number.');
+  if (part && !/^\d+$/.test(part)) iss('error','META: PART must be a number (or empty).');
+  ['YEAR','TITLE'].forEach(p=>LANGS.forEach(l=>{ if (!(meta[p+'_'+l.toUpperCase()]||'').trim()) iss('error','META: '+p+'_'+l.toUpperCase()+' missing.'); }));
+  const suf = part ? '_part'+part : '';
+  const subjName = subj==='his' ? 'his' : 'geo';
+  r.yearKey = yk; r.mod = mod; r.les = les; r.part = part;
+  r.filename = (meta.FILENAME||'').trim() || ('HGH_'+yk+'_'+subjName+'_exercisess_mod'+mod+'_lesson'+les+suf+'.html');
+  r.lessonUrl = (meta.LESSON_URL||'').trim() || ('HGH_'+yk+'_'+subjName+'_lessons_mod'+mod+'_lesson'+les+suf+'.html');
+  let ad = (meta.ASSET_DIR||'').trim();
+  if (!ad) ad = 'assets'+assetKeyFor(yk)+'/exercises/'+(subj==='his'?'history':'geography')+'/unit'+mod+'/lesson'+les+'/';
+  if (ad && ad.slice(-1)!=='/') ad += '/';
+  r.assetDir = ad;
+  if (!/^HGH_.+_(his|geo)_exercisess_mod\d+_lesson\d+(_part\d+)?\.html$/.test(r.filename)) iss('warn','File name "'+r.filename+'" does not follow HGH_<year>_<his|geo>_exercisess_mod<N>_lesson<N>[_part<N>].html');
+  const fnSubj = (r.filename.match(/_(his|geo)_/)||[])[1];
+  if (fnSubj && subj && fnSubj !== subj) iss('error','File name says "'+fnSubj+'" but the subject is "'+subj+'".');
+  r.ok = !r.issues.some(x=>x.level==='error');
+  return r;
+}
+function assetPath(r, p){
+  p = String(p||'').trim();
+  if (!p) return '';
+  if (/^(https?:)?\/\//.test(p) || p.charAt(0)==='/' || p.indexOf('/')>=0) return p;
+  return r.assetDir + p;
+}
+
+/* ---------- validation ---------- */
+const ALLOWED_TAGS = ['strong','b','i','em','u','br','sub','sup','span','mark'];
+function checkMarkup(val, label, add){
+  const open = (val.match(/<strong\b/gi)||[]).length, close = (val.match(/<\/strong>/gi)||[]).length;
+  if (open !== close) add('warn', label+': unbalanced <strong> tags ('+open+' open, '+close+' close).');
+  const tags = val.match(/<\/?([a-zA-Z][a-zA-Z0-9]*)/g) || [];
+  tags.forEach(t=>{ const nm = t.replace(/[<\/]/g,'').toLowerCase(); if (ALLOWED_TAGS.indexOf(nm)<0) add('warn', label+': HTML tag <'+nm+'> is not expected here.'); });
+}
+
+function validateBlock(b, add, R){
+  const sp = SPEC[b.type]; if (!sp) return;
+  const label = '::'+b.type;
+  const A = (level,msg,line)=>add(level, label+': '+msg, line||b.line);
+  // unknown fields
+  const allowed = allowedNames(b.type);
+  const seen = {};
+  b.fields.forEach(f=>{
+    if (allowed.indexOf(f[0])<0) A('warn','unknown field '+f[0]+' (typo?) – it will be ignored.', f[2]);
+    if (f[1]==='') A('warn','field '+f[0]+' is empty.', f[2]);
+    // language sanity
+    const lm = f[0].match(/_(AR|EN|FR)$/);
+    if (lm && f[1]){
+      const plain = f[1].replace(/<[^>]*>/g,'');
+      if (lm[1]==='AR' && !hasArabic(plain) && hasLatinWord(plain)) A('warn', f[0]+' contains no Arabic letters.', f[2]);
+      if (lm[1]!=='AR' && hasArabic(plain)) A('warn', f[0]+' contains Arabic letters.', f[2]);
+    }
+    if (f[1].indexOf('[MISSING]')>=0) A('error', f[0]+' still contains the [MISSING] placeholder (a translation was absent in the scanned page).', f[2]);
+    checkMarkup(f[1], f[0], (lv,msg)=>A(lv,msg,f[2]));
+    if (!(f[0] in seen)) seen[f[0]]=0; seen[f[0]]++;
+  });
+  // single-valued duplicates
+  const once = expand(sp.req.concat(sp.opt)).concat(sp.singles).filter(k=>!(sp.group && groupNames(sp.group).indexOf(k)>=0));
+  once.forEach(k=>{ if (seen[k]>1) A('warn','field '+k+' appears '+seen[k]+' times – only the first is used.'); });
+  // required trios
+  sp.req.forEach(p=>LANGS.forEach(l=>{ const k=p+'_'+l.toUpperCase(); if (!fget(b,k)) A('error','required field '+k+' is missing.'); }));
+  // optional trios: all or nothing
+  sp.opt.forEach(p=>{ const t=trio(b,p); const n=LANGS.filter(l=>t[l]).length; if (n>0 && n<3) A('error','optional field '+p+'_* must be given in AR, EN and FR (found '+n+' of 3).'); });
+  // groups
+  if (sp.group){
+    const gs = sp.group, gl = groupsOf(b);
+    if (gl.length < gs.min) A('error','needs at least '+gs.min+' '+gs.name+' (found '+gl.length+').');
+    gl.forEach((g,i)=>{
+      gs.req.forEach(p=>LANGS.forEach(l=>{ const k=p+'_'+l.toUpperCase(); if (!g[k]) add('error', label+': '+gs.name+' #'+(i+1)+' is missing '+k+'.', g._line); }));
+      (gs.opt||[]).forEach(p=>{ const n=LANGS.filter(l=>g[p+'_'+l.toUpperCase()]).length; if (n>0&&n<3) add('error', label+': '+gs.name+' #'+(i+1)+': '+p+'_* must be in AR, EN and FR.', g._line); });
+    });
+  }
+  // type specific
+  const C = CHECKS[b.type]; if (C) C(b, A, R);
+}
+
+const CHECKS = {
+  document:(b,A)=>{
+    if (!fget(b,'IMAGE')) A('error','IMAGE is required (file name or path of the document/map).');
+    if (!fget(b,'ANSWER') && !fget(b,'ANSWER_IMAGE')) A('error','give ANSWER_* (text) and/or ANSWER_IMAGE.');
+    if (fget(b,'IMAGE') && !fget(b,'IMAGE_ALT_AR')) A('warn','IMAGE_ALT_AR/EN/FR missing: the image will get the exercise question as alt text.');
+  },
+  histogram:(b,A)=>{
+    groupsOf(b).forEach((g,i)=>{ const v=Number(String(g.VALUE||'').replace(',','.')); if (g.VALUE===undefined||g.VALUE===''||isNaN(v)) A('error','row #'+(i+1)+': VALUE must be a number.',g._line); else if (v<0) A('error','row #'+(i+1)+': negative VALUE.',g._line); });
+    const mx=fget(b,'MAX'); if (mx && isNaN(Number(mx))) A('error','MAX must be a number.');
+    const st=fget(b,'STEPS'); if (st && parseNumList(st).some(isNaN)) A('error','STEPS must be a comma-separated list of numbers (top to bottom).');
+    if (!fget(b,'CHART_SOURCE_AR') && !fget(b,'TABLE_SOURCE_AR')) A('info','no source line (TABLE_SOURCE / CHART_SOURCE).');
+    if (!fget(b,'SCALE_AR')) A('info','no SCALE line under the histogram.');
+  },
+  timeline:(b,A)=>{
+    const gl=groupsOf(b);
+    gl.forEach((g,i)=>{ if (g.EVENT===undefined||g.EVENT===''||isNaN(Number(g.EVENT))) A('error','EVENT #'+(i+1)+': the year must be a number (BC years: write the positive number).',g._line); });
+    ['START','END'].forEach(k=>{ const v=fget(b,k); if (v && isNaN(Number(v))) A('error',k+' must be a number.'); });
+    const sy=fget(b,'SCALE_YEARS'); if (sy && parseNumList(sy).some(isNaN)) A('error','SCALE_YEARS must be a comma-separated list of numbers.');
+    const ys = gl.map(g=>Number(g.EVENT)).filter(x=>!isNaN(x));
+    if (ys.length>1 && new Set(ys).size!==ys.length) A('warn','two events share the same year (cards may overlap).');
+  },
+  pie:(b,A)=>{
+    const mode=(fget(b,'MODE')||'full').toLowerCase(); if (mode!=='full' && mode!=='half') A('error','MODE must be full or half.');
+    const dn=(fget(b,'DONUT')||'no').toLowerCase(); if (['yes','no','true','false'].indexOf(dn)<0) A('error','DONUT must be yes or no.');
+    if (dn==='yes'||dn==='true') { if (mode==='half') A('warn','DONUT is ignored for MODE: half.'); }
+    groupsOf(b).forEach((g,i)=>{ const v=Number(String(g.VALUE||'').replace(',','.')); if (g.VALUE===undefined||g.VALUE===''||isNaN(v)||v<=0) A('error','row #'+(i+1)+': VALUE must be a positive number.',g._line); });
+    if (!fget(b,'SOURCE_AR')) A('info','no SOURCE line.');
+  },
+  line:(b,A)=>{
+    const x=parseNumList(fget(b,'X')||'');
+    if (!fget(b,'X')) A('error','X (comma-separated x values, e.g. 1950, 1960, 1970) is required.');
+    else if (x.some(isNaN)) A('error','X must contain numbers only.');
+    else if (x.length<2) A('error','X needs at least 2 values.');
+    groupsOf(b).forEach((g,i)=>{ const v=parseNumList(g.VALUES||''); if (!g.VALUES) A('error','series #'+(i+1)+': VALUES missing.',g._line); else if (v.some(isNaN)) A('error','series #'+(i+1)+': VALUES must be numbers.',g._line); else if (x.length && v.length!==x.length) A('error','series #'+(i+1)+' has '+v.length+' values but X has '+x.length+'.',g._line); });
+    ['YMIN','YMAX','YSTEP'].forEach(k=>{ const v=fget(b,k); if (v && isNaN(Number(v))) A('error',k+' must be a number.'); });
+  },
+  article:(b,A)=>{
+    ['PLAN','PRODUCTION'].forEach(p=>{
+      const n = LANGS.map(l=>normLines(fget(b,p+'_'+l.toUpperCase())).split('\n').length);
+      if (n[0]!==n[1] || n[0]!==n[2]) A('error', p+'_AR/EN/FR must have the same number of lines ('+n.join('/')+').');
+    });
+    const pr = normLines(fget(b,'PRODUCTION_AR')).split('\n');
+    if (pr.length && !/^#{1,3}\s/.test(pr[0])) A('info','PRODUCTION usually starts with a heading line: "## مقدمة".');
+  },
+  present:(b,A)=>{ if (!fget(b,'CITE_AR')) A('info','no CITE (author/date line under the document text).'); },
+  fill:(b,A)=>{
+    const words = fall(b,'WORD'); const keys = {};
+    if (words.length<1) A('error','add WORD lines: WORD: key ¦ AR ¦ EN ¦ FR');
+    words.forEach((w,i)=>{
+      const p = splitSep(w);
+      if (!/^[A-Za-z0-9_]+$/.test(p[0]||'')) A('error','WORD #'+(i+1)+': key "'+p[0]+'" must use letters, digits or _ only.');
+      if (p.length!==2 && p.length!==4) A('error','WORD #'+(i+1)+' must be "key ¦ text" or "key ¦ AR ¦ EN ¦ FR".');
+      if (keys[p[0]]) A('error','WORD key "'+p[0]+'" is used twice.');
+      keys[p[0]] = true;
+      if (p.slice(1).some(x=>!x)) A('error','WORD #'+(i+1)+' has an empty text.');
+    });
+    const paras = {}; 
+    LANGS.forEach(l=>{ const v=fget(b,'TEXT_'+l.toUpperCase()); paras[l] = v ? v.split('\n').filter(x=>x.trim()) : []; });
+    if (paras.ar.length && (paras.ar.length!==paras.en.length || paras.ar.length!==paras.fr.length)) A('error','TEXT_AR/EN/FR must have the same number of lines (paragraphs): '+paras.ar.length+'/'+paras.en.length+'/'+paras.fr.length+'.');
+    const used = {};
+    paras.ar.forEach((line,pi)=>{
+      const seq = l => (paras[l][pi]||'').match(/\{\{[A-Za-z0-9_]+\}\}/g) || [];
+      const sa = seq('ar');
+      if (!sa.length) A('error','TEXT line '+(pi+1)+' has no {{key}} blank.');
+      ['en','fr'].forEach(l=>{ const s=seq(l); if (s.join()!==sa.join()) A('error','TEXT_'+l.toUpperCase()+' line '+(pi+1)+': blanks must be the same, in the same order, as TEXT_AR ('+sa.join(' ')+').'); });
+      sa.forEach(k=>{ const kk=k.slice(2,-2); if (!keys[kk]) A('error','blank {{'+kk+'}} has no WORD.'); if (used[kk]) A('error','blank {{'+kk+'}} used twice (each word fills one blank).'); used[kk]=true; });
+    });
+    Object.keys(keys).forEach(k=>{ if (!used[k]) A('info','WORD "'+k+'" is not used in any blank: it will act as a distractor.'); });
+  },
+  match:(b,A)=>{
+    const ps = fall(b,'PAIR');
+    if (ps.length<2) A('error','needs at least 2 PAIR lines: PAIR: a-AR ¦ a-EN ¦ a-FR ¦ b-AR ¦ b-EN ¦ b-FR');
+    ps.forEach((p,i)=>{ const q=splitSep(p); if (q.length!==6) A('error','PAIR #'+(i+1)+' must have 6 parts (A in AR/EN/FR ¦ B in AR/EN/FR), found '+q.length+'.'); else if (q.some(x=>!x)) A('error','PAIR #'+(i+1)+' has an empty part.'); });
+    if (ps.length>8) A('warn','more than 8 pairs is heavy on a phone screen.');
+  },
+  mcq:(b,A)=>{
+    const os = fall(b,'OPTION'); let correct = 0;
+    if (os.length<2) A('error','needs at least 2 OPTION lines: OPTION: AR ¦ EN ¦ FR (start the AR text with * for the correct one).');
+    os.forEach((o,i)=>{ const q=splitSep(o); if (q.length!==3) A('error','OPTION #'+(i+1)+' must have 3 parts (AR ¦ EN ¦ FR), found '+q.length+'.'); else if (q.some(x=>!x.replace(/^\*\s*/,''))) A('error','OPTION #'+(i+1)+' has an empty part.'); if (/^\*/.test((q[0]||''))) correct++; });
+    if (os.length>=2 && correct!==1) A('error','exactly one OPTION must start with * (found '+correct+').');
+  }
+};
+
+function validateAll(parsed, sel){
+  const issues = parsed.issues.slice();
+  const add = (level,msg,line)=>issues.push({level:level, line:line||0, msg:msg});
+  const R = resolveMeta(parsed.meta, sel);
+  R.issues.forEach(x=>issues.push(x));
+  const real = parsed.blocks.filter(b=>!b.unknown);
+  if (!parsed.blocks.length) add('error','No exercise block found. Add at least one ::type … ::end block under === EXERCISES ===.');
+  const qs = {};
+  parsed.blocks.forEach(b=>{
+    validateBlock(b, add, R);
+    const q = fget(b,'Q_AR'); if (q){ if (qs[q]) add('warn','Same question text as exercise at line '+qs[q]+'.', b.line); else qs[q]=b.line; }
+  });
+  const order = {error:0, warn:1, info:2};
+  issues.sort((a,b)=>(order[a.level]-order[b.level]) || (a.line-b.line));
+  return {issues:issues, R:R, count:real.length};
+}
+
+
+/* ============================================================
+   GENERATOR: bulk text -> exercise page
+   ============================================================ */
+const T3 = (ar,en,fr)=>({ar:ar,en:en,fr:fr});
+const COMMON = {
+  showAnswer: T3('إظهار الإجابة','Show Answer','Afficher la réponse'),
+  printButton: T3('🖨️ طباعة / حفظ PDF','🖨️ Print / Save as PDF','🖨️ Imprimer / Enregistrer en PDF'),
+  printHeaderTitle: T3('History & Geography Hub – تمرين','History & Geography Hub – Exercise','History & Geography Hub – Exercice'),
+  printFooterText: T3('© History & Geography Hub','© History & Geography Hub','© History & Geography Hub'),
+  alertNotSigned: T3('يجب عليك تسجيل الدخول لعرض الإجابات.','You must sign in to view answers.','Vous devez vous connecter pour voir les réponses.'),
+  returnMain: T3('العودة إلى الرئيسية','Return to Main',"Retour à l'accueil"),
+  goToLesson: T3('العودة إلى الدرس','Go to Lesson','Aller à la leçon'),
+  ex_lbl_analyse: T3('تحليل:','Analysis:','Analyse :'),
+  ex_lbl_paragraph: T3('فقرة:','Paragraph:','Paragraphe :'),
+  ex_lbl_plan: T3('خطة:','Plan:','Plan :'),
+  ex_lbl_production: T3('إنتاج:','Production:','Production :'),
+  ex_hint_fill: T3('المس كلمة ثم المس الفراغ المناسب لها. المس فراغًا مملوءًا لإزالة الكلمة.','Tap a word, then tap the blank where it belongs. Tap a filled blank to remove the word.','Touchez un mot, puis le trou où il va. Touchez un trou rempli pour retirer le mot.'),
+  ex_hint_match: T3('المس عنصرًا من العمود أ ثم ما يقابله في العمود ب. المس عنصرًا مرتبطًا للتراجع.','Tap an item in column A, then its partner in column B. Tap a linked item to undo.','Touchez un élément de la colonne A, puis son correspondant dans la colonne B. Touchez un élément lié pour annuler.'),
+  ex_col_a: T3('العمود أ','Column A','Colonne A'),
+  ex_col_b: T3('العمود ب','Column B','Colonne B'),
+  ex_calc_total: T3('المجموع','Total','Total'),
+  ex_calc_deg: T3('الزاوية (°)','Angle (°)','Angle (°)'),
+  ex_calc_pct: T3('النسبة المئوية (%)','Percentage (%)','Pourcentage (%)'),
+  ex_key_label: T3('المفتاح:','Key:','Légende :'),
+  ex_timeline_prefix: T3('الخط الزمني:','Timeline:','Chronologie :'),
+  ex_pd_lbl_type: T3('النوع','Type','Nature'),
+  ex_pd_lbl_title: T3('العنوان','Title','Titre'),
+  ex_pd_lbl_source: T3('المصدر','Source','Source'),
+  ex_pd_lbl_subject: T3('الموضوع','Subject','Sujet'),
+  ex_pd_lbl_intro: T3('الفقرة العامة','General paragraph','Paragraphe général'),
+  ex_pd_lbl_prob: T3('الإشكالية','Problematic','Problématique'),
+  ex_pd_sub_points: T3('في نقاط','In points','En points'),
+  ex_pd_sub_par: T3('في فقرة واحدة','In one paragraph','En un paragraphe'),
+  ex_pd_intro_tpl: T3('وثيقة في شكل [] تحت عنوان [] وأُخذت من [] وتتحدث عن [].','This is a document in the form of [] entitled [], taken from [] and dealing with [].',"Il s'agit d'un document sous forme de [], intitulé [], dont la source est [] et qui traite de []."),
+  ex_pd_g1: T3('نوع الوثيقة (طبيعتها)','Type (nature) of the document','Nature du document'),
+  ex_pd_g2: T3('العنوان','Title','Titre'),
+  ex_pd_g3: T3('المصدر (المؤلف، التاريخ، المكان)','Source (author, date, place)','Source (auteur, date, lieu)'),
+  ex_pd_g4: T3('الموضوع','Subject','Sujet'),
+  ex_pd_g5: T3('الفقرة العامة (جملة نموذجية)، ثم الإشكالية: أسئلة مفتاحية في نقاط ثم في فقرة واحدة','General paragraph (model sentence), then the problematic: key questions in points, then in one paragraph','Paragraphe général (phrase modèle), puis la problématique : questions clés en points, puis en un paragraphe')
+};
+const PIE_DEFAULTS = {
+  full:{
+    scale:T3('السلّم: نصف القطر = 3 سم؛ الدائرة كاملة = 360°؛ 1 % = 3.6°','Scale: radius = 3 cm; full circle = 360°; 1 % = 3.6°','Échelle : rayon = 3 cm ; cercle complet = 360° ; 1 % = 3,6°'),
+    formula:T3('النسبة = القيمة ÷ المجموع × 100   |   الزاوية = النسبة × 3.6° (الدائرة كاملة = 360°)','Percentage = value ÷ total × 100   |   Angle = percentage × 3.6° (full circle = 360°)','Pourcentage = valeur ÷ total × 100   |   Angle = pourcentage × 3,6° (cercle complet = 360°)')
+  },
+  half:{
+    scale:T3('السلّم: نصف القطر = 3 سم؛ نصف الدائرة = 180°؛ 1 % = 1.8°','Scale: radius = 3 cm; half circle = 180°; 1 % = 1.8°','Échelle : rayon = 3 cm ; demi-cercle = 180° ; 1 % = 1,8°'),
+    formula:T3('النسبة = القيمة ÷ المجموع × 100   |   الزاوية = النسبة × 1.8° (نصف الدائرة = 180°)','Percentage = value ÷ total × 100   |   Angle = percentage × 1.8° (half circle = 180°)','Pourcentage = valeur ÷ total × 100   |   Angle = pourcentage × 1,8° (demi-cercle = 180°)')
+  }
+};
+
+function newCtx(R){
+  const c = {R:R, tr:{ar:{},en:{},fr:{}}, consts:[], cfgs:[], needsAdd:false};
+  c.add = function(key, t){ t = t || {}; LANGS.forEach(l=>{ const v = (t[l]!=null && t[l]!=='') ? t[l] : (t.ar||''); c.tr[l][key] = v; }); };
+  c.addCommon = function(key){ c.add(key, COMMON[key]); };
+  return c;
+}
+function T(c,key,t){ c.add(key,t); return t.ar||''; }              // register + return AR (DOM text)
+function span(key, ar){ return '<span data-i18n="'+key+'">'+(ar||'')+'</span>'; }
+function qBlock(cls, n, key, ar){ return '<div class="'+cls+'">\n  <span class="question-number">'+n+'.</span>\n  <span data-i18n="'+key+'">'+ar+'</span>\n</div>'; }
+function showBtn(cls, onclick, emoji){ return '<button class="'+cls+'" onclick="'+onclick+'">'+emoji+' <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>'; }
+function nicePunctStart(s){ return /^[\.,;:!\?\)،؛؟»…]/.test(s); }
+function joinPieces(parts){
+  let out = '';
+  parts.forEach(p=>{ p = String(p==null?'':p); if (!p) return; if (out && !nicePunctStart(p)) out += ' '; out += p; });
+  return out;
+}
+function niceStepAbove(maxv){
+  // smallest "nice" step s so that s*5 >= maxv
+  const target = maxv/5; const mags = [1,2,2.5,3,4,5,6,7,8,10];
+  let e = Math.floor(Math.log(target)/Math.LN10); if (!isFinite(e)) e = 0;
+  for (let k=e-1;k<=e+2;k++){ const base = Math.pow(10,k); for (let i=0;i<mags.length;i++){ const s = mags[i]*base; if (s*5 >= maxv - 1e-9) return s; } }
+  return target*1.2;
+}
+function roundNice(x){ return Math.round(x*1000)/1000; }
+function fmtNum(v){ return String(v); }
+
+const GEN = {};
+
+GEN.definitions = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const gl = groupsOf(b);
+  let dl = '';
+  gl.forEach((g,i)=>{
+    const k = 'ex'+n+'_def'+(i+1);
+    dl += '        <dt data-i18n="'+k+'_title">'+T(c,k+'_title',gtrio(g,'TERM'))+'</dt>\n        <dd data-i18n="'+k+'_subtitle">'+T(c,k+'_subtitle',gtrio(g,'DEF'))+'</dd>\n';
+  });
+  return '<\!-- Exercise '+n+' – Type 1: Definitions -->\n<div class="hgh-exercices-type1-section">\n'+qBlock('hgh-exercices-type1-question',n,'ex'+n+'Q',q)+'\n'+
+    showBtn('hgh-exercices-type1-button',"hghExercicesToggleAnswer('ex"+n+"answer', this)",'💡')+'\n'+
+    '<div id="ex'+n+'answer" class="hgh-exercices-type1-answer">\n    <dl class="hgh-exercices-type1-definitions">\n'+dl+'    </dl>\n</div>\n</div>';
+};
+
+GEN.document = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const R = c.R;
+  const alt = trio(b,'IMAGE_ALT'); const altT = (alt.ar||alt.en||alt.fr) ? alt : trio(b,'Q');
+  const altAr = T(c,'ex'+n+'DocAlt',altT);
+  let h = '<\!-- Exercise '+n+' – Type 2: Document / Map -->\n<div class="hgh-exercices-type2-section">\n'+qBlock('hgh-exercices-type2-question',n,'ex'+n+'Q',q)+'\n';
+  h += '<div class="gallery">\n    <img src="'+escAttr(assetPath(R,fget(b,'IMAGE')))+'" alt="'+escAttr(altAr)+'" class="hgh-exercices-type2-doc" data-i18n-alt="ex'+n+'DocAlt" />\n</div>\n';
+  h += showBtn('hgh-exercices-type2-button',"hghExercicesToggleAnswer('ex"+n+"answer', this)",'🗺️')+'\n';
+  h += '<div id="ex'+n+'answer" class="hgh-exercices-type2-answer">\n';
+  if (fget(b,'ANSWER_IMAGE')){
+    const aa = trio(b,'ANSWER_IMAGE_ALT'); const aT = (aa.ar||aa.en||aa.fr) ? aa : altT;
+    const aAr = T(c,'ex'+n+'AnswerImgAlt',aT);
+    h += '    <div class="gallery">\n        <img src="'+escAttr(assetPath(R,fget(b,'ANSWER_IMAGE')))+'" alt="'+escAttr(aAr)+'" class="hgh-exercices-type2-answer-img" data-i18n-alt="ex'+n+'AnswerImgAlt" />\n    </div>\n';
+  }
+  const at = trio(b,'ANSWER');
+  if (at.ar) h += '    <p class="hgh-exercices-type2-answer-text" data-i18n="ex'+n+'A">'+T(c,'ex'+n+'A',at)+'</p>\n';
+  return h + '</div>\n</div>';
+};
+
+GEN.histogram = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const gl = groupsOf(b);
+  const th1 = T(c,'ex'+n+'Q_table_h1',trio(b,'COL1')), th2 = T(c,'ex'+n+'Q_table_h2',trio(b,'COL2'));
+  let rows = '', data = [], maxv = 0;
+  gl.forEach((g,i)=>{
+    const v = Number(String(g.VALUE).replace(',','.')); if (v>maxv) maxv=v;
+    const lab = T(c,'ex'+n+'Q_row'+(i+1),gtrio(g,'ITEM'));
+    T(c,'ex'+n+'A_key'+(i+1),gtrio(g,'ITEM'));
+    rows += '            <tr>\n                <td data-i18n="ex'+n+'Q_row'+(i+1)+'">'+lab+'</td>\n                <td>'+esc(g.VALUE)+'</td>\n            </tr>\n';
+    data.push({label:String(g.VALUE), value:v, labelKey:'ex'+n+'A_key'+(i+1), valueFormatted:String(g.VALUE)});
+  });
+  let maxValue, ySteps;
+  const mxIn = fget(b,'MAX'), stIn = fget(b,'STEPS');
+  if (stIn && !parseNumList(stIn).some(isNaN)){ ySteps = parseNumList(stIn); maxValue = mxIn ? Number(mxIn) : ySteps[0]; }
+  else {
+    const step = niceStepAbove(mxIn ? Number(mxIn) : maxv);
+    maxValue = mxIn ? Number(mxIn) : roundNice(step*5);
+    ySteps = []; for (let i=5;i>=0;i--) ySteps.push(roundNice(step*i));
+    if (mxIn) { const s2 = Number(mxIn)/5; ySteps = []; for (let i=5;i>=0;i--) ySteps.push(roundNice(s2*i)); }
+  }
+  const cfg = {title:'ex'+n+'A_title', data:data, maxValue:maxValue, ySteps:ySteps};
+  T(c,'ex'+n+'A_title',trio(b,'CHART_TITLE'));
+  const cs = trio(b,'CHART_SOURCE'), ts = trio(b,'TABLE_SOURCE');
+  const srcT = cs.ar ? cs : (ts.ar ? ts : null);
+  if (srcT){ T(c,'ex'+n+'A_source',srcT); cfg.source = 'ex'+n+'A_source'; }
+  const sc = trio(b,'SCALE'); if (sc.ar){ T(c,'ex'+n+'A_scale',sc); cfg.scale = 'ex'+n+'A_scale'; }
+  const kl = trio(b,'KEY_LABEL'); T(c,'ex'+n+'A_key_label', kl.ar ? kl : COMMON.ex_key_label); cfg.keyLabel = 'ex'+n+'A_key_label';
+  const cname = 'ex'+n+'ChartOptions';
+  c.consts.push('const '+cname+' = '+JSON.stringify(cfg,null,4).replace(/<\//g,'<\\/')+';');
+  c.cfgs.push('ex'+n+"answer: { type: 'chart', containerId: 'ex"+n+"chartContainer', chartOptions: "+cname+" }");
+  let h = '<\!-- Exercise '+n+' – Type 3: Table → Histogram -->\n<div class="hgh-exercices-type3-tabToHistogram-section">\n'+qBlock('hgh-exercices-type3-tabToHistogram-question',n,'ex'+n+'Q',q)+'\n';
+  h += '<div class="table-scroll-wrapper">\n    <table class="hgh-exercices-type3-tabToHistogram-table">\n        <tr>\n            <th data-i18n="ex'+n+'Q_table_h1">'+th1+'</th>\n            <th data-i18n="ex'+n+'Q_table_h2">'+th2+'</th>\n        </tr>\n'+rows+'    </table>\n</div>\n';
+  if (ts.ar){ h += '<p class="hgh-exercices-type3-tabToHistogram-table-source" data-i18n="ex'+n+'Q_source">'+T(c,'ex'+n+'Q_source',ts)+'</p>\n'; }
+  h += '<button class="hgh-exercices-type3-tabToHistogram-button" onclick="hghExercicesType3ToggleAnswer(this, \'ex'+n+'answer\', \'ex'+n+'chartContainer\', '+cname+')">📊 <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n';
+  h += '<div id="ex'+n+'answer" class="hgh-exercices-type3-tabToHistogram-answer">\n    <div id="ex'+n+'chartContainer"></div>\n</div>\n</div>';
+  return h;
+};
+
+GEN.analyse = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q'));
+  const an = T(c,'ex'+n+'A_analyse',trio(b,'ANALYSE')), pa = T(c,'ex'+n+'A_paragraph',trio(b,'PARAGRAPH'));
+  c.addCommon('ex_lbl_analyse'); c.addCommon('ex_lbl_paragraph');
+  return '<\!-- Exercise '+n+' – Type 4: Analyse & Write Paragraph -->\n<div class="hgh-exercices-type4-analyseParagraph-section">\n'+qBlock('hgh-exercices-type4-analyseParagraph-question',n,'ex'+n+'Q',q)+'\n'+
+    showBtn('hgh-exercices-type4-analyseParagraph-button',"hghExercicesToggleAnswer('ex"+n+"answer', this)",'📝')+'\n'+
+    '<div id="ex'+n+'answer" class="hgh-exercices-type4-analyseParagraph-answer">\n'+
+    '    <span class="hgh-exercices-type4-analyseParagraph-label" data-i18n="ex_lbl_analyse">'+COMMON.ex_lbl_analyse.ar+'</span>\n'+
+    '    <div class="hgh-exercices-type4-analyseParagraph-content" data-i18n="ex'+n+'A_analyse">\n'+an+'\n    </div>\n'+
+    '    <span class="hgh-exercices-type4-analyseParagraph-label" data-i18n="ex_lbl_paragraph">'+COMMON.ex_lbl_paragraph.ar+'</span>\n'+
+    '    <div class="hgh-exercices-type4-analyseParagraph-content" data-i18n="ex'+n+'A_paragraph">\n'+pa+'\n    </div>\n</div>\n</div>';
+};
+
+GEN.article = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q'));
+  const an = T(c,'ex'+n+'A_analyse',trio(b,'ANALYSE'));
+  ['ex_lbl_analyse','ex_lbl_plan','ex_lbl_production'].forEach(k=>c.addCommon(k));
+  const plan = {ar:normLines(fget(b,'PLAN_AR')).split('\n'), en:normLines(fget(b,'PLAN_EN')).split('\n'), fr:normLines(fget(b,'PLAN_FR')).split('\n')};
+  let lis = '';
+  plan.ar.forEach((x,i)=>{ const k='ex'+n+'A_plan_li'+(i+1); lis += '            <li data-i18n="'+k+'">'+T(c,k,{ar:x,en:plan.en[i],fr:plan.fr[i]})+'</li>\n'; });
+  const pr = {ar:normLines(fget(b,'PRODUCTION_AR')).split('\n'), en:normLines(fget(b,'PRODUCTION_EN')).split('\n'), fr:normLines(fget(b,'PRODUCTION_FR')).split('\n')};
+  let prod = '';
+  pr.ar.forEach((line,i)=>{
+    const k = 'ex'+n+'A_prod'+(i+1);
+    const kind = /^###\s/.test(line) ? 'h4' : (/^#{1,2}\s/.test(line) ? 'h3' : 'p');
+    const strip = s => String(s==null?'':s).replace(/^#{1,4}\s*/,'');
+    const t = {ar:strip(line), en:strip(pr.en[i]), fr:strip(pr.fr[i])};
+    const ar = T(c,k,t);
+    if (kind==='h3') prod += '        <h3 class="hgh-exercices-type5-articleWriting-title" data-i18n="'+k+'">'+ar+'</h3>\n';
+    else if (kind==='h4') prod += '        <h4 class="hgh-exercices-type5-articleWriting-subtitle" data-i18n="'+k+'">'+ar+'</h4>\n';
+    else prod += '        <p data-i18n="'+k+'">'+ar+'</p>\n';
+  });
+  return '<\!-- Exercise '+n+' – Type 5: Write an Article -->\n<div class="hgh-exercices-type5-articleWriting-section">\n'+qBlock('hgh-exercices-type5-articleWriting-question',n,'ex'+n+'Q',q)+'\n'+
+    showBtn('hgh-exercices-type5-articleWriting-button',"hghExercicesToggleAnswer('ex"+n+"answer', this)",'✍️')+'\n'+
+    '<div id="ex'+n+'answer" class="hgh-exercices-type5-articleWriting-answer">\n'+
+    '    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex_lbl_analyse">'+COMMON.ex_lbl_analyse.ar+'</span>\n'+
+    '    <div class="hgh-exercices-type5-articleWriting-content" data-i18n="ex'+n+'A_analyse">\n'+an+'\n    </div>\n'+
+    '    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex_lbl_plan">'+COMMON.ex_lbl_plan.ar+'</span>\n'+
+    '    <div class="hgh-exercices-type5-articleWriting-content">\n        <ul>\n'+lis+'        </ul>\n    </div>\n'+
+    '    <span class="hgh-exercices-type5-articleWriting-label" data-i18n="ex_lbl_production">'+COMMON.ex_lbl_production.ar+'</span>\n'+
+    '    <div class="hgh-exercices-type5-articleWriting-content">\n'+prod+'    </div>\n</div>\n</div>';
+};
+
+GEN.timeline = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const gl = groupsOf(b);
+  T(c,'ex'+n+'_timeline_title',trio(b,'TITLE'));
+  const events = [];
+  const fb = {ar:[],en:[],fr:[]};
+  gl.forEach((g,i)=>{
+    const k = 'ex'+n+'_event_'+(i+1);
+    const ev = {year:Number(g.EVENT), labelKey:k+'_label'};
+    c.add(k+'_label',gtrio(g,'LABEL'));
+    if (g.SUB_AR){ c.add(k+'_sub',gtrio(g,'SUB')); ev.subKey = k+'_sub'; }
+    events.push(ev);
+    LANGS.forEach(l=>fb[l].push(g.EVENT+': '+(g['LABEL_'+l.toUpperCase()]||'').replace(/<[^>]*>/g,'')));
+  });
+  const ys = events.map(e=>e.year);
+  const sIn = fget(b,'START'), eIn = fget(b,'END'), syIn = fget(b,'SCALE_YEARS');
+  const start = sIn ? Number(sIn) : ys[0], end = eIn ? Number(eIn) : ys[ys.length-1];
+  let scaleYears;
+  if (syIn && !parseNumList(syIn).some(isNaN)) scaleYears = parseNumList(syIn);
+  else { scaleYears = []; for (let i=0;i<5;i++) scaleYears.push(Math.round(start + (end-start)*i/4)); }
+  c.addCommon('ex_timeline_prefix');
+  const at = trio(b,'ANSWER');
+  const fbT = at.ar ? at : {ar:COMMON.ex_timeline_prefix.ar+' '+fb.ar.join(' ... ')+'.', en:COMMON.ex_timeline_prefix.en+' '+fb.en.join(' ... ')+'.', fr:COMMON.ex_timeline_prefix.fr+' '+fb.fr.join(' ... ')+'.'};
+  T(c,'ex'+n+'A',fbT);
+  const cfg = {titleKey:'ex'+n+'_timeline_title', events:events, startYear:start, endYear:end, scaleYears:scaleYears};
+  const cname = 'ex'+n+'TimelineOptions';
+  c.consts.push('const '+cname+' = '+JSON.stringify(cfg,null,4)+';');
+  c.cfgs.push('ex'+n+"answer: { type: 'timeline', containerId: 'ex"+n+"timelineCanvas', timelineConfig: "+cname+" }");
+  return '<\!-- Exercise '+n+' – Type 6: Timeline -->\n<div class="hgh-exercices-type6-timeline-section">\n'+qBlock('hgh-exercices-type6-timeline-question',n,'ex'+n+'Q',q)+'\n'+
+    '<button class="hgh-exercices-type6-timeline-button" onclick="hghExercicesType6ToggleAnswer(this, \'ex'+n+'answer\', \'ex'+n+'timelineCanvas\', '+cname+')">🕰️ <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '<div id="ex'+n+'answer" class="hgh-exercices-type6-timeline-answer">\n    <div class="hgh-exercices-type6-timeline-canvas-container">\n        <canvas id="ex'+n+'timelineCanvas" class="hgh-exercices-type6-timeline-canvas" width="850" height="280" aria-hidden="true"></canvas>\n    </div>\n'+
+    '    <p class="hgh-exercices-type6-timeline-fallback" data-i18n="ex'+n+'A">'+fbT.ar+'</p>\n</div>\n</div>';
+};
+
+function splitParaByBlanks(line){
+  const parts = String(line||'').split(/\{\{([A-Za-z0-9_]+)\}\}/);
+  const segs = [], keys = [];
+  for (let i=0;i<parts.length;i++){ if (i%2===0) segs.push(parts[i].trim()); else keys.push(parts[i]); }
+  return {segs:segs, keys:keys};
+}
+GEN.fill = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); c.addCommon('ex_hint_fill');
+  const words = fall(b,'WORD').map(w=>{ const p = splitSep(w); return p.length===4 ? {key:p[0],ar:p[1],en:p[2],fr:p[3],same:(p[1]===p[2]&&p[2]===p[3])} : {key:p[0],ar:p[1],en:p[1],fr:p[1],same:true}; });
+  const wmap = {}; words.forEach(w=>{ wmap[w.key]=w; });
+  let chips = '';
+  words.forEach(w=>{
+    if (w.same) chips += '        <span class="hgh-exercices-type7-fillBlanks-word" data-key="'+w.key+'" onclick="hghExercicesType7SelectWord(this)">'+w.ar+'</span>\n';
+    else chips += '        <span class="hgh-exercices-type7-fillBlanks-word" data-key="'+w.key+'" onclick="hghExercicesType7SelectWord(this)" data-i18n="ex'+n+'_w_'+w.key+'">'+T(c,'ex'+n+'_w_'+w.key,{ar:w.ar,en:w.en,fr:w.fr})+'</span>\n';
+  });
+  const P = {}; LANGS.forEach(l=>{ P[l] = (fget(b,'TEXT_'+l.toUpperCase())||'').split('\n').filter(x=>x.trim()).map(splitParaByBlanks); });
+  let text = '', ans = '';
+  P.ar.forEach((pa,pi)=>{
+    const els = [];
+    pa.segs.forEach((seg,si)=>{
+      const k = 'ex'+n+'_t'+(pi+1)+'_'+si;
+      const t = {ar:seg, en:(P.en[pi]?P.en[pi].segs[si]:''), fr:(P.fr[pi]?P.fr[pi].segs[si]:'')};
+      if (t.ar || t.en || t.fr){ c.add(k,t); els.push({txt:t.ar, html:'<span data-i18n="'+k+'">'+t.ar+'</span>'}); }
+      if (si < pa.keys.length) els.push({txt:'', html:'<span class="hgh-exercices-type7-fillBlanks-blank" data-correct="'+pa.keys[si]+'" onclick="hghExercicesType7FillBlank(this)"></span>'});
+    });
+    let line = '';
+    els.forEach(e=>{ if (line && !(e.txt && nicePunctStart(e.txt))) line += ' '; line += e.html; });
+    text += '        <p>'+line+'</p>\n';
+    const full = {};
+    LANGS.forEach(l=>{
+      const pl = P[l][pi] || {segs:[],keys:[]}; const arr = [];
+      pl.segs.forEach((seg,si)=>{ arr.push(seg); if (si < pl.keys.length){ const w = wmap[pl.keys[si]]; arr.push(w ? w[l] : ''); } });
+      full[l] = joinPieces(arr);
+    });
+    const ak = 'ex'+n+'_ans'+(pi+1); c.add(ak,full);
+    ans += '        <p data-i18n="'+ak+'">'+full.ar+'</p>\n';
+  });
+  return '<\!-- Exercise '+n+' – Type 7: Fill in the blanks -->\n<div class="hgh-exercices-type7-fillBlanks-section">\n'+qBlock('hgh-exercices-type7-fillBlanks-question',n,'ex'+n+'Q',q)+'\n'+
+    '    <p class="hgh-ex-hint" data-i18n="ex_hint_fill">'+COMMON.ex_hint_fill.ar+'</p>\n'+
+    '    <div class="hgh-exercices-type7-fillBlanks-wordbank">\n'+chips+'    </div>\n'+
+    '    <div class="hgh-exercices-type7-fillBlanks-text">\n'+text+'    </div>\n'+
+    '    <button class="hgh-exercices-type7-fillBlanks-button" onclick="hghExercicesType7ToggleAnswer(this, \'ex'+n+'answer\')">✏️ <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '    <div id="ex'+n+'answer" class="hgh-exercices-type7-fillBlanks-answer">\n'+ans+'    </div>\n</div>';
+};
+
+GEN.match = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); c.addCommon('ex_hint_match');
+  const ca = trio(b,'COLA'), cb = trio(b,'COLB');
+  const caAr = T(c,'ex'+n+'_colA', ca.ar ? ca : COMMON.ex_col_a), cbAr = T(c,'ex'+n+'_colB', cb.ar ? cb : COMMON.ex_col_b);
+  const pairs = fall(b,'PAIR').map(splitSep);
+  let A = '', Bc = '', pr = '';
+  pairs.forEach((p,i)=>{
+    const ak = 'ex'+n+'_a_'+(i+1), bk = 'ex'+n+'_b_'+(i+1);
+    const aAr = T(c,ak,{ar:p[0],en:p[1],fr:p[2]}), bAr = T(c,bk,{ar:p[3],en:p[4],fr:p[5]});
+    A += '            <div class="hgh-exercices-type8-matchColumns-item" data-key="a'+(i+1)+'" data-match="b'+(i+1)+'" onclick="hghExercicesType8SelectItem(this)"><span class="hgh-exercices-type8-matchColumns-badge"></span><span data-i18n="'+ak+'">'+aAr+'</span></div>\n';
+    Bc += '            <div class="hgh-exercices-type8-matchColumns-item" data-key="b'+(i+1)+'" data-match="a'+(i+1)+'" onclick="hghExercicesType8SelectItem(this)"><span class="hgh-exercices-type8-matchColumns-badge"></span><span data-i18n="'+bk+'">'+bAr+'</span></div>\n';
+    pr += '        <div class="hgh-exercices-type8-matchColumns-pairing"><span data-i18n="'+ak+'">'+aAr+'</span><span class="arrow">→</span><span data-i18n="'+bk+'">'+bAr+'</span></div>\n';
+  });
+  return '<\!-- Exercise '+n+' – Type 8: Match columns -->\n<div class="hgh-exercices-type8-matchColumns-section">\n'+qBlock('hgh-exercices-type8-matchColumns-question',n,'ex'+n+'Q',q)+'\n'+
+    '    <p class="hgh-ex-hint" data-i18n="ex_hint_match">'+COMMON.ex_hint_match.ar+'</p>\n'+
+    '    <div class="hgh-exercices-type8-matchColumns-columns">\n'+
+    '        <div class="hgh-exercices-type8-matchColumns-column" data-side="A">\n            <div class="hgh-exercices-type8-matchColumns-column-title" data-i18n="ex'+n+'_colA">'+caAr+'</div>\n'+A+'        </div>\n'+
+    '        <div class="hgh-exercices-type8-matchColumns-column" data-side="B">\n            <div class="hgh-exercices-type8-matchColumns-column-title" data-i18n="ex'+n+'_colB">'+cbAr+'</div>\n'+Bc+'        </div>\n    </div>\n'+
+    '    <button class="hgh-exercices-type8-matchColumns-button" onclick="hghExercicesType8ToggleAnswer(this, \'ex'+n+'answer\')">🔗 <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '    <div id="ex'+n+'answer" class="hgh-exercices-type8-matchColumns-answer">\n'+pr+'    </div>\n</div>';
+};
+
+GEN.mcq = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q'));
+  const opts = fall(b,'OPTION').map(splitSep);
+  let os = '', correctKey = null, correctAr = '';
+  opts.forEach((p,i)=>{
+    const isC = /^\*/.test(p[0]); const k = 'ex'+n+'_o_'+(i+1);
+    const ar = T(c,k,{ar:p[0].replace(/^\*\s*/,''), en:p[1].replace(/^\*\s*/,''), fr:p[2].replace(/^\*\s*/,'')});
+    if (isC){ correctKey = k; correctAr = ar; }
+    os += '        <div class="hgh-exercices-type9-multipleChoice-option"'+(isC?' data-correct="true"':'')+' onclick="hghExercicesType9SelectOption(this)"><span class="hgh-exercices-type9-multipleChoice-marker"></span><span data-i18n="'+k+'">'+ar+'</span></div>\n';
+  });
+  const at = trio(b,'ANSWER');
+  let ansP;
+  if (at.ar) ansP = '<p data-i18n="ex'+n+'A">'+T(c,'ex'+n+'A',at)+'</p>';
+  else ansP = '<p data-i18n="'+correctKey+'">'+correctAr+'</p>';
+  return '<\!-- Exercise '+n+' – Type 9: Multiple choice -->\n<div class="hgh-exercices-type9-multipleChoice-section">\n'+qBlock('hgh-exercices-type9-multipleChoice-question',n,'ex'+n+'Q',q)+'\n'+
+    '    <div class="hgh-exercices-type9-multipleChoice-options">\n'+os+'    </div>\n'+
+    '    <button class="hgh-exercices-type9-multipleChoice-button" onclick="hghExercicesType9ToggleAnswer(this, \'ex'+n+'answer\')">✅ <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '    <div id="ex'+n+'answer" class="hgh-exercices-type9-multipleChoice-answer">\n        '+ansP+'\n    </div>\n</div>';
+};
+
+GEN.pie = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const gl = groupsOf(b);
+  const mode = (fget(b,'MODE')||'full').toLowerCase()==='half' ? 'half' : 'full';
+  const donut = /^(yes|true)$/i.test(fget(b,'DONUT')||'') && mode==='full';
+  const def = PIE_DEFAULTS[mode];
+  ['ex_calc_total','ex_calc_deg','ex_calc_pct'].forEach(k=>c.addCommon(k));
+  const th1 = T(c,'ex'+n+'_th_item',trio(b,'COL1')), th2 = T(c,'ex'+n+'_th_value',trio(b,'COL2'));
+  let rows = '', data = [];
+  gl.forEach((g,i)=>{
+    const k = 'ex'+n+'_k_'+(i+1); const lab = T(c,k,gtrio(g,'ITEM'));
+    rows += '\t\t\t<tr><td data-i18n="'+k+'">'+lab+'</td><td>'+esc(g.VALUE)+'</td></tr>\n';
+    data.push({value:Number(String(g.VALUE).replace(',','.')), labelKey:k});
+  });
+  T(c,'ex'+n+'_title',trio(b,'TITLE'));
+  const sc = trio(b,'SCALE'), fo = trio(b,'FORMULA');
+  T(c,'ex'+n+'_scale', sc.ar ? sc : def.scale); T(c,'ex'+n+'_formula', fo.ar ? fo : def.formula);
+  const cfg = {mode:mode, calc:true, calcLabels:{item:'ex'+n+'_th_item', value:'ex'+n+'_th_value', percent:'ex_calc_pct', degrees:'ex_calc_deg', total:'ex_calc_total'}, formulaKey:'ex'+n+'_formula', titleKey:'ex'+n+'_title', data:data, showAs:'percent'};
+  if (donut) cfg.donut = true;
+  const un = trio(b,'UNIT'); if (un.ar){ T(c,'ex'+n+'_unit',un); cfg.unitKey = 'ex'+n+'_unit'; }
+  cfg.scaleKey = 'ex'+n+'_scale';
+  const so = trio(b,'SOURCE'); if (so.ar){ T(c,'ex'+n+'_source',so); cfg.sourceKey = 'ex'+n+'_source'; }
+  const cname = 'ex'+n+'DiagramOptions';
+  c.consts.push('const '+cname+' = '+JSON.stringify(cfg,null,4)+';');
+  c.cfgs.push('ex'+n+"answer: { type: 'pie', containerId: 'ex"+n+"diagram', config: "+cname+" }");
+  const note = trio(b,'NOTE');
+  return '<\!-- Exercise '+n+' – Type 10: '+(mode==='half'?'Semi-circular':'Circular')+' diagram -->\n<div class="hgh-exercices-type10-circularDiagram-section">\n'+qBlock('hgh-exercices-type10-circularDiagram-question',n,'ex'+n+'Q',q)+'\n'+
+    '\t<div class="hgh-exercices-type10-circularDiagram-table-wrap">\n\t\t<table class="hgh-exercices-type10-circularDiagram-table">\n\t\t\t<tr><th data-i18n="ex'+n+'_th_item">'+th1+'</th><th data-i18n="ex'+n+'_th_value">'+th2+'</th></tr>\n'+rows+'\t\t</table>\n\t</div>\n'+
+    (note.ar ? '\t<p class="hgh-exercices-type10-circularDiagram-note" data-i18n="ex'+n+'_note">'+T(c,'ex'+n+'_note',note)+'</p>\n' : '')+
+    '\t<button class="hgh-exercices-type10-circularDiagram-button" onclick="hghExercicesType10ToggleAnswer(this, \'ex'+n+'answer\', \'ex'+n+'diagram\', '+cname+')">'+(mode==='half'?'🌓':'🥧')+' <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '\t<div id="ex'+n+'answer" class="hgh-exercices-type10-circularDiagram-answer">\n\t\t<div id="ex'+n+'diagram" class="hgh-exercices-type10-circularDiagram-canvas"></div>\n\t</div>\n</div>';
+};
+
+GEN.line = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q')); const gl = groupsOf(b);
+  const x = parseNumList(fget(b,'X'));
+  const th = T(c,'ex'+n+'_th_x',trio(b,'COL1'));
+  let rows = '', series = [];
+  gl.forEach((g,i)=>{
+    const k = 'ex'+n+'_s_'+(i+1); const lab = T(c,k,gtrio(g,'SERIES')); const vals = parseNumList(g.VALUES);
+    rows += '\t\t\t<tr><th data-i18n="'+k+'">'+lab+'</th>'+vals.map(v=>'<td>'+fmtNum(v)+'</td>').join('')+'</tr>\n';
+    series.push({labelKey:k, values:vals});
+  });
+  T(c,'ex'+n+'_title',trio(b,'TITLE')); T(c,'ex'+n+'_xlabel',trio(b,'XLABEL')); T(c,'ex'+n+'_ylabel',trio(b,'YLABEL'));
+  const cfg = {titleKey:'ex'+n+'_title', xLabelKey:'ex'+n+'_xlabel', yLabelKey:'ex'+n+'_ylabel'};
+  const un = trio(b,'UNIT'); if (un.ar){ T(c,'ex'+n+'_unit',un); cfg.unitKey='ex'+n+'_unit'; }
+  cfg.xValues = x; cfg.series = series;
+  ['YMIN','YMAX','YSTEP'].forEach(k=>{ const v=fget(b,k); if (v!==null && v!=='' && !isNaN(Number(v))) cfg['y'+k.slice(1).toLowerCase().replace(/^./,m=>m.toUpperCase())] = Number(v); });
+  const sc = trio(b,'SCALE'); if (sc.ar){ T(c,'ex'+n+'_scale',sc); cfg.scaleKey='ex'+n+'_scale'; }
+  const so = trio(b,'SOURCE'); if (so.ar){ T(c,'ex'+n+'_source',so); cfg.sourceKey='ex'+n+'_source'; }
+  const cname = 'ex'+n+'GraphOptions';
+  c.consts.push('const '+cname+' = '+JSON.stringify(cfg,null,4)+';');
+  c.cfgs.push('ex'+n+"answer: { type: 'line', containerId: 'ex"+n+"graph', config: "+cname+" }");
+  const note = trio(b,'NOTE');
+  return '<\!-- Exercise '+n+' – Type 11: Line graph -->\n<div class="hgh-exercices-type11-lineGraph-section">\n'+qBlock('hgh-exercices-type11-lineGraph-question',n,'ex'+n+'Q',q)+'\n'+
+    '\t<div class="hgh-exercices-type11-lineGraph-table-wrap">\n\t\t<table class="hgh-exercices-type11-lineGraph-table">\n\t\t\t<tr><th data-i18n="ex'+n+'_th_x">'+th+'</th>'+x.map(v=>'<th>'+fmtNum(v)+'</th>').join('')+'</tr>\n'+rows+'\t\t</table>\n\t</div>\n'+
+    (note.ar ? '\t<p class="hgh-exercices-type11-lineGraph-note" data-i18n="ex'+n+'_note">'+T(c,'ex'+n+'_note',note)+'</p>\n' : '')+
+    '\t<button class="hgh-exercices-type11-lineGraph-button" onclick="hghExercicesType11ToggleAnswer(this, \'ex'+n+'answer\', \'ex'+n+'graph\', '+cname+')">📈 <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '\t<div id="ex'+n+'answer" class="hgh-exercices-type11-lineGraph-answer">\n\t\t<div id="ex'+n+'graph" class="hgh-exercices-type11-lineGraph-canvas"></div>\n\t</div>\n</div>';
+};
+
+GEN.present = function(b,n,c){
+  const q = T(c,'ex'+n+'Q',trio(b,'Q'));
+  Object.keys(COMMON).filter(k=>k.indexOf('ex_pd_')===0).forEach(k=>c.addCommon(k));
+  const doc = T(c,'ex'+n+'_doc_text',trio(b,'DOC')); const ci = trio(b,'CITE');
+  const ty = T(c,'ex'+n+'_a_type',trio(b,'TYPE')), ti = T(c,'ex'+n+'_a_title',trio(b,'TITLE')), so = T(c,'ex'+n+'_a_source',trio(b,'SOURCE')), su = T(c,'ex'+n+'_a_subject',trio(b,'SUBJECT'));
+  const pts = groupsOf(b); let lis = '';
+  pts.forEach((g,i)=>{ const k='ex'+n+'_a_p'+(i+1); lis += '\t\t\t\t\t\t\t\t\t\t<li data-i18n="'+k+'">'+T(c,k,gtrio(g,'POINT'))+'</li>\n'; });
+  const par = T(c,'ex'+n+'_a_par',trio(b,'PARAGRAPH'));
+  const row = (lblKey, field, key, ar) => '\t\t\t\t\t\t\t<div class="hgh-exercices-type12-presentDocument-row">\n\t\t\t\t\t\t\t\t<div class="hgh-exercices-type12-presentDocument-label" data-i18n="'+lblKey+'">'+COMMON[lblKey].ar+'</div>\n\t\t\t\t\t\t\t\t<div class="hgh-exercices-type12-presentDocument-value" data-type12-field="'+field+'" data-i18n="'+key+'">'+ar+'</div>\n\t\t\t\t\t\t\t</div>\n';
+  const guide = [1,2,3,4,5].map(i=>'\t\t\t\t\t\t<li data-i18n="ex_pd_g'+i+'">'+COMMON['ex_pd_g'+i].ar+'</li>\n').join('');
+  return '<\!-- Exercise '+n+' – Type 12: Present a document -->\n<div class="hgh-exercices-type12-presentDocument-section">\n'+qBlock('hgh-exercices-type12-presentDocument-question',n,'ex'+n+'Q',q)+'\n'+
+    '\t<blockquote class="hgh-exercices-type12-presentDocument-doc">\n\t\t<span data-i18n="ex'+n+'_doc_text">'+doc+'</span>\n'+(ci.ar ? '\t\t<cite data-i18n="ex'+n+'_doc_cite">'+T(c,'ex'+n+'_doc_cite',ci)+'</cite>\n' : '')+'\t</blockquote>\n'+
+    '\t<ol class="hgh-exercices-type12-presentDocument-guide">\n'+guide+'\t</ol>\n'+
+    '\t<button class="hgh-exercices-type12-presentDocument-button" onclick="hghExercicesToggleAnswer(\'ex'+n+'answer\', this)">📜 <span data-i18n="showAnswer">'+COMMON.showAnswer.ar+'</span></button>\n'+
+    '\t<div id="ex'+n+'answer" class="hgh-exercices-type12-presentDocument-answer">\n\t\t<div class="hgh-exercices-type12-presentDocument-card">\n'+
+    row('ex_pd_lbl_type','type','ex'+n+'_a_type',ty)+row('ex_pd_lbl_title','title','ex'+n+'_a_title',ti)+row('ex_pd_lbl_source','source','ex'+n+'_a_source',so)+row('ex_pd_lbl_subject','subject','ex'+n+'_a_subject',su)+
+    '\t\t\t<div class="hgh-exercices-type12-presentDocument-row">\n\t\t\t\t<div class="hgh-exercices-type12-presentDocument-label" data-i18n="ex_pd_lbl_intro">'+COMMON.ex_pd_lbl_intro.ar+'</div>\n\t\t\t\t<div class="hgh-exercices-type12-presentDocument-value">\n\t\t\t\t\t<p class="hgh-exercices-type12-presentDocument-paragraph" data-type12-template="ex_pd_intro_tpl"></p>\n\t\t\t\t</div>\n\t\t\t</div>\n'+
+    '\t\t\t<div class="hgh-exercices-type12-presentDocument-row">\n\t\t\t\t<div class="hgh-exercices-type12-presentDocument-label" data-i18n="ex_pd_lbl_prob">'+COMMON.ex_pd_lbl_prob.ar+'</div>\n\t\t\t\t<div class="hgh-exercices-type12-presentDocument-value">\n\t\t\t\t\t<span class="hgh-exercices-type12-presentDocument-sublabel" data-i18n="ex_pd_sub_points">'+COMMON.ex_pd_sub_points.ar+'</span>\n\t\t\t\t\t<ul>\n'+lis+'\t\t\t\t\t</ul>\n'+
+    '\t\t\t\t\t<span class="hgh-exercices-type12-presentDocument-sublabel" data-i18n="ex_pd_sub_par">'+COMMON.ex_pd_sub_par.ar+'</span>\n\t\t\t\t\t<p class="hgh-exercices-type12-presentDocument-paragraph" data-i18n="ex'+n+'_a_par">'+par+'</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>';
+};
+
+/* ---------- page assembly ---------- */
+function buildPage(parsed, sel){
+  const V = validateAll(parsed, sel);
+  const R = V.R;
+  const res = {issues:V.issues, html:'', filename:R.filename, ok:false, types:{}};
+  const hasErr = V.issues.some(x=>x.level==='error');
+  if (hasErr) return res;
+  const c = newCtx(R);
+  ['showAnswer','printButton','printHeaderTitle','printFooterText','alertNotSigned','returnMain','goToLesson'].forEach(k=>c.addCommon(k));
+  const m = parsed.meta;
+  c.add('yearSection', {ar:m.YEAR_AR, en:m.YEAR_EN, fr:m.YEAR_FR});
+  c.add('exerciseTitle', {ar:m.TITLE_AR, en:m.TITLE_EN, fr:m.TITLE_FR});
+  c.add('exercisePageTitle', {ar:m.TITLE_AR, en:m.TITLE_EN, fr:m.TITLE_FR});
+  let body = '';
+  parsed.blocks.forEach((b,i)=>{ const n = i+1; body += GEN[b.type](b, n, c).replace(/^/gm,'            ') + '\n\n'; res.types[b.type] = (res.types[b.type]||0)+1; if (NEEDS_ADDITIONS_CSS.indexOf(b.type)>=0) c.needsAdd = true; });
+  let pre = FRAME.pre.replace(/<title[\s\S]*?<\/title>/, '<title data-i18n="exercisePageTitle">'+esc(m.TITLE_AR.replace(/<[^>]*>/g,''))+'</title>');
+  if (c.needsAdd) pre = pre.replace(/(<link rel="stylesheet" href="hgh-exercices\.css">)/, '$1\n    <link rel="stylesheet" href="hgh-exercices-additions.css">');
+  let trJs = '        const HGH_UI_TEXT_EXERCISE = {\n';
+  LANGS.forEach((l,li)=>{
+    trJs += '            '+l+': {\n';
+    const keys = Object.keys(c.tr[l]);
+    trJs += keys.map(k=>'                '+jsLit(k)+': '+jsLit(c.tr[l][k])).join(',\n');
+    trJs += '\n            }'+(li<2?',':'')+'\n';
+  });
+  trJs += '        };\n';
+  const merge = '        window.HGH_UI_TEXT = {\n            en: Object.assign({}, HGH_UI_TEXT_SHARED.en, HGH_UI_TEXT_EXERCISE.en),\n            fr: Object.assign({}, HGH_UI_TEXT_SHARED.fr, HGH_UI_TEXT_EXERCISE.fr),\n            ar: Object.assign({}, HGH_UI_TEXT_SHARED.ar, HGH_UI_TEXT_EXERCISE.ar)\n        };\n';
+  const consts = c.consts.map(x=>x.replace(/^/gm,'        ')).join('\n\n');
+  const reg = '        window.__hghExerciseGraphicConfigs = {\n'+c.cfgs.map(x=>'            '+x).join(',\n')+'\n        };\n';
+  const html = pre + FRAME.style + '\n</head>\n<body>\n' + PRINT_HEAD +
+    '    <main>\n        <div class="exercise-container">\n' +
+    '            <div class="lesson-year-section" data-print-section="lesson" data-i18n="yearSection">'+m.YEAR_AR+'</div>\n' +
+    '            <h1 data-i18n="exerciseTitle">'+m.TITLE_AR+'</h1>\n\n' + body +
+    '            <button class="print-button" onclick="hghExercicesOpenPrintModal()" data-i18n="printButton">'+COMMON.printButton.ar+'</button>\n' +
+    '            <div class="go-link-container">\n                <a href="'+escAttr(R.lessonUrl)+'" class="go-link">📖 <span data-i18n="goToLesson">'+COMMON.goToLesson.ar+'</span></a>\n' +
+    '                <a href="index.html" class="go-link return-main-link">\n                    🏠 <span data-i18n="returnMain">'+COMMON.returnMain.ar+'</span>\n                </a>\n            </div>\n        </div>\n    </main>\n\n' +
+    '    '+FRAME.modal+'\n\n    <footer id="footer-container"></footer>\n    <div id="print-footer" aria-hidden="true" class="hidden-old-print"></div>\n\n' +
+    '    '+FRAME.scripts.join('\n    ')+'\n\n' +
+    '    <\script>\n        '+FRAME.shared.replace(/\n/g,'\n').trim()+'\n    <\/script>\n\n' +
+    '    <\script>\n'+trJs+'\n'+merge+'\n'+(consts?consts+'\n\n':'')+reg+'    <\/script>\n</body>\n</html>\n';
+  res.html = html; res.ok = true; res.tr = c.tr; res.R = R; res.needsAdd = c.needsAdd;
+  return res;
+}
+const PRINT_HEAD = '    <div class="print-header-content">\n        <div class="print-header-inner">\n            <img src="assets/icons/icon-96x96.png" alt="HGH" width="32" height="32">\n            <span data-i18n="printHeaderTitle">'+COMMON.printHeaderTitle.ar.replace(/&/g,'&amp;')+'</span>\n        </div>\n    </div>\n    <div class="print-footer-content">\n        <span data-i18n="printFooterText">© History &amp; Geography Hub</span>\n    </div>\n    <div id="print-header" aria-hidden="true" class="hidden-old-print"></div>\n    <header id="header-container"></header>\n';
+
+
+/* ============================================================
+   SCANNER: finished exercise page (.html) -> bulk text + findings
+   ============================================================ */
+const NO2TYPE = {1:'definitions',2:'document',3:'histogram',4:'analyse',5:'article',6:'timeline',7:'fill',8:'match',9:'mcq',10:'pie',11:'line',12:'present'};
+const SECTION_RE = /hgh-exercices-type(\d+)(?:-[A-Za-z0-9]+)?-section/;
+
+function collapse(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+function arr(nl){ return Array.prototype.slice.call(nl||[]); }
+
+function scanHtml(html, fileName){
+  const out = {issues:[], bulk:'', counts:{}, fileName:fileName||'pasted.html', meta:{}};
+  const iss = (level,msg)=>out.issues.push({level:level, line:0, msg:msg});
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const missing = {};
+  const noteMissing = (key, lang)=>{ const k = key+' ['+lang.toUpperCase()+']'; missing[k] = true; };
+
+  /* ---- translations + graphic configs from the page script ---- */
+  let TR = {ar:{},en:{},fr:{}}, CFG = {};
+  const scripts = arr(doc.querySelectorAll('script')).filter(s=>!s.getAttribute('src')).map(s=>s.textContent);
+  const sc = scripts.filter(s=>/const\s+HGH_UI_TEXT_EXERCISE\s*=/.test(s))[0];
+  if (!sc) iss('error','No "const HGH_UI_TEXT_EXERCISE = {…}" block found: EN/FR texts cannot be read.');
+  else {
+    try {
+      const pre = /(const|var|let)\s+HGH_UI_TEXT_SHARED\s*=/.test(sc) ? '' : 'const HGH_UI_TEXT_SHARED = {en:{},fr:{},ar:{}};\n';
+      const fn = new Function('window', pre + sc + '\n;return {tr: HGH_UI_TEXT_EXERCISE, cfg: (window.__hghExerciseGraphicConfigs||{})};');
+      const r = fn({});
+      TR = {ar:(r.tr&&r.tr.ar)||{}, en:(r.tr&&r.tr.en)||{}, fr:(r.tr&&r.tr.fr)||{}};
+      CFG = r.cfg || {};
+    } catch(e){ iss('error','Could not evaluate the exercise script ('+e.message+'). Texts are read from the page only (Arabic).'); }
+  }
+  const K = key => ({ar:TR.ar[key], en:TR.en[key], fr:TR.fr[key]});
+  function KT(key){ // key or literal
+    if (key==null) return null;
+    const t = K(key);
+    if (t.ar==null && t.en==null && t.fr==null) return {ar:String(key), en:null, fr:null, literal:true};
+    return t;
+  }
+  function fromEl(el, multi){
+    if (!el) return {ar:'',en:null,fr:null};
+    const key = el.getAttribute('data-i18n');
+    const dom = multi ? normLines(el.textContent) : collapse(el.textContent);
+    if (!key) return {ar:dom, en:dom, fr:dom, noKey:true};
+    const t = K(key);
+    return {ar:(t.ar!=null?t.ar:dom), en:t.en, fr:t.fr, key:key};
+  }
+  function fix(t, multi, key){
+    const o = {};
+    LANGS.forEach(l=>{
+      let v = t[l];
+      if (v==null || v===''){ if (!t.noKey && !t.literal) noteMissing(key||t.key||'?', l); v = ''; }
+      o[l] = multi ? normLines(v) : collapse(v);
+    });
+    return o;
+  }
+  const G = (el, multi)=>{ const t = fromEl(el, multi); return fix(t, multi, t.key); };
+  const GK = (key, multi)=>{ const t = KT(key); if (!t) return {ar:'',en:'',fr:''}; return fix(t, multi, key); };
+  function emit(lines, p, t){ LANGS.forEach(l=>lines.push(p+'_'+l.toUpperCase()+': '+(t[l]===''?'[MISSING]':t[l]))); }
+  const one = s => collapse(s);
+  const q = (root, sel) => root.querySelector(sel);
+  const qa = (root, sel) => arr(root.querySelectorAll(sel));
+
+  /* ---- page meta ---- */
+  const html0 = doc.documentElement;
+  if ((html0.getAttribute('lang')||'')!=='ar' || (html0.getAttribute('dir')||'')!=='rtl') iss('warn','<html> should be lang="ar" dir="rtl" like the other exercise pages.');
+  const hrefs = arr(doc.querySelectorAll('link[rel="stylesheet"]')).map(l=>l.getAttribute('href')||'');
+  const srcs = arr(doc.querySelectorAll('script[src]')).map(s=>s.getAttribute('src')||'');
+  if (srcs.indexOf('hgh-exercises-core.js')<0) iss('warn','hgh-exercises-core.js is not loaded.');
+  const cont = q(doc,'.exercise-container') || doc.body;
+  const secs = qa(cont,'*').filter(e=>SECTION_RE.test(e.className||'') && /-section(\s|$)/.test(e.className||''));
+  const fnm = (fileName||'').split('/').pop();
+  const fm = fnm.match(/^HGH_(y[0-9]+(?:sec)?(?:_sec[A-Za-z]+)?)_(his|geo)_exercisess_mod(\d+)_lesson(\d+)(?:_part(\d+))?\.html$/);
+  const lessonA = qa(doc,'a.go-link').filter(a=>!/return-main/.test(a.className))[0];
+  const lessonUrl = lessonA ? (lessonA.getAttribute('href')||'') : '';
+  const imgs = qa(cont,'img').map(i=>i.getAttribute('src')||'').filter(Boolean);
+  let subj = fm ? fm[2] : '';
+  if (!subj){ const m1 = (lessonUrl+' '+fnm).match(/_(his|geo)_/); if (m1) subj = m1[1]; }
+  if (!subj){ const m2 = imgs.join(' ').match(/\/(history|geography)\//); if (m2) subj = m2[1]==='history'?'his':'geo'; }
+  if (!fm) iss('warn','File name "'+fnm+'" does not follow HGH_<year>_<his|geo>_exercisess_mod<N>_lesson<N>[_part<N>].html – YEAR_KEY/MODULE/LESSON must be filled in by hand.');
+  const imgSubj = (imgs.join(' ').match(/\/(history|geography)\//)||[])[1];
+  if (imgSubj && subj && ((imgSubj==='history')!==(subj==='his'))) iss('error','SUBJECT_MISMATCH: file name says "'+subj+'" but image paths are in /'+imgSubj+'/.');
+  if (!subj) iss('warn','Subject (his/geo) could not be detected.');
+  const lessonSubj = (lessonUrl.match(/_(his|geo)_/)||[])[1];
+  if (lessonSubj && subj && lessonSubj!==subj) iss('error','SUBJECT_MISMATCH: the "go to lesson" link points to a "'+lessonSubj+'" lesson.');
+
+  const yearEl = q(cont,'.lesson-year-section'), h1 = q(cont,'h1');
+  const yearT = yearEl ? G(yearEl,false) : {ar:'',en:'',fr:''}, titleT = h1 ? G(h1,false) : {ar:'',en:'',fr:''};
+  let assetDir = '';
+  const firstDocImg = qa(cont,'img').filter(i=>/type2-(doc|answer-img)/.test(i.className||''))[0];
+  if (firstDocImg){ const s0 = firstDocImg.getAttribute('src')||''; if (s0.indexOf('/')>=0) assetDir = s0.slice(0,s0.lastIndexOf('/')+1); }
+  const imgField = src => { src = src||''; if (assetDir && src.indexOf(assetDir)===0 && src.slice(assetDir.length).indexOf('/')<0) return src.slice(assetDir.length); return src; };
+
+  const lines = ['=== META ==='];
+  lines.push('SUBJECT: '+(subj||''));
+  lines.push('YEAR_KEY: '+(fm?fm[1]:''));
+  lines.push('MODULE: '+(fm?fm[3]:''));
+  lines.push('LESSON: '+(fm?fm[4]:''));
+  lines.push('PART: '+(fm&&fm[5]?fm[5]:''));
+  emit(lines,'YEAR',yearT); emit(lines,'TITLE',titleT);
+  lines.push('LESSON_URL: '+lessonUrl);
+  if (assetDir) lines.push('ASSET_DIR: '+assetDir);
+  lines.push('FILENAME: '+fnm);
+  lines.push('=== EXERCISES ===');
+
+  if (!secs.length) iss('error','NO_SECTIONS: no exercise section (class hgh-exercices-typeN-…-section) found.');
+  const knownTop = /hgh-exercices-type|lesson-year-section|print-button|go-link-container/;
+  arr(cont.children).forEach(ch=>{
+    const cls = ch.className||''; const tag = ch.tagName.toLowerCase();
+    if (tag==='h1') return;
+    if (!knownTop.test(cls) && !secs.some(s=>ch.contains(s))) iss('info','Unrecognised element in the exercise container: <'+tag+(cls?' class="'+cls+'"':'')+'>');
+  });
+
+  secs.forEach((sec,idx)=>{
+    const m = (sec.className||'').match(SECTION_RE); const no = parseInt(m[1],10); const type = NO2TYPE[no];
+    const n = idx+1;
+    if (!type){ iss('warn','Exercise '+n+': unknown type '+no+' – skipped.'); return; }
+    out.counts[type] = (out.counts[type]||0)+1;
+    const L = ['::'+type];
+    const qEl = q(sec,'[class*="-question"] span[data-i18n]') || q(sec,'[class*="-question"]');
+    const qn = q(sec,'.question-number');
+    if (qn && parseInt(qn.textContent,10)!==n) iss('warn','NUMBERING: exercise '+n+' is numbered "'+collapse(qn.textContent)+'".');
+    const ans = q(sec,'[id$="answer"]');
+    if (!ans) iss('error','Exercise '+n+' ('+type+'): no answer container (id ending with "answer").');
+    else if (ans.id !== 'ex'+n+'answer') iss('warn','Exercise '+n+' ('+type+'): answer id is "'+ans.id+'" (expected ex'+n+'answer).');
+    const ansId = ans ? ans.id : '';
+    const cfgEntry = CFG[ansId] || null;
+    emit(L,'Q',G(qEl,false));
+    const needCfg = (key)=>{ const cf = cfgEntry && cfgEntry[key]; if (!cf){ iss('error','CONFIG_MISSING: exercise '+n+' ('+type+'): no '+key+' registered for "'+ansId+'" in __hghExerciseGraphicConfigs.'); return null; } return cf; };
+
+    if (type==='definitions'){
+      const dts = qa(sec,'dt'), dds = qa(sec,'dd');
+      dts.forEach((dt,i)=>{ emit(L,'TERM',G(dt,false)); emit(L,'DEF',G(dds[i],true)); });
+    }
+    else if (type==='document'){
+      const im = q(sec,'img[class*="type2-doc"]'), ai = q(sec,'img[class*="type2-answer-img"]');
+      if (im){ L.push('IMAGE: '+imgField(im.getAttribute('src'))); const k=im.getAttribute('data-i18n-alt'); if (k) emit(L,'IMAGE_ALT',GK(k,false)); else { iss('warn','Exercise '+n+': image has no data-i18n-alt.'); } }
+      else iss('error','Exercise '+n+' (document): no image.');
+      if (ai){ L.push('ANSWER_IMAGE: '+imgField(ai.getAttribute('src'))); const k2=ai.getAttribute('data-i18n-alt'); if (k2) emit(L,'ANSWER_IMAGE_ALT',GK(k2,false)); }
+      const at = q(sec,'[class*="type2-answer-text"]'); if (at) emit(L,'ANSWER',G(at,true));
+      qa(sec,'img').forEach(i=>{ if (!i.getAttribute('alt')) iss('warn','Exercise '+n+': an image has an empty alt text.'); });
+    }
+    else if (type==='histogram'){
+      const ths = qa(sec,'table th'); if (ths[0]) emit(L,'COL1',G(ths[0],false)); if (ths[1]) emit(L,'COL2',G(ths[1],false));
+      const src = q(sec,'[class*="table-source"]'); if (src) emit(L,'TABLE_SOURCE',G(src,false));
+      const co = needCfg('chartOptions');
+      if (co){
+        emit(L,'CHART_TITLE',GK(co.title,false));
+        if (co.source) emit(L,'CHART_SOURCE',GK(co.source,false));
+        if (co.scale) emit(L,'SCALE',GK(co.scale,false));
+        if (co.keyLabel) emit(L,'KEY_LABEL',GK(co.keyLabel,false));
+        if (co.maxValue!=null) L.push('MAX: '+co.maxValue);
+        if (co.ySteps) L.push('STEPS: '+co.ySteps.join(', '));
+      }
+      qa(sec,'table tr').forEach(tr=>{ const tds = qa(tr,'td'); if (tds.length>=2){ emit(L,'ITEM',G(tds[0],false)); L.push('VALUE: '+collapse(tds[1].textContent)); } });
+    }
+    else if (type==='analyse'){
+      const cs = qa(sec,'[class*="analyseParagraph-content"]');
+      emit(L,'ANALYSE',G(cs[0],true)); emit(L,'PARAGRAPH',G(cs[1],true));
+    }
+    else if (type==='article'){
+      const cs = qa(sec,'[class*="articleWriting-content"]');
+      emit(L,'ANALYSE',G(cs[0],true));
+      const lis = cs[1] ? qa(cs[1],'li') : [];
+      const plan = {ar:[],en:[],fr:[]}; lis.forEach(li=>{ const t=G(li,false); LANGS.forEach(l=>plan[l].push(t[l]||'[MISSING]')); });
+      LANGS.forEach(l=>L.push('PLAN_'+l.toUpperCase()+': '+plan[l].join('\n')));
+      const prod = {ar:[],en:[],fr:[]};
+      if (cs[2]) arr(cs[2].children).forEach(el=>{
+        const tag = el.tagName.toLowerCase(); const pfx = tag==='h3' ? '## ' : (tag==='h4' ? '### ' : '');
+        const t = G(el,false); LANGS.forEach(l=>prod[l].push(pfx+(t[l]||'[MISSING]')));
+      });
+      LANGS.forEach(l=>L.push('PRODUCTION_'+l.toUpperCase()+': '+prod[l].join('\n')));
+    }
+    else if (type==='timeline'){
+      const tc = needCfg('timelineConfig');
+      if (tc){
+        emit(L,'TITLE',GK(tc.titleKey,false));
+        if (tc.startYear!=null) L.push('START: '+tc.startYear);
+        if (tc.endYear!=null) L.push('END: '+tc.endYear);
+        if (tc.scaleYears) L.push('SCALE_YEARS: '+tc.scaleYears.join(', '));
+        (tc.events||[]).forEach(ev=>{ L.push('EVENT: '+ev.year); emit(L,'LABEL',GK(ev.labelKey,false)); if (ev.subKey) emit(L,'SUB',GK(ev.subKey,false)); });
+      }
+      const fb = q(sec,'[class*="timeline-fallback"]'); if (fb) emit(L,'ANSWER',G(fb,false));
+    }
+    else if (type==='fill'){
+      qa(sec,'[class*="fillBlanks-word"]').forEach(w=>{
+        const key = w.getAttribute('data-key'); const t = G(w,false);
+        L.push('WORD: '+key+' '+SEP+' '+t.ar+(t.ar===t.en && t.en===t.fr ? '' : ' '+SEP+' '+t.en+' '+SEP+' '+t.fr));
+      });
+      const T2 = {ar:[],en:[],fr:[]};
+      qa(sec,'[class*="fillBlanks-text"] p').forEach(p=>{
+        const pieces = {ar:[],en:[],fr:[]};
+        arr(p.children).forEach(ch=>{
+          if (/fillBlanks-blank/.test(ch.className||'')){ const k='{{'+ch.getAttribute('data-correct')+'}}'; LANGS.forEach(l=>pieces[l].push(k)); }
+          else { const t=G(ch,false); LANGS.forEach(l=>pieces[l].push(t[l])); }
+        });
+        LANGS.forEach(l=>T2[l].push(joinPieces(pieces[l])));
+      });
+      LANGS.forEach(l=>L.push('TEXT_'+l.toUpperCase()+': '+T2[l].join('\n')));
+    }
+    else if (type==='match'){
+      const colA = q(sec,'[data-side="A"]'), colB = q(sec,'[data-side="B"]');
+      const ta = colA ? q(colA,'[class*="column-title"]') : null, tb = colB ? q(colB,'[class*="column-title"]') : null;
+      if (ta) emit(L,'COLA',G(ta,false)); if (tb) emit(L,'COLB',G(tb,false));
+      const itemsB = colB ? qa(colB,'[data-key]') : [];
+      (colA ? qa(colA,'[data-key]') : []).forEach(a=>{
+        const b2 = itemsB.filter(x=>x.getAttribute('data-key')===a.getAttribute('data-match'))[0];
+        if (!b2){ iss('error','Exercise '+n+' (match): item "'+a.getAttribute('data-key')+'" has no partner in column B.'); return; }
+        const sa = G(q(a,'span[data-i18n]')||a,false), sb = G(q(b2,'span[data-i18n]')||b2,false);
+        L.push('PAIR: '+LANGS.map(l=>sa[l]).concat(LANGS.map(l=>sb[l])).join(' '+SEP+' '));
+      });
+    }
+    else if (type==='mcq'){
+      const keys = [];
+      qa(sec,'[class*="multipleChoice-option"]').forEach(o=>{
+        const sp = q(o,'span[data-i18n]')||o; const t = G(sp,false); keys.push(sp.getAttribute('data-i18n'));
+        L.push('OPTION: '+LANGS.map((l,i)=>(i===0 && o.getAttribute('data-correct')==='true' ? '* ' : '')+t[l]).join(' '+SEP+' '));
+      });
+      const ap = ans ? q(ans,'[data-i18n]') : null;
+      if (ap && keys.indexOf(ap.getAttribute('data-i18n'))<0) emit(L,'ANSWER',G(ap,true));
+    }
+    else if (type==='pie'){
+      const cf = needCfg('config');
+      const ths = qa(sec,'table th'); if (ths[0]) emit(L,'COL1',G(ths[0],false)); if (ths[1]) emit(L,'COL2',G(ths[1],false));
+      if (cf){
+        L.push('MODE: '+(cf.mode==='half'?'half':'full')); if (cf.donut) L.push('DONUT: yes');
+        const nt = q(sec,'[class*="circularDiagram-note"]'); if (nt) emit(L,'NOTE',G(nt,false));
+        emit(L,'TITLE',GK(cf.titleKey||cf.title,false));
+        if (cf.unitKey) emit(L,'UNIT',GK(cf.unitKey,false));
+        if (cf.scaleKey) emit(L,'SCALE',GK(cf.scaleKey,false));
+        if (cf.sourceKey) emit(L,'SOURCE',GK(cf.sourceKey,false));
+        if (cf.formulaKey) emit(L,'FORMULA',GK(cf.formulaKey,false));
+        (cf.data||[]).forEach(d=>{ emit(L,'ITEM',d.labelKey?GK(d.labelKey,false):{ar:d.label||'',en:d.label||'',fr:d.label||''}); L.push('VALUE: '+d.value); });
+      }
+    }
+    else if (type==='line'){
+      const cf = needCfg('config');
+      const th = q(sec,'table th'); if (th) emit(L,'COL1',G(th,false));
+      if (cf){
+        const nt = q(sec,'[class*="lineGraph-note"]'); if (nt) emit(L,'NOTE',G(nt,false));
+        emit(L,'TITLE',GK(cf.titleKey||cf.title,false)); emit(L,'XLABEL',GK(cf.xLabelKey||cf.xLabel,false)); emit(L,'YLABEL',GK(cf.yLabelKey||cf.yLabel,false));
+        if (cf.unitKey) emit(L,'UNIT',GK(cf.unitKey,false));
+        if (cf.scaleKey) emit(L,'SCALE',GK(cf.scaleKey,false));
+        if (cf.sourceKey) emit(L,'SOURCE',GK(cf.sourceKey,false));
+        L.push('X: '+(cf.xValues||[]).join(', '));
+        ['yMin','yMax','yStep'].forEach(k=>{ if (cf[k]!=null) L.push(k.toUpperCase()+': '+cf[k]); });
+        (cf.series||[]).forEach(s=>{ emit(L,'SERIES',s.labelKey?GK(s.labelKey,false):{ar:s.label||'',en:s.label||'',fr:s.label||''}); L.push('VALUES: '+(s.values||[]).join(', ')); });
+      }
+    }
+    else if (type==='present'){
+      const dsp = q(sec,'[class*="presentDocument-doc"] span'), dci = q(sec,'[class*="presentDocument-doc"] cite');
+      emit(L,'DOC',G(dsp,true)); if (dci) emit(L,'CITE',G(dci,false));
+      ['type','title','source','subject'].forEach(f=>{ const el = q(sec,'[data-type12-field="'+f+'"]'); if (el) emit(L,f.toUpperCase(),G(el,false)); else iss('error','Exercise '+n+' (present): data-type12-field="'+f+'" missing.'); });
+      if (!q(sec,'[data-type12-template]')) iss('warn','Exercise '+n+' (present): no data-type12-template paragraph (General paragraph).');
+      qa(sec,'[class*="presentDocument-value"] li').forEach(li=>emit(L,'POINT',G(li,false)));
+      const pp = qa(sec,'[class*="presentDocument-paragraph"][data-i18n]')[0]; if (pp) emit(L,'PARAGRAPH',G(pp,true));
+    }
+    L.push('::end'); lines.push(L.join('\n'));
+  });
+
+  if (NEEDS_ADDITIONS_CSS.some(tp=>out.counts[tp]) && hrefs.indexOf('hgh-exercices-additions.css')<0) iss('warn','Types 7–12 are used but hgh-exercices-additions.css is not linked.');
+  const mk = Object.keys(missing);
+  if (mk.length) iss('warn','MISSING_TRANSLATION: '+mk.length+' text(s) have no value in the exercise script ('+mk.slice(0,8).join(', ')+(mk.length>8?', …':'')+'). They are written as [MISSING] in the bulk text.');
+  out.bulk = lines.join('\n')+'\n';
+  out.meta = {filename:fnm, subject:subj};
+  return out;
+}
+
+
+/* ============================================================
+   TEMPLATES, GUIDE, PROMPT
+   ============================================================ */
+const TPL = {};
+TPL.definitions = `::definitions
+Q_AR: عرّف المصطلحات التالية: مجلس الشيوخ، السفط.
+Q_EN: Define the following terms: Senate, Suffete.
+Q_FR: Définissez les termes suivants : Sénat, Suffète.
+TERM_AR: مجلس الشيوخ:
+TERM_EN: Senate:
+TERM_FR: Sénat :
+DEF_AR: يتكون من <strong>300</strong> عضو منتخب وكان السلطة الفعلية في <strong>قرطاج</strong>.
+DEF_EN: Made up of <strong>300</strong> elected members, it was the real authority in <strong>Carthage</strong>.
+DEF_FR: Composé de <strong>300</strong> membres élus, il détenait le pouvoir réel à <strong>Carthage</strong>.
+TERM_AR: السفط:
+TERM_EN: Suffete:
+TERM_FR: Suffète :
+DEF_AR: حاكم يُنتخب لمدة سنة واحدة ويتمتع بسلطة تنفيذية.
+DEF_EN: A magistrate elected for one year who holds executive power.
+DEF_FR: Magistrat élu pour un an qui détient le pouvoir exécutif.
+::end`;
+TPL.document = `::document
+Q_AR: تأمل الوثيقة التالية وبيّن المعطيات الأساسية فيها.
+Q_EN: Look at the following document and point out its main data.
+Q_FR: Observez le document suivant et relevez ses données principales.
+IMAGE: document_example.png
+IMAGE_ALT_AR: خريطة توضيحية للمعطيات
+IMAGE_ALT_EN: Illustrative map of the data
+IMAGE_ALT_FR: Carte illustrative des données
+ANSWER_IMAGE: document_example_answer.png
+ANSWER_IMAGE_ALT_AR: نموذج الإجابة على الخريطة
+ANSWER_IMAGE_ALT_EN: Model answer on the map
+ANSWER_IMAGE_ALT_FR: Modèle de réponse sur la carte
+ANSWER_AR: تبيّن الوثيقة أن المعطيات تتوزع بشكل غير متكافئ.
+ANSWER_EN: The document shows that the data are unevenly distributed.
+ANSWER_FR: Le document montre que les données sont inégalement réparties.
+::end`;
+TPL.histogram = `::histogram
+Q_AR: حوّل بيانات الجدول التالي إلى مخطط بالأعمدة.
+Q_EN: Turn the data of the following table into a bar chart.
+Q_FR: Transformez les données du tableau suivant en diagramme en barres.
+COL1_AR: المؤسسة
+COL1_EN: Institution
+COL1_FR: Institution
+COL2_AR: عدد الأعضاء
+COL2_EN: Number of members
+COL2_FR: Nombre de membres
+TABLE_SOURCE_AR: المصدر: مصادر تاريخية
+TABLE_SOURCE_EN: Source: historical sources
+TABLE_SOURCE_FR: Source : sources historiques
+ITEM_AR: مجلس الشيوخ
+ITEM_EN: Senate
+ITEM_FR: Sénat
+VALUE: 300
+ITEM_AR: محكمة المائة
+ITEM_EN: Court of One Hundred
+ITEM_FR: Tribunal des Cent
+VALUE: 104
+ITEM_AR: السفطان
+ITEM_EN: Suffetes
+ITEM_FR: Suffètes
+VALUE: 2
+CHART_TITLE_AR: عدد أعضاء المؤسسات السياسية القرطاجية
+CHART_TITLE_EN: Number of members of the Carthaginian institutions
+CHART_TITLE_FR: Nombre de membres des institutions carthaginoises
+SCALE_AR: المقياس: ارتفاع الأعمدة يتناسب مع عدد الأعضاء.
+SCALE_EN: Scale: column height is proportional to the number of members.
+SCALE_FR: Échelle : la hauteur des colonnes est proportionnelle au nombre de membres.
+::end`;
+TPL.analyse = `::analyse
+Q_AR: حلّل خصائص النظام السياسي القرطاجي في فقرة واحدة.
+Q_EN: Analyse the features of the Carthaginian political system in one paragraph.
+Q_FR: Analysez les caractéristiques du système politique carthaginois en un paragraphe.
+ANALYSE_AR: خصائص النظام السياسي القرطاجي:
+- نظام «مختلط» يوازن بين السلطات.
+- لم يكن ديمقراطياً شاملاً.
+ANALYSE_EN: Features of the Carthaginian political system:
+- A "mixed" system balancing the powers.
+- It was not fully democratic.
+ANALYSE_FR: Caractéristiques du système politique carthaginois :
+- Un système « mixte » qui équilibre les pouvoirs.
+- Il n'était pas pleinement démocratique.
+PARAGRAPH_AR: يعد النظام السياسي القرطاجي نظاماً «مختلطاً» جمع بين عناصر ملكية وأرستقراطية وديمقراطية.
+PARAGRAPH_EN: The Carthaginian political system was a "mixed" system combining monarchic, aristocratic and democratic elements.
+PARAGRAPH_FR: Le système politique carthaginois était un système « mixte » combinant des éléments monarchiques, aristocratiques et démocratiques.
+::end`;
+TPL.article = `::article
+Q_AR: اكتب مقالاً قصيراً حول النظام السياسي القرطاجي.
+Q_EN: Write a short article on the Carthaginian political system.
+Q_FR: Rédigez un court article sur le système politique carthaginois.
+ANALYSE_AR: وصف أرسطو النظام القرطاجي بأنه «مختلط».
+ANALYSE_EN: Aristotle described the Carthaginian system as "mixed".
+ANALYSE_FR: Aristote a décrit le système carthaginois comme « mixte ».
+PLAN_AR: مقدمة: تقديم النظام السياسي القرطاجي.
+خاتمة: خصائصه وأثره في استقرار قرطاج.
+PLAN_EN: Introduction: presenting the Carthaginian political system.
+Conclusion: its features and its effect on Carthage's stability.
+PLAN_FR: Introduction : présenter le système politique carthaginois.
+Conclusion : ses caractéristiques et son effet sur la stabilité de Carthage.
+PRODUCTION_AR: ## مقدمة
+يعد النظام السياسي القرطاجي من أرقى الأنظمة في العالم القديم.
+## خاتمة
+كان نظاماً متوازناً ضمن استقرار قرطاج.
+PRODUCTION_EN: ## Introduction
+The Carthaginian political system was among the most advanced of the ancient world.
+## Conclusion
+It was a balanced system that ensured the stability of Carthage.
+PRODUCTION_FR: ## Introduction
+Le système politique carthaginois était l'un des plus évolués du monde antique.
+## Conclusion
+C'était un système équilibré qui assurait la stabilité de Carthage.
+::end`;
+TPL.timeline = `::timeline
+Q_AR: أنشئ خطاً زمنياً للأحداث التالية: تأسيس قرطاج (814 ق.م)، إصلاح محكمة المائة (196 ق.م)، سقوط قرطاج (146 ق.م).
+Q_EN: Draw a timeline of the following events: foundation of Carthage (814 BC), reform of the Court of One Hundred (196 BC), fall of Carthage (146 BC).
+Q_FR: Construisez une frise chronologique des événements suivants : fondation de Carthage (814 av. J.-C.), réforme du Tribunal des Cent (196 av. J.-C.), chute de Carthage (146 av. J.-C.).
+TITLE_AR: أهم أحداث تاريخ قرطاج
+TITLE_EN: Main events of Carthaginian history
+TITLE_FR: Principaux événements de l'histoire de Carthage
+EVENT: 814
+LABEL_AR: تأسيس قرطاج
+LABEL_EN: Foundation of Carthage
+LABEL_FR: Fondation de Carthage
+SUB_AR: على يد الفينيقيين
+SUB_EN: By the Phoenicians
+SUB_FR: Par les Phéniciens
+EVENT: 196
+LABEL_AR: إصلاح محكمة المائة
+LABEL_EN: Reform of the Court of One Hundred
+LABEL_FR: Réforme du Tribunal des Cent
+EVENT: 146
+LABEL_AR: سقوط قرطاج
+LABEL_EN: Fall of Carthage
+LABEL_FR: Chute de Carthage
+::end`;
+TPL.fill = `::fill
+Q_AR: أكمل الجمل التالية بالكلمات المناسبة من الإطار.
+Q_EN: Complete the sentences with the right words from the box.
+Q_FR: Complétez les phrases avec les mots du cadre.
+WORD: pho ¦ الفينيقيون ¦ Phoenicians ¦ Phéniciens
+WORD: y814 ¦ 814
+WORD: dido ¦ عليسة ¦ Dido ¦ Didon
+WORD: tunis ¦ تونس ¦ Tunis ¦ Tunis
+WORD: rom ¦ الرومان ¦ Romans ¦ Romains
+TEXT_AR: أسس {{pho}} مدينة قرطاج سنة {{y814}} ق.م.
+تقول الأسطورة إن الملكة {{dido}} هي مؤسسة المدينة.
+تقع قرطاج قرب العاصمة الحالية {{tunis}}.
+TEXT_EN: The {{pho}} founded the city of Carthage in {{y814}} BC.
+According to the legend, the queen {{dido}} was the founder of the city.
+Carthage was located near the present-day capital, {{tunis}}.
+TEXT_FR: Les {{pho}} ont fondé la ville de Carthage en {{y814}} av. J.-C.
+Selon la légende, la reine {{dido}} est la fondatrice de la ville.
+Carthage se trouvait près de l'actuelle capitale, {{tunis}}.
+::end`;
+TPL.match = `::match
+Q_AR: صل كل عنصر من العمود أ بما يناسبه من العمود ب.
+Q_EN: Match each item of column A with the right description in column B.
+Q_FR: Associez chaque élément de la colonne A à la bonne description de la colonne B.
+PAIR: قرطاج ¦ Carthage ¦ Carthage ¦ مستعمرة فينيقية في شمال إفريقيا ¦ Phoenician colony in North Africa ¦ Colonie phénicienne en Afrique du Nord
+PAIR: حنبعل ¦ Hannibal ¦ Hannibal ¦ قائد قرطاجي عبر جبال الألب ¦ Carthaginian general who crossed the Alps ¦ Général carthaginois qui franchit les Alpes
+PAIR: عليسة ¦ Dido ¦ Didon ¦ ملكة أسطورية مؤسسة قرطاج ¦ Legendary queen, founder of Carthage ¦ Reine légendaire, fondatrice de Carthage
+::end`;
+TPL.mcq = `::mcq
+Q_AR: من هو القائد القرطاجي الذي عبر جبال الألب؟
+Q_EN: Which Carthaginian general crossed the Alps?
+Q_FR: Quel général carthaginois a franchi les Alpes ?
+OPTION: * حنبعل ¦ Hannibal ¦ Hannibal
+OPTION: سيبيون ¦ Scipio ¦ Scipion
+OPTION: عليسة ¦ Dido ¦ Didon
+ANSWER_AR: القائد هو حنبعل، وقد عبر جبال الألب سنة 218 ق.م.
+ANSWER_EN: The general is Hannibal, who crossed the Alps in 218 BC.
+ANSWER_FR: Le général est Hannibal, qui a franchi les Alpes en 218 av. J.-C.
+::end`;
+TPL.pie = `::pie
+MODE: full
+DONUT: no
+Q_AR: انطلاقاً من الجدول، احسب النسب المئوية ثم الزوايا وأنجز مخططاً دائرياً.
+Q_EN: Using the table, calculate the percentages then the angles, and draw a circular diagram.
+Q_FR: À partir du tableau, calculez les pourcentages puis les angles et tracez un diagramme circulaire.
+COL1_AR: البند
+COL1_EN: Item
+COL1_FR: Poste
+COL2_AR: المبلغ
+COL2_EN: Amount
+COL2_FR: Montant
+NOTE_AR: تلميح: النسبة = القيمة ÷ المجموع × 100؛ الزاوية = النسبة × 3.6°.
+NOTE_EN: Hint: percentage = value ÷ total × 100; angle = percentage × 3.6°.
+NOTE_FR: Indice : pourcentage = valeur ÷ total × 100 ; angle = pourcentage × 3,6°.
+TITLE_AR: توزيع ميزانية الدولة (بيانات تمرين)
+TITLE_EN: State budget distribution (exercise data)
+TITLE_FR: Répartition du budget de l'État (données de l'exercice)
+UNIT_AR: مليون دينار
+UNIT_EN: million dinars
+UNIT_FR: millions de dinars
+SOURCE_AR: المصدر: معطيات تمرين
+SOURCE_EN: Source: exercise data
+SOURCE_FR: Source : données de l'exercice
+ITEM_AR: الدفاع
+ITEM_EN: Defence
+ITEM_FR: Défense
+VALUE: 120
+ITEM_AR: التعليم
+ITEM_EN: Education
+ITEM_FR: Éducation
+VALUE: 75
+ITEM_AR: الصحة
+ITEM_EN: Health
+ITEM_FR: Santé
+VALUE: 60
+::end`;
+TPL.line = `::line
+Q_AR: أنجز منحنى بيانياً لتطور عدد سكان مدينتين (بالآلاف).
+Q_EN: Draw a line graph of the population of two towns (in thousands).
+Q_FR: Tracez une courbe de l'évolution de la population de deux villes (en milliers).
+COL1_AR: السنة
+COL1_EN: Year
+COL1_FR: Année
+NOTE_AR: تلميح: اختر سلّماً لكل محور واستعمل نمط خط مختلفاً لكل مدينة.
+NOTE_EN: Hint: choose a scale for each axis and use a different line style for each town.
+NOTE_FR: Indice : choisissez une échelle pour chaque axe et un style de trait différent par ville.
+TITLE_AR: تطور عدد سكان مدينتين
+TITLE_EN: Population growth of two towns
+TITLE_FR: Évolution de la population de deux villes
+XLABEL_AR: السنة
+XLABEL_EN: Year
+XLABEL_FR: Année
+YLABEL_AR: عدد السكان
+YLABEL_EN: Population
+YLABEL_FR: Population
+UNIT_AR: بالآلاف
+UNIT_EN: thousands
+UNIT_FR: milliers
+X: 1950, 1960, 1970, 1980
+SERIES_AR: المدينة أ
+SERIES_EN: Town A
+SERIES_FR: Ville A
+VALUES: 120, 150, 210, 300
+SERIES_AR: المدينة ب
+SERIES_EN: Town B
+SERIES_FR: Ville B
+VALUES: 90, 110, 130, 150
+::end`;
+TPL.present = `::present
+Q_AR: قدّم الوثيقة التالية.
+Q_EN: Present the following document.
+Q_FR: Présentez le document suivant.
+DOC_AR: «يجب أن تكون سياسة الولايات المتحدة دعم الشعوب الحرة التي تقاوم محاولات الإخضاع.»
+DOC_EN: "I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation."
+DOC_FR: « Je crois que la politique des États-Unis doit être de soutenir les peuples libres qui résistent aux tentatives d'asservissement. »
+CITE_AR: هاري ترومان، خطاب أمام الكونغرس، 12 مارس 1947 (مقتطف).
+CITE_EN: H. Truman, address to the US Congress, 12 March 1947 (extract).
+CITE_FR: H. Truman, discours devant le Congrès américain, 12 mars 1947 (extrait).
+TYPE_AR: نص تاريخي (مقتطف من خطاب سياسي رسمي)
+TYPE_EN: a historical text (extract of an official political speech)
+TYPE_FR: texte historique (extrait d'un discours politique officiel)
+TITLE_AR: خطاب أمام الكونغرس حول مساعدة اليونان وتركيا
+TITLE_EN: Address to the US Congress on aid to Greece and Turkey
+TITLE_FR: Discours devant le Congrès sur l'aide à la Grèce et à la Turquie
+SOURCE_AR: خطاب للرئيس الأمريكي هاري ترومان ألقاه أمام الكونغرس يوم 12 مارس 1947
+SOURCE_EN: a speech by Harry S. Truman, President of the United States, delivered to Congress on 12 March 1947
+SOURCE_FR: un discours de Harry S. Truman, président des États-Unis, prononcé devant le Congrès le 12 mars 1947
+SUBJECT_AR: إعلان دعم الولايات المتحدة للشعوب المهددة بالشيوعية
+SUBJECT_EN: the announcement that the United States will support peoples threatened by communism
+SUBJECT_FR: l'annonce du soutien des États-Unis aux peuples menacés par le communisme
+POINT_AR: لماذا تلتزم الولايات المتحدة بدعم اليونان وتركيا؟
+POINT_EN: Why does the United States commit to supporting Greece and Turkey?
+POINT_FR: Pourquoi les États-Unis s'engagent-ils à soutenir la Grèce et la Turquie ?
+POINT_AR: كيف يمثل هذا الالتزام بداية الحرب الباردة؟
+POINT_EN: How does this commitment mark the start of the Cold War?
+POINT_FR: En quoi cet engagement marque-t-il le début de la guerre froide ?
+PARAGRAPH_AR: في هذا الخطاب يعلن الرئيس ترومان دعم الشعوب الحرة، فكيف غيّرت هذه العقيدة السياسة الخارجية الأمريكية؟
+PARAGRAPH_EN: In this speech President Truman announces support for free peoples; how did this doctrine change American foreign policy?
+PARAGRAPH_FR: Dans ce discours, le président Truman annonce son soutien aux peuples libres ; comment cette doctrine a-t-elle transformé la politique étrangère américaine ?
+::end`;
+
+const META_EXAMPLE = `=== META ===
+SUBJECT: his
+YEAR_KEY: y1sec
+MODULE: 1
+LESSON: 1
+PART: 1
+YEAR_AR: الأولى ثانوي
+YEAR_EN: 1st Secondary
+YEAR_FR: 1ère secondaire
+TITLE_AR: تمارين – قرطاج: المؤسسات السياسية
+TITLE_EN: Exercises – Carthage: Political Institutions
+TITLE_FR: Exercices – Carthage : les institutions politiques
+=== EXERCISES ===
+`;
+const FULL_EXAMPLE = META_EXAMPLE + ['definitions','histogram','timeline','fill','match','mcq','pie','line','present'].map(k=>TPL[k]).join('\n\n') + '\n';
+
+const NOTES = {
+  definitions:'Repeat TERM_* / DEF_* once per term.',
+  document:'IMAGE = file name (stored in ASSET_DIR) or a full path. ANSWER_IMAGE and/or ANSWER_* (text) give the answer.',
+  histogram:'Repeat ITEM_* + VALUE once per row. The chart maximum and Y steps are automatic (or set MAX: 350 and STEPS: 350, 280, 210, 140, 70, 0).',
+  analyse:'A value may continue on the following lines; use "- " bullets inside ANALYSE.',
+  article:'PLAN_*: one plan item per line. PRODUCTION_*: "## Heading" = h3, "### Sub-heading" = h4, any other line = paragraph. AR, EN and FR must have the same number of lines.',
+  timeline:'EVENT: <year> (BC years: write the positive number), then LABEL_* and optional SUB_*. START, END and SCALE_YEARS are automatic if omitted.',
+  fill:'WORD: key ¦ AR ¦ EN ¦ FR (or key ¦ text when identical, e.g. a number). TEXT_*: one paragraph per line with {{key}} blanks – same keys, same order in the 3 languages. Unused words become distractors. The word bank is shuffled on every load.',
+  match:'PAIR: A-AR ¦ A-EN ¦ A-FR ¦ B-AR ¦ B-EN ¦ B-FR. Both columns are shuffled on every load.',
+  mcq:'OPTION: AR ¦ EN ¦ FR. Start the AR text of the single correct option with *. Options are shuffled on every load. ANSWER_* is an optional explanation (otherwise the correct option is shown).',
+  pie:'MODE: full | half; DONUT: yes | no (full only). ITEM_* + VALUE are the raw numbers: the page computes percentage and angle. SCALE_* and FORMULA_* have automatic defaults.',
+  line:'X: comma-separated x values; one SERIES_* + VALUES (same count as X) per curve. YMIN, YMAX, YSTEP are optional.',
+  present:'DOC_* is the document text, CITE_* its author/date line. TYPE, TITLE, SOURCE and SUBJECT fill the model sentence "This is a document in the form of [] entitled [], taken from [] and dealing with []." – write them so they read naturally after those words. POINT_* (repeat) = the problematic as key questions.'
+};
+
+function guideRows(){
+  let h = '';
+  Object.keys(TYPE_INFO).forEach(t=>{
+    const sp = SPEC[t];
+    const f = (a,suffix)=>a.map(x=>'<code>'+x+(suffix===false?'':'_*')+'</code>').join(' ');
+    const req = sp.req.map(x=>'<code>'+x+'_*</code>').join(' ');
+    const opt = sp.opt.map(x=>'<code>'+x+'_*</code>').join(' ');
+    const sg = sp.singles.concat(sp.repeat).map(x=>'<code>'+x+'</code>').join(' ');
+    const gr = sp.group ? ('repeat: '+sp.group.req.map(x=>'<code>'+x+'_*</code>').join(' ')+(sp.group.opt&&sp.group.opt.length?' + optional '+sp.group.opt.map(x=>'<code>'+x+'_*</code>').join(' '):'')+(sp.group.singles.filter(x=>x!==sp.group.starter).length?' '+sp.group.singles.filter(x=>x!==sp.group.starter).map(x=>'<code>'+x+'</code>').join(' '):'')+(sp.group.singles.indexOf(sp.group.starter)>=0?' (starts with <code>'+sp.group.starter+'</code>)':' (starts with <code>'+sp.group.starter+'</code>)')) : '';
+    h += '<tr><td><b>::'+t+'</b><br><small>'+TYPE_INFO[t].icon+' type '+TYPE_INFO[t].no+' – '+TYPE_INFO[t].label+'</small></td><td>'+req+(opt?'<br><small>optional: '+opt+'</small>':'')+(sg?'<br><small>single/repeat: '+sg+'</small>':'')+(gr?'<br><small>'+gr+'</small>':'')+'</td><td><small>'+esc(NOTES[t]||'')+'</small></td></tr>';
+  });
+  return h;
+}
+
+function buildPrompt(subj){
+  const S = subj==='geo' ? 'GEOGRAPHY' : (subj==='his' ? 'HISTORY' : 'HISTORY or GEOGRAPHY');
+  const L = [];
+  L.push('You are generating ONE exercise page ('+S+') for a Tunisian school history/geography website.');
+  L.push('The output is pasted into "Exercise Tools.html" (Format Editor tab, then Generator tab).');
+  L.push('Output ONE fenced code block, no commentary before or after.');
+  L.push('');
+  L.push('INPUT (I fill this in): year key (y1sec, y3sec_secEco…), subject (his|geo), module number, lesson number, optional part number, lesson topic, optional data (tables, figures, texts, images available).');
+  L.push('');
+  L.push('FORMAT');
+  L.push('- Start with "=== META ===" then these single lines: SUBJECT (his|geo), YEAR_KEY, MODULE, LESSON, PART (history parts only, else omit), YEAR_AR/EN/FR, TITLE_AR/EN/FR. Optional: LESSON_URL, ASSET_DIR, FILENAME (otherwise computed).');
+  L.push('- Then "=== EXERCISES ===" followed by exercise blocks. Each block starts with ::type and ends with ::end.');
+  L.push('- Use ONLY the block types the lesson needs, in a sensible order (from easy to hard). A page may contain one or many blocks; no type is mandatory and a type may appear several times. Numbering is automatic.');
+  L.push('- Every text exists in 3 languages: fields end with _AR, _EN, _FR (for example Q_AR, Q_EN, Q_FR). Arabic = Tunisian curriculum wording; EN and FR are faithful translations.');
+  L.push('- A value may continue on the following lines (lines that do not look like KEY: value). Never start a continuation line with an UPPERCASE word followed by a colon.');
+  L.push('- Inline markup allowed: <strong>…</strong> for names, dates and places (balanced, in all 3 languages).');
+  L.push('- Use Latin digits (0-9). Never invent statistics: use only the data given or well-established figures; every figure needs its unit and year.');
+  L.push('- The separator ¦ (not |) splits the parts of one-line items (WORD, PAIR, OPTION).');
+  L.push('');
+  L.push('BLOCK TYPES (field names; _* means _AR, _EN and _FR)');
+  Object.keys(TYPE_INFO).forEach(t=>{
+    const sp = SPEC[t];
+    const parts = [];
+    parts.push('required: '+sp.req.map(x=>x+'_*').join(', '));
+    if (sp.opt.length) parts.push('optional: '+sp.opt.map(x=>x+'_*').join(', '));
+    const sg = sp.singles.concat(sp.repeat); if (sg.length) parts.push('single/repeated: '+sg.join(', '));
+    if (sp.group) parts.push('repeat per row: '+sp.group.req.concat(sp.group.opt||[]).map(x=>x+'_*').join(', ')+(sp.group.singles.length?', '+sp.group.singles.join(', '):''));
+    L.push('::'+t+'  ('+TYPE_INFO[t].label+')  – '+parts.join(' | '));
+    L.push('   '+(NOTES[t]||''));
+  });
+  L.push('');
+  L.push('CHOOSING TYPES');
+  L.push('- Basic level: fill, match, mcq, definitions. Intermediate: document, histogram, pie, line, timeline. Advanced: analyse, article, present.');
+  L.push('- '+(subj==='geo' ? 'Geography: favour document (maps), histogram, pie, line, table-based work and analyse; timeline only if dates matter.' : (subj==='his' ? 'History: favour definitions, document, timeline, present, analyse, article; histogram/pie/line only if the lesson has figures.' : 'History: favour definitions, document, timeline, present, analyse, article. Geography: favour document (maps), histogram, pie, line and analyse. Use figures-based types only when the lesson has figures.')));
+  L.push('');
+  L.push('EXAMPLE (syntax only – content is intentionally short)');
+  L.push('<example-output>');
+  L.push(FULL_EXAMPLE.trim());
+  L.push('</example-output>');
+  return L.join('\n');
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const STORE_KEY = 'hgh-exercise-tools-v1';
+let state = {text:'', subject:'auto'};
+let lastBuild = null;
+let scanResults = [];
+
+function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); $('saveInfo').textContent = 'Draft saved'; } catch(e){ $('saveInfo').textContent = 'Draft not saved (storage blocked)'; } }
+function loadState(){ try { const s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); if (s && typeof s.text==='string') state = {text:s.text, subject:s.subject||'auto'}; } catch(e){} }
+
+function renderIssues(el, issues, withJump){
+  const counts = {error:0, warn:0, info:0}; issues.forEach(i=>counts[i.level]++);
+  let h = '<div class="counts"><span class="pill err">'+counts.error+' error'+(counts.error===1?'':'s')+'</span><span class="pill warn">'+counts.warn+' warning'+(counts.warn===1?'':'s')+'</span><span class="pill info">'+counts.info+' info</span></div>';
+  if (!issues.length) h += '<p class="ok">✔ Nothing to report.</p>';
+  h += '<ul class="issues">';
+  issues.forEach(i=>{
+    const jump = withJump && i.line ? ' data-line="'+i.line+'"' : '';
+    h += '<li class="'+i.level+(jump?' jump':'')+'"'+jump+'><b>'+(i.level==='error'?'✖':(i.level==='warn'?'⚠':'ℹ'))+'</b> '+(i.line?'<span class="ln">line '+i.line+'</span> ':'')+esc(i.msg)+'</li>';
+  });
+  el.innerHTML = h + '</ul>';
+  if (withJump) arr(el.querySelectorAll('li.jump')).forEach(li=>li.addEventListener('click',()=>jumpToLine(parseInt(li.getAttribute('data-line'),10))));
+  return counts;
+}
+function jumpToLine(line){
+  const ta = $('bulk'); const lines = ta.value.split('\n'); let pos = 0;
+  for (let i=0;i<line-1 && i<lines.length;i++) pos += lines[i].length+1;
+  ta.focus(); ta.setSelectionRange(pos, pos + (lines[line-1]||'').length);
+  const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20; ta.scrollTop = Math.max(0,(line-4)*lh);
+}
+function renderOutline(parsed, el){
+  if (!parsed.blocks.length){ el.innerHTML = '<p class="muted">No exercise yet. Use the "Insert block" buttons or load the example.</p>'; return; }
+  let h = '<ol class="outline">';
+  parsed.blocks.forEach((b,i)=>{
+    const ti = TYPE_INFO[b.type]; const qv = (fget(b,'Q_AR')||'').replace(/<[^>]*>/g,'').slice(0,70);
+    h += '<li data-line="'+b.line+'"><span class="n">'+(i+1)+'</span> '+(ti?ti.icon+' '+ti.label:'❓ '+esc(b.type))+'<br><small>'+esc(qv)+'</small></li>';
+  });
+  el.innerHTML = h+'</ol>';
+  arr(el.querySelectorAll('li')).forEach(li=>li.addEventListener('click',()=>jumpToLine(parseInt(li.getAttribute('data-line'),10))));
+}
+function currentSubject(){ return $('subject').value; }
+
+let valTimer = null;
+function runValidation(){
+  state.text = $('bulk').value; state.subject = currentSubject();
+  const parsed = parseBulk(state.text);
+  const V = validateAll(parsed, state.subject);
+  const c = renderIssues($('issuesBox'), V.issues, true);
+  renderOutline(parsed, $('outlineBox'));
+  const R = V.R;
+  const subjLabel = R.subject==='his' ? 'History' : (R.subject==='geo' ? 'Geography' : '?');
+  $('metaInfo').innerHTML = '<b>Subject:</b> '+subjLabel+' · <b>File:</b> <code>'+esc(R.filename)+'</code> · <b>Exercises:</b> '+V.count;
+  $('statusPill').className = 'pill '+(c.error?'err':(c.warn?'warn':'okp'));
+  $('statusPill').textContent = c.error ? c.error+' error(s)' : (c.warn ? 'OK with '+c.warn+' warning(s)' : 'Valid');
+  saveState();
+  return {parsed:parsed, V:V};
+}
+function scheduleValidation(){ clearTimeout(valTimer); valTimer = setTimeout(runValidation, 300); }
+
+function insertAtCursor(text){
+  const ta = $('bulk'); const v = ta.value;
+  let s = ta.selectionStart==null ? v.length : ta.selectionStart;
+  // insert after the current line end, and never inside a block (move after its ::end)
+  const nl = v.indexOf('\n', s); s = nl<0 ? v.length : nl+1;
+  const before = v.slice(0,s); const lastOpen = before.search(/::(?!end\b)[A-Za-z]+[ \t]*\n(?![\s\S]*::[A-Za-z]+[ \t]*\n)/);
+  const opens = (before.match(/^[ \t]*::(?!end\b)[A-Za-z]+[ \t]*$/gm)||[]).length, ends = (before.match(/^[ \t]*::end[ \t]*$/gm)||[]).length;
+  if (opens > ends){ const m2 = /^[ \t]*::end[ \t]*$/m.exec(v.slice(s)); if (m2){ const e = s + m2.index + m2[0].length; const nl2 = v.indexOf('\n', e); s = nl2<0 ? v.length : nl2+1; } }
+  let pre = '';
+  if (s>0 && v.charAt(s-1)!=='\n') pre = '\n';
+  if (!/=== EXERCISES ===/.test(v)) { if (!/=== META ===/.test(v)) text = META_EXAMPLE + text; else text = '=== EXERCISES ===\n' + text; }
+  ta.value = v.slice(0,s) + pre + text + '\n\n' + v.slice(s);
+  runValidation(); ta.focus();
+}
+
+function switchTab(name){
+  arr(document.querySelectorAll('.tab')).forEach(t=>t.classList.toggle('active', t.getAttribute('data-tab')===name));
+  arr(document.querySelectorAll('.panel')).forEach(p=>p.classList.toggle('active', p.id==='tab-'+name));
+  if (name==='generator') doBuild();
+}
+function copyText(text, btn){
+  const done = ()=>{ if (btn){ const o = btn.textContent; btn.textContent = 'Copied ✔'; setTimeout(()=>{btn.textContent=o;},1400); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, ()=>fallbackCopy(text,done)); else fallbackCopy(text,done);
+}
+function fallbackCopy(text, done){ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(t); done(); }
+function download(name, text, mime){
+  const blob = new Blob([text], {type:mime||'text/plain;charset=utf-8'}); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+}
+
+/* ---------- generator tab ---------- */
+function doBuild(){
+  const parsed = parseBulk($('bulk').value);
+  const res = buildPage(parsed, currentSubject());
+  lastBuild = res;
+  renderIssues($('genIssues'), res.issues, false);
+  const sum = $('genSummary');
+  if (!res.ok){
+    sum.innerHTML = '<p class="bad">The page cannot be generated until the errors below are fixed (see the Format Editor tab).</p>';
+    $('genCode').value = ''; $('btnDownload').disabled = true; $('btnCopyHtml').disabled = true; $('btnPreview').disabled = true; $('previewFrame').srcdoc = ''; $('previewWrap').style.display = 'none';
+    return;
+  }
+  const types = Object.keys(res.types).map(t=>TYPE_INFO[t].icon+' '+TYPE_INFO[t].label+' × '+res.types[t]).join('<br>');
+  sum.innerHTML = '<table class="kv"><tr><td>File name</td><td><code>'+esc(res.filename)+'</code></td></tr><tr><td>Lesson link</td><td><code>'+esc(res.R.lessonUrl)+'</code></td></tr><tr><td>Image folder</td><td><code>'+esc(res.R.assetDir)+'</code></td></tr><tr><td>Exercises</td><td>'+types+'</td></tr><tr><td>Extra CSS</td><td>'+(res.needsAdd?'<code>hgh-exercices-additions.css</code> is linked (types 7–12 need it, and it must be in sw.js precache)':'none needed')+'</td></tr></table>';
+  $('genCode').value = res.html; $('btnDownload').disabled = false; $('btnCopyHtml').disabled = false; $('btnPreview').disabled = false;
+}
+function doPreview(){
+  if (!lastBuild || !lastBuild.ok) return;
+  $('previewWrap').style.display = 'block'; $('previewFrame').srcdoc = lastBuild.html;
+  $('previewWrap').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- scanner tab ---------- */
+function renderScan(){
+  const box = $('scanOut'); box.innerHTML = '';
+  scanResults.forEach((r,i)=>{
+    const chk = validateAll(parseBulk(r.bulk), 'auto');
+    const merged = r.issues.concat(chk.issues.filter(x=>x.level==='error').map(x=>({level:'warn', line:0, msg:'Re-generation check: '+x.msg})));
+    const card = document.createElement('div'); card.className = 'card';
+    const chips = Object.keys(r.counts).map(t=>'<span class="chip">'+TYPE_INFO[t].icon+' '+TYPE_INFO[t].label+' × '+r.counts[t]+'</span>').join(' ');
+    card.innerHTML = '<h3>'+esc(r.fileName)+'</h3><div class="chips">'+(chips||'<span class="muted">no exercise detected</span>')+'</div><div class="scanIssues"></div>'+
+      '<div class="row"><button class="btn" data-a="send">⬆ Send to Format Editor</button><button class="btn ghost" data-a="copy">Copy bulk text</button><button class="btn ghost" data-a="dl">Download .txt</button><button class="btn ghost" data-a="toggle">Show / hide bulk text</button></div>'+
+      '<textarea class="code scanBulk" readonly style="display:none" rows="14"></textarea>';
+    box.appendChild(card);
+    renderIssues(card.querySelector('.scanIssues'), merged, false);
+    card.querySelector('.scanBulk').value = r.bulk;
+    arr(card.querySelectorAll('button[data-a]')).forEach(btn=>btn.addEventListener('click',()=>{
+      const a = btn.getAttribute('data-a');
+      if (a==='send'){ $('bulk').value = r.bulk; if (r.meta.subject) $('subject').value = 'auto'; runValidation(); switchTab('editor'); }
+      else if (a==='copy') copyText(r.bulk, btn);
+      else if (a==='dl') download(r.fileName.replace(/\.html?$/i,'')+'.bulk.txt', r.bulk);
+      else { const t = card.querySelector('.scanBulk'); t.style.display = t.style.display==='none' ? 'block' : 'none'; }
+    }));
+  });
+}
+function scanFiles(files){
+  const list = arr(files); if (!list.length) return;
+  scanResults = [];
+  let pending = list.length;
+  list.forEach(f=>{
+    const rd = new FileReader();
+    rd.onload = ()=>{ try { scanResults.push(scanHtml(String(rd.result), f.name)); } catch(e){ scanResults.push({fileName:f.name, issues:[{level:'error',line:0,msg:'Scan failed: '+e.message}], bulk:'', counts:{}, meta:{}}); } if (--pending===0){ scanResults.sort((a,b)=>a.fileName<b.fileName?-1:1); renderScan(); } };
+    rd.onerror = ()=>{ if (--pending===0) renderScan(); };
+    rd.readAsText(f, 'utf-8');
+  });
+}
+
+/* ---------- init ---------- */
+function init(){
+  loadState();
+  $('bulk').value = state.text; $('subject').value = state.subject;
+  arr(document.querySelectorAll('.tab')).forEach(t=>t.addEventListener('click',()=>switchTab(t.getAttribute('data-tab'))));
+  $('bulk').addEventListener('input', scheduleValidation);
+  $('subject').addEventListener('change', ()=>{ runValidation(); });
+  $('btnExample').addEventListener('click', ()=>{ if ($('bulk').value.trim() && !confirm('Replace the current text with the full example?')) return; $('bulk').value = FULL_EXAMPLE; runValidation(); });
+  $('btnClear').addEventListener('click', ()=>{ if ($('bulk').value.trim() && !confirm('Clear the editor?')) return; $('bulk').value = ''; runValidation(); });
+  $('btnMeta').addEventListener('click', ()=>{ if ($('bulk').value.indexOf('=== META ===')>=0){ alert('META already present.'); return; } $('bulk').value = META_EXAMPLE + $('bulk').value; runValidation(); });
+  const ins = $('insertBtns');
+  Object.keys(TYPE_INFO).forEach(t=>{
+    const b = document.createElement('button'); b.className = 'btn small'; b.textContent = TYPE_INFO[t].icon+' '+TYPE_INFO[t].no+'. '+TYPE_INFO[t].label; b.title = 'Insert a ::'+t+' block';
+    b.addEventListener('click', ()=>insertAtCursor(TPL[t])); ins.appendChild(b);
+  });
+  $('guideBody').innerHTML = guideRows();
+  $('btnPrompt').addEventListener('click', ()=>{ const sv = currentSubject(); const p = buildPrompt((sv==='his'||sv==='geo')?sv:''); $('promptBox').value = p; $('promptWrap').style.display = 'block'; copyText(p, $('btnPrompt')); });
+  $('btnPromptClose').addEventListener('click', ()=>{ $('promptWrap').style.display = 'none'; });
+  $('btnBuild').addEventListener('click', doBuild);
+  $('btnDownload').addEventListener('click', ()=>{ if (lastBuild && lastBuild.ok) download(lastBuild.filename, lastBuild.html, 'text/html;charset=utf-8'); });
+  $('btnCopyHtml').addEventListener('click', ()=>{ if (lastBuild && lastBuild.ok) copyText(lastBuild.html, $('btnCopyHtml')); });
+  $('btnPreview').addEventListener('click', doPreview);
+  $('fileIn').addEventListener('change', e=>scanFiles(e.target.files));
+  $('btnScanPaste').addEventListener('click', ()=>{ const v = $('pasteHtml').value; if (!v.trim()) return; scanResults = [scanHtml(v, ($('pasteName').value||'pasted.html').trim())]; renderScan(); });
+  const dz = $('dropzone');
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', e=>scanFiles(e.dataTransfer.files));
+  runValidation();
+}
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>

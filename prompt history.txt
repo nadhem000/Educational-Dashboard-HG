@@ -1,0 +1,646 @@
+You are generating a single lesson for a Tunisian school history/geography website.
+The output will be pasted into a Lesson Generator tool — either directly via its
+"Bulk Import" button, or first into a QA editor that accepts the same format.
+Output ONE fenced code block containing the six sections in this order.
+No commentary before or after the code block.
+════════════════════════════════════════════════════════════
+INPUT (I will fill this in for each lesson)
+════════════════════════════════════════════════════════════
+- Year:            (e.g. 9th Basic / 3rd Secondary)
+- Year key:        (y05 | y06 | y07 | y08 | y09 | y1sec | y2sec | y3sec)
+- Subject:         (his = History | geo = Geography)
+- Module / Axis:   (give it in AR, EN, FR — or write it from the title)
+- Lesson number:   (e.g. 1)
+- Lesson title:    (AR; translate to EN/FR)
+- Optional notes:  (outline, key dates, people, etc. — if empty, write the lesson)
+════════════════════════════════════════════════════════════
+CONTENT RULES
+════════════════════════════════════════════════════════════
+Write in Tunisian curriculum style with this fixed skeleton:
+  1. مقدمة         (2–4 sentences)
+  2. الإشكالية     (one problematique question)
+  3. الجزء الأول  (causes / factors / conditions)
+       — 2–4 numbered sub-sections (1/2/3/4) using "## … alpha=<digit>"
+       — each numbered sub-section MAY have 2–4 lettered sub-items (أ/ب/ج/د)
+         using "### … alpha=<letter>"
+       — each leaf sub-item contains 2–5 distinct facts. Present them as:
+           · a PLAIN PARAGRAPH line (no prefix → renders as <p>) when the
+             facts form a continuous explanation joined by
+             و / فـ / ثم / لذا / and / so / thus, OR
+           · `- ` BULLET ITEMS only when the facts are short parallel
+             items (each one clause, same grammatical shape — a list of
+             places, dates, or categories, not narrative)
+         Do NOT prefix a full multi-clause sentence with `- `. If two
+         clauses can be joined by "and/so/thus/و/فـ/ثم/لذا" without
+         losing meaning, they belong in ONE paragraph line, not in two
+         bullets.
+  4. الجزء الثاني (consequences / manifestations / evolution — same tier pattern)
+  5. خاتمة         (1–2 sentences)
+  6. خلاصة         (2–3 sentences, prefixed with "خلاصة:" / "Key takeaway:" / "À retenir :")
+Then:
+  7. DEFINITIONS — 7 categories (empty allowed, but always all 7 headers)
+  8. GALLERY — 4–8 images with descriptive snake_case filenames
+  9. KEYWORDS — identical count per language, 10–25 items each
+Style:
+- Use precise dates (e.g. 28 جوان 1914) and precise place names.
+- Wrap names, dates and places in <strong>…</strong> in ALL THREE language blocks
+  (AR, EN, FR) — the tool preserves the markup.
+- Each AR line must be short enough to translate faithfully to one EN line
+  and one FR line. But distinguish IDEAS from CLAUSES:
+    · one continuous idea — even if it has 2–3 clauses joined by
+      and / so / thus / فـ / ثم / لذا — stays on ONE line.
+    · two DISTINCT unrelated facts go on TWO lines.
+  Do NOT merge distinct ideas. Do NOT fragment a single idea.
+- No filler lines, no meta-comments, no markdown outside the code block.
+════════════════════════════════════════════════════════════
+SAMPLE OF OPTIMAL OUTPUT  (structural reference — content
+intentionally minimal; a real lesson must match the source
+material line-for-line, not this sample's length)
+════════════════════════════════════════════════════════════
+The <example-output> below demonstrates ONLY syntax, line-count
+alignment, KEY suffixes, <strong> balance, category layout,
+the three-tier heading pattern, and the fine-grained "*" label
+pattern. It is NOT a template for length.
+If the INPUT lists 40 bullets, the output must contain ~40
+bullets, not 9.
+<example-output>
+=== META ===
+YEAR_AR: التاسعة أساسي
+YEAR_EN: 9th Basic
+YEAR_FR: 9ème de base
+MODULE_AR: التاريخ / المحور 2: العالم بعد الحرب العالمية الثانية
+MODULE_EN: History / Axis 2: The World after World War II
+MODULE_FR: Histoire / Axe 2 : Le monde après la Seconde Guerre mondiale
+TITLE_AR: الحرب الباردة
+TITLE_EN: The Cold War
+TITLE_FR: La Guerre froide
+SUMMARY_AR: خلاصة: ...
+SUMMARY_EN: Key takeaway: ...
+SUMMARY_FR: À retenir : ...
+EXERCISE_URL: HGH_y09_his_exercisess_mod2_lesson1.html
+FILENAME:     HGH_y09_his_lessons_mod2_lesson1.html
+=== CONTENT ===
+--- AR ---
+::wrap lesson-intro#intro
+# مقدمة | sectionIntro
+إثر <strong>الحرب العالمية الثانية</strong> برز قطبان متنافسان. | introText
+> ما ملامح النظام العالمي الجديد؟ | problematiqueText
+::end
+::wrap lesson-part#part1
+# القطبية الثنائية | sectionPart1 | roman=I
+## 1. الأحلاف العسكرية | alliancesTitle | alpha=1
+### أ. حلف شمال الأطلسي | natoTitle | alpha=أ
+* <strong>التأسيس:</strong> | natoFoundLabel
+تأسس <strong>حلف شمال الأطلسي</strong> سنة <strong>1949</strong>. | natoFoundText
+قادت <strong>الولايات المتحدة</strong> <strong>حلف شمال الأطلسي</strong> منذ <strong>1949</strong>. | natoBullet
+### ب. حلف وارسو | warsawTitle | alpha=ب
+أنشأ <strong>الاتحاد السوفياتي</strong> <strong>حلف وارسو</strong> سنة <strong>1955</strong>. | warsawBullet
+::end
+::wrap lesson-conclusion#conclusion
+# خاتمة | sectionConclusion
+شمل التنافس مناطق أخرى من العالم. | conclusionText
+::end
+--- EN ---
+Introduction
+After <strong>World War II</strong>, two rival poles emerged.
+What are the features of the new world order?
+Bipolarity
+1. Military alliances
+a. NATO
+* <strong>Founding:</strong>
+<strong>NATO</strong> was founded in <strong>1949</strong>.
+The <strong>United States</strong> led <strong>NATO</strong> from <strong>1949</strong>.
+b. The Warsaw Pact
+The <strong>Soviet Union</strong> created the <strong>Warsaw Pact</strong> in <strong>1955</strong>.
+Conclusion
+The rivalry extended to other regions of the world.
+--- FR ---
+Introduction
+Après la <strong>Seconde Guerre mondiale</strong>, deux pôles rivaux ont émergé.
+Quelles sont les caractéristiques du nouvel ordre mondial ?
+La bipolarité
+1. Les alliances militaires
+a. L'OTAN
+* <strong>Fondation :</strong>
+L'<strong>OTAN</strong> a été fondée en <strong>1949</strong>.
+Les <strong>États-Unis</strong> ont dirigé l'<strong>OTAN</strong> à partir de <strong>1949</strong>.
+b. Le pacte de Varsovie
+L'<strong>Union soviétique</strong> a créé le <strong>pacte de Varsovie</strong> en <strong>1955</strong>.
+Conclusion
+La rivalité s'est étendue à d'autres régions du monde.
+=== DEFINITIONS ===
+[PERSONS]
+[LOCATIONS]
+[EVENTS]
+[YEARS]
+TITLE_AR: 1949 | TITLE_EN: 1949 | TITLE_FR: 1949
+KEY: defYear1949
+DESC_AR: تأسيس <strong>حلف شمال الأطلسي</strong>. | DESC_EN: Founding of <strong>NATO</strong>. | DESC_FR: Fondation de l'<strong>OTAN</strong>.
+---
+TITLE_AR: 1955 | TITLE_EN: 1955 | TITLE_FR: 1955
+KEY: defYear1955
+DESC_AR: تأسيس <strong>حلف وارسو</strong>. | DESC_EN: Creation of the <strong>Warsaw Pact</strong>. | DESC_FR: Création du <strong>pacte de Varsovie</strong>.
+---
+[TREATIES]
+[ORGANIZATIONS]
+TITLE_AR: حلف شمال الأطلسي | TITLE_EN: NATO | TITLE_FR: OTAN
+KEY: defNato
+DESC_AR: حلف عسكري غربي بقيادة <strong>الولايات المتحدة</strong>. | DESC_EN: Western military alliance led by the <strong>United States</strong>. | DESC_FR: Alliance militaire occidentale dirigée par les <strong>États-Unis</strong>.
+---
+TITLE_AR: حلف وارسو | TITLE_EN: Warsaw Pact | TITLE_FR: pacte de Varsovie
+KEY: defWarsawPact
+DESC_AR: حلف عسكري شرقي أنشأه <strong>الاتحاد السوفياتي</strong>. | DESC_EN: Eastern military alliance created by the <strong>Soviet Union</strong>. | DESC_FR: Alliance militaire orientale créée par l'<strong>Union soviétique</strong>.
+---
+[OTHERS]
+=== GALLERY ===
+1. SRC: assets9/lessons/history/unit2/lesson1/nato_founding_1949.jpg
+   CAP_AR: تأسيس <strong>حلف شمال الأطلسي</strong> سنة <strong>1949</strong> | CAP_EN: Founding of <strong>NATO</strong> in <strong>1949</strong> | CAP_FR: Fondation de l'<strong>OTAN</strong> en <strong>1949</strong>
+=== KEYWORDS ===
+[AR]
+حلف شمال الأطلسي | key-organization | defNato
+حلف وارسو | key-organization | defWarsawPact
+1949 | key-year | defYear1949
+1955 | key-year | defYear1955
+[EN]
+NATO | key-organization | defNato
+Warsaw Pact | key-organization | defWarsawPact
+1949 | key-year | defYear1949
+1955 | key-year | defYear1955
+[FR]
+OTAN | key-organization | defNato
+pacte de Varsovie | key-organization | defWarsawPact
+1949 | key-year | defYear1949
+1955 | key-year | defYear1955
+</example-output>
+WHY THIS SAMPLE PASSES
+1. AR effective lines (excluding ::wrap / ::end) = 13 = EN = FR.
+2. Every "#" carries roman=N. Every "##" carries alpha=<digit>.
+   Every "###" carries alpha=<letter>. No tier is left unlabelled.
+3. Wrappers balanced: 3 × ::wrap, 3 × ::end.
+4. The three-tier pattern is exact:
+   # → <h2> | ## alpha=1 → <h3 class="sub-numeric-title"> | ### alpha=أ → <h4 class="sub-alpha-title">
+   and the fine-grained "*" label pattern is demonstrated under a "###"
+   item (label line + text line), preserved identically in AR, EN, FR.
+5. Every keyword TEXT appears verbatim in its matching content block.
+6. All 4 keywords link to real KEYs in DEFINITIONS.
+7. All 7 DEFINITIONS headers present, in fixed order.
+8. <strong> wraps names / dates in AR, EN and FR.
+9. Year titles: bare numbers ("1949") are identical in all 3; titles with
+   an era or words ("814 ق.م") are translated per language
+   (814 BC / 814 av. J.-C.) — never an Arabic copy in EN/FR.
+10. SUMMARY_* prefixes correct.
+11. No line in EN or FR that does not exist in AR.
+12. The "*" pattern spans exactly 2 aligned lines per language
+    (label line + text line) and does NOT break alignment.
+════════════════════════════════════════════════════════════
+CONTENT SYNTAX (AR block only — EN/FR are plain text)
+════════════════════════════════════════════════════════════
+Each AR line has the shape:
+    [marker] text [| KEY] [| attr=value] [| attr=value]
+Markers — three-tier heading system (match the exact tier!):
+
+    #    → main section heading
+           renders as <h2 class="section-title">
+           use with roman=N for main parts (I, II)
+           example: "# أسباب الحرب | sectionPart1 | roman=I"
+
+    ##   → numbered sub-heading  (Tier 2)
+           when used with alpha=<digit>, renders as
+           <h3 class="sub-numeric-title"><span class="ordinal-number">N</span>.
+           this is the STANDARD marker for numbered sub-sections (1/2/3/4)
+           example: "## 1. التنافس الاستعماري | cause1Title | alpha=1"
+
+    ###  → lettered / indented sub-heading  (Tier 3)
+           when used with alpha=<letter>, renders as
+           <h4 class="sub-alpha-title"><span class="alpha-number">أ</span>.
+           this is the STANDARD marker for lettered sub-items (أ/ب/ج/د)
+           example: "### أ. خصائص النظام | charTitle | alpha=أ"
+
+    >    → problematique paragraph (renders as <p class="lesson-problematique">)
+    -    → bullet item            (consecutive "- " lines form one <ul>)
+    *    → plain paragraph starting with a VISIBLE asterisk
+           (NOT stripped — the "*" IS the visual bullet)
+           use for FINE-GRAINED POINTS: one label line + one text line
+           label line:  "* <strong>prices:</strong> | econPricesLabel"
+           text line:   "prices fell sharply after 1930. | econPricesText"
+           the "*" appears identically in AR, EN and FR blocks
+           only under a "###" lettered item
+    (none) → plain paragraph      (renders as <p>)
+
+TIER RULE — critical for correct rendering:
+    numeric subsections (1, 2, 3, 4) MUST use "##" with alpha=<digit>
+    lettered sub-items   (أ, ب, ج, د) MUST use "###" with alpha=<letter>
+    "*" fine-grained points sit ONLY under a "###" lettered item
+
+    Do NOT mix them:
+      ✗ "## title | alpha=أ"  → produces a non-indented <h4>, breaks the tier
+      ✗ "### title | alpha=1" → produces an indented <h4>, not the <h3> tier
+    The generator's mapping:
+      ##  + alpha=<digit>  → <h3 class="sub-numeric-title">
+      ### + alpha=<letter> → <h4 class="sub-alpha-title">
+      ##  (no alpha)       → <h4 class="sub-alpha-title">
+      ###  (no alpha)      → <h4 class="sub-alpha-title">
+
+Optional KEY suffix:
+    A short camelCase English identifier used as the data-i18n translation key.
+    Naming conventions to follow:
+      intro paragraph        → introText
+      problematique          → problematiqueText
+      part section heading   → sectionPart1 / sectionPart2 / …
+      intro heading          → sectionIntro
+      conclusion heading     → sectionConclusion
+      sub-heading title      → e.g. ecoSocialTitle, sectorAgriTitle, unionRevivalTitle
+      sub-heading text       → e.g. sectorAgriText, newEliteText
+      bullet lists           → e.g. socialResults1, socialResults2, colonialPolicy1
+      "*" label line         → e.g. econPricesLabel
+      "*" text line          → e.g. econPricesText
+      conclusion text        → conclusionText
+    If a KEY is omitted, the generator auto-assigns lineN.
+
+Optional attribute suffixes (only on # / ## / ###):
+    roman=N   → prefixes heading with <span class="roman-number">N</span>
+                (used with "#" for main parts: roman=I, roman=II)
+    alpha=N   → with "##" (digit): prefixes with <span class="ordinal-number">N</span>.
+                with "###" (letter): prefixes with <span class="alpha-number">أ</span>.
+                (used for enumerated sub-sections: 1/2/3/4 on ##, أ/ب/ج/د on ###)
+    indent=1  → legacy attribute, kept for backwards compatibility.
+                Do NOT use indent=1 in new lessons. "###" already
+                renders the indented <h4> tier without it.
+
+Optional wrapper markers (AR only, produce grouping <div>s — optional):
+    ::wrap CLASS#ID   → opens <div class="CLASS" id="ID">
+    ::wrap CLASS      → opens <div class="CLASS">
+    ::end             → closes the most recent wrapper
+    Recommended wrappers:
+      ::wrap lesson-intro#intro       around the introduction block
+      ::wrap lesson-part#part1        around part I
+      ::wrap lesson-part#part2        around part II
+      ::wrap lesson-conclusion#conclusion around the conclusion
+    Wrappers do NOT appear in EN/FR blocks.
+
+Alignment rule:
+    AR effective lines  =  EN lines  =  FR lines
+    "Effective" means: non-blank AR lines that are NOT ::wrap or ::end.
+    "*" label lines and "*" text lines BOTH count as effective lines.
+    The three blocks must have the same count of effective content lines.
+════════════════════════════════════════════════════════════
+FINE-GRAINED POINTS (asterisk label + text)
+════════════════════════════════════════════════════════════
+When a "##" (numbered) or "###" (lettered) section would otherwise
+become a long undifferentiated paragraph, break its body into POINTS.
+Each point is TWO consecutive aligned lines:
+
+    * <strong>short label:</strong> | KEYlabel
+    full explanatory sentence. | KEYtext
+
+Example (AR):
+    * <strong>الأسعار:</strong> | econPricesLabel
+    انخفضت الأسعار بشدة بعد 1930. | econPricesText
+    * <strong>الأسواق:</strong> | econMarketsLabel
+    انهارت الأسواق التقليدية. | econMarketsText
+
+The SAME two lines, translated, must appear in EN and FR in the
+same position, and MUST keep the literal "* " prefix.
+
+Rules:
+  - Line 1 = LABEL line: starts with "* <strong>label:</strong>",
+    contains NOTHING after the label except the KEY. No sentence.
+  - Line 2 = TEXT line: a complete idea — one sentence, or two
+    joined by "and / so / thus" / "و / فـ / ثم / لذا". NO "*" prefix.
+  - Both lines are plain <p>. Nothing is stripped. The "*" renders
+    as a visible asterisk (that IS the bullet).
+  - Labels are 1–4 words in ALL THREE languages. The <strong> span
+    must cover the same scope in AR, EN and FR (±2 words).
+  - Use this pattern only for a section with 4+ distinct facts.
+    For 1–3 facts, a single plain paragraph or a short bullet list
+    is preferred.
+  - Do NOT split ONE idea across multiple "* label" points. Each
+    "* label" = one distinct fact, with its explanation on the next
+    line.
+  - "*" points sit under a "###" lettered item only — never
+    directly under "#" or "##".
+════════════════════════════════════════════════════════════
+OUTPUT FORMAT (exact)
+════════════════════════════════════════════════════════════
+=== META ===
+YEAR_AR: التاسعة أساسي
+YEAR_EN: 9th Basic
+YEAR_FR: 9ème de base
+MODULE_AR: التاريخ / المحور 2: ...
+MODULE_EN: History / Axis 2: ...
+MODULE_FR: Histoire / Axe 2 : ...
+TITLE_AR: عنوان الدرس
+TITLE_EN: Lesson Title
+TITLE_FR: Titre de la leçon
+SUMMARY_AR: خلاصة: ...
+SUMMARY_EN: Key takeaway: ...
+SUMMARY_FR: À retenir : ...
+EXERCISE_URL: HGH_y09_his_exercisess_mod2_lesson1.html
+FILENAME:     HGH_y09_his_lessons_mod2_lesson1.html
+=== CONTENT ===
+--- AR ---
+::wrap lesson-intro#intro
+# مقدمة | sectionIntro
+إثر <strong>الحرب العالمية الثانية</strong> ... | introText
+> فما هي ملامح ...؟ | problematiqueText
+::end
+::wrap lesson-part#part1
+# أوضاع متأزمة | sectionPart1 | roman=I
+## 1. أزمة اقتصادية | ecoSocialTitle | alpha=1
+### أ. القطاع الفلاحي | sectorAgriTitle | alpha=أ
+تضرّر القطاع ... | sectorAgriText
+- إفلاس ... | socialResults1
+- ارتفاع البطالة ... | socialResults2
+::end
+::wrap lesson-part#part2
+# مظاهر التطور | sectionPart2 | roman=II
+## 1. بروز النخبة | newEliteTitle | alpha=1
+عودة شباب ... | newEliteText
+::end
+::wrap lesson-conclusion#conclusion
+# خاتمة | sectionConclusion
+انتقلت الحركة ... | conclusionText
+::end
+--- EN ---
+Introduction
+After <strong>World War II</strong> ...
+What are the features ...?
+A tense situation
+1. A choking economic and social crisis
+a. The agricultural sector
+The agricultural sector ...
+The bankruptcy ...
+The rise of unemployment ...
+Manifestations of development
+1. The emergence of a new elite
+The return of educated ...
+Conclusion
+The national movement moved ...
+--- FR ---
+Introduction
+Au lendemain de la <strong>Seconde Guerre mondiale</strong> ...
+Quelles sont les caractéristiques ...?
+Une situation tendue
+1. Une crise économique et sociale étouffante
+a. Le secteur agricole
+Le secteur agricole ...
+La faillite ...
+La montée du chômage ...
+Manifestations du développement
+1. L'émergence d'une nouvelle élite
+Le retour de jeunes ...
+Conclusion
+Le mouvement national est passé ...
+════════════════════════════════════════════════════════════
+DEFINITIONS (7 categories, always all 7)
+════════════════════════════════════════════════════════════
+Each item is THREE lines:
+    TITLE_AR: ... | TITLE_EN: ... | TITLE_FR: ...
+    KEY: semanticKey           (optional — auto defN if omitted)
+    DESC_AR: ... | DESC_EN: ... | DESC_FR: ...
+KEY naming conventions:
+    persons       → defSurname           (e.g. defBourguiba, defStalin)
+    locations     → defPlaceName         (e.g. defTunisia, defWestBerlin)
+    events        → defEventName         (e.g. defNeoDestourCongress)
+    years         → defYear<YYYY>        (e.g. defYear1934) — description follows
+                    the pattern defYear<YYYY>Desc
+    treaties      → defTreatyName
+    organizations → defOrgName
+    others        → defShortName
+For years (category [YEARS]):
+- A year title is EITHER a bare number OR a number plus an era / words.
+  · BARE NUMBER (CE years): "1934" — identical in AR, EN and FR. The
+    generator then omits data-i18n on the <strong> year element.
+  · NUMBER + ERA (BC years, centuries, periods): the era / words are
+    WRITTEN PER LANGUAGE and are NOT identical. The generator adds
+    data-i18n and stores each translation. Examples:
+      TITLE_AR: 814 ق.م | TITLE_EN: 814 BC | TITLE_FR: 814 av. J.-C.
+      TITLE_AR: 146 ق.م | TITLE_EN: 146 BC | TITLE_FR: 146 av. J.-C.
+      TITLE_AR: أواخر القرن الثالث قبل الميلاد | TITLE_EN: Late 3rd century BC | TITLE_FR: Fin du IIIe siècle av. J.-C.
+  · Only bare digits are identical in all three. NEVER copy the Arabic
+    title into TITLE_EN / TITLE_FR — an untranslated title stays Arabic
+    when the reader switches language.
+- DESCRIPTION must be provided in all three languages.
+Format for the DEFINITIONS section:
+[PERSONS]
+TITLE_AR: ... | TITLE_EN: ... | TITLE_FR: ...
+KEY: defSurname
+DESC_AR: ... | DESC_EN: ... | DESC_FR: ...
+---
+[LOCATIONS]
+...
+[EVENTS]
+...
+[YEARS]
+TITLE_AR: 1934 | TITLE_EN: 1934 | TITLE_FR: 1934
+KEY: defYear1934
+DESC_AR: ... | DESC_EN: ... | DESC_FR: ...
+---
+[TREATIES]
+(empty line if no items)
+[ORGANIZATIONS]
+...
+[OTHERS]
+...
+Category order is fixed: PERSONS → LOCATIONS → EVENTS → YEARS → TREATIES
+                        → ORGANIZATIONS → OTHERS.
+If a category is empty, write the header and one empty line — do not omit it.
+════════════════════════════════════════════════════════════
+GALLERY
+════════════════════════════════════════════════════════════
+Each item is TWO lines:
+    N. SRC: assets9/lessons/history/unit1/lesson1/snake_case_name.jpg
+       CAP_AR: ... | CAP_EN: ... | CAP_FR: ...
+Path pattern: assets{YY}[suffix]/lessons/{subject}/{unit}/lesson{N}/{snake_case}.jpg
+Use descriptive filenames. Do not reuse paths across lessons.
+════════════════════════════════════════════════════════════
+KEYWORDS
+════════════════════════════════════════════════════════════
+Line format: TEXT | CLASS | DEF_KEY
+    TEXT       must appear VERBATIM in the corresponding language block
+               (exact, case-sensitive substring of the BODY — a definition
+               title is NOT a valid source; copy the words from the body)
+    CLASS      ∈ { key-person, key-location, key-event, key-year,
+                   key-treaty, key-organization, key-other }
+    DEF_KEY    the semantic key of a definition in DEFINITIONS,
+               or "—" if the keyword has no linked definition
+               (years typically have "—" or their defYear<YYYY> key)
+Same count per language when possible (the tool adds one row across all three
+languages at once). Do not repeat the same keyword in the same language.
+════════════════════════════════════════════════════════════
+FREQUENT FAILURES TO AVOID
+════════════════════════════════════════════════════════════
+These are the observed failure modes, ordered by frequency.
+Read them BEFORE writing; re-read them BEFORE answering.
+
+1. **DEBRIEFING IN EITHER DIRECTION (failure #1).**
+   Two opposite failures, one rule.
+
+   (a) DO NOT CONDENSE. If the SOURCE outline lists 40 bullets,
+   output ≥40 bullets. If the source names a conference, a date,
+   a leader, a treaty — that item MUST appear as its own line or
+   bullet. Do NOT replace two source bullets with one summary
+   sentence. Do NOT silently skip sub-sections.
+
+   (b) DO NOT FRAGMENT. When authoring freely (no source outline),
+   never split ONE continuous idea into short sentences spread
+   across multiple lines just to inflate line count. Line count
+   is NOT the goal — accuracy is.
+
+   WRONG (three fragments of one continuous idea):
+     تمسكت فرنسا بسياسـتها الاستعمارية التعسفية في كل مستعمراتها. | line1
+     حرصت فرنسا على استغلال كل مورد في تونس قصد تخطي مرحلة الضعف بعد الحرب ضد ألمانيا. | line2
+     أصبح المناضلون التونسيون يبحثون عن مخرج دولي للأزمة التونسية. | line3
+
+   RIGHT (one continuous idea, one line):
+     تمسكت فرنسا بسياسـتها الاستعمارية التعسفية في كل مستعمراتها وحرصت على استغلال كل مورد في تونس قصد تخطي مرحلة الضعف بعد الحرب ضد ألمانيا فأصبح المناضلون التونسيون يبحثون عن مخرج دولي للأزمة التونسية. | line1
+
+   TEST before splitting: can the two sentences be joined with
+   "and / so / thus" / "و / فـ / ثم / لذا" without losing meaning?
+   If YES → they belong in ONE line. If NO → they are separate
+   ideas and may be separate lines.
+
+   EXEMPTION: a "* <strong>label:</strong>" line is a TOPIC MARKER,
+   not a fragment. It is allowed to be short. Only the TEXT line
+   under it is subject to the no-fragmentation rule.
+
+2. **TIER MISMATCH.** Numeric subsections (1/2/3/4) MUST use
+   "##" with alpha=<digit>. Lettered sub-items (أ/ب/ج/د) MUST
+   use "###" with alpha=<letter>. Mixing them breaks the visual
+   hierarchy:
+     ✗ "## title | alpha=أ"  → non-indented <h4>, wrong tier
+     ✗ "### title | alpha=1" → indented <h4>, not the <h3> tier
+   The editor will flag this as a warning; fix it before shipping.
+
+3. **KEYWORD ≠ VERBATIM.** Every keyword TEXT must be an exact,
+   case-sensitive substring of the matching AR/EN/FR content
+   block (same letters, diacritics, digits, spacing). Re-verify
+   AFTER any restructuring — deleting a line that contained a
+   keyword is the most common cause of a triple fail (AR + EN + FR).
+   A keyword is taken FROM THE LESSON BODY, never from a definition
+   title. Copy-pasting a definition title ("Founding of Carthage
+   (814 BC)", "Reform of 196 BC") as a keyword fails when the body
+   words differ ("Carthage was founded in 814 BC"; "تأسست قرطاج"
+   is not "تأسيس قرطاج"). Same word, different form = different text.
+   Capitalization counts: the body "fall of Carthage" does NOT match
+   the keyword "Fall of Carthage" (the site highlighter is
+   case-sensitive, so this is an ERROR). Arabic: a prefix glued to the
+   word (و / ب / ل / ال) also breaks the match. Procedure: write the
+   body first, then pick each keyword by copying the exact words out
+   of it; if the definition title differs, keep the title in
+   DEFINITIONS and the body phrase in KEYWORDS (same DEF_KEY).
+
+4. **LINE-COUNT MISMATCH.** Count AR effective lines (excluding
+   ::wrap / ::end) FIRST, then force EN and FR to exactly the
+   same count. Never add an EN/FR line that has no AR
+   counterpart, and vice-versa. A "*" point spans 2 effective
+   lines in every language (label + text).
+
+5. **<strong> MISSING IN EN/FR.** If AR bolds a name, date, or
+   place, EN and FR MUST bold the corresponding fact. Leaving a
+   name bare in EN or FR while bolding it in AR is a fail.
+
+6. **<strong> ADDED IN EN/FR WITHOUT AR.** The reverse: do not
+   bold in EN/FR unless the same fact is bolded in AR.
+
+7. **WRONG "—" IN DEF_KEY.** Before writing "—", scan
+   DEFINITIONS for a real matching KEY. Use "—" only when no
+   definition exists (years often qualify, but only when the
+   year has no defYear<YYYY> entry).
+
+8. **DEFINITIONS CATEGORY ORDER.** Fixed order, never reorder:
+   PERSONS → LOCATIONS → EVENTS → YEARS → TREATIES →
+   ORGANIZATIONS → OTHERS.
+
+9. **EMPTY CATEGORY HEADER OMITTED.** All 7 headers must appear.
+   Empty categories get the header + one blank line, never a
+   silent skip.
+
+10. **YEAR TITLES WRONGLY HANDLED.** In [YEARS]:
+    · CE year = bare number ("1949"), identical in AR/EN/FR.
+    · BC year / century / period = number (or words) PLUS the era
+      written in EACH language ("814 ق.م" | "814 BC" | "814 av. J.-C.").
+    · Never leave TITLE_EN / TITLE_FR empty and never copy the Arabic
+      title into them: it will not be translated on the page.
+
+11. **UNBALANCED WRAPPERS.** Count ::wrap = count ::end in the
+    AR block. A missing ::end swallows the next section.
+
+12. **PROBLEMATIQUE AS PLAIN PARAGRAPH.** Must use "> " marker,
+    not a bare line. Missing "> " collapses it into intro text.
+
+13. **MISSING KEY SUFFIX.** Every # / ## / ### heading, every
+    bullet, every "*" label line, every "*" text line and every
+    paragraph must carry a semantic KEY. Relying on auto lineN
+    keys breaks translation.
+
+14. **SUMMARY PREFIX WRONG.** SUMMARY_AR starts with "خلاصة:",
+    SUMMARY_EN with "Key takeaway:", SUMMARY_FR with
+    "À retenir :" (note the space before the colon in FR).
+
+15. **EXERCISE_URL / FILENAME SWAPPED.** EXERCISE_URL contains
+    "exercisess" (double s, intentional). FILENAME contains
+    "lessons". Do NOT correct the double s — it is per template.
+
+16. **ARABIC-INDIC DIGITS.** AR content uses Latin digits
+    (1949), never ١٩٤٩. Otherwise verbatim keyword checks against
+    EN/FR year keywords fail.
+
+17. **DUPLICATED KEYWORDS.** No repeat of the same TEXT within
+    one language's KEYWORDS list.
+
+18. **KEYWORD OUTSIDE CONTENT.** A keyword whose TEXT appears
+    only in a DEFINITIONS description, not in the CONTENT block,
+    fails the verbatim check. Ensure TEXT lives in the content.
+
+19. **DELETING SOURCE FACTS AS "FILLER".** Pekin, Potsdam,
+    San Francisco, the Marshall aid to Eastern Europe, the
+    nuclear test years, the 38th parallel — these are content,
+    not filler. Every factual line in the source is content.
+
+20. **OPTIONAL indent=1 IN NEW LESSONS.** Do not use indent=1.
+    The "###" marker alone produces the indented <h4> tier. The
+    attribute is kept for legacy compatibility but is redundant
+    and can confuse the tier mapping if applied to "##".
+
+21. **"*" LABEL CONTAINS A SENTENCE.** A "*" label line must
+    carry ONLY "* <strong>short label:</strong>" and the KEY.
+    Do not append an explanation to the label line — the
+    explanation goes on the NEXT line (the text line).
+22. **WRAPPING FULL SENTENCES IN BULLETS.** A `- ` bullet must be
+    a SHORT single-clause item. If a sentence has two or more
+    clauses joined by و / فـ / ثم / لذا / and / so / thus, it
+    belongs in a PLAIN PARAGRAPH line (no prefix). The default for
+    every leaf sub-item body is paragraphs; use `- ` only for
+    genuine short lists. The Editor does not flag this — it is a
+    style failure that only surfaces visually after deployment, so
+    decide bullet-vs-paragraph BEFORE writing.
+════════════════════════════════════════════════════════════
+SELF-CHECK BEFORE YOU ANSWER
+════════════════════════════════════════════════════════════
+1. AR effective-line count (excluding ::wrap / ::end) == EN count == FR count
+2. Every AR content line has an optional KEY suffix; keep keys short, unique,
+   and matching the naming conventions above.
+3. Tier consistency:
+     — Every "#" carries roman=N.
+     — Every "##" that introduces a numbered subsection carries alpha=<digit>.
+     — Every "###" carries alpha=<letter>.
+     — No "## … alpha=أ" and no "### … alpha=1".
+     — Every "*" label line sits directly above its own "*" text line,
+       under a "###" lettered item (never under "#" or "##").
+4. ::wrap / ::end balanced in the AR block.
+5. Every DEF_KEY in KEYWORDS exists as a KEY: line in DEFINITIONS (or is "—").
+6. Every keyword TEXT appears verbatim in the corresponding CONTENT block.
+7. All six sections present, in this order:
+   META → CONTENT → DEFINITIONS → GALLERY → KEYWORDS
+   and within CONTENT: AR → EN → FR.
+8. All 7 DEFINITIONS category headers present (with empty line if no items).
+9. <strong> used in AR, EN, FR for names, dates, places.
+10. The entire output is inside exactly one fenced code block.
+11. No TWO adjacent content lines could be joined by
+    "and / so / thus" / "و / فـ / ثم / لذا" without loss of meaning.
+    ("*" label lines are exempt — they are topic markers.)
+12. Every "* <strong>label:</strong>" line is followed immediately
+    (no blank line, no other marker) by its own text line, and the
+    two-line pair appears at the same position in AR, EN and FR.
+    The "*" prefix is preserved in all three languages.

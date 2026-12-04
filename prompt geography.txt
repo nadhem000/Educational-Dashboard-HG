@@ -1,0 +1,849 @@
+You are generating a single GEOGRAPHY lesson for a Tunisian school history/geography website.
+The output will be pasted into a Lesson Generator tool — either directly via its
+"Bulk Import" button, or first into a QA editor that accepts the same format.
+Output ONE fenced code block containing the six sections in this order.
+No commentary before or after the code block.
+════════════════════════════════════════════════════════════
+INPUT (I will fill this in for each lesson)
+════════════════════════════════════════════════════════════
+- Year:            (e.g. 9th Basic / 3rd Secondary)
+- Year key:        (y05 | y06 | y07 | y08 | y09 | y1sec | y2sec | y3sec — a section
+                    suffix is allowed, e.g. y3sec_secEco, y3sec_secSci)
+- Subject:         geo (Geography — fixed; file names always contain "_geo_")
+- Module / Axis:   (give it in AR, EN, FR — or write it from the title)
+- Lesson number:   (e.g. 1)
+- Lesson title:    (AR; translate to EN/FR)
+- Optional notes:  (outline, statistics, maps/charts available, etc. — if empty, write the lesson)
+════════════════════════════════════════════════════════════
+CONTENT RULES
+════════════════════════════════════════════════════════════
+Write in Tunisian curriculum style with this fixed skeleton:
+  1. مقدمة         (2–4 sentences)
+  2. الإشكالية     (one problematique question)
+  3. الجزء الأول  (geographic context, factors, conditions — e.g. natural and human factors)
+       — 2–4 numbered sub-sections (1/2/3/4) using "## … alpha=<digit>"
+       — each numbered sub-section MAY have 2–4 lettered sub-items (أ/ب/ج/د)
+         using "### … alpha=<letter>"
+       — each leaf sub-item contains 2–5 distinct facts. Present them as:
+           · a PLAIN PARAGRAPH line (no prefix → renders as <p>) when the
+             facts form a continuous explanation joined by
+             و / فـ / ثم / لذا / and / so / thus, OR
+           · `- ` BULLET ITEMS only when the facts are short parallel
+             items (each one clause, same grammatical shape — a list of
+             places, dates, or categories, not narrative)
+         Do NOT prefix a full multi-clause sentence with `- `. If two
+         clauses can be joined by "and/so/thus/و/فـ/ثم/لذا" without
+         losing meaning, they belong in ONE paragraph line, not in two
+         bullets.
+  4. الجزء الثاني (distribution, results, disparities, challenges — same tier pattern;
+                    may contain a ::figures box and/or a ::table)
+  5. خاتمة         (1–2 sentences)
+  6. خلاصة         (2–3 sentences, prefixed with "خلاصة:" / "Key takeaway:" / "À retenir :")
+Then:
+  7. DEFINITIONS — 7 categories (empty allowed, but always all 7 headers)
+  8. GALLERY — 4–8 maps, charts or photos with descriptive snake_case filenames
+  9. KEYWORDS — identical count per language, 10–25 items each
+Geography style:
+- Use precise place names (country, region, city, river, sea, strait) and
+  spatial vocabulary: location, extent, distribution, density, flows,
+  disparities, causes → consequences, challenges.
+- EVERY statistic carries its VALUE + UNIT + YEAR (or period) in the same
+  line: "4.48 مليار دولار سنة 2024", "3.9% سنة 2024", "2.61 طفل/امرأة سنة 2024".
+  A number without a unit or without a year is not allowed. If the source
+  gives no year, do not invent one: describe the fact without the number.
+- Never invent statistics. Use only the figures given in the INPUT or
+  well-established ones you are certain of; otherwise describe qualitatively
+  (high, low, increasing) without a number.
+- Latin digits (0-9) everywhere, decimal point in AR/EN ("3.9%"), decimal
+  comma and space before % in FR ("3,9 %").
+- Compare when the lesson allows (two countries, two regions, two dates):
+  a comparison of 2+ places on 3+ indicators belongs in a ::table block.
+- Group the most important figures of a country/region in a ::figures box
+  (see "KEY FIGURES BOX" and "TABLES" below).
+Style:
+- Use precise dates (e.g. 28 جوان 1914) when history is involved.
+- Wrap names, dates and places in <strong>…</strong> in ALL THREE language blocks
+  (AR, EN, FR) — the tool preserves the markup.
+- Each AR line must be short enough to translate faithfully to one EN line
+  and one FR line. But distinguish IDEAS from CLAUSES:
+    · one continuous idea — even if it has 2–3 clauses joined by
+      and / so / thus / فـ / ثم / لذا — stays on ONE line.
+    · two DISTINCT unrelated facts go on TWO lines.
+  Do NOT merge distinct ideas. Do NOT fragment a single idea.
+- No filler lines, no meta-comments, no markdown outside the code block.
+════════════════════════════════════════════════════════════
+SAMPLE OF OPTIMAL OUTPUT  (structural reference — content
+intentionally minimal; a real lesson must match the source
+material line-for-line, not this sample's length)
+════════════════════════════════════════════════════════════
+The <example-output> below demonstrates ONLY syntax, line-count
+alignment, KEY suffixes, <strong> balance, category layout,
+the three-tier heading pattern, and the fine-grained "*" label
+pattern. It is NOT a template for length.
+If the INPUT lists 40 bullets, the output must contain ~40
+bullets, not 9.
+<example-output>
+=== META ===
+YEAR_AR: الثالثة ثانوي، شعبة الاقتصاد والتصرف
+YEAR_EN: 3rd Secondary, Economy and Management Section
+YEAR_FR: 3ème secondaire, section économie et gestion
+MODULE_AR: الجغرافيا / الوحدة الأولى: المجال والتنمية في العالم العربي
+MODULE_EN: Geography / Unit 1: Space and Development in the Arab World
+MODULE_FR: Géographie / Unité 1 : Espace et développement dans le monde arabe
+TITLE_AR: التجارب التنموية بالبلدان العربية (نموذج مختصر)
+TITLE_EN: Development Experiences in the Arab World (short sample)
+TITLE_FR: Les expériences de développement dans le monde arabe (extrait)
+SUMMARY_AR: خلاصة: اختلفت التجربتان الجزائرية والمصرية في قاعدتهما الاقتصادية والتقتا في الانتقال نحو الانفتاح الاقتصادي.
+SUMMARY_EN: Key takeaway: The Algerian and Egyptian experiences differed in their economic base but converged in the move towards economic openness.
+SUMMARY_FR: À retenir : Les expériences algérienne et égyptienne ont différé par leur base économique mais se sont rejointes dans l'ouverture économique.
+EXERCISE_URL: HGH_y3sec_secEco_geo_exercisess_mod1_lesson6.html
+FILENAME:     HGH_y3sec_secEco_geo_lessons_mod1_lesson6.html
+=== CONTENT ===
+--- AR ---
+::wrap lesson-intro#intro
+# مقدمة | sectionIntro
+تعددت <strong>التجارب التنموية</strong> بالبلدان العربية منذ الاستقلال، واختلفت نتائجها بحسب الموارد والتوجهات السياسية. | introText
+> فما هي أبرز التجارب التنموية بالبلدان العربية؟ | problematiqueText
+::end
+::wrap lesson-part#part1
+# التجربة التنموية الجزائرية | sectionPart1 | roman=I
+## 1. مراحل التجربة | algeriaStagesTitle | alpha=1
+### أ. مرحلة الإصلاح الهيكلي | algeriaReformTitle | alpha=أ
+نظراً لتفاقم الأزمة الاقتصادية والاجتماعية اعتمدت <strong>الجزائر</strong> سنة <strong>1995</strong> سياسة الإصلاح الهيكلي التي وضعها <strong>صندوق النقد الدولي</strong>. | algeriaReformText
+## 2. الحصيلة الاقتصادية والاجتماعية | algeriaResultsTitle | alpha=2
+### أ. الحصيلة الاقتصادية | algeriaEcoTitle | alpha=أ
+حققت <strong>الجزائر</strong> فائضاً في الميزان التجاري قدر بـ 4.48 مليار دولار سنة <strong>2024</strong> وسجلت نمواً في الناتج الداخلي الخام بنسبة 3.9%. | algeriaEcoText
+::figures algeriaFigures
+أرقام مفتاحية حول التجربة الجزائرية: | algeriaFiguresTitle
+- 4.48 مليار دولار: فائض الميزان التجاري سنة 2024. | algeriaFigure1
+- 3.9%: نسبة نمو الناتج الداخلي الخام سنة 2024. | algeriaFigure2
+- 2.61 طفل/امرأة: مؤشر الإنجاب سنة 2024. | algeriaFigure3
+::end
+::end
+::wrap lesson-part#part2
+# مقارنة بين التجربتين الجزائرية والمصرية | sectionPart2 | roman=II
+::table compareTable
+أوجه الاختلاف بين التجربتين الجزائرية والمصرية: | compareCaption
+^ المؤشر ¦ الجزائر ¦ مصر | compareHead
+~ القاعدة الاقتصادية ¦ المحروقات ¦ موارد متنوعة (فلاحة، صناعة، سياحة) | compareRow1
+~ سنة برنامج الإصلاح الهيكلي ¦ 1995 ¦ 1991 | compareRow2
+~ مؤشر الإنجاب سنة 2024 ¦ 2.61 طفل/امرأة ¦ 2.41 طفل/امرأة | compareRow3
+::end
+::end
+::wrap lesson-conclusion#conclusion
+# خاتمة | sectionConclusion
+اختلفت التجربتان في قاعدتهما الاقتصادية لكنهما التقتا في الانتقال نحو الانفتاح الاقتصادي. | conclusionText
+::end
+--- EN ---
+Introduction
+Arab <strong>development experiences</strong> multiplied after independence, and their results differed according to resources and political orientations.
+What are the main development experiences in the Arab countries?
+The Algerian development experience
+1. Stages of the experience
+a. The structural adjustment stage
+Because of the worsening economic and social crisis, <strong>Algeria</strong> adopted in <strong>1995</strong> the structural adjustment policy designed by the <strong>International Monetary Fund</strong>.
+2. Economic and social results
+a. Economic results
+<strong>Algeria</strong> achieved a trade balance surplus of 4.48 billion dollars in <strong>2024</strong> and recorded GDP growth of 3.9%.
+Key figures on the Algerian experience:
+4.48 billion dollars: trade balance surplus in 2024.
+3.9%: GDP growth rate in 2024.
+2.61 children per woman: fertility rate in 2024.
+Comparison between the Algerian and Egyptian experiences
+Differences between the Algerian and Egyptian experiences:
+Indicator ¦ Algeria ¦ Egypt
+Economic base ¦ Hydrocarbons ¦ Diversified resources (agriculture, industry, tourism)
+Year of the structural adjustment programme ¦ 1995 ¦ 1991
+Fertility rate in 2024 ¦ 2.61 children per woman ¦ 2.41 children per woman
+Conclusion
+The two experiences differed in their economic base but converged in the move towards economic openness.
+--- FR ---
+Introduction
+Les <strong>expériences de développement</strong> des pays arabes se sont multipliées depuis l'indépendance, et leurs résultats ont différé selon les ressources et les orientations politiques.
+Quelles sont les principales expériences de développement dans les pays arabes ?
+L'expérience de développement algérienne
+1. Les étapes de l'expérience
+a. L'étape de l'ajustement structurel
+En raison de l'aggravation de la crise économique et sociale, l'<strong>Algérie</strong> a adopté en <strong>1995</strong> la politique d'ajustement structurel conçue par le <strong>Fonds monétaire international</strong>.
+2. Les résultats économiques et sociaux
+a. Les résultats économiques
+L'<strong>Algérie</strong> a réalisé un excédent de la balance commerciale de 4,48 milliards de dollars en <strong>2024</strong> et enregistré une croissance du PIB de 3,9 %.
+Chiffres clés sur l'expérience algérienne :
+4,48 milliards de dollars : excédent de la balance commerciale en 2024.
+3,9 % : taux de croissance du PIB en 2024.
+2,61 enfants par femme : indice de fécondité en 2024.
+Comparaison entre les expériences algérienne et égyptienne
+Différences entre les expériences algérienne et égyptienne :
+Indicateur ¦ Algérie ¦ Égypte
+Base économique ¦ Hydrocarbures ¦ Ressources diversifiées (agriculture, industrie, tourisme)
+Année du programme d'ajustement structurel ¦ 1995 ¦ 1991
+Indice de fécondité en 2024 ¦ 2,61 enfants par femme ¦ 2,41 enfants par femme
+Conclusion
+Les deux expériences ont différé par leur base économique mais se sont rejointes dans l'ouverture économique.
+=== DEFINITIONS ===
+[PERSONS]
+
+[LOCATIONS]
+TITLE_AR: الجزائر | TITLE_EN: Algeria | TITLE_FR: Algérie
+KEY: defAlgeria
+DESC_AR: بلد مغاربي قامت تجربته التنموية أساساً على <strong>المحروقات</strong>. | DESC_EN: A Maghreb country whose development experience was based mainly on <strong>hydrocarbons</strong>. | DESC_FR: Pays du Maghreb dont l'expérience de développement reposait surtout sur les <strong>hydrocarbures</strong>.
+---
+TITLE_AR: مصر | TITLE_EN: Egypt | TITLE_FR: Égypte
+KEY: defEgypt
+DESC_AR: بلد عربي اعتمدت تجربته التنموية على موارد متنوعة (فلاحة، صناعة، سياحة). | DESC_EN: An Arab country whose development experience relied on diversified resources (agriculture, industry, tourism). | DESC_FR: Pays arabe dont l'expérience de développement reposait sur des ressources diversifiées (agriculture, industrie, tourisme).
+---
+[YEARS]
+TITLE_AR: 1991 | TITLE_EN: 1991 | TITLE_FR: 1991
+KEY: defYear1991
+DESC_AR: اعتماد <strong>مصر</strong> برنامج الإصلاح الهيكلي. | DESC_EN: <strong>Egypt</strong> adopts its structural adjustment programme. | DESC_FR: L'<strong>Égypte</strong> adopte son programme d'ajustement structurel.
+---
+TITLE_AR: 1995 | TITLE_EN: 1995 | TITLE_FR: 1995
+KEY: defYear1995
+DESC_AR: اعتماد <strong>الجزائر</strong> سياسة الإصلاح الهيكلي. | DESC_EN: <strong>Algeria</strong> adopts the structural adjustment policy. | DESC_FR: L'<strong>Algérie</strong> adopte la politique d'ajustement structurel.
+---
+[CONCEPTS]
+TITLE_AR: التجربة التنموية | TITLE_EN: Development experience | TITLE_FR: Expérience de développement
+KEY: defDevExperience
+DESC_AR: مسار تعتمده الدولة لتحقيق التنمية بحسب مواردها وتوجهاتها السياسية. | DESC_EN: The path a state follows to achieve development according to its resources and political orientations. | DESC_FR: Voie suivie par un État pour réaliser le développement selon ses ressources et ses orientations politiques.
+---
+TITLE_AR: مؤشر الإنجاب | TITLE_EN: Fertility rate | TITLE_FR: Indice de fécondité
+KEY: defFertility
+DESC_AR: متوسط عدد الأطفال الذين تنجبهم المرأة طيلة حياتها. | DESC_EN: The average number of children born to a woman over her lifetime. | DESC_FR: Nombre moyen d'enfants par femme au cours de sa vie.
+---
+[ORGANIZATIONS]
+TITLE_AR: صندوق النقد الدولي | TITLE_EN: International Monetary Fund | TITLE_FR: Fonds monétaire international
+KEY: defIMF
+DESC_AR: مؤسسة مالية دولية وضعت برامج الإصلاح الهيكلي. | DESC_EN: An international financial institution that designed structural adjustment programmes. | DESC_FR: Institution financière internationale qui a conçu des programmes d'ajustement structurel.
+---
+[TREATIES]
+
+[OTHERS]
+TITLE_AR: الميزان التجاري | TITLE_EN: Trade balance | TITLE_FR: Balance commerciale
+KEY: defTradeBalance
+DESC_AR: الفرق بين قيمة الصادرات وقيمة الواردات. | DESC_EN: The difference between the value of exports and imports. | DESC_FR: Différence entre la valeur des exportations et celle des importations.
+---
+=== GALLERY ===
+1. SRC: assets3eco/lessons/geography/unit1/lesson6/arab_development_experiences_map.jpg
+   CAP_AR: خريطة التجارب التنموية بالبلدان العربية حسب الموارد | CAP_EN: Map of Arab development experiences by resource base | CAP_FR: Carte des expériences de développement des pays arabes selon les ressources
+2. SRC: assets3eco/lessons/geography/unit1/lesson6/algeria_hydrocarbons_map.jpg
+   CAP_AR: خريطة حقول المحروقات والأنابيب في <strong>الجزائر</strong> | CAP_EN: Map of hydrocarbon fields and pipelines in <strong>Algeria</strong> | CAP_FR: Carte des champs d'hydrocarbures et des pipelines en <strong>Algérie</strong>
+3. SRC: assets3eco/lessons/geography/unit1/lesson6/egypt_nile_delta_economic_map.jpg
+   CAP_AR: خريطة الأنشطة الاقتصادية في دلتا النيل بـ<strong>مصر</strong> | CAP_EN: Map of economic activities in the Nile Delta, <strong>Egypt</strong> | CAP_FR: Carte des activités économiques dans le delta du Nil, <strong>Égypte</strong>
+4. SRC: assets3eco/lessons/geography/unit1/lesson6/algeria_egypt_gdp_structure_chart_2024.jpg
+   CAP_AR: رسم بياني لهيكل الناتج الداخلي الخام في <strong>الجزائر</strong> و<strong>مصر</strong> سنة <strong>2024</strong> | CAP_EN: Chart of GDP structure in <strong>Algeria</strong> and <strong>Egypt</strong> in <strong>2024</strong> | CAP_FR: Graphique de la structure du PIB en <strong>Algérie</strong> et en <strong>Égypte</strong> en <strong>2024</strong>
+=== KEYWORDS ===
+[AR]
+الجزائر | key-location | defAlgeria
+مصر | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+التجارب التنموية | key-concept | defDevExperience
+مؤشر الإنجاب | key-concept | defFertility
+صندوق النقد الدولي | key-organization | defIMF
+الميزان التجاري | key-other | defTradeBalance
+[EN]
+Algeria | key-location | defAlgeria
+Egypt | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+development experiences | key-concept | defDevExperience
+fertility rate | key-concept | defFertility
+International Monetary Fund | key-organization | defIMF
+trade balance | key-other | defTradeBalance
+[FR]
+Algérie | key-location | defAlgeria
+Égypte | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+expériences de développement | key-concept | defDevExperience
+indice de fécondité | key-concept | defFertility
+Fonds monétaire international | key-organization | defIMF
+balance commerciale | key-other | defTradeBalance
+</example-output>
+WHY THIS SAMPLE PASSES
+1. AR effective lines (excluding ::wrap / ::figures / ::table / ::end) = 22 = EN = FR.
+   Table rows count as ONE line each (cells joined with ¦); the figures
+   title and each "- " figure count as one line each.
+2. Every "#" carries roman=N (except intro/conclusion). Every "##" carries
+   alpha=<digit>. Every "###" carries alpha=<letter>.
+3. Wrappers balanced: 6 openers (::wrap ×4, ::figures ×1, ::table ×1) =
+   6 × ::end.
+4. Every statistic has value + unit + year; figures are in Latin digits.
+5. The table has the same number of ¦-separated cells in AR, EN and FR
+   on every row (3), a caption line, one "^" header row and "~" body rows.
+6. Every keyword TEXT appears verbatim (case-sensitive) in its content
+   block, taken from the BODY (e.g. keyword "development experiences"
+   although the definition title is "Development experience").
+7. All 7 DEFINITIONS headers present, in the fixed geography order
+   (no EVENTS); concept terms are in [CONCEPTS].
+8. <strong> wraps place names, years and organizations in AR, EN, FR.
+9. Gallery: 4 items = 3 maps + 1 chart, captions say WHAT the map/chart
+   shows (+ year for charts).
+10. SUMMARY_* prefixes correct; no EN/FR line without an AR counterpart.
+════════════════════════════════════════════════════════════
+CONTENT SYNTAX (AR block only — EN/FR are plain text)
+════════════════════════════════════════════════════════════
+Each AR line has the shape:
+    [marker] text [| KEY] [| attr=value] [| attr=value]
+Markers — three-tier heading system (match the exact tier!):
+
+    #    → main section heading
+           renders as <h2 class="section-title">
+           use with roman=N for main parts (I, II)
+           example: "# أسباب الحرب | sectionPart1 | roman=I"
+
+    ##   → numbered sub-heading  (Tier 2)
+           when used with alpha=<digit>, renders as
+           <h3 class="sub-numeric-title"><span class="ordinal-number">N</span>.
+           this is the STANDARD marker for numbered sub-sections (1/2/3/4)
+           example: "## 1. التنافس الاستعماري | cause1Title | alpha=1"
+
+    ###  → lettered / indented sub-heading  (Tier 3)
+           when used with alpha=<letter>, renders as
+           <h4 class="sub-alpha-title"><span class="alpha-number">أ</span>.
+           this is the STANDARD marker for lettered sub-items (أ/ب/ج/د)
+           example: "### أ. خصائص النظام | charTitle | alpha=أ"
+
+    >    → problematique paragraph (renders as <p class="lesson-problematique">)
+    -    → bullet item            (consecutive "- " lines form one <ul>)
+    *    → plain paragraph starting with a VISIBLE asterisk
+           (NOT stripped — the "*" IS the visual bullet)
+           use for FINE-GRAINED POINTS: one label line + one text line
+           label line:  "* <strong>prices:</strong> | econPricesLabel"
+           text line:   "prices fell sharply after 1930. | econPricesText"
+           the "*" appears identically in AR, EN and FR blocks
+           only under a "###" lettered item
+    (none) → plain paragraph      (renders as <p>)
+
+TIER RULE — critical for correct rendering:
+    numeric subsections (1, 2, 3, 4) MUST use "##" with alpha=<digit>
+    lettered sub-items   (أ, ب, ج, د) MUST use "###" with alpha=<letter>
+    "*" fine-grained points sit ONLY under a "###" lettered item
+
+    Do NOT mix them:
+      ✗ "## title | alpha=أ"  → produces a non-indented <h4>, breaks the tier
+      ✗ "### title | alpha=1" → produces an indented <h4>, not the <h3> tier
+    The generator's mapping:
+      ##  + alpha=<digit>  → <h3 class="sub-numeric-title">
+      ### + alpha=<letter> → <h4 class="sub-alpha-title">
+      ##  (no alpha)       → <h4 class="sub-alpha-title">
+      ###  (no alpha)      → <h4 class="sub-alpha-title">
+
+Optional KEY suffix:
+    A short camelCase English identifier used as the data-i18n translation key.
+    Naming conventions to follow:
+      intro paragraph        → introText
+      problematique          → problematiqueText
+      part section heading   → sectionPart1 / sectionPart2 / …
+      intro heading          → sectionIntro
+      conclusion heading     → sectionConclusion
+      sub-heading title      → e.g. ecoSocialTitle, sectorAgriTitle, unionRevivalTitle
+      sub-heading text       → e.g. sectorAgriText, newEliteText
+      bullet lists           → e.g. socialResults1, socialResults2, colonialPolicy1
+      "*" label line         → e.g. econPricesLabel
+      "*" text line          → e.g. econPricesText
+      conclusion text        → conclusionText
+    If a KEY is omitted, the generator auto-assigns lineN.
+
+Optional attribute suffixes (only on # / ## / ###):
+    roman=N   → prefixes heading with <span class="roman-number">N</span>
+                (used with "#" for main parts: roman=I, roman=II)
+    alpha=N   → with "##" (digit): prefixes with <span class="ordinal-number">N</span>.
+                with "###" (letter): prefixes with <span class="alpha-number">أ</span>.
+                (used for enumerated sub-sections: 1/2/3/4 on ##, أ/ب/ج/د on ###)
+    indent=1  → legacy attribute, kept for backwards compatibility.
+                Do NOT use indent=1 in new lessons. "###" already
+                renders the indented <h4> tier without it.
+
+Optional wrapper markers (AR only, produce grouping <div>s — optional):
+    ::wrap CLASS#ID   → opens <div class="CLASS" id="ID">
+    ::wrap CLASS      → opens <div class="CLASS">
+    ::end             → closes the most recent wrapper
+    Recommended wrappers:
+      ::wrap lesson-intro#intro       around the introduction block
+      ::wrap lesson-part#part1        around part I
+      ::wrap lesson-part#part2        around part II
+      ::wrap lesson-conclusion#conclusion around the conclusion
+    Wrappers do NOT appear in EN/FR blocks.
+
+Two special blocks (AR only openers, closed by ::end, never nested, never
+inside each other; they may sit inside a ::wrap part):
+
+════════════════════════════════════════════════════════════
+KEY FIGURES BOX  —  ::figures ID
+════════════════════════════════════════════════════════════
+Use it to summarise the main statistics of ONE country / region / topic
+(typically 3–8 figures), placed at the end of the sub-section it summarises.
+
+    ::figures algeriaFigures
+    أرقام مفتاحية حول التجربة الجزائرية: | algeriaFiguresTitle
+    - 4.48 مليار دولار: فائض الميزان التجاري سنة 2024. | algeriaFigure1
+    - 3.9%: نسبة نمو الناتج الداخلي الخام سنة 2024. | algeriaFigure2
+    ::end
+
+Rules:
+  - Line 1 inside = plain TITLE line (no marker) with a KEY (…FiguresTitle).
+  - Then ONLY "- " items, each with its own KEY (…Figure1, …Figure2).
+  - Item shape: "<value + unit>: <indicator> <year>"  — value first, then
+    ":", then what it measures and WHEN. Units are mandatory: %, مليار دولار,
+    طفل/امرأة, نسمة/كم², هكتار, طن, كم, م³ …
+  - A figure repeats facts already stated in the body; the figures box is a
+    recap, never the only place a statistic appears.
+  - Same structure and number of items in EN and FR (title line + items).
+  - Renders as <div class="key-figures-box"> with a title <p> and a <ul>.
+  - Do NOT write a figure box for fewer than 3 figures — use a paragraph.
+
+════════════════════════════════════════════════════════════
+TABLES  —  ::table ID
+════════════════════════════════════════════════════════════
+Use a table for a COMPARISON (2+ countries/regions/dates × 3+ indicators)
+or a data series that would be unreadable as bullets. Max 5 columns.
+
+    ::table compareTable
+    أوجه الاختلاف بين التجربتين الجزائرية والمصرية: | compareCaption
+    ^ المؤشر ¦ الجزائر ¦ مصر | compareHead
+    ~ القاعدة الاقتصادية ¦ المحروقات ¦ موارد متنوعة | compareRow1
+    ~ مؤشر الإنجاب سنة 2024 ¦ 2.61 طفل/امرأة ¦ 2.41 طفل/امرأة | compareRow2
+    ::end
+
+Rules:
+  - Line 1 inside = plain CAPTION line with a KEY (what is compared + year).
+  - Line 2 = header row, starts with "^ ".   Lines 3+ = body rows, start
+    with "~ ". Cells are separated by the character ¦ (U+00A6, broken
+    bar) — NEVER by "|" (that is the KEY separator).
+  - Each row (header included) carries ONE KEY after the cells
+    ("| compareRow1"). The generator derives a key per cell:
+    compareRow1C1, compareRow1C2, … so no two rows may share a key and no
+    other line may use such a derived key.
+  - Same number of cells in every row AND in AR, EN and FR. No empty cell:
+    write "—" when there is no value.
+  - The first column holds the row labels (it renders as a row header).
+  - Every numeric cell carries its unit; if the year differs from the
+    caption's year, put it in the cell or in the row label.
+  - Each table row counts as ONE effective line in AR, EN and FR.
+  - EN/FR lines carry NO "^", "~" or "-" marker and NO KEY: they are plain
+    lines with cells separated by ¦ (same for figures items and the
+    caption/title line).
+  - Do NOT put <strong> inside table cells.
+
+Alignment rule:
+    AR effective lines  =  EN lines  =  FR lines
+    "Effective" means: non-blank AR lines that are NOT ::wrap, ::figures,
+    ::table or ::end.
+    "*" label lines and "*" text lines BOTH count as effective lines.
+    The three blocks must have the same count of effective content lines.
+════════════════════════════════════════════════════════════
+FINE-GRAINED POINTS (asterisk label + text)
+════════════════════════════════════════════════════════════
+When a "##" (numbered) or "###" (lettered) section would otherwise
+become a long undifferentiated paragraph, break its body into POINTS.
+Each point is TWO consecutive aligned lines:
+
+    * <strong>short label:</strong> | KEYlabel
+    full explanatory sentence. | KEYtext
+
+Example (AR):
+    * <strong>الأسعار:</strong> | econPricesLabel
+    انخفضت الأسعار بشدة بعد 1930. | econPricesText
+    * <strong>الأسواق:</strong> | econMarketsLabel
+    انهارت الأسواق التقليدية. | econMarketsText
+
+The SAME two lines, translated, must appear in EN and FR in the
+same position, and MUST keep the literal "* " prefix.
+
+Rules:
+  - Line 1 = LABEL line: starts with "* <strong>label:</strong>",
+    contains NOTHING after the label except the KEY. No sentence.
+  - Line 2 = TEXT line: a complete idea — one sentence, or two
+    joined by "and / so / thus" / "و / فـ / ثم / لذا". NO "*" prefix.
+  - Both lines are plain <p>. Nothing is stripped. The "*" renders
+    as a visible asterisk (that IS the bullet).
+  - Labels are 1–4 words in ALL THREE languages. The <strong> span
+    must cover the same scope in AR, EN and FR (±2 words).
+  - Use this pattern only for a section with 4+ distinct facts.
+    For 1–3 facts, a single plain paragraph or a short bullet list
+    is preferred.
+  - Do NOT split ONE idea across multiple "* label" points. Each
+    "* label" = one distinct fact, with its explanation on the next
+    line.
+  - "*" points sit under a "###" lettered item only — never
+    directly under "#" or "##".
+════════════════════════════════════════════════════════════
+OUTPUT FORMAT (exact)
+════════════════════════════════════════════════════════════
+=== META ===
+YEAR_AR: التاسعة أساسي
+YEAR_EN: 9th Basic
+YEAR_FR: 9ème de base
+MODULE_AR: الجغرافيا / الوحدة 1: ...
+MODULE_EN: Geography / Unit 1: ...
+MODULE_FR: Géographie / Unité 1 : ...
+TITLE_AR: عنوان الدرس
+TITLE_EN: Lesson Title
+TITLE_FR: Titre de la leçon
+SUMMARY_AR: خلاصة: ...
+SUMMARY_EN: Key takeaway: ...
+SUMMARY_FR: À retenir : ...
+EXERCISE_URL: HGH_y09_geo_exercisess_mod1_lesson1.html
+FILENAME:     HGH_y09_geo_lessons_mod1_lesson1.html
+(file-name pattern: HGH_<yearKey>_geo_lessons_mod<N>_lesson<N>.html — the yearKey may
+contain a section, e.g. HGH_y3sec_secEco_geo_lessons_mod1_lesson6.html)
+=== CONTENT ===
+--- AR ---
+::wrap lesson-intro#intro
+# مقدمة | sectionIntro
+تتميز <strong>المنطقة</strong> بـ ... | introText
+> فما هي ملامح ...؟ | problematiqueText
+::end
+::wrap lesson-part#part1
+# أوضاع متأزمة | sectionPart1 | roman=I
+## 1. أزمة اقتصادية | ecoSocialTitle | alpha=1
+### أ. القطاع الفلاحي | sectorAgriTitle | alpha=أ
+تضرّر القطاع ... | sectorAgriText
+- إفلاس ... | socialResults1
+- ارتفاع البطالة ... | socialResults2
+::end
+::wrap lesson-part#part2
+# مظاهر التطور | sectionPart2 | roman=II
+## 1. بروز النخبة | newEliteTitle | alpha=1
+عودة شباب ... | newEliteText
+::end
+::wrap lesson-conclusion#conclusion
+# خاتمة | sectionConclusion
+انتقلت الحركة ... | conclusionText
+::end
+--- EN ---
+Introduction
+<strong>The region</strong> is characterised by ...
+What are the features ...?
+A tense situation
+1. A choking economic and social crisis
+a. The agricultural sector
+The agricultural sector ...
+The bankruptcy ...
+The rise of unemployment ...
+Manifestations of development
+1. The emergence of a new elite
+The return of educated ...
+Conclusion
+The national movement moved ...
+--- FR ---
+Introduction
+<strong>La région</strong> se caractérise par ...
+Quelles sont les caractéristiques ...?
+Une situation tendue
+1. Une crise économique et sociale étouffante
+a. Le secteur agricole
+Le secteur agricole ...
+La faillite ...
+La montée du chômage ...
+Manifestations du développement
+1. L'émergence d'une nouvelle élite
+Le retour de jeunes ...
+Conclusion
+Le mouvement national est passé ...
+════════════════════════════════════════════════════════════
+DEFINITIONS (7 categories, always all 7)
+════════════════════════════════════════════════════════════
+Each item is THREE lines:
+    TITLE_AR: ... | TITLE_EN: ... | TITLE_FR: ...
+    KEY: semanticKey           (optional — auto defN if omitted)
+    DESC_AR: ... | DESC_EN: ... | DESC_FR: ...
+KEY naming conventions:
+    persons       → defSurname           (e.g. defIbnKhaldun)
+    locations     → defPlaceName         (countries, regions, cities, rivers, seas, straits: defAlgeria, defNileDelta)
+    years         → defYear<YYYY>        (e.g. defYear1995)
+    concepts      → defConceptName       (technical terms: defFertility, defUrbanization, defGini)
+    organizations → defOrgName           (defIMF, defOPEC)
+    treaties      → defTreatyName        (agreements, partnership accords)
+    others        → defShortName         (anything that fits none of the above: defTradeBalance)
+Choose the category by the NATURE of the item:
+    a place → LOCATIONS · a date/period → YEARS · a geographic or economic
+    TERM with a definition (fertility rate, urbanisation, Gini index,
+    desertification, GDP) → CONCEPTS · an institution → ORGANIZATIONS ·
+    an agreement → TREATIES · resources/products/other → OTHERS.
+For years (category [YEARS]):
+- A year title is EITHER a bare number OR a number plus an era / words.
+  · BARE NUMBER (CE years): "1995" — identical in AR, EN and FR. The
+    generator then omits data-i18n on the <strong> year element.
+  · PERIOD OF DIGITS ONLY ("1970 – 1991"): write it identically in AR/EN/FR.
+  · WORDS + NUMBER (any Arabic word such as "منذ" or "سنة", centuries, BC):
+    the words are WRITTEN PER LANGUAGE:
+      TITLE_AR: منذ 2002 | TITLE_EN: Since 2002 | TITLE_FR: Depuis 2002
+      TITLE_AR: القرن العشرون | TITLE_EN: 20th century | TITLE_FR: XXe siècle
+  · NEVER copy the Arabic title into TITLE_EN / TITLE_FR.
+- Only years/periods that appear in the lesson body get an entry
+  (statistics years such as 2024 need an entry only when the lesson
+  explains why that year matters).
+- DESCRIPTION must be provided in all three languages and in geography
+  should say WHAT HAPPENED/CHANGED in that year, in one sentence.
+Format for the DEFINITIONS section (fixed order, all 7 headers):
+[PERSONS]
+TITLE_AR: ... | TITLE_EN: ... | TITLE_FR: ...
+KEY: defSurname
+DESC_AR: ... | DESC_EN: ... | DESC_FR: ...
+---
+[LOCATIONS]
+...
+[YEARS]
+...
+[CONCEPTS]
+...
+[ORGANIZATIONS]
+...
+[TREATIES]
+(empty line if no items)
+[OTHERS]
+...
+Category order is fixed: PERSONS → LOCATIONS → YEARS → CONCEPTS →
+                        ORGANIZATIONS → TREATIES → OTHERS.
+There is NO [EVENTS] category in geography. If a category is empty, write
+the header and one empty line — do not omit it.
+════════════════════════════════════════════════════════════
+GALLERY
+════════════════════════════════════════════════════════════
+Each item is TWO lines (4–8 items):
+    N. SRC: assets3eco/lessons/geography/unit1/lesson6/snake_case_name.jpg
+       CAP_AR: ... | CAP_EN: ... | CAP_FR: ...
+Path pattern: assets{YY}[suffix]/lessons/geography/unit{N}/lesson{N}/{snake_case}.jpg
+    (assets1sec, assets3eco, assets9 …) — always the "geography" folder.
+Content of a geography gallery: aim for a MIX — 1 location/overview map,
+1–3 thematic maps (resources, population, land use, flows), 1–2 charts or
+graphs (statistics), optionally a photo or satellite image.
+File names describe the content and the year when it is a chart:
+    algeria_hydrocarbons_map.jpg · algeria_egypt_gdp_structure_chart_2024.jpg
+Captions state WHAT the document shows (type + subject), not what it
+"is"; for charts add the indicator and year, for maps the area / theme:
+    "خريطة حقول المحروقات والأنابيب في <strong>الجزائر</strong>"
+Wrap place names / years in <strong> in captions (same in AR/EN/FR).
+Do not reuse paths across lessons.
+════════════════════════════════════════════════════════════
+KEYWORDS
+════════════════════════════════════════════════════════════
+Line format: TEXT | CLASS | DEF_KEY
+    TEXT       must appear VERBATIM in the corresponding language block
+               (exact, case-sensitive substring of the BODY — a definition
+               title is NOT a valid source; copy the words from the body)
+    CLASS      ∈ { key-person, key-location, key-year, key-concept,
+                   key-organization, key-treaty, key-other }
+               (match the category of the linked definition: PERSONS →
+               key-person, LOCATIONS → key-location, YEARS → key-year,
+               CONCEPTS → key-concept, ORGANIZATIONS → key-organization,
+               TREATIES → key-treaty, OTHERS → key-other)
+    DEF_KEY    the semantic key of a definition in DEFINITIONS,
+               or "—" if the keyword has no linked definition
+Where a keyword may come from: paragraphs, headings and — in geography —
+also table cells and figure lines (the site highlights them), BUT the
+text must sit inside ONE line/cell exactly as written (cells are separate
+text nodes: a keyword cannot span two cells). The words inside <strong>
+and inside definitions are NOT highlighted by the site, so a keyword
+should appear at least once OUTSIDE <strong> in the body (the check
+passes either way, but the highlight will not show otherwise).
+Same count per language when possible (the tool adds one row across all three
+languages at once). Do not repeat the same keyword in the same language.
+Target: 10–25 keywords, favouring concepts, places and organizations.
+════════════════════════════════════════════════════════════
+FREQUENT FAILURES TO AVOID
+════════════════════════════════════════════════════════════
+These are the observed failure modes, ordered by frequency.
+Read them BEFORE writing; re-read them BEFORE answering.
+
+1. **DEBRIEFING IN EITHER DIRECTION (failure #1).**
+   Two opposite failures, one rule.
+
+   (a) DO NOT CONDENSE. If the SOURCE outline lists 40 bullets,
+   output ≥40 bullets. If the source names a conference, a date,
+   a leader, a treaty — that item MUST appear as its own line or
+   bullet. Do NOT replace two source bullets with one summary
+   sentence. Do NOT silently skip sub-sections.
+
+   (b) DO NOT FRAGMENT. When authoring freely (no source outline),
+   never split ONE continuous idea into short sentences spread
+   across multiple lines just to inflate line count. Line count
+   is NOT the goal — accuracy is.
+
+   WRONG (three fragments of one continuous idea):
+     تمسكت فرنسا بسياسـتها الاستعمارية التعسفية في كل مستعمراتها. | line1
+     حرصت فرنسا على استغلال كل مورد في تونس قصد تخطي مرحلة الضعف بعد الحرب ضد ألمانيا. | line2
+     أصبح المناضلون التونسيون يبحثون عن مخرج دولي للأزمة التونسية. | line3
+
+   RIGHT (one continuous idea, one line):
+     تمسكت فرنسا بسياسـتها الاستعمارية التعسفية في كل مستعمراتها وحرصت على استغلال كل مورد في تونس قصد تخطي مرحلة الضعف بعد الحرب ضد ألمانيا فأصبح المناضلون التونسيون يبحثون عن مخرج دولي للأزمة التونسية. | line1
+
+   TEST before splitting: can the two sentences be joined with
+   "and / so / thus" / "و / فـ / ثم / لذا" without losing meaning?
+   If YES → they belong in ONE line. If NO → they are separate
+   ideas and may be separate lines.
+
+   EXEMPTION: a "* <strong>label:</strong>" line is a TOPIC MARKER,
+   not a fragment. It is allowed to be short. Only the TEXT line
+   under it is subject to the no-fragmentation rule.
+
+2. **TIER MISMATCH.** Numeric subsections (1/2/3/4) MUST use
+   "##" with alpha=<digit>. Lettered sub-items (أ/ب/ج/د) MUST
+   use "###" with alpha=<letter>. Mixing them breaks the visual
+   hierarchy:
+     ✗ "## title | alpha=أ"  → non-indented <h4>, wrong tier
+     ✗ "### title | alpha=1" → indented <h4>, not the <h3> tier
+   The editor will flag this as a warning; fix it before shipping.
+
+3. **KEYWORD ≠ VERBATIM.** Every keyword TEXT must be an exact,
+   case-sensitive substring of the matching AR/EN/FR content
+   block (same letters, diacritics, digits, spacing). Re-verify
+   AFTER any restructuring — deleting a line that contained a
+   keyword is the most common cause of a triple fail (AR + EN + FR).
+   A keyword is taken FROM THE LESSON BODY, never from a definition
+   title. Copy-pasting a definition title ("Fertility rate",
+   "Development experience") as a keyword fails when the body words
+   differ ("fertility rates"; "التجارب التنموية" is not "التجربة
+   التنموية"). Same word, different form = different text. Plurals
+   and Arabic definite articles are the usual culprits.
+   Capitalization counts: the body "trade balance" does NOT match
+   the keyword "Trade balance" (the site highlighter is
+   case-sensitive, so this is an ERROR). Arabic: a prefix glued to the
+   word (و / ب / ل / ال) also breaks the match. Procedure: write the
+   body first, then pick each keyword by copying the exact words out
+   of it; if the definition title differs, keep the title in
+   DEFINITIONS and the body phrase in KEYWORDS (same DEF_KEY).
+
+4. **LINE-COUNT MISMATCH.** Count AR effective lines (excluding
+   ::wrap / ::end) FIRST, then force EN and FR to exactly the
+   same count. Never add an EN/FR line that has no AR
+   counterpart, and vice-versa. A "*" point spans 2 effective
+   lines in every language (label + text).
+
+5. **<strong> MISSING IN EN/FR.** If AR bolds a name, date, or
+   place, EN and FR MUST bold the corresponding fact. Leaving a
+   name bare in EN or FR while bolding it in AR is a fail.
+
+6. **<strong> ADDED IN EN/FR WITHOUT AR.** The reverse: do not
+   bold in EN/FR unless the same fact is bolded in AR.
+
+7. **WRONG "—" IN DEF_KEY.** Before writing "—", scan
+   DEFINITIONS for a real matching KEY. Use "—" only when no
+   definition exists (years often qualify, but only when the
+   year has no defYear<YYYY> entry).
+
+8. **DEFINITIONS CATEGORY ORDER.** Fixed order, never reorder:
+   PERSONS → LOCATIONS → YEARS → CONCEPTS → ORGANIZATIONS →
+   TREATIES → OTHERS. No [EVENTS] section exists in geography.
+
+9. **EMPTY CATEGORY HEADER OMITTED.** All 7 headers must appear.
+   Empty categories get the header + one blank line, never a
+   silent skip.
+
+10. **YEAR TITLES WRONGLY HANDLED.** In [YEARS]:
+    · CE year = bare number ("1949"), identical in AR/EN/FR.
+    · Title with words ("منذ 2002", "القرن العشرون") = the words are
+      written in EACH language ("Since 2002" | "Depuis 2002").
+    · Never leave TITLE_EN / TITLE_FR empty and never copy the Arabic
+      title into them: it will not be translated on the page.
+
+11. **UNBALANCED WRAPPERS.** Count ::wrap = count ::end in the
+    AR block. A missing ::end swallows the next section.
+
+12. **PROBLEMATIQUE AS PLAIN PARAGRAPH.** Must use "> " marker,
+    not a bare line. Missing "> " collapses it into intro text.
+
+13. **MISSING KEY SUFFIX.** Every # / ## / ### heading, every
+    bullet, every "*" label line, every "*" text line and every
+    paragraph must carry a semantic KEY. Relying on auto lineN
+    keys breaks translation.
+
+14. **SUMMARY PREFIX WRONG.** SUMMARY_AR starts with "خلاصة:",
+    SUMMARY_EN with "Key takeaway:", SUMMARY_FR with
+    "À retenir :" (note the space before the colon in FR).
+
+15. **EXERCISE_URL / FILENAME SWAPPED.** EXERCISE_URL contains
+    "exercisess" (double s, intentional). FILENAME contains
+    "lessons". Do NOT correct the double s — it is per template.
+
+16. **ARABIC-INDIC DIGITS.** AR content uses Latin digits
+    (1949), never ١٩٤٩. Otherwise verbatim keyword checks against
+    EN/FR year keywords fail.
+
+17. **DUPLICATED KEYWORDS.** No repeat of the same TEXT within
+    one language's KEYWORDS list.
+
+18. **KEYWORD OUTSIDE CONTENT.** A keyword whose TEXT appears
+    only in a DEFINITIONS description, not in the CONTENT block,
+    fails the verbatim check. Ensure TEXT lives in the content.
+
+19. **DELETING SOURCE FACTS AS "FILLER".** Statistics, units, years,
+    place names, ranks ("3rd world producer"), and every indicator of a
+    comparison are content, not filler. Every factual line in the
+    source is content.
+
+20. **OPTIONAL indent=1 IN NEW LESSONS.** Do not use indent=1.
+    The "###" marker alone produces the indented <h4> tier. The
+    attribute is kept for legacy compatibility but is redundant
+    and can confuse the tier mapping if applied to "##".
+
+21. **"*" LABEL CONTAINS A SENTENCE.** A "*" label line must
+    carry ONLY "* <strong>short label:</strong>" and the KEY.
+    Do not append an explanation to the label line — the
+    explanation goes on the NEXT line (the text line).
+22. **WRAPPING FULL SENTENCES IN BULLETS.** A `- ` bullet must be
+    a SHORT single-clause item. If a sentence has two or more
+    clauses joined by و / فـ / ثم / لذا / and / so / thus, it
+    belongs in a PLAIN PARAGRAPH line (no prefix). The default for
+    every leaf sub-item body is paragraphs; use `- ` only for
+    genuine short lists. The Editor does not flag this — it is a
+    style failure that only surfaces visually after deployment, so
+    decide bullet-vs-paragraph BEFORE writing.
+23. **STATISTIC WITHOUT UNIT OR YEAR.** "نسبة البطالة 9.7" is wrong;
+    "نسبة البطالة 9.7% سنة 2024" is right. Check every number in
+    paragraphs, bullets, the figures box and table cells. Mixed years in
+    a comparison must be visible in the row label or the cell.
+24. **TABLE WITH "|" SEPARATORS.** Cells are separated by ¦ (broken bar,
+    U+00A6), never by "|". Using "|" turns the second cell into a KEY and
+    destroys the row. Never mix ¦ and "|" inside the cell text.
+25. **TABLE / FIGURES MISALIGNED IN EN/FR.** Same number of rows, same
+    number of cells, same order as AR. A cell translated into two cells
+    (or merged) breaks the alignment check.
+26. **FIGURES BOX WITHOUT KEYS OR TITLE.** The first line is a plain
+    title (with a KEY); every "- " figure has a KEY. A missing title makes
+    the first figure disappear into the title slot.
+27. **TABLE / FIGURES NOT CLOSED OR NESTED.** ::figures and ::table need
+    their own ::end and cannot sit inside one another. Count openers
+    (::wrap + ::figures + ::table) = count of ::end.
+28. **WRONG DEFINITION CATEGORY / CLASS.** A technical term in [OTHERS]
+    instead of [CONCEPTS], or a keyword class that does not match the
+    category of its definition (e.g. key-other for an organization).
+29. **WEAK GALLERY.** Only photos, vague captions ("خريطة"), or file
+    names such as image1.jpg. Provide maps and charts with descriptive
+    names and captions that say what they show.
+30. **ESTIMATING DATA.** Do not invent a statistic to fill a table cell
+    or a figures box; write "—" in the cell or omit the figure.
+════════════════════════════════════════════════════════════
+SELF-CHECK BEFORE YOU ANSWER
+════════════════════════════════════════════════════════════
+1. AR effective-line count (excluding ::wrap / ::figures / ::table / ::end) == EN count == FR count
+2. Every AR content line has an optional KEY suffix; keep keys short, unique,
+   and matching the naming conventions above.
+3. Tier consistency:
+     — Every "#" carries roman=N.
+     — Every "##" that introduces a numbered subsection carries alpha=<digit>.
+     — Every "###" carries alpha=<letter>.
+     — No "## … alpha=أ" and no "### … alpha=1".
+     — Every "*" label line sits directly above its own "*" text line,
+       under a "###" lettered item (never under "#" or "##").
+4. Openers (::wrap + ::figures + ::table) == ::end in the AR block; no block nested in a figures/table block.
+5. Every DEF_KEY in KEYWORDS exists as a KEY: line in DEFINITIONS (or is "—").
+6. Every keyword TEXT appears verbatim in the corresponding CONTENT block.
+7. All six sections present, in this order:
+   META → CONTENT → DEFINITIONS → GALLERY → KEYWORDS
+   and within CONTENT: AR → EN → FR.
+8. All 7 DEFINITIONS category headers present, in order PERSONS, LOCATIONS, YEARS, CONCEPTS, ORGANIZATIONS, TREATIES, OTHERS (with empty line if no items). No [EVENTS].
+9. <strong> used in AR, EN, FR for names, dates, places (not inside table cells).
+10b. Every statistic = value + unit + year (paragraphs, figures, table cells), Latin digits.
+10c. Every ::figures has a title line + "- " items with keys; every ::table has caption, "^" header, "~" rows with a KEY each, cells separated by ¦, same cell count in AR/EN/FR.
+10d. Gallery: 4–8 items, geography path, descriptive snake_case names, captions say what the map/chart shows.
+10. The entire output is inside exactly one fenced code block.
+11. No TWO adjacent content lines could be joined by
+    "and / so / thus" / "و / فـ / ثم / لذا" without loss of meaning.
+    ("*" label lines are exempt — they are topic markers.)
+12. Every "* <strong>label:</strong>" line is followed immediately
+    (no blank line, no other marker) by its own text line, and the
+    two-line pair appears at the same position in AR, EN and FR.
+    The "*" prefix is preserved in all three languages.

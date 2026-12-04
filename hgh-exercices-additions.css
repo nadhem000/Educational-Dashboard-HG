@@ -1,0 +1,314 @@
+/* ============================================================
+   hgh-exercices-additions.css
+   APPEND to hgh-exercices.css (or load right after it).
+   Adds: SVG graphics (timeline fix, type 10 circular diagram,
+   type 11 line graph) and type 12 "present a document".
+   Uses only --ED-General-* variables -> light / dark / RTL safe.
+   ============================================================ */
+
+/* ---------- shared SVG graphics (types 6, 10, 11) ---------- */
+.hgh-ex-svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; box-sizing: border-box; }
+.hgh-ex-svg-bg { fill: var(--ED-General-color-surface); }
+.hgh-ex-svg text { font-family: var(--ED-General-font-stack, system-ui, sans-serif); }
+.hgh-ex-title { font-size: 17px; font-weight: 700; fill: var(--ED-General-color-text-primary); }
+.hgh-ex-axis-title { font-size: 13px; font-weight: 600; fill: var(--ED-General-color-text-secondary); }
+.hgh-ex-tick { font-size: 12px; fill: var(--ED-General-color-text-secondary); }
+.hgh-ex-val { font-size: 12px; font-weight: 700; fill: var(--ED-General-color-text-primary); }
+.hgh-ex-source { font-size: 12px; font-style: italic; fill: var(--ED-General-color-text-tertiary); }
+.hgh-ex-legend-text { font-size: 13px; fill: var(--ED-General-color-text-primary); }
+.hgh-ex-grid { stroke: var(--ED-General-color-border); stroke-width: 1; stroke-dasharray: 4 4; }
+.hgh-ex-axis-line { stroke: var(--ED-General-color-text-tertiary); stroke-width: 1.5; }
+.hgh-ex-leader { stroke: var(--ED-General-color-text-tertiary); stroke-width: 1.2; }
+.hgh-ex-line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.hgh-ex-marker { stroke: var(--ED-General-color-surface); stroke-width: 2; }
+.hgh-ex-area { opacity: 0.14; stroke: none; }
+.hgh-ex-dash-0 { stroke-dasharray: none; }
+.hgh-ex-dash-1 { stroke-dasharray: 9 5; }
+.hgh-ex-dash-2 { stroke-dasharray: 2 5; }
+.hgh-ex-dash-3 { stroke-dasharray: 12 4 2 4; }
+.hgh-ex-slice { stroke: var(--ED-General-color-surface); stroke-width: 2; }
+.hgh-ex-pie-label { font-size: 14px; font-weight: 700; fill: #ffffff; stroke: rgba(0,0,0,0.4); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+.hgh-ex-pie-label-out { font-size: 13px; font-weight: 700; fill: var(--ED-General-color-text-primary); }
+/* timeline */
+.hgh-ex-axis { fill: var(--ED-General-color-accent-default); }
+.hgh-ex-band { opacity: 0.95; }
+.hgh-ex-dot { fill: var(--ED-General-color-accent-default); stroke: var(--ED-General-color-surface); stroke-width: 3; }
+.hgh-ex-card { fill: var(--ED-General-color-bg-secondary); stroke: var(--ED-General-color-accent-default); stroke-width: 1.5; }
+.hgh-ex-card-year { font-size: 13px; font-weight: 800; fill: var(--ED-General-color-accent-default); }
+.hgh-ex-card-label { font-size: 12px; font-weight: 600; fill: var(--ED-General-color-text-primary); }
+.hgh-ex-card-sub { font-size: 11px; fill: var(--ED-General-color-text-secondary); }
+
+.hgh-ex-fill-1 { fill: #4a7fd9; }
+.hgh-ex-stroke-1 { stroke: #4a7fd9; }
+.hgh-ex-fill-2 { fill: #e8734a; }
+.hgh-ex-stroke-2 { stroke: #e8734a; }
+.hgh-ex-fill-3 { fill: #5ba85a; }
+.hgh-ex-stroke-3 { stroke: #5ba85a; }
+.hgh-ex-fill-4 { fill: #f2c94c; }
+.hgh-ex-stroke-4 { stroke: #f2c94c; }
+.hgh-ex-fill-5 { fill: #9b51e0; }
+.hgh-ex-stroke-5 { stroke: #9b51e0; }
+.hgh-ex-fill-6 { fill: #f2994a; }
+.hgh-ex-stroke-6 { stroke: #f2994a; }
+.hgh-ex-fill-7 { fill: #219653; }
+.hgh-ex-stroke-7 { stroke: #219653; }
+.hgh-ex-fill-8 { fill: #eb5757; }
+.hgh-ex-stroke-8 { stroke: #eb5757; }
+
+/* timeline: the host is a <div> (was a <canvas>); keep it scrollable on very small screens */
+.hgh-exercices-type6-timeline-canvas-container { max-width: 960px; }
+div.hgh-exercices-type6-timeline-canvas { width: 100%; max-width: 100%; min-width: 0; border: 1px solid var(--ED-General-color-border); border-radius: 10px; overflow-x: auto; overflow-y: visible; box-sizing: border-box; }
+
+
+/* ---------- type10-circularDiagram ---------- */
+.hgh-exercices-type10-circularDiagram-section {
+    margin-bottom: 2rem; padding: 1.5rem;
+    background: var(--ED-General-color-surface);
+    border: 1px solid var(--ED-General-color-border);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.hgh-exercices-type10-circularDiagram-section:hover { box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07); border-color: var(--ED-General-color-border-hover); }
+.hgh-exercices-type10-circularDiagram-question {
+    font-weight: 650; font-size: 1.15rem; margin-bottom: 1rem;
+    color: var(--ED-General-color-text-primary);
+    display: flex; align-items: baseline; gap: 0.5rem;
+}
+.hgh-exercices-type10-circularDiagram-question .question-number {
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    font-weight: 800; font-size: 0.9rem; min-width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0;
+}
+.hgh-exercices-type10-circularDiagram-button {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.4rem;
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    border: none; border-radius: 30px; font-weight: 650; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3); transition: all 0.2s;
+}
+.hgh-exercices-type10-circularDiagram-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4); }
+.hgh-exercices-type10-circularDiagram-answer {
+    display: none; margin-top: 1.4rem; padding: 1.5rem;
+    background: var(--ED-General-color-bg-secondary); border-radius: 18px;
+    border-inline-start: 5px solid var(--ED-General-color-accent-default);
+    animation: hgh-exercices-type10-fade-in 0.3s ease-out;
+}
+.hgh-exercices-type10-circularDiagram-answer.visible { display: block; }
+@keyframes hgh-exercices-type10-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* ---------- type11-lineGraph ---------- */
+.hgh-exercices-type11-lineGraph-section {
+    margin-bottom: 2rem; padding: 1.5rem;
+    background: var(--ED-General-color-surface);
+    border: 1px solid var(--ED-General-color-border);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.hgh-exercices-type11-lineGraph-section:hover { box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07); border-color: var(--ED-General-color-border-hover); }
+.hgh-exercices-type11-lineGraph-question {
+    font-weight: 650; font-size: 1.15rem; margin-bottom: 1rem;
+    color: var(--ED-General-color-text-primary);
+    display: flex; align-items: baseline; gap: 0.5rem;
+}
+.hgh-exercices-type11-lineGraph-question .question-number {
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    font-weight: 800; font-size: 0.9rem; min-width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0;
+}
+.hgh-exercices-type11-lineGraph-button {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.4rem;
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    border: none; border-radius: 30px; font-weight: 650; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3); transition: all 0.2s;
+}
+.hgh-exercices-type11-lineGraph-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4); }
+.hgh-exercices-type11-lineGraph-answer {
+    display: none; margin-top: 1.4rem; padding: 1.5rem;
+    background: var(--ED-General-color-bg-secondary); border-radius: 18px;
+    border-inline-start: 5px solid var(--ED-General-color-accent-default);
+    animation: hgh-exercices-type11-fade-in 0.3s ease-out;
+}
+.hgh-exercices-type11-lineGraph-answer.visible { display: block; }
+@keyframes hgh-exercices-type11-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* ---------- type12-presentDocument ---------- */
+.hgh-exercices-type12-presentDocument-section {
+    margin-bottom: 2rem; padding: 1.5rem;
+    background: var(--ED-General-color-surface);
+    border: 1px solid var(--ED-General-color-border);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(var(--ED-General-color-shadow-rgb), 0.04);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.hgh-exercices-type12-presentDocument-section:hover { box-shadow: 0 14px 44px rgba(var(--ED-General-color-shadow-rgb), 0.07); border-color: var(--ED-General-color-border-hover); }
+.hgh-exercices-type12-presentDocument-question {
+    font-weight: 650; font-size: 1.15rem; margin-bottom: 1rem;
+    color: var(--ED-General-color-text-primary);
+    display: flex; align-items: baseline; gap: 0.5rem;
+}
+.hgh-exercices-type12-presentDocument-question .question-number {
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    font-weight: 800; font-size: 0.9rem; min-width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0;
+}
+.hgh-exercices-type12-presentDocument-button {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.4rem;
+    background: var(--ED-General-color-accent-default); color: var(--ED-General-color-text-on-accent);
+    border: none; border-radius: 30px; font-weight: 650; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(var(--ED-General-color-accent-rgb), 0.3); transition: all 0.2s;
+}
+.hgh-exercices-type12-presentDocument-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(var(--ED-General-color-accent-rgb), 0.4); }
+.hgh-exercices-type12-presentDocument-answer {
+    display: none; margin-top: 1.4rem; padding: 1.5rem;
+    background: var(--ED-General-color-bg-secondary); border-radius: 18px;
+    border-inline-start: 5px solid var(--ED-General-color-accent-default);
+    animation: hgh-exercices-type12-fade-in 0.3s ease-out;
+}
+.hgh-exercices-type12-presentDocument-answer.visible { display: block; }
+@keyframes hgh-exercices-type12-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* graphic containers of types 10 / 11 */
+.hgh-exercices-type10-circularDiagram-canvas,
+.hgh-exercices-type11-lineGraph-canvas {
+    width: 100%; margin: 0 auto; border: 1px solid var(--ED-General-color-border);
+    border-radius: 10px; overflow: hidden; background: var(--ED-General-color-surface);
+}
+.hgh-exercices-type10-circularDiagram-canvas { max-width: 640px; }
+.hgh-exercices-type11-lineGraph-canvas { max-width: 720px; }
+.hgh-exercices-type10-circularDiagram-table-wrap,
+.hgh-exercices-type11-lineGraph-table-wrap { overflow-x: auto; margin-bottom: 0.8rem; }
+.hgh-exercices-type10-circularDiagram-table,
+.hgh-exercices-type11-lineGraph-table { border-collapse: collapse; min-width: 260px; }
+.hgh-exercices-type10-circularDiagram-table th, .hgh-exercices-type10-circularDiagram-table td,
+.hgh-exercices-type11-lineGraph-table th, .hgh-exercices-type11-lineGraph-table td {
+    border: 1px solid var(--ED-General-color-border); padding: 0.45rem 0.8rem; text-align: center;
+    color: var(--ED-General-color-text-primary);
+}
+.hgh-exercices-type10-circularDiagram-table th, .hgh-exercices-type11-lineGraph-table th {
+    background: var(--ED-General-color-accent-soft); font-weight: 700;
+}
+.hgh-exercices-type10-circularDiagram-note,
+.hgh-exercices-type11-lineGraph-note { color: var(--ED-General-color-text-secondary); font-size: 0.9rem; margin: 0.2rem 0 1rem; }
+
+/* ---------- type 12: present a document ---------- */
+.hgh-exercices-type12-presentDocument-doc {
+    margin: 0 0 1rem; padding: 1rem 1.2rem;
+    background: var(--ED-General-color-accent-soft); border-inline-start: 4px solid var(--ED-General-color-border-hover);
+    border-radius: 12px; color: var(--ED-General-color-text-primary); line-height: 1.8;
+}
+.hgh-exercices-type12-presentDocument-doc cite { display: block; margin-top: 0.5rem; font-size: 0.9rem; font-style: normal; color: var(--ED-General-color-text-secondary); }
+.hgh-exercices-type12-presentDocument-guide {
+    margin: 0 0 1rem; padding: 0.8rem 1.2rem; list-style: decimal inside;
+    border: 1px dashed var(--ED-General-color-border-hover); border-radius: 12px;
+    color: var(--ED-General-color-text-secondary); font-size: 0.95rem; line-height: 1.8;
+}
+.hgh-exercices-type12-presentDocument-card { display: grid; gap: 0.6rem; }
+.hgh-exercices-type12-presentDocument-row {
+    display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 0.8rem; align-items: start;
+    padding: 0.7rem 1rem; background: var(--ED-General-color-surface);
+    border: 1px solid var(--ED-General-color-border); border-radius: 12px;
+}
+.hgh-exercices-type12-presentDocument-label { font-weight: 800; color: var(--ED-General-color-accent-default); }
+.hgh-exercices-type12-presentDocument-value { color: var(--ED-General-color-text-primary); line-height: 1.8; }
+.hgh-exercices-type12-presentDocument-value ul { margin: 0; padding-inline-start: 1.2rem; }
+.hgh-exercices-type12-presentDocument-value li { margin-bottom: 0.25rem; }
+.hgh-exercices-type12-presentDocument-sublabel {
+    display: inline-block; margin: 0.2rem 0 0.3rem; padding: 0.1rem 0.7rem; font-size: 0.85rem; font-weight: 700;
+    background: var(--ED-General-color-accent-light); color: var(--ED-General-color-accent-default); border-radius: 20px;
+}
+.hgh-exercices-type12-presentDocument-paragraph {
+    margin: 0.2rem 0 0; padding: 0.7rem 1rem; border-inline-start: 3px solid var(--ED-General-color-accent-default);
+    background: var(--ED-General-color-accent-soft); border-radius: 8px; line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+    .hgh-exercices-type10-circularDiagram-section,
+    .hgh-exercices-type11-lineGraph-section,
+    .hgh-exercices-type12-presentDocument-section { padding: 1rem; border-radius: 16px; }
+    .hgh-exercices-type10-circularDiagram-answer,
+    .hgh-exercices-type11-lineGraph-answer,
+    .hgh-exercices-type12-presentDocument-answer { padding: 0.8rem; }
+    .hgh-exercices-type12-presentDocument-row { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* ---------- print: graphics always on white, dark text ---------- */
+@media print {
+    .hgh-ex-svg {
+        --ED-General-color-surface: #ffffff;
+        --ED-General-color-bg-secondary: #f3f3f3;
+        --ED-General-color-text-primary: #1e293b;
+        --ED-General-color-text-secondary: #46566a;
+        --ED-General-color-text-tertiary: #5a6c7d;
+        --ED-General-color-border: #cfcfcf;
+        --ED-General-color-accent-default: #2f5fb3;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    div.hgh-exercices-type6-timeline-canvas { min-width: 0; border: 1px solid #ccc; overflow: visible; }
+    .hgh-exercices-type10-circularDiagram-button,
+    .hgh-exercices-type11-lineGraph-button,
+    .hgh-exercices-type12-presentDocument-button { display: none !important; }
+    .hgh-exercices-type10-circularDiagram-answer, .hgh-exercices-type11-lineGraph-answer, .hgh-exercices-type12-presentDocument-answer { background: #f5f5f5; display: none; }
+    .hgh-exercices-type10-circularDiagram-answer.visible, .hgh-exercices-type11-lineGraph-answer.visible, .hgh-exercices-type12-presentDocument-answer.visible { display: block; }
+    .hgh-exercices-type10-circularDiagram-section, .hgh-exercices-type11-lineGraph-section, .hgh-exercices-type12-presentDocument-section,
+    .hgh-exercices-type12-presentDocument-row { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+}
+
+/* ---------- scale, calculation table (added) ---------- */
+.hgh-ex-scale { font-size: 12px; font-weight: 600; fill: var(--ED-General-color-text-secondary); }
+.hgh-ex-scalebar { fill: var(--ED-General-color-text-secondary); }
+.hgh-ex-calc-wrap { margin: 0 auto 1rem; max-width: 640px; overflow-x: auto; }
+.hgh-ex-calc { width: 100%; border-collapse: collapse; }
+.hgh-ex-calc th, .hgh-ex-calc td {
+    border: 1px solid var(--ED-General-color-border); padding: 0.4rem 0.7rem; text-align: center;
+    color: var(--ED-General-color-text-primary);
+}
+.hgh-ex-calc th { background: var(--ED-General-color-accent-soft); font-weight: 700; }
+.hgh-ex-calc .hgh-ex-calc-total td { font-weight: 800; background: var(--ED-General-color-bg); }
+.hgh-ex-calc-formula { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--ED-General-color-text-secondary); line-height: 1.7; }
+.hgh-exercices-type12-presentDocument-paragraph strong { color: var(--ED-General-color-accent-default); }
+@media print { .hgh-ex-svg { --ED-General-color-text-secondary: #46566a; } .hgh-ex-calc th { background: #eef2f8; } }
+
+/* ---------- v3: containers never clip their drawing ---------- */
+/* hosts scroll horizontally on very narrow screens instead of cutting the picture; the SVG keeps a readable minimum width */
+.hgh-exercices-type6-timeline-canvas, .hgh-exercices-type10-circularDiagram-canvas, .hgh-exercices-type11-lineGraph-canvas {
+    overflow-x: auto !important; overflow-y: visible !important; max-width: 100%; box-sizing: border-box; min-width: 0;
+}
+div.hgh-exercices-type6-timeline-canvas > .hgh-ex-svg { min-width: 620px; }
+.hgh-exercices-type10-circularDiagram-canvas > .hgh-ex-svg, .hgh-exercices-type11-lineGraph-canvas > .hgh-ex-svg { min-width: 460px; }
+/* answer boxes and cards: content never wider than the box */
+.hgh-exercices-type10-circularDiagram-answer, .hgh-exercices-type11-lineGraph-answer,
+.hgh-exercices-type12-presentDocument-answer, .hgh-exercices-type6-timeline-answer, .hgh-exercices-type2-answer {
+    box-sizing: border-box; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: visible;
+}
+.hgh-exercices-type10-circularDiagram-answer img, .hgh-exercices-type11-lineGraph-answer img,
+.hgh-exercices-type12-presentDocument-section img, .hgh-exercices-type12-presentDocument-answer img,
+.hgh-exercices-type2-answer img, .hgh-exercices-type6-timeline-answer img {
+    max-width: 100%; height: auto; box-sizing: border-box;
+}
+.hgh-exercices-type12-presentDocument-section, .hgh-exercices-type12-presentDocument-card,
+.hgh-exercices-type12-presentDocument-value, .hgh-exercices-type12-presentDocument-doc { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.hgh-ex-calc th, .hgh-ex-calc td { overflow-wrap: anywhere; }
+@media print {
+    .hgh-exercices-type6-timeline-canvas, .hgh-exercices-type10-circularDiagram-canvas, .hgh-exercices-type11-lineGraph-canvas,
+    .hgh-exercices-type10-circularDiagram-answer, .hgh-exercices-type11-lineGraph-answer, .hgh-exercices-type12-presentDocument-answer { overflow: visible !important; }
+    div.hgh-exercices-type6-timeline-canvas > .hgh-ex-svg, .hgh-exercices-type10-circularDiagram-canvas > .hgh-ex-svg,
+    .hgh-exercices-type11-lineGraph-canvas > .hgh-ex-svg { min-width: 0; width: 100%; }
+}
+
+/* ---------- v4: basic-level exercises (types 7 and 8) ---------- */
+.hgh-ex-hint { font-size: 0.88rem; color: var(--ED-General-color-text-secondary); margin: 0 0 0.8rem; }
+.hgh-exercices-type7-fillBlanks-blank.active { background: var(--ED-General-color-accent-soft); box-shadow: 0 0 0 3px rgba(var(--ED-General-color-accent-rgb), 0.25); }
+.hgh-exercices-type7-fillBlanks-blank { min-width: 80px; min-height: 1.6em; vertical-align: baseline; }
+.hgh-exercices-type7-fillBlanks-word { touch-action: manipulation; }
+.hgh-exercices-type7-fillBlanks-wordbank { max-width: 100%; box-sizing: border-box; }
+.hgh-exercices-type7-fillBlanks-answer, .hgh-exercices-type8-matchColumns-answer { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.hgh-exercices-type7-fillBlanks-answer p { margin: 0.4rem 0; line-height: 1.9; }
+.hgh-exercices-type8-matchColumns-columns > * { min-width: 0; }
+.hgh-exercices-type8-matchColumns-item { overflow-wrap: anywhere; }
+.hgh-exercices-type8-matchColumns-badge:empty { visibility: hidden; }
+.hgh-exercices-type8-matchColumns-item.matched:not(.correct):not(.wrong) { border-color: var(--pair-color, #5ba85a); background: rgba(127, 127, 127, 0.08); }
+.hgh-exercices-type8-matchColumns-item.matched:not(.correct):not(.wrong) .hgh-exercices-type8-matchColumns-badge { background: var(--pair-color, #219653); }

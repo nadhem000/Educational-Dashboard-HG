@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geography Lesson Format Editor — Contract geo-v1</title>
+<style>
+:root, [data-theme="dark"] {
+  --bg: #0f1115; --panel: #161a20; --panel2: #1c2128; --border: #2a313b;
+  --text: #d0d6dd; --muted: #7a8494; --accent: #5aa3ff; --accent2: #a682ff;
+  --green: #4ec9a1; --red: #ef6f6f; --yellow: #e8c454; --code-bg: #13161b;
+}
+[data-theme="light"] {
+  --bg: #f5f1eb; --panel: #ffffff; --panel2: #f0ece5; --border: #e2dcd4;
+  --text: #1e293b; --muted: #5a6c7d; --accent: #2f6fd0; --accent2: #6a4fc9;
+  --green: #1f8a63; --red: #c62828; --yellow: #9a6b00; --code-bg: #faf8f4;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+body { display: flex; flex-direction: column; }
+
+header { padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header h1 { font-size: 14px; margin: 0; font-weight: 600; letter-spacing: 0.3px; }
+header .spacer { flex: 1; }
+header button { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: inherit; }
+header button:hover { background: var(--border); }
+header button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+[data-theme="dark"] header button.primary { color: #000; }
+header .hint { font-size: 11px; color: var(--muted); }
+header select { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 8px; border-radius: 6px; font-size: 12px; font-family: inherit; cursor: pointer; }
+header #btn-theme { padding: 6px 10px; font-size: 14px; }
+
+main { flex: 1; display: grid; grid-template-columns: minmax(340px, 40%) 1fr;
+  overflow: hidden; min-height: 0; }
+
+.editor-wrap { display: flex; border-right: 1px solid var(--border);
+  background: var(--code-bg); overflow: hidden; min-width: 0; }
+.gutter { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.6; padding: 12px 8px 12px 12px; color: #3e4650;
+  text-align: right; user-select: none; overflow: hidden; white-space: pre;
+  background: var(--code-bg); border-right: 1px solid var(--border); min-width: 44px; }
+[data-theme="light"] .gutter { color: #b0b8c0; }
+#src { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.6; padding: 12px; border: none; outline: none;
+  resize: none; background: var(--code-bg); color: var(--text);
+  white-space: pre; overflow: auto; tab-size: 2; }
+
+.view { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); min-width: 0; }
+.tabs { display: flex; background: var(--panel); border-bottom: 1px solid var(--border);
+  padding: 0 8px; overflow-x: auto; flex-shrink: 0; }
+.tabs button { background: transparent; border: none; color: var(--muted); padding: 10px 14px;
+  font-size: 12px; cursor: pointer; border-bottom: 2px solid transparent; font-family: inherit;
+  white-space: nowrap; }
+.tabs button:hover { color: var(--text); }
+.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tabs .badge { display: inline-block; font-size: 10px; padding: 1px 6px;
+  border-radius: 8px; background: rgba(239,111,111,0.2); color: var(--red);
+  margin-left: 6px; font-weight: 700; }
+.tabs .badge.warn { background: rgba(232,196,84,0.2); color: var(--yellow); }
+.tabs .badge.hidden { display: none; }
+.tab-content { flex: 1; overflow: auto; padding: 16px; min-height: 0; }
+
+/* Content table */
+.content-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+.content-table colgroup col:nth-child(1) { width: 44%; }
+.content-table colgroup col:nth-child(2) { width: 28%; }
+.content-table colgroup col:nth-child(3) { width: 28%; }
+.content-table thead th { background: var(--panel2); padding: 8px 10px; text-align: left;
+  font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border); }
+.content-table td { padding: 6px 10px; vertical-align: top;
+  border-bottom: 1px solid rgba(255,255,255,0.04); word-wrap: break-word; }
+[data-theme="light"] .content-table td { border-bottom: 1px solid rgba(0,0,0,0.06); }
+.content-table td strong { color: var(--accent); font-weight: 600; }
+.content-table tr.row-sec td { background: #141b27; font-size: 15px; font-weight: 700;
+  color: #f0f4fa; padding: 10px; border-bottom: 1px solid var(--border); }
+.content-table tr.row-sub td { background: #121821; font-size: 13px; font-weight: 600;
+  color: #c0c9d6; padding: 8px 10px; }
+.content-table tr.row-subdeep td { background: #10151c; font-size: 13px; font-weight: 600;
+  color: #b0bac9; padding: 8px 10px; padding-right: 24px; }
+.content-table tr.row-prob td { background: #221d16; color: #ecd49a; font-style: italic; padding: 10px; }
+.content-table tr.row-li .col-en::before, .content-table tr.row-li .col-fr::before { content: "• "; color: var(--muted); }
+.content-table tr.mismatch td { background: rgba(239,111,111,0.12); }
+.content-table tr.wrap-row td { background: #0e141a; color: var(--accent2); font-family: ui-monospace, monospace; font-size: 11px; }
+.content-table tr.wrap-row td::before { content: "⟪ "; }
+[data-theme="light"] .content-table tr.row-sec td { background: #eef2f8; color: #1e293b; }
+[data-theme="light"] .content-table tr.row-sub td { background: #f4f6fa; color: #334155; }
+[data-theme="light"] .content-table tr.row-subdeep td { background: #f8fafc; color: #334155; }
+[data-theme="light"] .content-table tr.row-prob td { background: #fbf4e0; color: #7a5b00; }
+[data-theme="light"] .content-table tr.wrap-row td { background: #eef7f2; color: var(--accent2); }
+
+.marker-badge { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px;
+  padding: 1px 6px; border-radius: 3px; background: rgba(90,163,255,0.15);
+  color: var(--accent); margin-right: 6px; }
+.marker-badge.h2 { background: rgba(166,130,255,0.2); color: var(--accent2); }
+.marker-badge.h4, .marker-badge.h4indent { background: rgba(90,163,255,0.15); color: var(--accent); }
+.marker-badge.prob { background: rgba(232,196,84,0.15); color: var(--yellow); }
+.marker-badge.li { background: rgba(78,201,161,0.15); color: var(--green); }
+.marker-badge.plain { background: rgba(122,132,148,0.15); color: var(--muted); }
+.out-tag { display: inline-block; font-family: ui-monospace, monospace; font-size: 9px;
+  padding: 1px 5px; border-radius: 3px; background: rgba(232,196,84,0.12);
+  color: var(--yellow); margin-left: 6px; opacity: 0.85; }
+.key-chip { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px;
+  padding: 1px 6px; border-radius: 3px; background: rgba(78,201,161,0.15);
+  color: var(--green); margin-left: 6px; }
+.attr-chip { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px;
+  padding: 1px 6px; border-radius: 3px; background: rgba(166,130,255,0.15);
+  color: var(--accent2); margin-left: 4px; }
+.roman-prefix { display: inline-block; font-weight: 700; color: var(--accent2);
+  font-family: ui-monospace, monospace; margin-right: 4px; }
+.alpha-prefix { display: inline-block; font-weight: 700; color: var(--yellow);
+  font-family: ui-monospace, monospace; margin-right: 4px; }
+.ordinal-prefix { display: inline-block; font-weight: 700; color: var(--yellow);
+  font-family: ui-monospace, monospace; margin-right: 4px; }
+.indent-mark { color: var(--muted); }
+
+.content-alert { background: rgba(239,111,111,0.15); border: 1px solid var(--red);
+  color: #f4b8b8; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 13px; }
+.content-ok { background: rgba(78,201,161,0.1); border: 1px solid var(--green);
+  color: #a8e5cf; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 13px; }
+[data-theme="light"] .content-alert { color: #8a1f1f; }
+[data-theme="light"] .content-ok { color: #1f6b4d; }
+.structure-note { background: rgba(90,163,255,0.08); border-left: 3px solid var(--accent);
+  color: #b8d0ef; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; font-size: 12px; }
+[data-theme="light"] .structure-note { color: #2f5a8a; }
+.structure-note code { background: rgba(90,163,255,0.15); padding: 1px 4px; border-radius: 3px; }
+
+.kv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kv-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.kv-table td.k { width: 200px; color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+.kv-table td.v { word-break: break-word; font-family: ui-monospace, monospace; font-size: 12px; }
+.kv-table td.v strong { color: var(--accent); }
+
+.cat-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--accent2); margin: 20px 0 8px 0; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; }
+.cat-title:first-child { margin-top: 0; }
+.def-card { background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.def-key { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px;
+  background: rgba(90,163,255,0.15); color: var(--accent); padding: 2px 8px;
+  border-radius: 4px; margin-bottom: 8px; }
+.def-key.warn { background: rgba(232,196,84,0.15); color: var(--yellow); }
+.def-table { width: 100%; border-collapse: collapse; }
+.def-table td { padding: 4px 8px; font-size: 13px; vertical-align: top; }
+.def-table td.lang { width: 36px; color: var(--muted); font-family: ui-monospace, monospace; font-size: 10px; }
+.def-table td.desc { color: var(--muted); font-size: 12px; }
+.def-table td strong { color: var(--accent); }
+.year-pure-note { font-size: 10px; color: var(--green); font-family: ui-monospace, monospace; margin-left: 6px; }
+.empty { color: var(--muted); font-style: italic; font-size: 12px; margin: 4px 0 16px; }
+
+.gallery-item { background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.gallery-num { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px;
+  background: rgba(166,130,255,0.15); color: var(--accent2); padding: 2px 8px;
+  border-radius: 4px; margin-bottom: 8px; }
+.gallery-src { font-family: ui-monospace, monospace; font-size: 11px; color: var(--green);
+  word-break: break-all; margin-bottom: 8px; }
+.gallery-cap { font-size: 12px; }
+.gallery-cap .cap-row { display: flex; gap: 8px; padding: 2px 0; }
+.gallery-cap .lang { color: var(--muted); width: 32px; font-family: ui-monospace, monospace;
+  font-size: 10px; flex-shrink: 0; }
+.gallery-cap strong { color: var(--accent); }
+
+.kw-lang-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--accent); margin: 20px 0 8px 0; font-family: ui-monospace, monospace; }
+.kw-lang-title:first-child { margin-top: 0; }
+.kw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kw-table th { text-align: left; font-size: 10px; color: var(--muted);
+  text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid var(--border);
+  font-family: ui-monospace, monospace; letter-spacing: 0.5px; }
+.kw-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+[data-theme="light"] .kw-table td { border-bottom: 1px solid rgba(0,0,0,0.06); }
+.kw-table td.text { font-weight: 500; }
+.kw-table td.cls .pill { display: inline-block; font-family: ui-monospace, monospace;
+  font-size: 10px; padding: 2px 6px; border-radius: 3px;
+  background: rgba(90,163,255,0.1); color: var(--accent); }
+.kw-table td.def { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.kw-table td.def.bad { color: var(--red); }
+.kw-table td.def.dash { color: var(--muted); }
+.kw-table tr.bad-text td { background: rgba(239,111,111,0.08); }
+.kw-table tr.bad-text td.text { color: var(--red); }
+
+.validation-summary { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.vcard { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px; min-width: 130px; }
+.vcard .vlabel { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.vcard .vvalue { font-size: 22px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 4px; }
+.vcard.ok .vvalue { color: var(--green); }
+.vcard.err .vvalue { color: var(--red); }
+.vcard.warn .vvalue { color: var(--yellow); }
+.vsection-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--muted); margin: 20px 0 8px 0; font-family: ui-monospace, monospace; }
+.vmsg { padding: 10px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 8px;
+  display: flex; gap: 10px; align-items: flex-start; word-break: break-word; }
+.vmsg.error { background: rgba(239,111,111,0.1); border-left: 3px solid var(--red); color: #f4b8b8; }
+.vmsg.warn { background: rgba(232,196,84,0.1); border-left: 3px solid var(--yellow); color: #f0dc9a; }
+.vmsg.ok { background: rgba(78,201,161,0.1); border-left: 3px solid var(--green); color: #a8e5cf; }
+[data-theme="light"] .vmsg.error { color: #8a1f1f; }
+[data-theme="light"] .vmsg.warn { color: #6b5200; }
+[data-theme="light"] .vmsg.ok { color: #1f6b4d; }
+.vmsg .icon { font-family: ui-monospace, monospace; font-weight: 700; flex-shrink: 0; }
+.vmsg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vmsg-rule { display: inline-block; align-self: flex-start; font-family: ui-monospace, monospace;
+  font-size: 9px; padding: 1px 6px; border-radius: 3px;
+  background: rgba(90,163,255,0.15); color: var(--accent); }
+.vmsg-text { font-family: ui-monospace, monospace; font-size: 12px; }
+.vmsg-explain { font-size: 12px; opacity: 0.9; border-top: 1px dashed rgba(128,128,128,0.35); padding-top: 4px; }
+.no-issues { color: var(--muted); font-style: italic; font-size: 13px; padding: 4px 0; }
+
+.log-toolbar { display: flex; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+.log-toolbar button { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: inherit; }
+.log-toolbar button:hover { background: var(--border); }
+.log-toolbar button.copied { background: var(--green); border-color: var(--green); color: #fff; }
+[data-theme="dark"] .log-toolbar button.copied { color: #000; }
+.verbatim-log { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 11px;
+  white-space: pre-wrap; word-break: break-word; max-height: 420px; overflow: auto;
+  margin-bottom: 16px; color: var(--text); line-height: 1.5; }
+
+.export-block { background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+.export-head { display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; background: #12161c; border-bottom: 1px solid var(--border); }
+[data-theme="light"] .export-head { background: #f5f7fb; }
+.export-head h4 { margin: 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+.export-head .desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.export-copy { background: var(--accent); color: #fff; border: none; padding: 5px 12px;
+  border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; font-family: inherit; }
+[data-theme="dark"] .export-copy { color: #000; }
+.export-copy:hover { filter: brightness(1.1); }
+.export-copy.copied { background: var(--green); }
+.export-body { padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 11px;
+  white-space: pre-wrap; word-break: break-word; color: var(--text); max-height: 400px;
+  overflow: auto; line-height: 1.5; }
+.export-body::-webkit-scrollbar { width: 8px; }
+.export-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.preview-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+.preview-toggle button { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; font-family: inherit; }
+.preview-toggle button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+[data-theme="dark"] .preview-toggle button.active { color: #000; }
+.html-preview { background: #fff; color: #1e293b; border-radius: 8px; padding: 20px;
+  direction: rtl; font-family: -apple-system, "Noto Sans Arabic", sans-serif; line-height: 1.7; }
+.html-preview h1 { font-size: 22px; margin: 8px 0; }
+.html-preview h2 { font-size: 17px; color: #4a7fd9; border-bottom: 1px solid #e2dcd4;
+  padding-bottom: 6px; margin: 20px 0 10px; }
+.html-preview h3.sub-numeric-title { font-size: 15px; color: #1e293b;
+  margin: 16px 0 6px; font-weight: 700; }
+.html-preview h4.sub-alpha-title { font-size: 14px; color: #1e293b; margin: 14px 0 6px; }
+.html-preview .roman-number { color: #a682ff; margin-right: 4px; }
+.html-preview .ordinal-number { color: #c79a2c; margin-right: 4px; font-weight: 700; }
+.html-preview .alpha-number { color: #c79a2c; margin-right: 4px; }
+.html-preview p { margin: 6px 0; }
+.html-preview p.lesson-problematique { background: #f8f4e8; border-right: 3px solid #e8c454;
+  padding: 10px 14px; font-style: italic; color: #7a6520; border-radius: 4px; }
+.html-preview ul { padding-right: 24px; margin: 6px 0; }
+.html-preview .year-section { color: #5a6c7d; font-size: 12px; }
+.html-preview .module { color: #5a6c7d; font-size: 13px; margin-bottom: 4px; }
+.html-preview .definition-category { background: #fafaf8; border: 1px solid #e2dcd4;
+  border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+.html-preview .definition-category h3 { font-size: 13px; margin: 0 0 8px; color: #4a7fd9; }
+.html-preview .definition-category li { margin: 4px 0; }
+.html-preview .summary-box { background: #eef4fb; border-right: 3px solid #4a7fd9;
+  padding: 12px 16px; border-radius: 4px; margin: 20px 0; font-size: 13px; }
+.html-preview .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.html-preview .gallery figure { margin: 0; background: #fafaf8; border-radius: 6px; overflow: hidden; border: 1px solid #e2dcd4; }
+.html-preview .gallery img { width: 100%; height: 100px; object-fit: cover; display: block; background: #e2dcd4; }
+.html-preview .gallery figcaption { padding: 8px; font-size: 11px; text-align: center; }
+.html-preview .key-person, .html-preview .key-organization { color: #4a7fd9; font-weight: 600; }
+.raw-html { background: #0a0d12; color: #a8e5cf; border-radius: 8px; padding: 14px;
+  font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap;
+  word-break: break-word; max-height: 600px; overflow: auto; line-height: 1.5; }
+[data-theme="light"] .raw-html { background: #f0f4f0; color: #1e5a3a; }
+
+.content-table tr.row-thead td { background: #17261f; font-weight: 700; }
+.content-table tr.row-trow td { background: #121a17; }
+[data-theme="light"] .content-table tr.row-thead td { background: #e3f3ea; }
+[data-theme="light"] .content-table tr.row-trow td { background: #f3faf6; }
+.marker-badge.thead, .marker-badge.trow { background: rgba(78,201,161,0.25); color: var(--green); }
+.html-preview .key-concept { color: #b45309; font-weight: 600; }
+.html-preview .key-figures-box { margin: 14px 0; padding: 12px 16px; border-radius: 10px; background: #eef6f1; border: 1px solid #cfe3d6; }
+.html-preview .key-figures-title { font-weight: 700; margin: 0 0 6px; }
+.html-preview .lesson-table-wrap { margin: 14px 0; overflow-x: auto; }
+.html-preview table.lesson-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.html-preview table.lesson-table caption { caption-side: top; text-align: start; font-weight: 700; padding-bottom: 6px; }
+.html-preview table.lesson-table th, .html-preview table.lesson-table td { border: 1px solid #d5dde5; padding: 6px 10px; text-align: start; }
+.html-preview table.lesson-table thead th { background: #e3eef9; }
+.html-preview table.lesson-table tbody th { background: #f4f7fa; font-weight: 600; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 40% 60%; }
+  .editor-wrap { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 data-i18n="appTitle">Geography Lesson Format Editor · Contract geo-v1</h1>
+  <span class="hint" data-i18n="hint">Paste the AI output — parsed, validated, previewed.</span>
+  <span class="spacer"></span>
+  <button id="btn-theme" title="Toggle theme">🌙</button>
+  <select id="lang-select" title="Language">
+    <option value="en">EN</option>
+    <option value="ar">AR</option>
+    <option value="fr">FR</option>
+  </select>
+  <button id="btn-sample" data-i18n="loadSample">Load sample</button>
+  <button id="btn-clear" data-i18n="clear">Clear</button>
+  <button id="btn-copy-raw" class="primary" data-i18n="copyRaw">Copy raw</button>
+</header>
+
+<main>
+  <section class="editor-wrap">
+    <div class="gutter" id="gutter">1</div>
+    <textarea id="src" spellcheck="false" placeholder="Paste the AI output here (starting with === META ===)..."></textarea>
+  </section>
+
+  <section class="view">
+    <nav class="tabs" id="tabs">
+      <button data-tab="content" class="active"><span data-i18n="tabContent">Content</span></button>
+      <button data-tab="meta"><span data-i18n="tabMeta">Meta</span></button>
+      <button data-tab="definitions"><span data-i18n="tabDefinitions">Definitions</span></button>
+      <button data-tab="gallery"><span data-i18n="tabGallery">Gallery</span></button>
+      <button data-tab="keywords"><span data-i18n="tabKeywords">Keywords</span></button>
+      <button data-tab="validation"><span data-i18n="tabValidation">Validation</span> <span class="badge hidden" id="errBadge">0</span></button>
+      <button data-tab="export"><span data-i18n="tabExport">Generator Export</span></button>
+      <button data-tab="htmlpreview"><span data-i18n="tabHtmlPreview">HTML Preview</span></button>
+    </nav>
+    <div class="tab-content" id="tabContent"></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   1. CONSTANTS (mirror the generator)
+   ═══════════════════════════════════════════════════════════ */
+
+const DEF_CATEGORIES = [
+  { cat: 'persons',       cls: 'key-persons',       itemCls: 'key-person',       headerKey: 'defPersons',       arLabel: '👤 شخصيات',          enLabel: '👤 Persons',        frLabel: '👤 Personnes' },
+  { cat: 'locations',     cls: 'key-locations',     itemCls: 'key-location',     headerKey: 'defLocations',     arLabel: '🌍 دول ومناطق',     enLabel: '🌍 Countries & regions', frLabel: '🌍 Pays et régions' },
+  { cat: 'years',         cls: 'key-years',         itemCls: 'key-year',         headerKey: 'defYears',         arLabel: '📅 سنوات وفترات',    enLabel: '📅 Years & periods', frLabel: '📅 Années et périodes' },
+  { cat: 'concepts',      cls: 'key-concepts',      itemCls: 'key-concept',      headerKey: 'defConcepts',      arLabel: '💡 مفاهيم ومصطلحات', enLabel: '💡 Concepts & terms', frLabel: '💡 Concepts et termes' },
+  { cat: 'organizations', cls: 'key-organizations', itemCls: 'key-organization', headerKey: 'defOrganizations', arLabel: '🏢 منظمات ومؤسسات',  enLabel: '🏢 Organizations',  frLabel: '🏢 Organisations' },
+  { cat: 'treaties',      cls: 'key-treaties',      itemCls: 'key-treaty',       headerKey: 'defTreaty',        arLabel: '📜 معاهدات واتفاقيات', enLabel: '📜 Treaties & agreements', frLabel: '📜 Traités et accords' },
+  { cat: 'others',        cls: 'key-others',        itemCls: 'key-other',        headerKey: 'defOthers',        arLabel: '📌 أخرى',           enLabel: '📌 Other',          frLabel: '📌 Autres' }
+];
+
+const VALID_CLASSES = new Set([
+  'key-person', 'key-location', 'key-year', 'key-concept',
+  'key-organization', 'key-treaty', 'key-other'
+]);
+
+const KEY_REGEX = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+const MARKER_ROW_CLASS = {
+  h2: 'row-sec',
+  h4: 'row-sub',
+  h4indent: 'row-subdeep',
+  prob: 'row-prob',
+  li: 'row-li',
+  plain: 'row-plain',
+  thead: 'row-thead',
+  trow: 'row-trow'
+};
+
+/* ═══════════════════════════════════════════════════════════
+   2. UI TEXT (en / ar / fr)
+   ═══════════════════════════════════════════════════════════ */
+
+const UI_TEXT = {
+  en: {
+    appTitle: "Geography Lesson Format Editor · Contract geo-v1",
+    hint: "Paste the AI output — parsed, validated, previewed.",
+    loadSample: "Load sample", clear: "Clear", copyRaw: "Copy raw", copied: "Copied!",
+    editorPlaceholder: "Paste the AI output here (starting with === META ===)...",
+    tabContent: "Content", tabMeta: "Meta", tabDefinitions: "Definitions", tabGallery: "Gallery",
+    tabKeywords: "Keywords", tabValidation: "Validation", tabExport: "Generator Export", tabHtmlPreview: "HTML Preview",
+    pastePrompt: "Paste the AI output on the left.",
+    noMeta: "No META section found.", noContent: "No CONTENT section found.",
+    noGallery: "No GALLERY section found.", noKeywords: "No KEYWORDS section found.",
+    colAr: "Arabic (with markers)", colEn: "English", colFr: "Français",
+    alignedMsg: "✓ Aligned — AR {ar} effective ({arAll} incl. wrappers) · EN {en} · FR {fr}",
+    notAlignedMsg: "⚠ Not aligned — AR {ar} effective · EN {en} · FR {fr}",
+    structureNote: "Structure tiers: # title | roman=I → <h2> · ## 1. title | alpha=1 → <h3> · ### أ. title | alpha=أ → <h4>. Blocks: ::figures ID (title line + \"- \" figures) → key-figures-box · ::table ID (caption, \"^ \" header row, \"~ \" body rows, cells separated by ¦) → lesson-table.",
+    autoTag: "auto", emptyTag: "empty", itemsCount: "{n} item(s)", autoDef: "(auto defN)",
+    yearPureNote: "✓ pure year (no data-i18n on title)", allEmpty: "All categories are empty.",
+    keywordCount: "{n} keyword(s)", missingSuffix: "(missing)",
+    colText: "Text", colClass: "Class", colDefKey: "Def Key",
+    vErrors: "Errors", vWarnings: "Warnings", vArEff: "AR eff", vEn: "EN", vFr: "FR", vDefs: "Defs", vGallery: "Gallery",
+    errorsSection: "Errors", warningsSection: "Warnings",
+    noErrors: "No errors detected.", noWarnings: "No warnings.",
+    showVerbatimLog: "Show verbatim log", hideVerbatimLog: "Hide verbatim log", copyLog: "Copy log",
+    explanationLabel: "Explanation",
+    exportIntro: "The Bulk Import block is what you paste into the generator's «📥 استيراد شامل» tab. The per-tab blocks are for editing one tab at a time.",
+    bulkTitle: "📥 Bulk Import (primary)", bulkDesc: "Paste into the «استيراد شامل» tab in one shot.",
+    perTabTitle: "Per-tab exports (secondary)",
+    metaExportTitle: "📋 Meta tab", metaExportDesc: "Year / Module / Title / Summary / URLs.",
+    contentExportTitle: "📝 Content tab", contentExportDesc: "AR / EN / FR blocks (markers + keys + attrs).",
+    defsExportTitle: "📚 Definitions tab", defsExportDesc: "All categories with TITLE / KEY / DESC lines.",
+    galleryExportTitle: "🗺️ Gallery tab", galleryExportDesc: "Each image with SRC and 3 captions.",
+    keywordsExportTitle: "🔑 Keywords tab", keywordsExportDesc: "Per-language keyword lists with class + def key.",
+    copy: "Copy", rendered: "Rendered", rawHtml: "Raw HTML body"
+  },
+  ar: {
+    appTitle: "محرر صيغة دروس الجغرافيا · العقد geo-v1",
+    hint: "الصق مخرجات الذكاء الاصطناعي — تحليل وتحقق ومعاينة.",
+    loadSample: "تحميل نموذج", clear: "مسح", copyRaw: "نسخ الخام", copied: "تم النسخ!",
+    editorPlaceholder: "الصق مخرجات الذكاء الاصطناعي هنا (تبدأ بـ === META ===)...",
+    tabContent: "المحتوى", tabMeta: "المعلومات", tabDefinitions: "التعريفات", tabGallery: "المعرض",
+    tabKeywords: "الكلمات المفتاحية", tabValidation: "التحقق", tabExport: "تصدير المولّد", tabHtmlPreview: "معاينة HTML",
+    pastePrompt: "الصق مخرجات الذكاء الاصطناعي على اليسار.",
+    noMeta: "لم يتم العثور على قسم META.", noContent: "لم يتم العثور على قسم CONTENT.",
+    noGallery: "لم يتم العثور على قسم GALLERY.", noKeywords: "لم يتم العثور على قسم KEYWORDS.",
+    colAr: "العربية (مع العلامات)", colEn: "الإنجليزية", colFr: "الفرنسية",
+    alignedMsg: "✓ متطابق — AR {ar} فعلي ({arAll} مع الأغلفة) · EN {en} · FR {fr}",
+    notAlignedMsg: "⚠ غير متطابق — AR {ar} فعلي · EN {en} · FR {fr}",
+    structureNote: "مستويات البنية: # عنوان | roman=I ← <h2> · ## 1. عنوان | alpha=1 ← <h3> · ### أ. عنوان | alpha=أ ← <h4>. الكتل: ::figures ID (سطر عنوان + أرقام \"- \") ← key-figures-box · ::table ID (عنوان، صف رأس \"^ \"، صفوف \"~ \"، الخلايا مفصولة بـ ¦) ← lesson-table.",
+    autoTag: "تلقائي", emptyTag: "فارغ", itemsCount: "{n} عنصر", autoDef: "(defN تلقائي)",
+    yearPureNote: "✓ سنة صافية (بدون data-i18n على العنوان)", allEmpty: "جميع الفئات فارغة.",
+    keywordCount: "{n} كلمة مفتاحية", missingSuffix: "(مفقودة)",
+    colText: "النص", colClass: "الفئة", colDefKey: "مفتاح التعريف",
+    vErrors: "الأخطاء", vWarnings: "التحذيرات", vArEff: "AR فعلي", vEn: "EN", vFr: "FR", vDefs: "تعريفات", vGallery: "معرض",
+    errorsSection: "الأخطاء", warningsSection: "التحذيرات",
+    noErrors: "لا توجد أخطاء.", noWarnings: "لا توجد تحذيرات.",
+    showVerbatimLog: "إظهار السجل الحرفي", hideVerbatimLog: "إخفاء السجل الحرفي", copyLog: "نسخ السجل",
+    explanationLabel: "الشرح",
+    exportIntro: "كتلة «الاستيراد الشامل» هي ما تلصقه في تبويب «📥 استيراد شامل» بالمولّد. كتل التبويبات الفرعية لتحرير تبويب واحد في كل مرة.",
+    bulkTitle: "📥 استيراد شامل (أساسي)", bulkDesc: "الصق في تبويب «استيراد شامل» دفعة واحدة.",
+    perTabTitle: "تصدير التبويبات (ثانوي)",
+    metaExportTitle: "📋 تبويب المعلومات", metaExportDesc: "السنة / المحور / العنوان / الخلاصة / الروابط.",
+    contentExportTitle: "📝 تبويب المحتوى", contentExportDesc: "كتل AR / EN / FR (العلامات + المفاتيح + السمات).",
+    defsExportTitle: "📚 تبويب التعريفات", defsExportDesc: "كل الفئات مع أسطر TITLE / KEY / DESC.",
+    galleryExportTitle: "🗺️ تبويب المعرض", galleryExportDesc: "كل صورة مع SRC وثلاثة تعليقات.",
+    keywordsExportTitle: "🔑 تبويب الكلمات المفتاحية", keywordsExportDesc: "قوائم الكلمات لكل لغة مع الفئة ومفتاح التعريف.",
+    copy: "نسخ", rendered: "معروض", rawHtml: "HTML الخام"
+  },
+  fr: {
+    appTitle: "Éditeur de format de leçon de géographie · Contrat geo-v1",
+    hint: "Collez la sortie de l'IA — analysée, validée, prévisualisée.",
+    loadSample: "Charger l'exemple", clear: "Effacer", copyRaw: "Copier brut", copied: "Copié !",
+    editorPlaceholder: "Collez la sortie de l'IA ici (commençant par === META ===)...",
+    tabContent: "Contenu", tabMeta: "Métadonnées", tabDefinitions: "Définitions", tabGallery: "Galerie",
+    tabKeywords: "Mots-clés", tabValidation: "Validation", tabExport: "Export générateur", tabHtmlPreview: "Aperçu HTML",
+    pastePrompt: "Collez la sortie de l'IA à gauche.",
+    noMeta: "Aucune section META trouvée.", noContent: "Aucune section CONTENT trouvée.",
+    noGallery: "Aucune section GALLERY trouvée.", noKeywords: "Aucune section KEYWORDS trouvée.",
+    colAr: "Arabe (avec marqueurs)", colEn: "Anglais", colFr: "Français",
+    alignedMsg: "✓ Aligné — AR {ar} effectif ({arAll} avec enveloppes) · EN {en} · FR {fr}",
+    notAlignedMsg: "⚠ Non aligné — AR {ar} effectif · EN {en} · FR {fr}",
+    structureNote: "Niveaux : # titre | roman=I → <h2> · ## 1. titre | alpha=1 → <h3> · ### أ. titre | alpha=أ → <h4>. Blocs : ::figures ID (titre + chiffres \"- \") → key-figures-box · ::table ID (légende, ligne d'en-tête \"^ \", lignes \"~ \", cellules séparées par ¦) → lesson-table.",
+    autoTag: "auto", emptyTag: "vide", itemsCount: "{n} élément(s)", autoDef: "(defN auto)",
+    yearPureNote: "✓ année pure (pas de data-i18n sur le titre)", allEmpty: "Toutes les catégories sont vides.",
+    keywordCount: "{n} mot(s)-clé(s)", missingSuffix: "(manquant)",
+    colText: "Texte", colClass: "Classe", colDefKey: "Clé def",
+    vErrors: "Erreurs", vWarnings: "Avertissements", vArEff: "AR eff", vEn: "EN", vFr: "FR", vDefs: "Défs", vGallery: "Galerie",
+    errorsSection: "Erreurs", warningsSection: "Avertissements",
+    noErrors: "Aucune erreur détectée.", noWarnings: "Aucun avertissement.",
+    showVerbatimLog: "Afficher le journal verbatim", hideVerbatimLog: "Masquer le journal verbatim", copyLog: "Copier le journal",
+    explanationLabel: "Explication",
+    exportIntro: "Le bloc « Import global » est celui à coller dans l'onglet «📥 استيراد شامل» du générateur. Les blocs par onglet servent à éditer un onglet à la fois.",
+    bulkTitle: "📥 Import global (principal)", bulkDesc: "À coller dans l'onglet «استيراد شامل» en une fois.",
+    perTabTitle: "Exports par onglet (secondaires)",
+    metaExportTitle: "📋 Onglet Méta", metaExportDesc: "Année / Module / Titre / Résumé / URLs.",
+    contentExportTitle: "📝 Onglet Contenu", contentExportDesc: "Blocs AR / EN / FR (marqueurs + clés + attributs).",
+    defsExportTitle: "📚 Onglet Définitions", defsExportDesc: "Toutes les catégories avec lignes TITLE / KEY / DESC.",
+    galleryExportTitle: "🗺️ Onglet Galerie", galleryExportDesc: "Chaque image avec SRC et 3 légendes.",
+    keywordsExportTitle: "🔑 Onglet Mots-clés", keywordsExportDesc: "Listes par langue avec classe + clé def.",
+    copy: "Copier", rendered: "Rendu", rawHtml: "Corps HTML brut"
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   3. RULE EXPLANATIONS (en / ar / fr)
+   ═══════════════════════════════════════════════════════════ */
+
+const RULE_EXPLANATIONS = {
+  BLOCK_SYNTAX: {
+    en: "A block line must be exactly \"::wrap CLASS#ID\", \"::figures ID\", \"::table ID\" or \"::end\"."
+  },
+  BLOCK_ID_DUPLICATE: {
+    en: "Block ids become HTML ids, so each must be unique in the lesson."
+  },
+  BLOCK_NESTED: {
+    en: "::figures and ::table blocks cannot contain other blocks. Close them with ::end before opening the next block.",
+    ar: "لا يمكن وضع كتل داخل ::figures أو ::table. أغلقها بـ ::end قبل فتح كتلة جديدة.",
+    fr: "Les blocs ::figures et ::table ne peuvent pas en contenir d'autres. Fermez-les avec ::end avant d'ouvrir le suivant."
+  },
+  FIGURES_STRUCTURE: {
+    en: "A ::figures block is: one plain title line, then only \"- value+unit: indicator year\" items, then ::end."
+  },
+  FIGURES_EMPTY: {
+    en: "A ::figures block needs at least one \"- \" item. Remove it or add the key statistics."
+  },
+  FIGURE_ITEM_FORMAT: {
+    en: "Each key figure must follow \"<value + unit>: <indicator> <year>\", e.g. \"3.9%: GDP growth rate in 2024.\".",
+    ar: "يجب أن يتبع كل رقم مفتاحي الصيغة «القيمة + الوحدة: المؤشر السنة»، مثل «3.9%: نسبة نمو الناتج الداخلي الخام سنة 2024.».",
+    fr: "Chaque chiffre clé suit le modèle « valeur + unité : indicateur année », p. ex. « 3,9 % : taux de croissance du PIB en 2024. »."
+  },
+  FIGURE_NO_YEAR: {
+    en: "A statistic without a year is useless in geography: always state the year (or period) of measurement in the same line.",
+    ar: "الإحصائية دون سنة لا قيمة لها في الجغرافيا: اذكر دائماً سنة (أو فترة) القياس في السطر نفسه.",
+    fr: "Une statistique sans année est inutilisable en géographie : indiquez toujours l'année (ou la période) de mesure dans la même ligne."
+  },
+  TABLE_STRUCTURE: {
+    en: "A ::table block is: caption line, header row \"^ a ¦ b ¦ c\", then body rows \"~ a ¦ b ¦ c\" (each with a KEY), then ::end.",
+    ar: "كتلة ::table: سطر العنوان، ثم صف الرأس \"^ أ ¦ ب ¦ ج\"، ثم صفوف \"~ أ ¦ ب ¦ ج\" (لكل صف KEY)، ثم ::end.",
+    fr: "Un bloc ::table : ligne de légende, ligne d'en-tête \"^ a ¦ b ¦ c\", puis lignes \"~ a ¦ b ¦ c\" (chacune avec une KEY), puis ::end."
+  },
+  TABLE_NO_HEADER: {
+    en: "The line after the caption must be the header row starting with \"^ \"."
+  },
+  TABLE_ROW_OUTSIDE: {
+    en: "Lines starting with \"^ \" or \"~ \" are table rows and must sit inside a ::table … ::end block."
+  },
+  TABLE_KEY_MISSING: {
+    en: "Every table row needs a KEY (| compareRow1). The generator derives one key per cell from it: compareRow1C1, compareRow1C2 …"
+  },
+  TABLE_KEY_COLLISION: {
+    en: "A derived cell key (ROWKEY + C + column number) clashes with another key. Rename the row key."
+  },
+  TABLE_COLUMNS: {
+    en: "All rows of a table must have the same number of cells as the header. Cells are separated by ¦ (not |).",
+    ar: "يجب أن يساوي عدد خلايا كل صف عدد خلايا الرأس. تُفصل الخلايا بالرمز ¦ (وليس |).",
+    fr: "Toutes les lignes doivent avoir autant de cellules que l'en-tête. Les cellules sont séparées par ¦ (et non |)."
+  },
+  TABLE_EMPTY_CELL: {
+    en: "Empty cells break the layout and the translation alignment. Write \"—\" when a value does not exist."
+  },
+  TABLE_CELL_ALIGNMENT: {
+    en: "The EN and FR row must have the same number of ¦-separated cells as the AR row, in the same order.",
+    ar: "يجب أن يحتوي سطر EN وFR على عدد خلايا مفصولة بـ ¦ يساوي سطر AR وبالترتيب نفسه.",
+    fr: "La ligne EN et FR doit avoir le même nombre de cellules séparées par ¦ que la ligne AR, dans le même ordre."
+  },
+  TABLE_TOO_WIDE: {
+    en: "More than 5 columns is unreadable on a phone. Split the table or drop columns."
+  },
+  ARABIC_INDIC_DIGITS: {
+    en: "Use Latin digits (0-9) everywhere, also in Arabic text: keyword matching and statistics rely on them.",
+    ar: "استعمل الأرقام اللاتينية (0-9) في كل مكان بما في ذلك النص العربي، فمطابقة الكلمات المفتاحية والإحصائيات تعتمد عليها.",
+    fr: "Utilisez les chiffres latins (0-9) partout, y compris dans le texte arabe : la correspondance des mots-clés en dépend."
+  },
+  DEF_UNKNOWN_CATEGORY: {
+    en: "Allowed definition headings: [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. There is no [EVENTS] in geography.",
+    ar: "عناوين التعريفات المسموح بها: [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. لا يوجد [EVENTS] في الجغرافيا.",
+    fr: "Rubriques autorisées : [PERSONS] [LOCATIONS] [YEARS] [CONCEPTS] [ORGANIZATIONS] [TREATIES] [OTHERS]. Il n'y a pas de [EVENTS] en géographie."
+  },
+  GEO_SUBJECT_MISMATCH: {
+    en: "This editor is for geography. Use \"_geo_\" in the file names (e.g. HGH_y3sec_secEco_geo_lessons_mod1_lesson6.html)."
+  },
+  GALLERY_COUNT: {
+    en: "A geography gallery needs 4–8 items: location map, thematic map(s), a chart/graph, and a photo if useful."
+  },
+  GALLERY_NAME_FORMAT: {
+    en: "Use lowercase snake_case file names that describe the content, ending in .jpg/.png/.webp."
+  },
+  ALIGNMENT: {
+    en: "The AR, EN and FR content blocks must have the same number of effective lines (AR ::wrap/::end wrappers are excluded from the AR count). A mismatch usually means a line was added or dropped in EN or FR — every AR line needs exactly one EN line and one FR line.",
+    ar: "يجب أن تحتوي كتل المحتوى AR وEN وFR على نفس عدد الأسطر الفعلية (تُستثنى أسطر ::wrap/::end من عدّ AR). أي اختلاف يعني عادةً إضافة سطر أو حذفه في EN أو FR — كل سطر AR يحتاج إلى سطر EN وآخر FR.",
+    fr: "Les blocs AR, EN et FR doivent avoir le même nombre de lignes effectives (les enveloppes ::wrap/::end de AR sont exclues du décompte AR). Un écart signifie qu'une ligne a été ajoutée ou supprimée en EN ou FR — chaque ligne AR doit avoir une ligne EN et une ligne FR."
+  },
+  CONTENT_KEY_INVALID: {
+    en: "A content key must be a valid identifier: letters, digits or underscore, starting with a letter or underscore. Fix the KEY suffix on that line.",
+    ar: "يجب أن يكون مفتاح المحتوى معرّفاً صالحاً: حروف أو أرقام أو شرطة سفلية، ويبدأ بحرف أو شرطة سفلية. صحّح لاحقة KEY في ذلك السطر.",
+    fr: "Une clé de contenu doit être un identifiant valide : lettres, chiffres ou souligné, commençant par une lettre ou un souligné. Corrigez le suffixe KEY de cette ligne."
+  },
+  CONTENT_KEY_DUPLICATE: {
+    en: "The same content key appears on two lines. Keys become data-i18n identifiers, so they must be unique. Rename one of them.",
+    ar: "المفتاح نفسه يظهر في سطرين. تصبح المفاتيح معرّفات data-i18n، لذا يجب أن تكون فريدة. أعد تسمية أحدهما.",
+    fr: "La même clé de contenu apparaît sur deux lignes. Les clés deviennent des identifiants data-i18n, elles doivent donc être uniques. Renommez l'une d'elles."
+  },
+  ROMAN_ON_NON_H2: {
+    en: "roman= is only valid on a '# ' heading (which renders as <h2>). Remove it from this line, or change the marker to '# '.",
+    ar: "سمة roman= صالحة فقط على عنوان '# ' (يُعرض كـ <h2>). احذفها من هذا السطر، أو غيّر العلامة إلى '# '.",
+    fr: "roman= n'est valide que sur un titre '# ' (rendu en <h2>). Retirez-la de cette ligne, ou changez le marqueur en '# '."
+  },
+  ALPHA_ON_NON_H4: {
+    en: "alpha= is only valid on '## ' or '### ' headings. Remove it, or change the marker accordingly.",
+    ar: "سمة alpha= صالحة فقط على عناوين '## ' أو '### '. احذفها أو غيّر العلامة وفقاً لذلك.",
+    fr: "alpha= n'est valide que sur les titres '## ' ou '### '. Retirez-la, ou changez le marqueur en conséquence."
+  },
+  INDENT_REDUNDANT: {
+    en: "The '###' marker already produces the indented <h4> tier. indent=1 is redundant there. Remove it (per the contract, do not use indent=1 in new lessons).",
+    ar: "العلامة '###' تنتج بالفعل المستوى <h4> المُزاح. السمة indent=1 زائدة هناك. احذفها (حسب العقد، لا تستخدم indent=1 في الدروس الجديدة).",
+    fr: "Le marqueur '###' produit déjà le niveau <h4> indenté. indent=1 y est redondant. Retirez-le (selon le contrat, ne pas utiliser indent=1 dans les nouvelles leçons)."
+  },
+  H4_ALPHA_LETTERED: {
+    en: "A '## ' heading with a lettered alpha (أ/ب/ج/د or a/b/c) does not become the numbered <h3> tier — it renders as a non-indented <h4>. The standard pattern for lettered sub-items is '### ' with alpha=<letter>. Use '## ' only with alpha=<digit> for numbered subsections.",
+    ar: "عنوان '## ' مع alpha حرفي (أ/ب/ج/د أو a/b/c) لا يصبح مستوى <h3> المرقّم — بل يُعرض كـ <h4> غير مُزاح. النمط القياسي للعناصر الحرفية هو '### ' مع alpha=<حرف>. استخدم '## ' فقط مع alpha=<رقم> للعناصر المرقّمة.",
+    fr: "Un titre '## ' avec un alpha lettré (أ/ب/ج/د ou a/b/c) ne devient pas le niveau <h3> numéroté — il est rendu en <h4> non indenté. Le modèle standard pour les sous-éléments lettrés est '### ' avec alpha=<lettre>. Utilisez '## ' uniquement avec alpha=<chiffre> pour les sous-sections numérotées."
+  },
+  H4INDENT_ALPHA_NUMERIC: {
+    en: "A '### ' heading with a numeric alpha renders as an indented <h4>, not the numbered <h3> tier. Use '## ' with alpha=<digit> for numbered subsections.",
+    ar: "عنوان '### ' مع alpha رقمي يُعرض كـ <h4> مُزاح، وليس مستوى <h3> المرقّم. استخدم '## ' مع alpha=<رقم> للعناصر المرقّمة.",
+    fr: "Un titre '### ' avec un alpha numérique est rendu en <h4> indenté, pas le niveau <h3> numéroté. Utilisez '## ' avec alpha=<chiffre> pour les sous-sections numérotées."
+  },
+  WRAPPER_EXTRA_END: {
+    en: "There is a ::end with no matching ::wrap. Every ::end must close a previously opened ::wrap. Remove the extra ::end or add the missing ::wrap.",
+    ar: "يوجد ::end دون ::wrap مطابق. كل ::end يجب أن يغلق ::wrap مفتوحاً سابقاً. احذف ::end الزائد أو أضف ::wrap المفقود.",
+    fr: "Il y a un ::end sans ::wrap correspondant. Chaque ::end doit fermer un ::wrap ouvert précédemment. Supprimez le ::end excédentaire ou ajoutez le ::wrap manquant."
+  },
+  WRAPPER_UNCLOSED: {
+    en: "One or more ::wrap blocks were opened but never closed with ::end. An unclosed wrapper swallows the following section. Add the missing ::end line(s).",
+    ar: "تم فتح كتلة ::wrap أو أكثر دون إغلاقها بـ ::end. الغلاف غير المغلق يبتلع القسم التالي. أضف أسطر ::end المفقودة.",
+    fr: "Un ou plusieurs blocs ::wrap ont été ouverts sans être fermés par ::end. Une enveloppe non fermée engloutit la section suivante. Ajoutez la ou les lignes ::end manquantes."
+  },
+  KEYWORD_COUNT_MISMATCH: {
+    en: "The number of keywords differs per language. The generator adds one row across all three languages at once, so keep the counts equal (same index order in AR/EN/FR).",
+    ar: "عدد الكلمات المفتاحية يختلف بين اللغات. المولّد يضيف صفاً واحداً في اللغات الثلاث معاً، لذا حافظ على تساوي الأعداد (نفس الترتيب في AR/EN/FR).",
+    fr: "Le nombre de mots-clés diffère selon la langue. Le générateur ajoute une ligne dans les trois langues à la fois ; gardez donc les décomptes égaux (même ordre en AR/EN/FR)."
+  },
+  KEYWORD_DUPLICATE: {
+    en: "The same keyword text appears twice in one language's list. Remove the duplicate.",
+    ar: "نفس نص الكلمة المفتاحية يظهر مرتين في قائمة لغة واحدة. احذف المكرر.",
+    fr: "Le même texte de mot-clé apparaît deux fois dans la liste d'une langue. Supprimez le doublon."
+  },
+  KEYWORD_CLASS_INVALID: {
+    en: "The keyword class is not one of the allowed classes: key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other.",
+    ar: "فئة الكلمة المفتاحية ليست من الفئات المسموحة: key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other.",
+    fr: "La classe du mot-clé n'est pas l'une des classes autorisées : key-person, key-location, key-event, key-year, key-treaty, key-organization, key-other."
+  },
+  KEYWORD_CASE_MISMATCH: {
+    en: "The keyword appears in the content only with a different letter case. This is an ERROR: the site highlighter is case-sensitive, so the keyword will not be highlighted or linked to its definition. Write the keyword exactly as it appears in the content (or change the content).",
+    ar: "تظهر الكلمة المفتاحية في المحتوى بحالة أحرف مختلفة فقط. هذا خطأ: فالتمييز بين الحروف الكبيرة والصغيرة مفعّل في التلوين، فلن تُبرز الكلمة ولن تُربط بتعريفها. اكتبها تماماً كما في المحتوى (أو عدّل المحتوى).",
+    fr: "Le mot-clé n'apparaît dans le contenu qu'avec une casse différente. C'est une ERREUR : le surlignage du site est sensible à la casse, le mot-clé ne sera ni surligné ni relié à sa définition. Écrivez-le exactement comme dans le contenu (ou modifiez le contenu)."
+  },
+  KEYWORD_MISSING_VERBATIM: {
+    en: "A keyword must be an EXACT, case-sensitive substring of the lesson body in the same language (same letters, diacritics, digits and spacing). It is not taken from DEFINITIONS: a definition title such as \"Founding of Carthage (814 BC)\" is not a source for keywords. Copy the words that really appear in the content (e.g. \"founded in 814 BC\"), or reword the content line so it contains the keyword. The error message shows the closest text found.",
+    ar: "يجب أن تكون الكلمة المفتاحية جزءاً نصياً مطابقاً تماماً (مع حساسية الحروف) لنص الدرس بالجزء نفسه من اللغة (نفس الحروف والتشكيل والأرقام والمسافات). ولا تؤخذ من التعريفات: فعنوان تعريف مثل «تأسيس قرطاج (814 ق.م)» ليس مصدراً للكلمات المفتاحية. انسخ الكلمات الموجودة فعلاً في المحتوى (مثل «تأسست قرطاج»)، أو عدّل سطر المحتوى ليتضمن الكلمة. تعرض رسالة الخطأ أقرب نص وُجد.",
+    fr: "Un mot-clé doit être une sous-chaîne EXACTE (sensible à la casse) du corps de la leçon dans la même langue (mêmes lettres, diacritiques, chiffres et espaces). Il ne provient pas des DÉFINITIONS : un titre de définition comme « Fondation de Carthage (814 av. J.-C.) » n'est pas une source de mots-clés. Recopiez les mots qui figurent réellement dans le contenu (p. ex. « fondée en 814 av. J.-C. »), ou reformulez la ligne pour qu'elle contienne le mot-clé. Le message d'erreur indique le texte le plus proche trouvé."
+  },
+  DEFKEY_MISSING: {
+    en: "A keyword references a definition key (i18n) that does not exist in DEFINITIONS. Add the missing definition or fix the key.",
+    ar: "كلمة مفتاحية تشير إلى مفتاح تعريف (i18n) غير موجود في DEFINITIONS. أضف التعريف المفقود أو صحّح المفتاح.",
+    fr: "Un mot-clé référence une clé de définition (i18n) qui n'existe pas dans DEFINITIONS. Ajoutez la définition manquante ou corrigez la clé."
+  },
+  DEFKEY_INVALID: {
+    en: "A definition key is not a valid identifier (letters, digits, underscore; starting with a letter or underscore). Fix the KEY: line.",
+    ar: "مفتاح تعريف ليس معرّفاً صالحاً (حروف/أرقام/شرطة سفلية، يبدأ بحرف أو شرطة سفلية). صحّح سطر KEY:.",
+    fr: "Une clé de définition n'est pas un identifiant valide (lettres, chiffres, souligné ; commençant par une lettre ou un souligné). Corrigez la ligne KEY:."
+  },
+  DEFKEY_DUPLICATE: {
+    en: "Two definitions share the same key. Definition keys must be unique because they become data-i18n identifiers. Rename one.",
+    ar: "تعريفان يتشاركان نفس المفتاح. مفاتيح التعريفات يجب أن تكون فريدة لأنها تصبح معرّفات data-i18n. أعد تسمية أحدهما.",
+    fr: "Deux définitions partagent la même clé. Les clés de définition doivent être uniques car elles deviennent des identifiants data-i18n. Renommez l'une d'elles."
+  },
+  DEFKEY_AUTO: {
+    en: "This definition has no explicit KEY: line, so an auto key (defN) is used. Add a semantic KEY: line for stability across edits.",
+    ar: "هذا التعريف لا يحتوي على سطر KEY: صريح، لذا يُستخدم مفتاح تلقائي (defN). أضف سطر KEY: دلالياً لضمان الاستقرار عند التعديل.",
+    fr: "Cette définition n'a pas de ligne KEY: explicite ; une clé auto (defN) est utilisée. Ajoutez une ligne KEY: sémantique pour la stabilité."
+  },
+  DEFKEY_YEAR_NAMING: {
+    en: "Year keys must start with defYear followed by letters or digits: defYear1934, defYear814 (3 digits), defYear5th4th (centuries), defYear1930s (decade), defYearLate3rd. The number of digits is free; era (BC/AD/Hijri) belongs in the title, not the key.",
+    ar: "مفتاح السنة يبدأ بـ defYear ثم حروف أو أرقام: defYear1934، defYear814، defYear5th4th (قرون)، defYear1930s (عقد). عدد الأرقام حر، والحقبة (ق.م / م / هـ) تُكتب في العنوان لا في المفتاح.",
+    fr: "La clé d'année commence par defYear suivi de lettres ou chiffres : defYear1934, defYear814, defYear5th4th (siècles), defYear1930s (décennie). Le nombre de chiffres est libre ; l'ère (av./apr. J.-C., hégire) va dans le titre, pas dans la clé."
+  },
+  DEFKEY_NONYEAR_YEARLIKE: {
+    en: "A definition outside [YEARS] uses a key that looks like a year key (defYear<YYYY>). That suggests a miscategorised item.",
+    ar: "تعريف خارج [YEARS] يستخدم مفتاحاً يشبه مفاتيح السنوات (defYear<YYYY>). هذا يوحي بعنصر في الفئة الخاطئة.",
+    fr: "Une définition hors [YEARS] utilise une clé ressemblant à une clé d'année (defYear<YYYY>). Cela suggère un élément mal catégorisé."
+  },
+  YEAR_TITLE_NOT_NUMBER: {
+    en: "A year title may be a number with any digits (814), a number with an era (814 ق.م, 196 BC, 1445 هـ), a decade, a century or a period in words. It is flagged only when empty or longer than 60 characters (likely a sentence).",
+    ar: "عنوان السنة قد يكون رقماً بأي عدد من الخانات، أو رقماً مع حقبة (814 ق.م، 1445 هـ)، أو عقداً أو قرناً أو فترة بالكلمات. يُنبَّه فقط إذا كان فارغاً أو أطول من 60 حرفاً (يشبه جملة).",
+    fr: "Un titre d'année peut être un nombre de n'importe quelle longueur, un nombre avec ère (196 av. J.-C., 1445 H), une décennie, un siècle ou une période en toutes lettres. Alerte seulement s'il est vide ou dépasse 60 caractères (probablement une phrase)."
+  },
+  YEAR_TITLE_I18N_MISMATCH: {
+    en: "Only BARE-NUMBER year titles (e.g. 1949) must be identical in AR/EN/FR; for those the generator omits data-i18n. Titles with an era or words (814 ق.م / 814 BC / 814 av. J.-C.) are translated per language.",
+    ar: "عناوين السنوات المجرّدة (رقم فقط مثل 1949) هي التي يجب أن تتطابق في AR/EN/FR، وعندها يحذف المولّد data-i18n. أما العناوين التي فيها حقبة أو كلمات (814 ق.م / 814 BC / 814 av. J.-C.) فتُترجم بكل لغة.",
+    fr: "Seuls les titres d'année NUS (p. ex. 1949) doivent être identiques en AR/EN/FR ; le générateur omet alors data-i18n. Les titres avec ère ou mots (814 ق.م / 814 BC / 814 av. J.-C.) sont traduits par langue."
+  },
+  YEAR_TITLE_NOT_TRANSLATED: {
+    en: "A year title that is not a bare number (e.g. \"814 ق.م\", a century, a period) must be written in each language: \"814 BC\" in EN and \"814 av. J.-C.\" in FR. If EN/FR are empty or just copy the Arabic text, the title stays Arabic when the page language is switched. Only bare digits (e.g. 1949) are identical in all three.",
+    ar: "عنوان السنة الذي ليس رقماً مجرداً (مثل «814 ق.م» أو قرن أو فترة) يجب كتابته بكل لغة: «814 BC» بالإنجليزية و«814 av. J.-C.» بالفرنسية. إذا كان EN/FR فارغاً أو منسوخاً من العربية يبقى العنوان عربياً عند تغيير اللغة. الأرقام المجردة فقط (مثل 1949) تتطابق في اللغات الثلاث.",
+    fr: "Un titre d'année qui n'est pas un simple nombre (p. ex. « 814 ق.م », un siècle, une période) doit être écrit dans chaque langue : « 814 BC » en EN et « 814 av. J.-C. » en FR. Si EN/FR sont vides ou copient l'arabe, le titre reste en arabe au changement de langue. Seuls les nombres nus (p. ex. 1949) sont identiques dans les trois langues."
+  },
+  DEF_EMPTY_TITLE: {
+    en: "A definition has an empty title in one language. Fill it in so the definition renders in every language.",
+    ar: "تعريف يحتوي على عنوان فارغ في إحدى اللغات. املأه ليظهر التعريف في كل اللغات.",
+    fr: "Une définition a un titre vide dans une langue. Remplissez-le pour que la définition s'affiche dans toutes les langues."
+  },
+  DEF_EMPTY_DESC: {
+    en: "A definition has an empty description in one language. Fill it in.",
+    ar: "تعريف يحتوي على وصف فارغ في إحدى اللغات. املأه.",
+    fr: "Une définition a une description vide dans une langue. Remplissez-la."
+  },
+  KEYWORD_EMPTY_TEXT: {
+    en: "A keyword line has empty text in one language. Fill in the keyword text or remove the row.",
+    ar: "سطر كلمة مفتاحية يحتوي على نص فارغ في إحدى اللغات. املأ النص أو احذف الصف.",
+    fr: "Une ligne de mot-clé a un texte vide dans une langue. Remplissez le texte ou supprimez la ligne."
+  },
+  META_MISSING: {
+    en: "A required META field is missing. The generator relies on YEAR_*, MODULE_*, TITLE_*, SUMMARY_*, EXERCISE_URL and FILENAME.",
+    ar: "حقل META مطلوب مفقود. يعتمد المولّد على YEAR_* وMODULE_* وTITLE_* وSUMMARY_* وEXERCISE_URL وFILENAME.",
+    fr: "Un champ META obligatoire est manquant. Le générateur s'appuie sur YEAR_*, MODULE_*, TITLE_*, SUMMARY_*, EXERCISE_URL et FILENAME."
+  },
+  FILENAME_PATTERN: {
+    en: "FILENAME doesn't match the expected pattern HGH_<year>_<subj>_lessons_mod<N>_lesson<N>[_part<P>].html. Check the year key, subject, module and lesson number.",
+    ar: "FILENAME لا يطابق النمط المتوقع HGH_<year>_<subj>_lessons_mod<N>_lesson<N>[_part<P>].html. تحقق من مفتاح السنة والمادة والمحور ورقم الدرس.",
+    fr: "FILENAME ne correspond pas au modèle attendu HGH_<year>_<subj>_lessons_mod<N>_lesson<N>[_part<P>].html. Vérifiez l'année, la matière, le module et le numéro de leçon."
+  },
+  EXERCISE_PATTERN: {
+    en: "EXERCISE_URL doesn't match the expected pattern HGH_<year>_<subj>_exercisess_mod<N>_lesson<N>[_part<P>].html. Note the intentional double 's' in 'exercisess'.",
+    ar: "EXERCISE_URL لا يطابق النمط المتوقع HGH_<year>_<subj>_exercisess_mod<N>_lesson<N>[_part<P>].html. لاحظ حرف 's' المزدوج المقصود في 'exercisess'.",
+    fr: "EXERCISE_URL ne correspond pas au modèle attendu HGH_<year>_<subj>_exercisess_mod<N>_lesson<N>[_part<P>].html. Notez le double 's' volontaire dans 'exercisess'."
+  },
+  GALLERY_EMPTY_SRC: {
+    en: "A gallery item has an empty SRC. Every gallery item needs an image path.",
+    ar: "عنصر معرض يحتوي على SRC فارغ. كل عنصر معرض يحتاج إلى مسار صورة.",
+    fr: "Un élément de galerie a un SRC vide. Chaque élément de galerie a besoin d'un chemin d'image."
+  },
+  GALLERY_SRC_PATTERN: {
+    en: "The gallery SRC doesn't match assets{N}[suffix]/lessons/{subject}/unit{N}/lesson{N}/…. Use descriptive snake_case filenames and the correct lesson folder.",
+    ar: "مسار الصورة SRC لا يطابق assets{N}[suffix]/lessons/{subject}/unit{N}/lesson{N}/…. استخدم أسماء ملفات وصفية بنمط snake_case ومجلد الدرس الصحيح.",
+    fr: "Le SRC de la galerie ne correspond pas à assets{N}[suffix]/lessons/{subject}/unit{N}/lesson{N}/…. Utilisez des noms de fichiers descriptifs en snake_case et le bon dossier de leçon."
+  },
+  GALLERY_EMPTY_CAPTION: {
+    en: "A gallery item has an empty caption in one language. Provide a caption in AR/EN/FR.",
+    ar: "عنصر معرض يحتوي على تعليق فارغ في إحدى اللغات. قدّم تعليقاً في AR/EN/FR.",
+    fr: "Un élément de galerie a une légende vide dans une langue. Fournissez une légende en AR/EN/FR."
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   4. UTILITIES
+   ═══════════════════════════════════════════════════════════ */
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function safeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>')
+    .replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>')
+    .replace(/&lt;br\s*\/?&gt;/g, '<br>');
+}
+function stripTags(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function stripPrefix(text, prefix) {
+  if (!prefix) return text;
+  return text.replace(new RegExp('^' + escapeRegex(prefix) + '\\.?\\s*'), '');
+}
+function isWrapperLine(line) {
+  const t = line.trim();
+  return /^::(wrap|figures|table)(\s|$)/.test(t) || /^::end\s*$/.test(t);
+}
+function parseWrapperLine(line) {
+  const t = line.trim();
+  if (/^::end\s*$/.test(t)) return { type: 'close' };
+  let m = t.match(/^::wrap\s+([\w-]+)(?:#([\w-]+))?$/);
+  if (m) return { type: 'open', kind: 'wrap', cls: m[1], id: m[2] || '' };
+  m = t.match(/^::(figures|table)\s+([\w-]+)$/);
+  if (m) return { type: 'open', kind: m[1], cls: m[1] === 'figures' ? 'key-figures-box' : 'lesson-table-wrap', id: m[2] };
+  return null;
+}
+
+let curLang = 'en';
+function t(key) {
+  return (UI_TEXT[curLang] && UI_TEXT[curLang][key]) || UI_TEXT.en[key] || key;
+}
+function tf(key, vars) {
+  let s = t(key);
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+function catLabel(cd) {
+  return curLang === 'ar' ? cd.arLabel : curLang === 'fr' ? cd.frLabel : cd.enLabel;
+}
+function explain(rule) {
+  const entry = RULE_EXPLANATIONS[rule];
+  if (!entry) return '';
+  return entry[curLang] || entry.en || '';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. PARSER
+   ═══════════════════════════════════════════════════════════ */
+
+function parsePipeSegments(line) {
+  const out = { ar: '', en: '', fr: '' };
+  for (const part of line.split('|')) {
+    const m = part.trim().match(/^(?:TITLE_|DESC_|CAP_)?(AR|EN|FR):\s*([\s\S]*)$/i);
+    if (m) out[m[1].toLowerCase()] = m[2].trim();
+  }
+  return out;
+}
+
+function parseBulk(text) {
+  text = text.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '');
+  const result = {
+    meta: {},
+    content: { ar: [], en: [], fr: [] },
+    definitions: {},
+    gallery: [],
+    keywords: { ar: [], en: [], fr: [] }
+  };
+  DEF_CATEGORIES.forEach(cd => { result.definitions[cd.cat] = []; });
+
+  let section = null, sub = null;
+
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+
+    const secM = line.match(/^===\s*(\w+)\s*===$/);
+    if (secM) { section = secM[1].toUpperCase(); sub = null; continue; }
+
+    if (section === 'META') {
+      const m = line.match(/^([A-Z_]+):\s*(.*)$/);
+      if (m) result.meta[m[1]] = m[2].trim();
+      continue;
+    }
+
+    if (section === 'CONTENT') {
+      const lm = line.match(/^---\s*(AR|EN|FR)\s*---$/);
+      if (lm) { sub = lm[1].toLowerCase(); continue; }
+      if (sub) result.content[sub].push(raw);
+      continue;
+    }
+
+    if (section === 'DEFINITIONS') {
+      const cm = line.match(/^\[(\w+)\]$/);
+      if (cm) {
+        sub = cm[1].toLowerCase();
+        if (!result.definitions[sub]) result.definitions[sub] = [];
+        continue;
+      }
+      if (line === '---' || line === '—') continue;
+      if (!sub) continue;
+      const arr = result.definitions[sub];
+      if (line.startsWith('TITLE_')) {
+        const p = parsePipeSegments(line);
+        arr.push({ customKey: '', title: p, desc: { ar: '', en: '', fr: '' } });
+      } else if (line.startsWith('KEY:')) {
+        if (arr.length) arr[arr.length - 1].customKey = line.slice(4).trim();
+      } else if (line.startsWith('DESC_')) {
+        if (arr.length) arr[arr.length - 1].desc = parsePipeSegments(line);
+      }
+      continue;
+    }
+
+    if (section === 'GALLERY') {
+      const sm = raw.match(/^\s*(\d+)\.\s*SRC:\s*(.*)$/);
+      if (sm) {
+        result.gallery.push({ n: parseInt(sm[1], 10), src: sm[2].trim(), caption: { ar: '', en: '', fr: '' } });
+        continue;
+      }
+      if (line.startsWith('CAP_') && result.gallery.length) {
+        result.gallery[result.gallery.length - 1].caption = parsePipeSegments(line);
+      }
+      continue;
+    }
+
+    if (section === 'KEYWORDS') {
+      const lm = line.match(/^\[(AR|EN|FR)\]$/);
+      if (lm) { sub = lm[1].toLowerCase(); continue; }
+      if (!sub) continue;
+      const parts = line.split('|').map(s => s.trim());
+      const i18nRaw = parts[2] || '';
+      const i18n = (i18nRaw === '—' || i18nRaw === '-' || i18nRaw === '') ? '' : i18nRaw;
+      result.keywords[sub].push({
+        text: parts[0] || '',
+        cls:  parts[1] || 'key-other',
+        i18n
+      });
+    }
+  }
+  return result;
+}
+
+function parseContentLine(raw) {
+  const segments = raw.split('|').map(s => s.trim());
+  let mainPart = segments[0];
+  const keys = [];
+  const attrs = {};
+  for (let i = 1; i < segments.length; i++) {
+    const s = segments[i];
+    if (!s) continue;
+    if (s.includes('=')) {
+      const [k, v] = s.split('=').map(x => x.trim());
+      if (k) attrs[k] = v;
+    } else if (KEY_REGEX.test(s)) {
+      keys.push(s);
+    }
+  }
+  const key = keys[0] || null;
+  let marker = 'plain';
+  let text = mainPart;
+  if (mainPart.startsWith('### '))      { marker = 'h4indent'; text = mainPart.slice(4); }
+  else if (mainPart.startsWith('## '))  { marker = 'h4';       text = mainPart.slice(3); }
+  else if (mainPart.startsWith('# '))   { marker = 'h2';       text = mainPart.slice(2); }
+  else if (mainPart.startsWith('> '))   { marker = 'prob';     text = mainPart.slice(2); }
+  else if (mainPart.startsWith('- '))   { marker = 'li';       text = mainPart.slice(2); }
+  else if (mainPart.startsWith('^ '))   { marker = 'thead';    text = mainPart.slice(2); }
+  else if (mainPart.startsWith('~ '))   { marker = 'trow';     text = mainPart.slice(2); }
+  if (attrs.alpha) text = stripPrefix(text, attrs.alpha);
+  if (attrs.roman) text = stripPrefix(text, attrs.roman);
+  return { marker, text, key, attrs };
+}
+
+function predictOutputTag(p) {
+  if (p.marker === 'h2') {
+    return p.attrs.roman ? `<h2>+roman` : `<h2>`;
+  }
+  if (p.marker === 'h4' || p.marker === 'h4indent') {
+    const hasAlpha = p.attrs.alpha !== undefined;
+    const isNumeric = hasAlpha && /^\d+$/.test(p.attrs.alpha);
+    const isIndent = p.marker === 'h4indent'
+                  || p.attrs.indent === '1'
+                  || p.attrs.indent === 'true';
+    if (hasAlpha && isNumeric && !isIndent) return `<h3>`;
+    if (hasAlpha) return `<h4>+alpha`;
+    return `<h4>`;
+  }
+  if (p.marker === 'thead') return `<tr><th>×N`;
+  if (p.marker === 'trow')  return `<tr><td>×N`;
+  if (p.marker === 'prob') return `<p.prob>`;
+  if (p.marker === 'li')   return `<li>`;
+  return `<p>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. VALIDATION
+   ═══════════════════════════════════════════════════════════ */
+
+function collectAllContentKeys(parsed) {
+  const keys = [];
+  let autoIdx = 0;
+  for (const raw of parsed.content.ar) {
+    if (!raw.trim()) continue;
+    if (isWrapperLine(raw)) continue;
+    const p = parseContentLine(raw);
+    const k = p.key || ('line' + (++autoIdx));
+    keys.push({ key: k, auto: !p.key, raw, marker: p.marker, attrs: p.attrs, text: p.text });
+  }
+  return keys;
+}
+
+function collectAllDefKeys(parsed) {
+  const out = [];
+  DEF_CATEGORIES.forEach(cd => {
+    (parsed.definitions[cd.cat] || []).forEach((item, i) => {
+      const key = item.customKey || ('auto-def' + (out.length + 1));
+      out.push({ key, cat: cd.cat, item, index: i, auto: !item.customKey });
+    });
+  });
+  return out;
+}
+
+function plainTextForLang(parsed, lang) {
+  let out;
+  if (lang === 'ar') {
+    out = parsed.content.ar
+      .filter(l => l.trim() && !isWrapperLine(l))
+      .map(l => stripTags(parseContentLine(l).text))
+      .join('\n');
+  } else {
+    out = parsed.content[lang].filter(l => l.trim()).map(stripTags).join('\n');
+  }
+  /* table cells are separate text nodes on the page, so each cell is its own "line" */
+  return out.replace(/¦/g, '\n');
+}
+
+
+/* ── Closest-match hint for keyword errors (added) ──────────────────────────
+   The site highlighter only wraps text that equals the keyword exactly
+   (case-sensitive, not glued to other letters). When a keyword is not found,
+   we look for the most similar text that DOES exist in the lesson body and
+   show it, so the author can copy it verbatim. */
+function kwLev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function kwStripEdge(w) {
+  return String(w).replace(/^[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+|[,.;:!?()«»"'\u060C\u061B\u061F\[\]{}\u2013\u2014-]+$/g, '');
+}
+function kwSameStem(a, b) {
+  const m = Math.min(a.length, b.length);
+  let n = 0;
+  while (n < m && a.charCodeAt(n) === b.charCodeAt(n)) n++;
+  const isAr = /[\u0600-\u06FF]/.test(a);
+  return n >= Math.max(isAr ? 3 : 4, Math.ceil(m * 0.6));
+}
+function kwClosestMatches(kw, corpus) {
+  const kwWords = String(kw).split(/\s+/).map(kwStripEdge).filter(Boolean);
+  if (!kwWords.length || !corpus) return [];
+  const kwLow = kwWords.map(w => w.toLowerCase());
+  const kwNorm = kwLow.join(' ');
+  const cands = new Map();
+  const lines = String(corpus).split('\n');
+  for (const line of lines) {
+    const words = line.split(/\s+/).filter(Boolean).map(kwStripEdge);
+    for (let size = Math.max(1, kwWords.length - 1); size <= kwWords.length + 1; size++) {
+      for (let i = 0; i + size <= words.length; i++) {
+        const win = words.slice(i, i + size);
+        if (win.some(w => !w)) continue;
+        const winLow = win.map(w => w.toLowerCase());
+        const winNorm = winLow.join(' ');
+        if (Math.abs(winNorm.length - kwNorm.length) > Math.max(6, kwNorm.length)) continue;
+        let ov = 0;
+        for (const k of kwLow) {
+          if (winLow.includes(k)) ov += 1;
+          else if (k.length >= 3 && winLow.some(w => w.length >= 3 && (w.includes(k) || k.includes(w) || kwSameStem(k, w)))) ov += 0.6;
+        }
+        const overlap = ov / kwLow.length;
+        const sim = 1 - kwLev(kwNorm, winNorm) / Math.max(kwNorm.length, winNorm.length, 1);
+        if (overlap === 0 && sim < 0.6) continue;
+        const score = 0.4 * sim + 0.6 * overlap;
+        const txt = win.join(' ');
+        if (score >= 0.3 && score > (cands.get(txt) || 0)) cands.set(txt, score);
+      }
+    }
+  }
+  const sorted = Array.from(cands.entries()).sort((x, y) => y[1] - x[1]);
+  const out = [];
+  for (const [txt] of sorted) {
+    if (out.some(o => o.includes(txt) || txt.includes(o))) continue;
+    out.push(txt);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+function kwExactCaseForm(kw, corpus) {
+  const at = String(corpus).toLowerCase().indexOf(String(kw).toLowerCase());
+  return at >= 0 ? String(corpus).substr(at, String(kw).length) : '';
+}
+function kwVerbatimMessage(kwText, LANG, corpus) {
+  const hints = kwClosestMatches(kwText, corpus);
+  let msg = `Keyword "${kwText}" not found verbatim in ${LANG} content.`;
+  if (hints.length) msg += ` Closest text found in the content: ${hints.map(h => '«' + h + '»').join(' / ')} — use one of these as the keyword, or reword the lesson line.`;
+  else msg += ' No similar text found: a keyword must be an exact substring of the lesson body (definition titles do not count).';
+  return msg;
+}
+function kwCaseMessage(kwText, LANG, corpus) {
+  const form = kwExactCaseForm(kwText, corpus);
+  return `Keyword "${kwText}" (${LANG}) appears only as «${form}» in the content. The highlighter is case-sensitive, so it will NOT be highlighted — write the keyword exactly as «${form}».`;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   GEOGRAPHY BLOCKS — ::figures (key figures) and ::table
+   ═══════════════════════════════════════════════════════════ */
+function splitCells(s) { return String(s).split('¦').map(c => c.trim()); }
+
+function validateBlocks(parsed, pushErr, pushWarn) {
+  const arAll = parsed.content.ar.filter(l => l.trim());
+  const enEff = parsed.content.en.filter(l => l.trim());
+  const frEff = parsed.content.fr.filter(l => l.trim());
+  const allKeys = new Set();
+  for (const raw of arAll) {
+    if (isWrapperLine(raw)) continue;
+    const k = parseContentLine(raw).key;
+    if (k) allKeys.add(k);
+  }
+  const seenIds = new Set();
+  const stack = [];
+  let eff = -1;
+  const finish = b => {
+    if (b.kind === 'figures' && b.items === 0) {
+      pushErr('FIGURES_EMPTY', `::figures "${b.id}" has no "- " items.`);
+    }
+    if (b.kind === 'table') {
+      if (!b.header && !b.hdrErr) pushErr('TABLE_NO_HEADER', `::table "${b.id}" has no header row ("^ cell ¦ cell …").`);
+      else if (b.header && b.rows < 1) pushErr('TABLE_STRUCTURE', `::table "${b.id}" has a header but no body rows ("~ cell ¦ cell …").`);
+      if (b.cols > 5) pushWarn('TABLE_TOO_WIDE', `::table "${b.id}" has ${b.cols} columns — more than 5 is hard to read on a phone.`);
+    }
+  };
+  for (const raw of arAll) {
+    if (isWrapperLine(raw)) {
+      const w = parseWrapperLine(raw);
+      if (!w) {
+        pushErr('BLOCK_SYNTAX', `Malformed block line "${raw.trim().slice(0, 60)}" — expected "::wrap CLASS#ID", "::figures ID" or "::table ID".`);
+        continue;
+      }
+      if (w.type === 'open') {
+        if (w.id) {
+          if (seenIds.has(w.id)) pushErr('BLOCK_ID_DUPLICATE', `Block id "${w.id}" is used more than once.`);
+          seenIds.add(w.id);
+        }
+        const inBlock = stack.some(b => b.kind === 'figures' || b.kind === 'table');
+        if (inBlock) {
+          pushErr('BLOCK_NESTED', `"${raw.trim().slice(0, 50)}" is inside a ::figures / ::table block — blocks cannot be nested.`);
+          stack.push({ kind: 'other' });
+        } else if (w.kind === 'figures' || w.kind === 'table') {
+          stack.push({ kind: w.kind, id: w.id, n: 0, items: 0, rows: 0, cols: 0, header: false, hdrErr: false });
+        } else {
+          stack.push({ kind: 'other' });
+        }
+      } else {
+        const b = stack.pop();
+        if (b) finish(b);
+      }
+      continue;
+    }
+    eff++;
+    const p = parseContentLine(raw);
+    if (/[\u0660-\u0669]/.test(raw)) {
+      pushWarn('ARABIC_INDIC_DIGITS', `Arabic-Indic digits found in AR line "${stripTags(p.text).slice(0, 50)}" — use Latin digits (2024).`);
+    }
+    const top = stack.length ? stack[stack.length - 1] : null;
+    if (!top || (top.kind !== 'figures' && top.kind !== 'table')) {
+      if (p.marker === 'thead' || p.marker === 'trow') {
+        pushErr('TABLE_ROW_OUTSIDE', `Table row "${raw.trim().slice(0, 50)}" is outside a ::table block.`);
+      }
+      continue;
+    }
+    const n = top.n++;
+    const label = stripTags(p.text).slice(0, 40);
+    if (top.kind === 'figures') {
+      if (n === 0) {
+        if (p.marker !== 'plain') pushErr('FIGURES_STRUCTURE', `::figures "${top.id}": the first line must be a plain title line (no marker) — found "${label}".`);
+        continue;
+      }
+      if (p.marker !== 'li') {
+        pushErr('FIGURES_STRUCTURE', `::figures "${top.id}": after the title only "- " items are allowed — found "${label}".`);
+        continue;
+      }
+      top.items++;
+      const txt = stripTags(p.text);
+      if (!/\d/.test(txt) || !/[:：]/.test(txt)) {
+        pushWarn('FIGURE_ITEM_FORMAT', `Figure "${txt.slice(0, 50)}" should read "<value + unit>: <indicator> <year>" (a digit and ":" are expected).`);
+      } else if (!/(?:^|[^0-9])(?:1[5-9]\d{2}|20\d{2})(?![0-9])/.test(txt)) {
+        pushWarn('FIGURE_NO_YEAR', `Figure "${txt.slice(0, 50)}" has no year/period — every statistic must say when it was measured.`);
+      }
+      continue;
+    }
+    /* table */
+    if (n === 0) {
+      if (p.marker !== 'plain') pushErr('TABLE_STRUCTURE', `::table "${top.id}": the first line must be a plain caption line — found "${label}".`);
+      continue;
+    }
+    if (n === 1) {
+      if (p.marker !== 'thead') {
+        pushErr('TABLE_NO_HEADER', `::table "${top.id}": the second line must be the header row ("^ cell ¦ cell …") — found "${label}".`);
+        top.hdrErr = true;
+        continue;
+      }
+      top.header = true;
+    } else {
+      if (p.marker !== 'trow') {
+        pushErr('TABLE_STRUCTURE', `::table "${top.id}": after the header only "~ " body rows are allowed — found "${label}".`);
+        continue;
+      }
+      top.rows++;
+    }
+    const cells = splitCells(p.text);
+    if (!p.key) {
+      pushErr('TABLE_KEY_MISSING', `::table "${top.id}": row "${label}" has no KEY — cell keys are derived from it (KEY + C1, C2 …).`);
+    } else {
+      for (let j = 1; j <= cells.length; j++) {
+        if (allKeys.has(p.key + 'C' + j)) pushErr('TABLE_KEY_COLLISION', `Row key "${p.key}": derived cell key "${p.key}C${j}" is already used by another line.`);
+      }
+    }
+    if (!top.cols) top.cols = cells.length;
+    else if (cells.length !== top.cols) {
+      pushErr('TABLE_COLUMNS', `::table "${top.id}": row "${p.key || label}" has ${cells.length} cells but the header has ${top.cols}.`);
+    }
+    cells.forEach((c, j) => {
+      if (!c) pushWarn('TABLE_EMPTY_CELL', `::table "${top.id}": row "${p.key || label}", cell ${j + 1} is empty — write "—" when there is no data.`);
+    });
+    [['EN', enEff[eff]], ['FR', frEff[eff]]].forEach(([L, line]) => {
+      if (line === undefined) return;
+      const c2 = splitCells(line).length;
+      if (c2 !== cells.length) {
+        pushErr('TABLE_CELL_ALIGNMENT', `::table "${top.id}": row "${p.key || label}" has ${cells.length} AR cells but ${c2} in ${L}.`);
+      }
+    });
+  }
+  stack.forEach(b => finish(b));
+}
+
+function validate(parsed) {
+  const errors = [];
+  const warnings = [];
+  const pushErr  = (rule, text) => errors.push({ rule, text });
+  const pushWarn = (rule, text) => warnings.push({ rule, text });
+
+  // ── 1. Alignment ──
+  const arEff = parsed.content.ar.filter(l => l.trim() && !isWrapperLine(l)).length;
+  const enEff = parsed.content.en.filter(l => l.trim()).length;
+  const frEff = parsed.content.fr.filter(l => l.trim()).length;
+  if (arEff !== enEff || arEff !== frEff) {
+    pushErr('ALIGNMENT', `Content alignment: AR=${arEff}, EN=${enEff}, FR=${frEff} — must match (wrappers excluded from AR count).`);
+  }
+
+  // ── 2. Content keys ──
+  const contentKeys = collectAllContentKeys(parsed);
+  const seenContentKeys = new Map();
+  for (const ck of contentKeys) {
+    if (!ck.auto) {
+      if (!KEY_REGEX.test(ck.key)) {
+        pushErr('CONTENT_KEY_INVALID', `Content key "${ck.key}" is not a valid identifier (letters, digits, underscore).`);
+      }
+      if (seenContentKeys.has(ck.key)) {
+        pushErr('CONTENT_KEY_DUPLICATE', `Duplicate content key "${ck.key}" (also on line: "${ck.raw.slice(0,60)}…").`);
+      }
+      seenContentKeys.set(ck.key, true);
+    }
+  }
+
+  // ── 3. Marker vs attribute consistency ──
+  for (const ck of contentKeys) {
+    if (ck.attrs.roman && ck.marker !== 'h2') {
+      pushErr('ROMAN_ON_NON_H2', `roman= used on marker "${ck.marker}" — only valid on "# " headings.`);
+    }
+    if (ck.attrs.alpha && ck.marker !== 'h4' && ck.marker !== 'h4indent') {
+      pushErr('ALPHA_ON_NON_H4', `alpha= used on marker "${ck.marker}" — only valid on "## " or "### " headings.`);
+    }
+    if (ck.marker === 'h4indent' && ck.attrs.indent !== undefined && ck.attrs.indent !== '1') {
+      pushWarn('INDENT_REDUNDANT', `### marker with indent=${ck.attrs.indent} — "###" already implies indent; attribute is redundant.`);
+    }
+    if (ck.marker === 'h4' && ck.attrs.alpha !== undefined && !/^\d+$/.test(ck.attrs.alpha)) {
+      pushWarn('H4_ALPHA_LETTERED', `"## ${ck.text.slice(0,40)}…" uses lettered alpha="${ck.attrs.alpha}" — will render as non-indented h4. Standard pattern for lettered subsections is "### " with indent=1.`);
+    }
+    if (ck.marker === 'h4indent' && ck.attrs.alpha !== undefined && /^\d+$/.test(ck.attrs.alpha)) {
+      pushWarn('H4INDENT_ALPHA_NUMERIC', `"### ${ck.text.slice(0,40)}…" uses numeric alpha="${ck.attrs.alpha}" — will render as indented h4, not the numbered h3 tier. Use "## " for numbered subsections.`);
+    }
+  }
+
+  // ── 4. Wrapper balance ──
+  let wrapDepth = 0, openCount = 0, closeCount = 0;
+  for (const raw of parsed.content.ar) {
+    if (!raw.trim()) continue;
+    const w = parseWrapperLine(raw);
+    if (!w) continue;
+    if (w.type === 'open') { wrapDepth++; openCount++; }
+    else if (w.type === 'close') { wrapDepth--; closeCount++; if (wrapDepth < 0) pushErr('WRAPPER_EXTRA_END', 'Extra ::end with no matching ::wrap.'); }
+  }
+  if (wrapDepth > 0) pushErr('WRAPPER_UNCLOSED', `${wrapDepth} ::wrap not closed by ::end.`);
+  if (wrapDepth < 0) pushErr('WRAPPER_EXTRA_END', `${Math.abs(wrapDepth)} extra ::end with no matching ::wrap.`);
+
+  // ── 5. Keywords count consistency ──
+  const kAr = parsed.keywords.ar.length;
+  const kEn = parsed.keywords.en.length;
+  const kFr = parsed.keywords.fr.length;
+  if (kAr !== kEn || kAr !== kFr) {
+    pushWarn('KEYWORD_COUNT_MISMATCH', `Keyword counts differ — AR=${kAr}, EN=${kEn}, FR=${kFr}. The generator adds rows across all three at once.`);
+  }
+
+  // ── 6. Duplicate keyword per language ──
+  for (const lang of ['ar','en','fr']) {
+    const seen = new Set();
+    for (const kw of parsed.keywords[lang]) {
+      if (seen.has(kw.text)) pushWarn('KEYWORD_DUPLICATE', `Duplicate keyword in ${lang.toUpperCase()}: "${kw.text}".`);
+      seen.add(kw.text);
+    }
+  }
+
+  // ── 7. Keyword class validity ──
+  for (const lang of ['ar','en','fr']) {
+    for (const kw of parsed.keywords[lang]) {
+      if (kw.cls && !VALID_CLASSES.has(kw.cls)) {
+        pushErr('KEYWORD_CLASS_INVALID', `Invalid class "${kw.cls}" for keyword "${kw.text}" (${lang.toUpperCase()}).`);
+      }
+    }
+  }
+
+  // ── 8. Keyword verbatim in content ──
+  for (const lang of ['ar','en','fr']) {
+    const text = plainTextForLang(parsed, lang);
+    for (const kw of parsed.keywords[lang]) {
+      if (!kw.text) continue;
+      if (!text.includes(kw.text)) {
+        const found = lang !== 'ar' && text.toLowerCase().includes(kw.text.toLowerCase());
+        if (found) {
+          pushErr('KEYWORD_CASE_MISMATCH', kwCaseMessage(kw.text, lang.toUpperCase(), text));
+        } else {
+          pushErr('KEYWORD_MISSING_VERBATIM', kwVerbatimMessage(kw.text, lang.toUpperCase(), text));
+        }
+      }
+    }
+  }
+
+  // ── 9. Def keys exist ──
+  const defKeys = collectAllDefKeys(parsed);
+  const defKeySet = new Set(defKeys.map(d => d.key));
+  for (const lang of ['ar','en','fr']) {
+    for (const kw of parsed.keywords[lang]) {
+      if (kw.i18n && kw.i18n !== '—' && !defKeySet.has(kw.i18n)) {
+        pushErr('DEFKEY_MISSING', `Keyword "${kw.text}" (${lang.toUpperCase()}) references missing definition key "${kw.i18n}".`);
+      }
+    }
+  }
+
+  // ── 10. Duplicate def keys ──
+  const seenDefKeys = new Set();
+  for (const dk of defKeys) {
+    if (!dk.auto) {
+      if (!KEY_REGEX.test(dk.key)) {
+        pushErr('DEFKEY_INVALID', `Definition key "${dk.key}" is not a valid identifier.`);
+      }
+      if (seenDefKeys.has(dk.key)) {
+        pushErr('DEFKEY_DUPLICATE', `Duplicate definition key "${dk.key}".`);
+      }
+      seenDefKeys.add(dk.key);
+    }
+  }
+
+  // ── 11. Def key naming conventions (warnings only) ──
+  for (const dk of defKeys) {
+    if (dk.auto) {
+      pushWarn('DEFKEY_AUTO', `Auto-generated key for definition in [${dk.cat.toUpperCase()}] — set an explicit "KEY:" line for stability.`);
+      continue;
+    }
+    if (dk.cat === 'years' && !/^defYear[A-Za-z0-9]+$/.test(dk.key)) {
+      pushWarn('DEFKEY_YEAR_NAMING', `Year definition key "${dk.key}" should be "defYear" followed by letters/digits only (e.g. defYear1934, defYear814, defYear5th4th, defYear1930s).`);
+    }
+    if (dk.cat !== 'years' && /^defYear\d{1,4}$/.test(dk.key)) {
+      pushWarn('DEFKEY_NONYEAR_YEARLIKE', `Non-year definition key "${dk.key}" looks like a year key.`);
+    }
+  }
+
+  // ── 12. Year title must be pure number ──
+  for (const dk of defKeys) {
+    if (dk.cat !== 'years') continue;
+    const ttl = (dk.item.title.ar || '').trim();
+    if (!ttl || ttl.length > 60) {
+      pushWarn('YEAR_TITLE_NOT_NUMBER', `Year definition "${dk.key}": title "${ttl}" is empty or too long to be a year, era, decade or period label.`);
+    }
+    if (/^\d+$/.test(ttl) && (dk.item.title.ar !== dk.item.title.en || dk.item.title.ar !== dk.item.title.fr)) {
+      pushWarn('YEAR_TITLE_I18N_MISMATCH', `Year definition "${dk.key}": title should be identical in AR/EN/FR (currently "${dk.item.title.ar}" / "${dk.item.title.en}" / "${dk.item.title.fr}").`);
+    }
+  }
+
+  // ── 12b. Non-numeric year titles must be translated (EN/FR not empty-copied from AR) ──
+  for (const dk of defKeys) {
+    if (dk.cat !== 'years') continue;
+    const ttl = (dk.item.title.ar || '').trim();
+    if (!ttl || /^[0-9\u0660-\u0669]+$/.test(ttl)) continue;
+    for (const lang of ['en','fr']) {
+      const v = (dk.item.title[lang] || '').trim();
+      if (v && v === ttl && /[\u0600-\u06FF]/.test(v)) {
+        pushWarn('YEAR_TITLE_NOT_TRANSLATED', `Year definition "${dk.key}": ${lang.toUpperCase()} title is a copy of the Arabic title "${ttl}" — translate it (e.g. 814 BC / 814 av. J.-C.).`);
+      }
+    }
+  }
+
+  // ── 13. Empty fields ──
+  for (const dk of defKeys) {
+    for (const lang of ['ar','en','fr']) {
+      if (!dk.item.title[lang]) pushWarn('DEF_EMPTY_TITLE', `Definition "${dk.key}": empty title ${lang.toUpperCase()}.`);
+      if (!dk.item.desc[lang])  pushWarn('DEF_EMPTY_DESC', `Definition "${dk.key}": empty description ${lang.toUpperCase()}.`);
+    }
+  }
+  for (const lang of ['ar','en','fr']) {
+    for (const kw of parsed.keywords[lang]) {
+      if (!kw.text) pushWarn('KEYWORD_EMPTY_TEXT', `Empty keyword text in ${lang.toUpperCase()}.`);
+    }
+  }
+
+  // ── 13b. Geography blocks (::figures / ::table) + digits ──
+  validateBlocks(parsed, pushErr, pushWarn);
+  for (const cat of Object.keys(parsed.definitions)) {
+    if (!DEF_CATEGORIES.some(cd => cd.cat === cat) && (parsed.definitions[cat] || []).length) {
+      pushErr('DEF_UNKNOWN_CATEGORY', `Definition category [${cat.toUpperCase()}] does not exist for geography lessons (allowed: ${DEF_CATEGORIES.map(cd => cd.cat.toUpperCase()).join(', ')}).`);
+    }
+  }
+
+  // ── 14. Required META ──
+  const requiredMeta = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR',
+                        'TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR',
+                        'EXERCISE_URL','FILENAME'];
+  for (const k of requiredMeta) {
+    if (!parsed.meta[k]) pushErr('META_MISSING', `Missing META field: ${k}`);
+  }
+  if (parsed.meta.FILENAME && !/^HGH_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_geo_lessons_mod\d+_lesson\d+(?:_part\d+)?\.html$/.test(parsed.meta.FILENAME)) {
+    pushWarn('FILENAME_PATTERN', `FILENAME "${parsed.meta.FILENAME}" doesn't match "HGH_<year>_<subj>_lessons_mod<N>_lesson<N>[_part<P>].html".`);
+  }
+  if (parsed.meta.EXERCISE_URL && !/^HGH_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_geo_exercisess_mod\d+_lesson\d+(?:_part\d+)?\.html$/.test(parsed.meta.EXERCISE_URL)) {
+    pushWarn('EXERCISE_PATTERN', `EXERCISE_URL "${parsed.meta.EXERCISE_URL}" doesn't match "HGH_<year>_<subj>_exercisess_mod<N>_lesson<N>[_part<P>].html".`);
+  }
+
+  for (const fld of ['FILENAME', 'EXERCISE_URL']) {
+    if (parsed.meta[fld] && /_his_/.test(parsed.meta[fld])) {
+      pushErr('GEO_SUBJECT_MISMATCH', `${fld} "${parsed.meta[fld]}" contains "_his_" — this is the geography editor; geography files use "_geo_".`);
+    }
+  }
+
+  // ── 15. Gallery srcs ──
+  if (parsed.gallery.length < 4 || parsed.gallery.length > 8) {
+    pushWarn('GALLERY_COUNT', `${parsed.gallery.length} gallery item(s) — geography lessons need 4–8 maps, charts or photos.`);
+  }
+  for (const g of parsed.gallery) {
+    if (!g.src) pushErr('GALLERY_EMPTY_SRC', `Gallery item #${g.n} has empty SRC.`);
+    else if (!/^assets\d+[A-Za-z0-9]*\/lessons\/geography\/unit\d+\/lesson\d+\//.test(g.src)) {
+      pushWarn('GALLERY_SRC_PATTERN', `Gallery item #${g.n}: SRC "${g.src}" doesn't match "assets{N}[suffix]/lessons/{subject}/unit{N}/lesson{N}/…".`);
+    }
+    if (g.src && !/\/[a-z0-9]+(?:_[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/.test(g.src)) {
+      pushWarn('GALLERY_NAME_FORMAT', `Gallery item #${g.n}: file name in "${g.src}" should be lowercase snake_case with an image extension (e.g. algeria_hydrocarbons_map.jpg).`);
+    }
+    for (const lang of ['ar','en','fr']) {
+      if (!g.caption[lang]) pushWarn('GALLERY_EMPTY_CAPTION', `Gallery item #${g.n}: empty caption ${lang.toUpperCase()}.`);
+    }
+  }
+
+  return {
+    errors, warnings,
+    counts: { arEff, enEff, frEff, kAr, kEn, kFr,
+              contentLines: contentKeys.length,
+              defs: defKeys.length,
+              gallery: parsed.gallery.length }
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. RENDERERS
+   ═══════════════════════════════════════════════════════════ */
+
+function renderMeta(parsed) {
+  const keys = Object.keys(parsed.meta);
+  if (!keys.length) return `<p class="no-issues">${esc(t('noMeta'))}</p>`;
+  let html = '<table class="kv-table">';
+  for (const k of keys) {
+    html += `<tr><td class="k">${esc(k)}</td><td class="v">${safeHtml(parsed.meta[k])}</td></tr>`;
+  }
+  html += '</table>';
+  return html;
+}
+
+function renderContent(parsed) {
+  const arLines = parsed.content.ar.filter(l => l.trim());
+  const enLines = parsed.content.en.filter(l => l.trim());
+  const frLines = parsed.content.fr.filter(l => l.trim());
+
+  if (!arLines.length && !enLines.length && !frLines.length) {
+    return `<p class="no-issues">${esc(t('noContent'))}</p>`;
+  }
+
+  const arEff = arLines.filter(l => !isWrapperLine(l)).length;
+  const aligned = arEff === enLines.length && arEff === frLines.length;
+  const alert = aligned
+    ? `<div class="content-ok">${esc(tf('alignedMsg', { ar: arEff, arAll: arLines.length, en: enLines.length, fr: frLines.length }))}</div>`
+    : `<div class="content-alert">${esc(tf('notAlignedMsg', { ar: arEff, en: enLines.length, fr: frLines.length }))}</div>`;
+
+  const structureNote = `<div class="structure-note">${esc(t('structureNote'))}</div>`;
+
+  let html = alert + structureNote + '<table class="content-table"><colgroup><col><col><col></colgroup>';
+  html += `<thead><tr><th>${esc(t('colAr'))}</th><th>${esc(t('colEn'))}</th><th>${esc(t('colFr'))}</th></tr></thead><tbody>`;
+
+  let enIdx = 0, frIdx = 0;
+  for (const arRaw of arLines) {
+    if (!arRaw.trim()) continue;
+
+    const w = parseWrapperLine(arRaw);
+    if (w) {
+      const label = w.type === 'open'
+        ? (w.kind === 'wrap' ? `::wrap ${w.cls}${w.id ? '#' + w.id : ''}` : `::${w.kind} ${w.id}`)
+        : `::end`;
+      html += `<tr class="wrap-row"><td colspan="3">${esc(label)}</td></tr>`;
+      continue;
+    }
+
+    const p = parseContentLine(arRaw);
+    const enText = enLines[enIdx++] || '';
+    const frText = frLines[frIdx++] || '';
+    const mismatch = !enText || !frText;
+
+    const markerLabel = { h2: '#', h4: '##', h4indent: '###', prob: '>', li: '-', plain: '·', thead: '^', trow: '~' }[p.marker];
+    const badge = `<span class="marker-badge ${p.marker}">${esc(markerLabel)}</span>`;
+    const outTag = `<span class="out-tag">→ ${esc(predictOutputTag(p))}</span>`;
+    const keyChip = p.key ? `<span class="key-chip">${esc(p.key)}</span>` : `<span class="key-chip" style="background:rgba(232,196,84,0.15);color:var(--yellow)">${esc(t('autoTag'))}</span>`;
+    const attrChips = Object.entries(p.attrs).map(([k,v]) => `<span class="attr-chip">${esc(k)}=${esc(v)}</span>`).join('');
+
+    let prefixHtml = '';
+    if (p.attrs.roman) prefixHtml += `<span class="roman-prefix">${esc(p.attrs.roman)}.</span>`;
+    if (p.attrs.alpha) {
+      const isNumeric = /^\d+$/.test(p.attrs.alpha);
+      const cls = isNumeric ? 'ordinal-prefix' : 'alpha-prefix';
+      prefixHtml += `<span class="${cls}">${esc(p.attrs.alpha)}.</span>`;
+    }
+    if (p.marker === 'h4indent') prefixHtml += `<span class="indent-mark">↳</span> `;
+
+    const rowClass = mismatch ? 'mismatch' : (MARKER_ROW_CLASS[p.marker] || 'row-plain');
+    html += `<tr class="${rowClass}">`;
+    html += `<td dir="rtl" class="col-ar">${badge}${outTag}${prefixHtml}${safeHtml(p.text)} ${keyChip}${attrChips}</td>`;
+    html += `<td dir="ltr" class="col-en">${safeHtml(enText)}</td>`;
+    html += `<td dir="ltr" class="col-fr">${safeHtml(frText)}</td>`;
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderDefinitions(parsed) {
+  let html = '';
+  let hasAny = false;
+  for (const cd of DEF_CATEGORIES) {
+    const items = parsed.definitions[cd.cat] || [];
+    if (!items.length) {
+      html += `<h3 class="cat-title">${esc(catLabel(cd))} — ${esc(t('emptyTag'))}</h3>`;
+      continue;
+    }
+    hasAny = true;
+    html += `<h3 class="cat-title">${esc(catLabel(cd))} — ${esc(tf('itemsCount', { n: items.length }))}</h3>`;
+    for (const it of items) {
+      const key = it.customKey || t('autoDef');
+      const keyWarn = !it.customKey ? ' warn' : '';
+      const isYearPure = cd.cat === 'years'
+        && /^\d+$/.test((it.title.ar||'').trim())
+        && it.title.ar.trim() === it.title.en.trim()
+        && it.title.ar.trim() === it.title.fr.trim();
+      const yearNote = isYearPure ? `<span class="year-pure-note">${esc(t('yearPureNote'))}</span>` : '';
+      html += `<div class="def-card">`;
+      html += `<span class="def-key${keyWarn}">${esc(key)}</span>${yearNote}`;
+      html += `<table class="def-table">`;
+      for (const lang of ['ar','en','fr']) {
+        const dir = lang === 'ar' ? 'rtl' : 'ltr';
+        html += `<tr><td class="lang">${lang.toUpperCase()}</td><td dir="${dir}"><strong>${safeHtml(it.title[lang]||'')}</strong></td></tr>`;
+        html += `<tr><td class="lang desc">${lang.toUpperCase()}</td><td dir="${dir}" class="desc">${safeHtml(it.desc[lang]||'')}</td></tr>`;
+      }
+      html += `</table></div>`;
+    }
+  }
+  if (!hasAny) html = `<p class="empty">${esc(t('allEmpty'))}</p>` + html;
+  return html;
+}
+
+function renderGallery(parsed) {
+  if (!parsed.gallery.length) return `<p class="no-issues">${esc(t('noGallery'))}</p>`;
+  let html = '';
+  for (const g of parsed.gallery) {
+    html += `<div class="gallery-item">`;
+    html += `<span class="gallery-num">#${esc(g.n)}</span>`;
+    html += `<div class="gallery-src">${esc(g.src)}</div>`;
+    html += `<div class="gallery-cap">`;
+    for (const lang of ['ar','en','fr']) {
+      const dir = lang === 'ar' ? 'rtl' : 'ltr';
+      html += `<div class="cap-row"><span class="lang">${lang.toUpperCase()}</span><span dir="${dir}">${safeHtml(g.caption[lang]||'')}</span></div>`;
+    }
+    html += `</div></div>`;
+  }
+  return html;
+}
+
+function renderKeywords(parsed) {
+  const any = ['ar','en','fr'].some(l => parsed.keywords[l].length);
+  if (!any) return `<p class="no-issues">${esc(t('noKeywords'))}</p>`;
+
+  const defKeySet = new Set(collectAllDefKeys(parsed).map(d => d.key));
+  const plainTexts = {
+    ar: plainTextForLang(parsed, 'ar'),
+    en: plainTextForLang(parsed, 'en'),
+    fr: plainTextForLang(parsed, 'fr')
+  };
+
+  let html = '';
+  for (const lang of ['ar','en','fr']) {
+    const list = parsed.keywords[lang];
+    html += `<h3 class="kw-lang-title">${lang.toUpperCase()} — ${esc(tf('keywordCount', { n: list.length }))}</h3>`;
+    if (!list.length) { html += `<p class="empty">— (${esc(t('emptyTag'))})</p>`; continue; }
+    html += `<table class="kw-table"><thead><tr><th style="width:38%">${esc(t('colText'))}</th><th style="width:30%">${esc(t('colClass'))}</th><th style="width:32%">${esc(t('colDefKey'))}</th></tr></thead><tbody>`;
+    for (const kw of list) {
+      const defValid = !kw.i18n || defKeySet.has(kw.i18n);
+      const defClass = defValid ? (kw.i18n ? '' : 'dash') : 'bad';
+      const defLabel = kw.i18n ? esc(kw.i18n) : '—';
+      const found = plainTexts[lang].includes(kw.text);
+      html += `<tr class="${found ? '' : 'bad-text'}">`;
+      html += `<td class="text" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(kw.text)}${found ? '' : ` <span style="color:var(--red)">${esc(t('missingSuffix'))}</span>`}</td>`;
+      html += `<td class="cls"><span class="pill">${esc(kw.cls)}</span></td>`;
+      html += `<td class="def ${defClass}">${defLabel}</td>`;
+      html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+  return html;
+}
+
+function buildVerbatimLog(v) {
+  const lines = [];
+  lines.push('=== VALIDATION LOG ===');
+  lines.push(`Errors: ${v.errors.length}   Warnings: ${v.warnings.length}`);
+  lines.push('');
+  lines.push('--- ERRORS ---');
+  if (!v.errors.length) lines.push('(none)');
+  v.errors.forEach(e => lines.push(`[${e.rule}] ✗ ${e.text}`));
+  lines.push('');
+  lines.push('--- WARNINGS ---');
+  if (!v.warnings.length) lines.push('(none)');
+  v.warnings.forEach(w => lines.push(`[${w.rule}] ! ${w.text}`));
+  return lines.join('\n');
+}
+
+function renderValidation(parsed, v) {
+  const errN = v.errors.length;
+  const warnN = v.warnings.length;
+  let html = '<div class="validation-summary">';
+  html += `<div class="vcard ${errN ? 'err' : 'ok'}"><div class="vlabel">${esc(t('vErrors'))}</div><div class="vvalue">${errN}</div></div>`;
+  html += `<div class="vcard ${warnN ? 'warn' : 'ok'}"><div class="vlabel">${esc(t('vWarnings'))}</div><div class="vvalue">${warnN}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">${esc(t('vArEff'))}</div><div class="vvalue">${v.counts.arEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">${esc(t('vEn'))}</div><div class="vvalue">${v.counts.enEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">${esc(t('vFr'))}</div><div class="vvalue">${v.counts.frEff}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">${esc(t('vDefs'))}</div><div class="vvalue">${v.counts.defs}</div></div>`;
+  html += `<div class="vcard"><div class="vlabel">${esc(t('vGallery'))}</div><div class="vvalue">${v.counts.gallery}</div></div>`;
+  html += '</div>';
+
+  // Verbatim log toggle
+  html += `<div class="log-toolbar">`;
+  html += `<button id="btn-toggle-log">${esc(t('showVerbatimLog'))}</button>`;
+  html += `<button id="btn-copy-log">${esc(t('copyLog'))}</button>`;
+  html += `</div>`;
+  html += `<pre class="verbatim-log" id="verbatim-log" style="display:none">${esc(buildVerbatimLog(v))}</pre>`;
+
+  html += `<div class="vsection-title">${esc(t('errorsSection'))}</div>`;
+  if (!errN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${esc(t('noErrors'))}</span></div>`;
+  for (const e of v.errors) {
+    const exp = explain(e.rule);
+    html += `<div class="vmsg error"><span class="icon">✗</span><div class="vmsg-body">`;
+    html += `<span class="vmsg-rule">${esc(e.rule)}</span>`;
+    html += `<div class="vmsg-text">${esc(e.text)}</div>`;
+    if (exp) html += `<div class="vmsg-explain"><strong>${esc(t('explanationLabel'))}:</strong> ${esc(exp)}</div>`;
+    html += `</div></div>`;
+  }
+
+  html += `<div class="vsection-title">${esc(t('warningsSection'))}</div>`;
+  if (!warnN) html += `<div class="vmsg ok"><span class="icon">✓</span><span>${esc(t('noWarnings'))}</span></div>`;
+  for (const w of v.warnings) {
+    const exp = explain(w.rule);
+    html += `<div class="vmsg warn"><span class="icon">!</span><div class="vmsg-body">`;
+    html += `<span class="vmsg-rule">${esc(w.rule)}</span>`;
+    html += `<div class="vmsg-text">${esc(w.text)}</div>`;
+    if (exp) html += `<div class="vmsg-explain"><strong>${esc(t('explanationLabel'))}:</strong> ${esc(exp)}</div>`;
+    html += `</div></div>`;
+  }
+  return html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. GENERATOR EXPORT
+   ═══════════════════════════════════════════════════════════ */
+
+function buildBulkBlock(parsed) {
+  const lines = [];
+  lines.push('=== META ===');
+  const metaOrder = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR',
+                     'TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR',
+                     'EXERCISE_URL','FILENAME'];
+  for (const k of metaOrder) {
+    if (parsed.meta[k] !== undefined) lines.push(`${k}: ${parsed.meta[k]}`);
+  }
+  lines.push('', '=== CONTENT ===', '');
+  lines.push('--- AR ---');
+  parsed.content.ar.forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- EN ---');
+  parsed.content.en.forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- FR ---');
+  parsed.content.fr.forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '=== DEFINITIONS ===', '');
+  for (const cd of DEF_CATEGORIES) {
+    lines.push(`[${cd.cat.toUpperCase()}]`);
+    const items = parsed.definitions[cd.cat] || [];
+    if (!items.length) { lines.push(''); continue; }
+    for (const it of items) {
+      lines.push(`TITLE_AR: ${it.title.ar} | TITLE_EN: ${it.title.en} | TITLE_FR: ${it.title.fr}`);
+      if (it.customKey) lines.push(`KEY: ${it.customKey}`);
+      lines.push(`DESC_AR: ${it.desc.ar} | DESC_EN: ${it.desc.en} | DESC_FR: ${it.desc.fr}`);
+      lines.push('---');
+    }
+  }
+  lines.push('', '=== GALLERY ===', '');
+  parsed.gallery.forEach((g, i) => {
+    lines.push(`${i+1}. SRC: ${g.src}`);
+    lines.push(`   CAP_AR: ${g.caption.ar} | CAP_EN: ${g.caption.en} | CAP_FR: ${g.caption.fr}`);
+  });
+  lines.push('', '=== KEYWORDS ===', '');
+  for (const lang of ['ar','en','fr']) {
+    lines.push(`[${lang.toUpperCase()}]`);
+    for (const kw of parsed.keywords[lang]) {
+      const def = kw.i18n || '—';
+      lines.push(`${kw.text} | ${kw.cls} | ${def}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+function buildMetaExport(parsed) {
+  const rows = [];
+  const metaOrder = ['YEAR_AR','YEAR_EN','YEAR_FR','MODULE_AR','MODULE_EN','MODULE_FR',
+                     'TITLE_AR','TITLE_EN','TITLE_FR','SUMMARY_AR','SUMMARY_EN','SUMMARY_FR',
+                     'EXERCISE_URL','FILENAME'];
+  for (const k of metaOrder) {
+    if (parsed.meta[k] !== undefined) rows.push(`${k}: ${parsed.meta[k]}`);
+  }
+  return rows.join('\n');
+}
+
+function buildContentExport(parsed) {
+  const lines = [];
+  lines.push('--- AR ---');
+  parsed.content.ar.forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- EN ---');
+  parsed.content.en.forEach(l => { if (l.trim()) lines.push(l); });
+  lines.push('', '--- FR ---');
+  parsed.content.fr.forEach(l => { if (l.trim()) lines.push(l); });
+  return lines.join('\n');
+}
+
+function buildDefinitionsExport(parsed) {
+  const lines = [];
+  for (const cd of DEF_CATEGORIES) {
+    lines.push(`[${cd.cat.toUpperCase()}]`);
+    const items = parsed.definitions[cd.cat] || [];
+    if (!items.length) { lines.push(''); continue; }
+    for (const it of items) {
+      lines.push(`TITLE_AR: ${it.title.ar} | TITLE_EN: ${it.title.en} | TITLE_FR: ${it.title.fr}`);
+      if (it.customKey) lines.push(`KEY: ${it.customKey}`);
+      lines.push(`DESC_AR: ${it.desc.ar} | DESC_EN: ${it.desc.en} | DESC_FR: ${it.desc.fr}`);
+      lines.push('---');
+    }
+  }
+  return lines.join('\n');
+}
+
+function buildGalleryExport(parsed) {
+  return parsed.gallery.map((g, i) =>
+    `${i+1}. SRC: ${g.src}\n   CAP_AR: ${g.caption.ar} | CAP_EN: ${g.caption.en} | CAP_FR: ${g.caption.fr}`
+  ).join('\n');
+}
+
+function buildKeywordsExport(parsed) {
+  const lines = [];
+  for (const lang of ['ar','en','fr']) {
+    lines.push(`[${lang.toUpperCase()}]`);
+    for (const kw of parsed.keywords[lang]) {
+      const def = kw.i18n || '—';
+      lines.push(`${kw.text} | ${kw.cls} | ${def}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+function makeExportBlock(id, title, desc, content) {
+  return `<div class="export-block">
+    <div class="export-head">
+      <div><h4>${esc(title)}</h4><div class="desc">${esc(desc)}</div></div>
+      <button class="export-copy" data-target="${id}">${esc(t('copy'))}</button>
+    </div>
+    <div class="export-body" id="${id}">${esc(content)}</div>
+  </div>`;
+}
+
+function renderExport(parsed) {
+  const bulk = buildBulkBlock(parsed);
+  let html = `<p class="no-issues" style="font-style:normal">${esc(t('exportIntro'))}</p>`;
+  html += makeExportBlock('export-bulk', t('bulkTitle'), t('bulkDesc'), bulk);
+  html += `<h3 class="cat-title">${esc(t('perTabTitle'))}</h3>`;
+  html += makeExportBlock('export-meta', t('metaExportTitle'), t('metaExportDesc'), buildMetaExport(parsed));
+  html += makeExportBlock('export-content', t('contentExportTitle'), t('contentExportDesc'), buildContentExport(parsed));
+  html += makeExportBlock('export-defs', t('defsExportTitle'), t('defsExportDesc'), buildDefinitionsExport(parsed));
+  html += makeExportBlock('export-gallery', t('galleryExportTitle'), t('galleryExportDesc'), buildGalleryExport(parsed));
+  html += makeExportBlock('export-keywords', t('keywordsExportTitle'), t('keywordsExportDesc'), buildKeywordsExport(parsed));
+  return html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9. HTML PREVIEW (mirrors the generator)
+   ═══════════════════════════════════════════════════════════ */
+
+function buildBodyHTML(parsed) {
+  const parts = [];
+  const meta = parsed.meta;
+  parts.push(`<div class="year-section">${safeHtml(meta.YEAR_AR || '')}</div>`);
+  parts.push(`<div class="module">${safeHtml(meta.MODULE_AR || '')}</div>`);
+  parts.push(`<h1>${safeHtml(meta.TITLE_AR || '')}</h1>`);
+
+  const arLines = parsed.content.ar.filter(l => l.trim());
+  const enLines = parsed.content.en.filter(l => l.trim());
+  const frLines = parsed.content.fr.filter(l => l.trim());
+
+  let inUL = false, enIdx = 0, frIdx = 0;
+  const flushUL = () => { if (inUL) { parts.push('</ul>'); inUL = false; } };
+  const stack = [];
+  let tbl = null;
+  const renderTable = tb => {
+    let h = `<div class="lesson-table-wrap"${tb.id ? ` id="${esc(tb.id)}"` : ''}><table class="lesson-table">`;
+    if (tb.caption) h += `<caption>${safeHtml(tb.caption)}</caption>`;
+    if (tb.head) h += '<thead><tr>' + splitCells(tb.head).map(c => `<th scope="col">${safeHtml(c)}</th>`).join('') + '</tr></thead>';
+    h += '<tbody>' + tb.body.map(r => '<tr>' + splitCells(r).map((c, k) => k === 0 ? `<th scope="row">${safeHtml(c)}</th>` : `<td>${safeHtml(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+    return h;
+  };
+
+  for (const raw of arLines) {
+    const w = parseWrapperLine(raw);
+    if (w) {
+      flushUL();
+      if (w.type === 'open') {
+        stack.push(w.kind);
+        if (w.kind === 'table') tbl = { id: w.id, caption: '', head: '', body: [] };
+        else parts.push(`<div class="${esc(w.cls)}"${w.id ? ` id="${esc(w.id)}"` : ''}>`);
+      } else {
+        const k = stack.pop();
+        if (k === 'table' && tbl) { parts.push(renderTable(tbl)); tbl = null; }
+        else parts.push('</div>');
+      }
+      continue;
+    }
+    const p = parseContentLine(raw);
+    const enText = enLines[enIdx++] || p.text;
+    const frText = frLines[frIdx++] || p.text;
+    if (tbl) {
+      if (p.marker === 'thead') tbl.head = p.text;
+      else if (p.marker === 'trow') tbl.body.push(p.text);
+      else if (!tbl.caption) tbl.caption = p.text;
+      continue;
+    }
+    if (p.marker === 'li') {
+      if (!inUL) { parts.push('<ul>'); inUL = true; }
+      parts.push(`<li>${safeHtml(p.text)}</li>`);
+      continue;
+    }
+    flushUL();
+    if (p.marker === 'h2') {
+      const prefix = p.attrs.roman ? `<span class="roman-number">${esc(p.attrs.roman)}</span> ` : '';
+      parts.push(`<h2 class="section-title">${prefix}${safeHtml(p.text)}</h2>`);
+      continue;
+    }
+    if (p.marker === 'h4' || p.marker === 'h4indent') {
+      const hasAlpha = p.attrs.alpha !== undefined;
+      const isNumeric = hasAlpha && /^\d+$/.test(p.attrs.alpha);
+      const isIndent = p.marker === 'h4indent'
+                    || p.attrs.indent === '1'
+                    || p.attrs.indent === 'true';
+      if (hasAlpha && isNumeric && !isIndent) {
+        parts.push(`<h3 class="sub-numeric-title"><span class="ordinal-number">${esc(p.attrs.alpha)}</span>. ${safeHtml(p.text)}</h3>`);
+      } else if (hasAlpha) {
+        parts.push(`<h4 class="sub-alpha-title"><span class="alpha-number">${esc(p.attrs.alpha)}</span>. ${safeHtml(p.text)}</h4>`);
+      } else {
+        parts.push(`<h4 class="sub-alpha-title">${safeHtml(p.text)}</h4>`);
+      }
+      continue;
+    }
+    if (p.marker === 'prob') {
+      parts.push(`<p class="lesson-problematique">${safeHtml(p.text)}</p>`);
+      continue;
+    }
+    if (stack.length && stack[stack.length - 1] === 'figures') {
+      parts.push(`<p class="key-figures-title">${safeHtml(p.text)}</p>`);
+      continue;
+    }
+    parts.push(`<p>${safeHtml(p.text)}</p>`);
+  }
+  flushUL();
+
+  const defHTML = [];
+  for (const cd of DEF_CATEGORIES) {
+    const items = parsed.definitions[cd.cat] || [];
+    if (!items.length) continue;
+    const li = items.map(it => {
+      const strong = `<strong class="${cd.itemCls}">${safeHtml(it.title.ar)}</strong>`;
+      return `<li>${strong}: <span>${safeHtml(it.desc.ar)}</span></li>`;
+    }).join('');
+    defHTML.push(`<div class="definition-category ${cd.cls}"><h3>${catLabel(cd)}</h3><ul>${li}</ul></div>`);
+  }
+  if (defHTML.length) {
+    parts.push('<h2>📖</h2>');
+    parts.push(defHTML.join(''));
+  }
+
+  parts.push(`<div class="summary-box">${safeHtml(meta.SUMMARY_AR || '')}</div>`);
+
+  if (parsed.gallery.length) {
+    parts.push('<h2>🗺️ خرائط ومعطيات مصورة</h2>');
+    parts.push('<div class="gallery">');
+    for (const g of parsed.gallery) {
+      parts.push(`<figure><img src="${esc(g.src)}" alt="${esc(g.caption.ar)}"><figcaption>${safeHtml(g.caption.ar)}</figcaption></figure>`);
+    }
+    parts.push('</div>');
+  }
+
+  return parts.join('\n');
+}
+
+function renderHTMLPreview(parsed) {
+  const body = buildBodyHTML(parsed);
+  let html = '<div class="preview-toggle">';
+  html += `<button class="active" data-preview="rendered">${esc(t('rendered'))}</button>`;
+  html += `<button data-preview="raw">${esc(t('rawHtml'))}</button>`;
+  html += '</div>';
+  html += `<div class="html-preview" id="preview-rendered">${body}</div>`;
+  html += `<pre class="raw-html" id="preview-raw" style="display:none">${esc(body)}</pre>`;
+  return html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. APP
+   ═══════════════════════════════════════════════════════════ */
+
+const src = document.getElementById('src');
+const gutter = document.getElementById('gutter');
+const tabContent = document.getElementById('tabContent');
+const tabsEl = document.getElementById('tabs');
+const errBadge = document.getElementById('errBadge');
+const langSelect = document.getElementById('lang-select');
+
+let parsed = null;
+let validation = null;
+let activeTab = 'content';
+let renderTimer = null;
+
+function updateGutter() {
+  const n = src.value.split('\n').length;
+  gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+}
+
+function setTab(tab) {
+  activeTab = tab;
+  for (const btn of tabsEl.querySelectorAll('button[data-tab]')) {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  }
+  renderTab();
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = t('copied');
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1200);
+  }
+}
+
+function renderTab() {
+  if (!parsed) { tabContent.innerHTML = `<p class="no-issues">${esc(t('pastePrompt'))}</p>`; return; }
+  if (activeTab === 'content')        tabContent.innerHTML = renderContent(parsed);
+  else if (activeTab === 'meta')      tabContent.innerHTML = renderMeta(parsed);
+  else if (activeTab === 'definitions') tabContent.innerHTML = renderDefinitions(parsed);
+  else if (activeTab === 'gallery')   tabContent.innerHTML = renderGallery(parsed);
+  else if (activeTab === 'keywords')  tabContent.innerHTML = renderKeywords(parsed);
+  else if (activeTab === 'validation') tabContent.innerHTML = renderValidation(parsed, validation);
+  else if (activeTab === 'export')    tabContent.innerHTML = renderExport(parsed);
+  else if (activeTab === 'htmlpreview') tabContent.innerHTML = renderHTMLPreview(parsed);
+
+  // Export copy buttons
+  tabContent.querySelectorAll('.export-copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      copyText(target.textContent, btn);
+    });
+  });
+  // Preview toggle
+  tabContent.querySelectorAll('.preview-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabContent.querySelectorAll('.preview-toggle button').forEach(b => b.classList.toggle('active', b === btn));
+      const mode = btn.dataset.preview;
+      document.getElementById('preview-rendered').style.display = mode === 'rendered' ? '' : 'none';
+      document.getElementById('preview-raw').style.display = mode === 'raw' ? '' : 'none';
+    });
+  });
+  // Verbatim log toggle & copy
+  const logToggle = document.getElementById('btn-toggle-log');
+  const logCopy = document.getElementById('btn-copy-log');
+  const logBox = document.getElementById('verbatim-log');
+  if (logToggle && logBox) {
+    logToggle.addEventListener('click', () => {
+      const showing = logBox.style.display !== 'none';
+      logBox.style.display = showing ? 'none' : '';
+      logToggle.textContent = showing ? t('showVerbatimLog') : t('hideVerbatimLog');
+    });
+  }
+  if (logCopy && logBox) {
+    logCopy.addEventListener('click', () => copyText(logBox.textContent, logCopy));
+  }
+}
+
+function doRender() {
+  const text = src.value;
+  if (!text.trim()) {
+    parsed = { meta: {}, content: { ar: [], en: [], fr: [] }, definitions: {}, gallery: [], keywords: { ar: [], en: [], fr: [] } };
+    DEF_CATEGORIES.forEach(cd => { parsed.definitions[cd.cat] = []; });
+    validation = { errors: [], warnings: [], counts: { arEff:0, enEff:0, frEff:0, kAr:0, kEn:0, kFr:0, contentLines:0, defs:0, gallery:0 } };
+    errBadge.classList.add('hidden');
+    renderTab();
+    return;
+  }
+  parsed = parseBulk(text);
+  validation = validate(parsed);
+  const n = validation.errors.length;
+  if (n > 0) { errBadge.textContent = n; errBadge.classList.remove('hidden'); }
+  else { errBadge.classList.add('hidden'); }
+  renderTab();
+}
+
+function scheduleRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(doRender, 120);
+}
+
+/* ── Theme ── */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('btn-theme');
+  btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+  try { localStorage.setItem('lfe-theme', theme); } catch {}
+}
+function initTheme() {
+  let theme = 'dark';
+  try { theme = localStorage.getItem('lfe-theme') || 'dark'; } catch {}
+  applyTheme(theme);
+}
+document.getElementById('btn-theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ── Language ── */
+function applyI18n() {
+  document.documentElement.lang = curLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  src.placeholder = t('editorPlaceholder');
+}
+function setLang(lang) {
+  curLang = lang;
+  try { localStorage.setItem('lfe-lang', lang); } catch {}
+  langSelect.value = lang;
+  applyI18n();
+  renderTab();
+}
+function initLang() {
+  let lang = 'en';
+  try { lang = localStorage.getItem('lfe-lang') || 'en'; } catch {}
+  if (!UI_TEXT[lang]) lang = 'en';
+  curLang = lang;
+  langSelect.value = lang;
+  applyI18n();
+}
+langSelect.addEventListener('change', () => setLang(langSelect.value));
+
+/* ── Wire up ── */
+src.addEventListener('input', () => { updateGutter(); scheduleRender(); });
+src.addEventListener('scroll', () => { gutter.scrollTop = src.scrollTop; });
+for (const btn of tabsEl.querySelectorAll('button[data-tab]')) {
+  btn.addEventListener('click', () => setTab(btn.dataset.tab));
+}
+document.getElementById('btn-clear').addEventListener('click', () => {
+  src.value = ''; updateGutter(); doRender();
+});
+document.getElementById('btn-copy-raw').addEventListener('click', () => {
+  copyText(src.value, document.getElementById('btn-copy-raw'));
+});
+
+/* ═══════════════════════════════════════════════════════════
+   11. SAMPLE (matches the contract exactly — with Part II)
+   ═══════════════════════════════════════════════════════════ */
+
+const SAMPLE = `=== META ===
+YEAR_AR: الثالثة ثانوي، شعبة الاقتصاد والتصرف
+YEAR_EN: 3rd Secondary, Economy and Management Section
+YEAR_FR: 3ème secondaire, section économie et gestion
+MODULE_AR: الجغرافيا / الوحدة الأولى: المجال والتنمية في العالم العربي
+MODULE_EN: Geography / Unit 1: Space and Development in the Arab World
+MODULE_FR: Géographie / Unité 1 : Espace et développement dans le monde arabe
+TITLE_AR: التجارب التنموية بالبلدان العربية (نموذج مختصر)
+TITLE_EN: Development Experiences in the Arab World (short sample)
+TITLE_FR: Les expériences de développement dans le monde arabe (extrait)
+SUMMARY_AR: خلاصة: اختلفت التجربتان الجزائرية والمصرية في قاعدتهما الاقتصادية والتقتا في الانتقال نحو الانفتاح الاقتصادي.
+SUMMARY_EN: Key takeaway: The Algerian and Egyptian experiences differed in their economic base but converged in the move towards economic openness.
+SUMMARY_FR: À retenir : Les expériences algérienne et égyptienne ont différé par leur base économique mais se sont rejointes dans l'ouverture économique.
+EXERCISE_URL: HGH_y3sec_secEco_geo_exercisess_mod1_lesson6.html
+FILENAME:     HGH_y3sec_secEco_geo_lessons_mod1_lesson6.html
+=== CONTENT ===
+--- AR ---
+::wrap lesson-intro#intro
+# مقدمة | sectionIntro
+تعددت <strong>التجارب التنموية</strong> بالبلدان العربية منذ الاستقلال، واختلفت نتائجها بحسب الموارد والتوجهات السياسية. | introText
+> فما هي أبرز التجارب التنموية بالبلدان العربية؟ | problematiqueText
+::end
+::wrap lesson-part#part1
+# التجربة التنموية الجزائرية | sectionPart1 | roman=I
+## 1. مراحل التجربة | algeriaStagesTitle | alpha=1
+### أ. مرحلة الإصلاح الهيكلي | algeriaReformTitle | alpha=أ
+نظراً لتفاقم الأزمة الاقتصادية والاجتماعية اعتمدت <strong>الجزائر</strong> سنة <strong>1995</strong> سياسة الإصلاح الهيكلي التي وضعها <strong>صندوق النقد الدولي</strong>. | algeriaReformText
+## 2. الحصيلة الاقتصادية والاجتماعية | algeriaResultsTitle | alpha=2
+### أ. الحصيلة الاقتصادية | algeriaEcoTitle | alpha=أ
+حققت <strong>الجزائر</strong> فائضاً في الميزان التجاري قدر بـ 4.48 مليار دولار سنة <strong>2024</strong> وسجلت نمواً في الناتج الداخلي الخام بنسبة 3.9%. | algeriaEcoText
+::figures algeriaFigures
+أرقام مفتاحية حول التجربة الجزائرية: | algeriaFiguresTitle
+- 4.48 مليار دولار: فائض الميزان التجاري سنة 2024. | algeriaFigure1
+- 3.9%: نسبة نمو الناتج الداخلي الخام سنة 2024. | algeriaFigure2
+- 2.61 طفل/امرأة: مؤشر الإنجاب سنة 2024. | algeriaFigure3
+::end
+::end
+::wrap lesson-part#part2
+# مقارنة بين التجربتين الجزائرية والمصرية | sectionPart2 | roman=II
+::table compareTable
+أوجه الاختلاف بين التجربتين الجزائرية والمصرية: | compareCaption
+^ المؤشر ¦ الجزائر ¦ مصر | compareHead
+~ القاعدة الاقتصادية ¦ المحروقات ¦ موارد متنوعة (فلاحة، صناعة، سياحة) | compareRow1
+~ سنة برنامج الإصلاح الهيكلي ¦ 1995 ¦ 1991 | compareRow2
+~ مؤشر الإنجاب سنة 2024 ¦ 2.61 طفل/امرأة ¦ 2.41 طفل/امرأة | compareRow3
+::end
+::end
+::wrap lesson-conclusion#conclusion
+# خاتمة | sectionConclusion
+اختلفت التجربتان في قاعدتهما الاقتصادية لكنهما التقتا في الانتقال نحو الانفتاح الاقتصادي. | conclusionText
+::end
+--- EN ---
+Introduction
+Arab <strong>development experiences</strong> multiplied after independence, and their results differed according to resources and political orientations.
+What are the main development experiences in the Arab countries?
+The Algerian development experience
+1. Stages of the experience
+a. The structural adjustment stage
+Because of the worsening economic and social crisis, <strong>Algeria</strong> adopted in <strong>1995</strong> the structural adjustment policy designed by the <strong>International Monetary Fund</strong>.
+2. Economic and social results
+a. Economic results
+<strong>Algeria</strong> achieved a trade balance surplus of 4.48 billion dollars in <strong>2024</strong> and recorded GDP growth of 3.9%.
+Key figures on the Algerian experience:
+4.48 billion dollars: trade balance surplus in 2024.
+3.9%: GDP growth rate in 2024.
+2.61 children per woman: fertility rate in 2024.
+Comparison between the Algerian and Egyptian experiences
+Differences between the Algerian and Egyptian experiences:
+Indicator ¦ Algeria ¦ Egypt
+Economic base ¦ Hydrocarbons ¦ Diversified resources (agriculture, industry, tourism)
+Year of the structural adjustment programme ¦ 1995 ¦ 1991
+Fertility rate in 2024 ¦ 2.61 children per woman ¦ 2.41 children per woman
+Conclusion
+The two experiences differed in their economic base but converged in the move towards economic openness.
+--- FR ---
+Introduction
+Les <strong>expériences de développement</strong> des pays arabes se sont multipliées depuis l'indépendance, et leurs résultats ont différé selon les ressources et les orientations politiques.
+Quelles sont les principales expériences de développement dans les pays arabes ?
+L'expérience de développement algérienne
+1. Les étapes de l'expérience
+a. L'étape de l'ajustement structurel
+En raison de l'aggravation de la crise économique et sociale, l'<strong>Algérie</strong> a adopté en <strong>1995</strong> la politique d'ajustement structurel conçue par le <strong>Fonds monétaire international</strong>.
+2. Les résultats économiques et sociaux
+a. Les résultats économiques
+L'<strong>Algérie</strong> a réalisé un excédent de la balance commerciale de 4,48 milliards de dollars en <strong>2024</strong> et enregistré une croissance du PIB de 3,9 %.
+Chiffres clés sur l'expérience algérienne :
+4,48 milliards de dollars : excédent de la balance commerciale en 2024.
+3,9 % : taux de croissance du PIB en 2024.
+2,61 enfants par femme : indice de fécondité en 2024.
+Comparaison entre les expériences algérienne et égyptienne
+Différences entre les expériences algérienne et égyptienne :
+Indicateur ¦ Algérie ¦ Égypte
+Base économique ¦ Hydrocarbures ¦ Ressources diversifiées (agriculture, industrie, tourisme)
+Année du programme d'ajustement structurel ¦ 1995 ¦ 1991
+Indice de fécondité en 2024 ¦ 2,61 enfants par femme ¦ 2,41 enfants par femme
+Conclusion
+Les deux expériences ont différé par leur base économique mais se sont rejointes dans l'ouverture économique.
+=== DEFINITIONS ===
+[PERSONS]
+
+[LOCATIONS]
+TITLE_AR: الجزائر | TITLE_EN: Algeria | TITLE_FR: Algérie
+KEY: defAlgeria
+DESC_AR: بلد مغاربي قامت تجربته التنموية أساساً على <strong>المحروقات</strong>. | DESC_EN: A Maghreb country whose development experience was based mainly on <strong>hydrocarbons</strong>. | DESC_FR: Pays du Maghreb dont l'expérience de développement reposait surtout sur les <strong>hydrocarbures</strong>.
+---
+TITLE_AR: مصر | TITLE_EN: Egypt | TITLE_FR: Égypte
+KEY: defEgypt
+DESC_AR: بلد عربي اعتمدت تجربته التنموية على موارد متنوعة (فلاحة، صناعة، سياحة). | DESC_EN: An Arab country whose development experience relied on diversified resources (agriculture, industry, tourism). | DESC_FR: Pays arabe dont l'expérience de développement reposait sur des ressources diversifiées (agriculture, industrie, tourisme).
+---
+[YEARS]
+TITLE_AR: 1991 | TITLE_EN: 1991 | TITLE_FR: 1991
+KEY: defYear1991
+DESC_AR: اعتماد <strong>مصر</strong> برنامج الإصلاح الهيكلي. | DESC_EN: <strong>Egypt</strong> adopts its structural adjustment programme. | DESC_FR: L'<strong>Égypte</strong> adopte son programme d'ajustement structurel.
+---
+TITLE_AR: 1995 | TITLE_EN: 1995 | TITLE_FR: 1995
+KEY: defYear1995
+DESC_AR: اعتماد <strong>الجزائر</strong> سياسة الإصلاح الهيكلي. | DESC_EN: <strong>Algeria</strong> adopts the structural adjustment policy. | DESC_FR: L'<strong>Algérie</strong> adopte la politique d'ajustement structurel.
+---
+[CONCEPTS]
+TITLE_AR: التجربة التنموية | TITLE_EN: Development experience | TITLE_FR: Expérience de développement
+KEY: defDevExperience
+DESC_AR: مسار تعتمده الدولة لتحقيق التنمية بحسب مواردها وتوجهاتها السياسية. | DESC_EN: The path a state follows to achieve development according to its resources and political orientations. | DESC_FR: Voie suivie par un État pour réaliser le développement selon ses ressources et ses orientations politiques.
+---
+TITLE_AR: مؤشر الإنجاب | TITLE_EN: Fertility rate | TITLE_FR: Indice de fécondité
+KEY: defFertility
+DESC_AR: متوسط عدد الأطفال الذين تنجبهم المرأة طيلة حياتها. | DESC_EN: The average number of children born to a woman over her lifetime. | DESC_FR: Nombre moyen d'enfants par femme au cours de sa vie.
+---
+[ORGANIZATIONS]
+TITLE_AR: صندوق النقد الدولي | TITLE_EN: International Monetary Fund | TITLE_FR: Fonds monétaire international
+KEY: defIMF
+DESC_AR: مؤسسة مالية دولية وضعت برامج الإصلاح الهيكلي. | DESC_EN: An international financial institution that designed structural adjustment programmes. | DESC_FR: Institution financière internationale qui a conçu des programmes d'ajustement structurel.
+---
+[TREATIES]
+
+[OTHERS]
+TITLE_AR: الميزان التجاري | TITLE_EN: Trade balance | TITLE_FR: Balance commerciale
+KEY: defTradeBalance
+DESC_AR: الفرق بين قيمة الصادرات وقيمة الواردات. | DESC_EN: The difference between the value of exports and imports. | DESC_FR: Différence entre la valeur des exportations et celle des importations.
+---
+=== GALLERY ===
+1. SRC: assets3eco/lessons/geography/unit1/lesson6/arab_development_experiences_map.jpg
+   CAP_AR: خريطة التجارب التنموية بالبلدان العربية حسب الموارد | CAP_EN: Map of Arab development experiences by resource base | CAP_FR: Carte des expériences de développement des pays arabes selon les ressources
+2. SRC: assets3eco/lessons/geography/unit1/lesson6/algeria_hydrocarbons_map.jpg
+   CAP_AR: خريطة حقول المحروقات والأنابيب في <strong>الجزائر</strong> | CAP_EN: Map of hydrocarbon fields and pipelines in <strong>Algeria</strong> | CAP_FR: Carte des champs d'hydrocarbures et des pipelines en <strong>Algérie</strong>
+3. SRC: assets3eco/lessons/geography/unit1/lesson6/egypt_nile_delta_economic_map.jpg
+   CAP_AR: خريطة الأنشطة الاقتصادية في دلتا النيل بـ<strong>مصر</strong> | CAP_EN: Map of economic activities in the Nile Delta, <strong>Egypt</strong> | CAP_FR: Carte des activités économiques dans le delta du Nil, <strong>Égypte</strong>
+4. SRC: assets3eco/lessons/geography/unit1/lesson6/algeria_egypt_gdp_structure_chart_2024.jpg
+   CAP_AR: رسم بياني لهيكل الناتج الداخلي الخام في <strong>الجزائر</strong> و<strong>مصر</strong> سنة <strong>2024</strong> | CAP_EN: Chart of GDP structure in <strong>Algeria</strong> and <strong>Egypt</strong> in <strong>2024</strong> | CAP_FR: Graphique de la structure du PIB en <strong>Algérie</strong> et en <strong>Égypte</strong> en <strong>2024</strong>
+=== KEYWORDS ===
+[AR]
+الجزائر | key-location | defAlgeria
+مصر | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+التجارب التنموية | key-concept | defDevExperience
+مؤشر الإنجاب | key-concept | defFertility
+صندوق النقد الدولي | key-organization | defIMF
+الميزان التجاري | key-other | defTradeBalance
+[EN]
+Algeria | key-location | defAlgeria
+Egypt | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+development experiences | key-concept | defDevExperience
+fertility rate | key-concept | defFertility
+International Monetary Fund | key-organization | defIMF
+trade balance | key-other | defTradeBalance
+[FR]
+Algérie | key-location | defAlgeria
+Égypte | key-location | defEgypt
+1991 | key-year | defYear1991
+1995 | key-year | defYear1995
+expériences de développement | key-concept | defDevExperience
+indice de fécondité | key-concept | defFertility
+Fonds monétaire international | key-organization | defIMF
+balance commerciale | key-other | defTradeBalance
+`;
+
+document.getElementById('btn-sample').addEventListener('click', () => {
+  if (src.value.trim() && !confirm('Replace current content with the sample?')) return;
+  src.value = SAMPLE;
+  updateGutter();
+  src.scrollTop = 0; gutter.scrollTop = 0;
+  doRender();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   12. BOOT
+   ═══════════════════════════════════════════════════════════ */
+
+initTheme();
+initLang();
+updateGutter();
+doRender();
+</script>
+</body>
+</html>
