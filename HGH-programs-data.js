@@ -785,92 +785,97 @@ window.HGH_YEAR_PROGRAMS = {
 				modules: [
 					{
 						name: {
-							ar: 'الوحدة 1: العصور القديمة',
-							en: 'Module 1: Ancient Times',
-							fr: 'Module 1 : Antiquité'
+							ar: 'المحور 1: الحضارات القديمة في الشرق وبلاد الإغريق',
+							en: 'Module 1: Ancient Civilizations of the East and the Greek World',
+							fr: 'Module 1: Les civilisations anciennes en Orient et dans le monde grec'
 						},
 						lessons: [
 							{
 								title: {
-									ar: 'الدرس 1: حضارة بلاد الرافدين',
-									en: 'Lesson 1: Mesopotamia',
-									fr: 'Leçon 1 : Mésopotamie'
+									ar: 'الدرس 1: ظهور الزراعة والكتابة',
+									en: 'Lesson 1: The Emergence of Agriculture and Writing',
+									fr: 'Leçon 1: L’apparition de l’agriculture et de l’écriture'
 								}
 							},
 							{
 								title: {
-									ar: 'الدرس 2: الحضارة الفرعونية',
-									en: 'Lesson 2: Pharaonic Civilization',
-									fr: 'Leçon 2 : Civilisation pharaonique'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: المملكة القديمة',
-											en: 'Part 1: Old Kingdom',
-											fr: 'Partie 1 : Ancien Empire'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: المملكة الحديثة',
-											en: 'Part 2: New Kingdom',
-											fr: 'Partie 2 : Nouvel Empire'
-										}
-									}
-								]
+									ar: 'الدرس 2: بلاد الرافدين',
+									en: 'Lesson 2: Mesopotamia',
+									fr: 'Leçon 2: La Mésopotamie'
+								}
 							},
 							{
 								title: {
-									ar: 'الدرس 3: الإغريق والرومان',
-									en: 'Lesson 3: Greeks & Romans',
-									fr: 'Leçon 3 : Grecs et Romains'
+									ar: 'الدرس 3: مصر في عهد الفراعنة',
+									en: 'Lesson 3: Egypt in the Age of the Pharaohs',
+									fr: 'Leçon 3: L’Égypte à l’époque des pharaons'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 4: أثينا في العصر الكلاسيكي',
+									en: 'Lesson 4: Athens in the Classical Period',
+									fr: 'Leçon 4: Athènes à l’époque classique'
 								}
 							}
 						]
 					},
 					{
 						name: {
-							ar: 'الوحدة 2: العصور الوسطى',
-							en: 'Module 2: Middle Ages',
-							fr: 'Module 2 : Moyen Âge'
+							ar: 'المحور 2: البلاد التونسية في العهدين البوني والروماني',
+							en: 'Module 2: Tunisia during the Punic and Roman Periods',
+							fr: 'Module 2: La Tunisie aux époques punique et romaine'
 						},
 						lessons: [
 							{
 								title: {
-									ar: 'الدرس 4: الفتوحات الإسلامية',
-									en: 'Lesson 4: Islamic Conquests',
-									fr: 'Leçon 4 : Conquêtes islamiques'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: عصر الخلفاء الراشدين',
-											en: 'Part 1: Rashidun Caliphs',
-											fr: 'Partie 1 : Califes bien guidés'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: العصر الأموي',
-											en: 'Part 2: Umayyad Era',
-											fr: 'Partie 2 : Ère omeyyade'
-										}
-									}
-								]
-							},
-							{
-								title: {
-									ar: 'الدرس 5: الحضارة الإسلامية في الأندلس',
-									en: 'Lesson 5: Islamic Spain',
-									fr: 'Leçon 5 : Al-Andalus'
+									ar: 'الدرس 1: قرطاج في العهد البوني',
+									en: 'Lesson 1: Carthage in the Punic Period',
+									fr: 'Leçon 1: Carthage à l’époque punique'
 								}
 							},
 							{
 								title: {
-									ar: 'الدرس 6: الحروب الصليبية',
-									en: 'Lesson 6: The Crusades',
-									fr: 'Leçon 6 : Les Croisades'
+									ar: 'الدرس 2: الصراع بين روما وقرطاج',
+									en: 'Lesson 2: The Conflict between Rome and Carthage',
+									fr: 'Leçon 2: Le conflit entre Rome et Carthage'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: حضارة البلاد التونسية في القرن الثاني الميلادي',
+									en: 'Lesson 3: Tunisian Civilization in the 2nd Century AD',
+									fr: 'Leçon 3: La civilisation de la Tunisie au IIe siècle apr. J.-C.'
+								}
+							}
+						]
+					},
+					{
+						name: {
+							ar: 'المحور 3: نشأة الحضارة العربية الإسلامية',
+							en: 'Module 3: The Emergence of Arab-Islamic Civilization',
+							fr: 'Module 3: La naissance de la civilisation arabo-islamique'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 1: ظهور الإسلام وانتشاره',
+									en: 'Lesson 1: The Rise and Spread of Islam',
+									fr: 'Leçon 1: L’apparition de l’islam et sa diffusion'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 2: الحضارة العربية الإسلامية في أوج ازدهارها',
+									en: 'Lesson 2: Arab-Islamic Civilization at Its Height',
+									fr: 'Leçon 2: La civilisation arabo-islamique à son apogée'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: بلاد المغرب والأندلس من القرن الثاني الهجري إلى أواسط القرن الخامس الهجري',
+									en: 'Lesson 3: The Maghreb and al-Andalus from the 2nd to the Mid-5th Century AH',
+									fr: 'Leçon 3: Le Maghreb et al-Andalus du IIe au milieu du Ve siècle de l’Hégire'
 								}
 							}
 						]
@@ -900,69 +905,88 @@ window.HGH_YEAR_PROGRAMS = {
 				modules: [
 					{
 						name: {
-							ar: 'الوحدة 1: البيئة الطبيعية',
-							en: 'Module 1: Natural Environment',
-							fr: 'Module 1 : Environnement naturel'
+							ar: 'المحور 1: خرائط من العالم',
+							en: 'Module 1: Maps of the World',
+							fr: 'Module 1: Cartes du monde'
 						},
 						lessons: [
 							{
 								title: {
-									ar: 'الدرس 1: التضاريس والمناخ',
-									en: 'Lesson 1: Landforms & Climate',
-									fr: 'Leçon 1 : Relief et climat'
+									ar: 'الدرس 1: الأرض كوكب أزرق',
+									en: 'Lesson 1: Earth, a Blue Planet',
+									fr: 'Leçon 1: La Terre, une planète bleue'
 								}
 							},
 							{
 								title: {
-									ar: 'الدرس 2: الثروات الطبيعية',
-									en: 'Lesson 2: Natural Resources',
-									fr: 'Leçon 2 : Ressources naturelles'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: المياه والنبات',
-											en: 'Part 1: Water & Vegetation',
-											fr: 'Partie 1 : Eau et végétation'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: المعادن والطاقة',
-											en: 'Part 2: Minerals & Energy',
-											fr: 'Partie 2 : Minerais et énergie'
-										}
-									}
-								]
+									ar: 'الدرس 2: مراكز الإعمار الكبرى ومراكز الخلاء السكاني',
+									en: 'Lesson 2: Major Population Centers and Sparsely Populated Areas',
+									fr: 'Leçon 2: Les grands foyers de peuplement et les espaces faiblement peuplés'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: حركية سكانية متباينة في العالم',
+									en: 'Lesson 3: Contrasting Population Dynamics around the World',
+									fr: 'Leçon 3: Des dynamiques démographiques contrastées dans le monde'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 4: عالم متقدم وعالم نامٍ',
+									en: 'Lesson 4: A Developed World and a Developing World',
+									fr: 'Leçon 4: Un monde développé et un monde en développement'
+								}
+							},
+							{
+								title: {
+									ar: 'نشاط تقييمي',
+									en: 'Assessment Activity',
+									fr: 'Activité d’évaluation'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 5: تنوع النطاقات المناخية والنباتية',
+									en: 'Lesson 5: The Diversity of Climate and Vegetation Zones',
+									fr: 'Leçon 5: La diversité des zones climatiques et végétales'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 6: تنوع أشكال التضاريس',
+									en: 'Lesson 6: The Diversity of Landforms',
+									fr: 'Leçon 6: La diversité des formes de relief'
+								}
+							},
+							{
+								title: {
+									ar: 'نشاط تقييمي',
+									en: 'Assessment Activity',
+									fr: 'Activité d’évaluation'
+								}
 							}
 						]
 					},
 					{
 						name: {
-							ar: 'الوحدة 2: الإنسان والمجال',
-							en: 'Module 2: People & Space',
-							fr: 'Module 2 : Homme et espace'
+							ar: 'المحور 2: مشاهد حضرية ومشاهد ريفية',
+							en: 'Module 2: Urban and Rural Landscapes',
+							fr: 'Module 2: Paysages urbains et paysages ruraux'
 						},
 						lessons: [
 							{
 								title: {
-									ar: 'الدرس 3: توزيع السكان',
-									en: 'Lesson 3: Population Distribution',
-									fr: 'Leçon 3 : Répartition de la population'
+									ar: 'الدرس 1: المشاهد الحضرية',
+									en: 'Lesson 1: Urban Landscapes',
+									fr: 'Leçon 1: Les paysages urbains'
 								}
 							},
 							{
 								title: {
-									ar: 'الدرس 4: المدن والأرياف',
-									en: 'Lesson 4: Cities & Countryside',
-									fr: 'Leçon 4 : Villes et campagnes'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 5: النقل والمواصلات',
-									en: 'Lesson 5: Transportation',
-									fr: 'Leçon 5 : Transports'
+									ar: 'الدرس 2: المشاهد الريفية',
+									en: 'Lesson 2: Rural Landscapes',
+									fr: 'Leçon 2: Les paysages ruraux'
 								}
 							}
 						]
@@ -990,216 +1014,235 @@ window.HGH_YEAR_PROGRAMS = {
 			fr: '📚 8ème de base'
 		},
 		programs: [
+	{
+		type: 'his',
+		icon: '📜',
+		subject: {
+			ar: 'التاريخ',
+			en: 'History',
+			fr: 'Histoire'
+		},
+		modules: [
 			{
-				type: 'his',
-				icon: '📜',
-				subject: {
-					ar: 'التاريخ',
-					en: 'History',
-					fr: 'Histoire'
+				name: {
+					ar: 'المحور الأول: العالم العربي الإسلامي من القرن 6 هـ (ق 12م) إلى القرن 10 هـ (ق 16م)',
+					en: 'Module 1: The Arab-Muslim World from the 6th Century AH (12th Century CE) to the 10th Century AH (16th Century CE)',
+					fr: 'Axe 1 : Le monde arabo-musulman du VIe siècle de l’Hégire (XIIe siècle) au Xe siècle de l’Hégire (XVIe siècle)'
 				},
-				modules: [
+				lessons: [
 					{
-						name: {
-							ar: 'الوحدة 1: العصور القديمة',
-							en: 'Module 1: Ancient Times',
-							fr: 'Module 1 : Antiquité'
-						},
-						lessons: [
-							{
-								title: {
-									ar: 'الدرس 1: حضارة بلاد الرافدين',
-									en: 'Lesson 1: Mesopotamia',
-									fr: 'Leçon 1 : Mésopotamie'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 2: الحضارة الفرعونية',
-									en: 'Lesson 2: Pharaonic Civilization',
-									fr: 'Leçon 2 : Civilisation pharaonique'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: المملكة القديمة',
-											en: 'Part 1: Old Kingdom',
-											fr: 'Partie 1 : Ancien Empire'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: المملكة الحديثة',
-											en: 'Part 2: New Kingdom',
-											fr: 'Partie 2 : Nouvel Empire'
-										}
-									}
-								]
-							},
-							{
-								title: {
-									ar: 'الدرس 3: الإغريق والرومان',
-									en: 'Lesson 3: Greeks & Romans',
-									fr: 'Leçon 3 : Grecs et Romains'
-								}
-							}
-						]
+						title: {
+							ar: 'الدرس 1: محاولات توحيد بلاد المغرب والأندلس',
+							en: 'Lesson 1: Attempts to Unify the Maghreb and al-Andalus',
+							fr: 'Leçon 1 : Les tentatives d’unification du Maghreb et d’al-Andalus'
+						}
 					},
 					{
-						name: {
-							ar: 'الوحدة 2: العصور الوسطى',
-							en: 'Module 2: Middle Ages',
-							fr: 'Module 2 : Moyen Âge'
-						},
-						lessons: [
-							{
-								title: {
-									ar: 'الدرس 4: الفتوحات الإسلامية',
-									en: 'Lesson 4: Islamic Conquests',
-									fr: 'Leçon 4 : Conquêtes islamiques'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: عصر الخلفاء الراشدين',
-											en: 'Part 1: Rashidun Caliphs',
-											fr: 'Partie 1 : Califes bien guidés'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: العصر الأموي',
-											en: 'Part 2: Umayyad Era',
-											fr: 'Partie 2 : Ère omeyyade'
-										}
-									}
-								]
-							},
-							{
-								title: {
-									ar: 'الدرس 5: الحضارة الإسلامية في الأندلس',
-									en: 'Lesson 5: Islamic Spain',
-									fr: 'Leçon 5 : Al-Andalus'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 6: الحروب الصليبية',
-									en: 'Lesson 6: The Crusades',
-									fr: 'Leçon 6 : Les Croisades'
-								}
-							}
-						]
-					}
-				],
-				pedagogy: {
-					label: {
-						ar: 'وثائق:',
-						en: 'Docs:',
-						fr: 'Docs :'
+						title: {
+							ar: 'الدرس 2: إفريقية في العهد الحفصي',
+							en: 'Lesson 2: Ifriqiya under the Hafsids',
+							fr: 'Leçon 2 : L’Ifriqiya sous les Hafsides'
+						}
 					},
-					linkText: {
-						ar: 'كراس التاريخ',
-						en: 'History Booklet',
-						fr: "Cahier d'Histoire"
+					{
+						title: {
+							ar: 'الدرس 3: تأثير الحضارة العربية الإسلامية في الغرب المسيحي',
+							en: 'Lesson 3: The Influence of Arab-Islamic Civilization on the Christian West',
+							fr: 'Leçon 3 : L’influence de la civilisation arabo-islamique sur l’Occident chrétien'
+						}
 					}
-				}
+				]
 			},
 			{
-				type: 'geo',
-				icon: '🌐',
-				subject: {
-					ar: 'الجغرافيا',
-					en: 'Geography',
-					fr: 'Géographie'
+				name: {
+					ar: 'المحور الثاني: أوروبا الغربية من عصر النهضة إلى الثورة الصناعية (نهاية ق 15م – نهاية ق 19م)',
+					en: 'Module 2: Western Europe from the Renaissance to the Industrial Revolution (Late 15th Century–Late 19th Century)',
+					fr: 'Axe 2 : L’Europe occidentale, de la Renaissance à la révolution industrielle (de la fin du XVe siècle à la fin du XIXe siècle)'
 				},
-				modules: [
+				lessons: [
 					{
-						name: {
-							ar: 'الوحدة 1: البيئة الطبيعية',
-							en: 'Module 1: Natural Environment',
-							fr: 'Module 1 : Environnement naturel'
-						},
-						lessons: [
-							{
-								title: {
-									ar: 'الدرس 1: التضاريس والمناخ',
-									en: 'Lesson 1: Landforms & Climate',
-									fr: 'Leçon 1 : Relief et climat'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 2: الثروات الطبيعية',
-									en: 'Lesson 2: Natural Resources',
-									fr: 'Leçon 2 : Ressources naturelles'
-								},
-								parts: [
-									{
-										title: {
-											ar: 'الجزء 1: المياه والنبات',
-											en: 'Part 1: Water & Vegetation',
-											fr: 'Partie 1 : Eau et végétation'
-										}
-									},
-									{
-										title: {
-											ar: 'الجزء 2: المعادن والطاقة',
-											en: 'Part 2: Minerals & Energy',
-											fr: 'Partie 2 : Minerais et énergie'
-										}
-									}
-								]
-							}
-						]
+						title: {
+							ar: 'الدرس 4: النهضة الأوروبية',
+							en: 'Lesson 4: The European Renaissance',
+							fr: 'Leçon 4 : La Renaissance européenne'
+						}
 					},
 					{
-						name: {
-							ar: 'الوحدة 2: الإنسان والمجال',
-							en: 'Module 2: People & Space',
-							fr: 'Module 2 : Homme et espace'
-						},
-						lessons: [
-							{
-								title: {
-									ar: 'الدرس 3: توزيع السكان',
-									en: 'Lesson 3: Population Distribution',
-									fr: 'Leçon 3 : Répartition de la population'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 4: المدن والأرياف',
-									en: 'Lesson 4: Cities & Countryside',
-									fr: 'Leçon 4 : Villes et campagnes'
-								}
-							},
-							{
-								title: {
-									ar: 'الدرس 5: النقل والمواصلات',
-									en: 'Lesson 5: Transportation',
-									fr: 'Leçon 5 : Transports'
-								}
-							}
-						]
-					}
-				],
-				pedagogy: {
-					label: {
-						ar: 'وثائق:',
-						en: 'Docs:',
-						fr: 'Docs :'
+						title: {
+							ar: 'الدرس 5: الثورة الفرنسية',
+							en: 'Lesson 5: The French Revolution',
+							fr: 'Leçon 5 : La Révolution française'
+						}
 					},
-					linkText: {
-						ar: 'كراس الجغرافيا',
-						en: 'Geography Booklet',
-						fr: 'Cahier de Géographie'
+					{
+						title: {
+							ar: 'الدرس 6: الثورة الصناعية',
+							en: 'Lesson 6: The Industrial Revolution',
+							fr: 'Leçon 6 : La révolution industrielle'
+						}
 					}
-				}
+				]
+			},
+			{
+				name: {
+					ar: 'المحور 3: البلاد التونسية من الحكم العثماني إلى انتصاب الحماية الفرنسية',
+					en: 'Module 3: Tunisia from Ottoman Rule to the Establishment of the French Protectorate',
+					fr: 'Axe 3 : La Tunisie, de la domination ottomane à l’instauration du protectorat français'
+				},
+				lessons: [
+					{
+						title: {
+							ar: 'الدرس 7: التطور السياسي بالإيالة التونسية من القرن 16 إلى القرن 18',
+							en: 'Lesson 7: Political Developments in the Regency of Tunis from the 16th to the 18th Century',
+							fr: 'Leçon 7 : L’évolution politique de la régence de Tunis du XVIe au XVIIIe siècle'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 8: الإيالة التونسية في القرن التاسع عشر: الأزمات ومحاولات الإصلاح',
+							en: 'Lesson 8: The Regency of Tunis in the 19th Century: Crises and Attempts at Reform',
+							fr: 'Leçon 8 : La régence de Tunis au XIXe siècle : crises et tentatives de réforme'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 9: احتلال تونس وانتصاب الحماية',
+							en: 'Lesson 9: The Occupation of Tunisia and the Establishment of the Protectorate',
+							fr: 'Leçon 9 : L’occupation de la Tunisie et l’instauration du protectorat'
+						}
+					}
+				]
 			}
-		]
+		],
+		pedagogy: {
+			label: {
+				ar: 'وثائق:',
+				en: 'Docs:',
+				fr: 'Docs :'
+			},
+			linkText: {
+				ar: 'كراس التاريخ',
+				en: 'History Booklet',
+				fr: 'Cahier d’histoire'
+			}
+		}
 	},
-		y09: {
+	{
+		type: 'geo',
+		icon: '🌐',
+		subject: {
+			ar: 'الجغرافيا',
+			en: 'Geography',
+			fr: 'Géographie'
+		},
+		modules: [
+			{
+				name: {
+					ar: 'المحور الأول: خريطة التفاوت في التقدم في العالم',
+					en: 'Module 1: The Global Map of Development Disparities',
+					fr: 'Axe 1 : La carte des inégalités de développement dans le monde'
+				},
+				lessons: [
+					{
+						title: {
+							ar: 'الدرس 1: خريطة التفاوت في التقدم في العالم',
+							en: 'Lesson 1: The Global Map of Development Disparities',
+							fr: 'Leçon 1 : La carte des inégalités de développement dans le monde'
+						}
+					}
+				]
+			},
+			{
+				name: {
+					ar: 'المحور 2: نماذج من العالم المتقدم',
+					en: 'Module 2: Examples of the Developed World',
+					fr: 'Axe 2 : Exemples de pays développés'
+				},
+				lessons: [
+					{
+						title: {
+							ar: 'الدرس 2: الولايات المتحدة الأمريكية: مظاهر القوة الاقتصادية',
+							en: 'Lesson 2: The United States: Manifestations of Economic Power',
+							fr: 'Leçon 2 : Les États-Unis : les manifestations de la puissance économique'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 3: دعائم القوة الاقتصادية للولايات المتحدة الأمريكية',
+							en: 'Lesson 3: The Foundations of U.S. Economic Power',
+							fr: 'Leçon 3 : Les fondements de la puissance économique des États-Unis'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 4: مظاهر النفوذ الأمريكي في العالم',
+							en: 'Lesson 4: Manifestations of American Influence in the World',
+							fr: 'Leçon 4 : Les manifestations de l’influence américaine dans le monde'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 5: الاتحاد الأوروبي: مظاهر القوة الاقتصادية',
+							en: 'Lesson 5: The European Union: Manifestations of Economic Power',
+							fr: 'Leçon 5 : L’Union européenne : les manifestations de la puissance économique'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 6: الاتحاد الأوروبي: دعائم القوة الاقتصادية',
+							en: 'Lesson 6: The European Union: Foundations of Economic Power',
+							fr: 'Leçon 6 : L’Union européenne : les fondements de la puissance économique'
+						}
+					}
+				]
+			},
+			{
+				name: {
+					ar: 'المحور 3: نماذج من العالم النامي',
+					en: 'Module 3: Examples of the Developing World',
+					fr: 'Axe 3 : Exemples de pays en développement'
+				},
+				lessons: [
+					{
+						title: {
+							ar: 'الدرس 7: الصين قوة صاعدة: الثقل الديمغرافي والسياسة السكانية ونتائجها',
+							en: 'Lesson 7: China, an Emerging Power: Demographic Weight, Population Policy, and Its Effects',
+							fr: 'Leçon 7 : La Chine, une puissance émergente : poids démographique, politique de population et conséquences'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 8: التنمية الاقتصادية في الصين: المقومات والمظاهر والتحولات',
+							en: 'Lesson 8: China’s Economic Development: Resources, Manifestations, and Transformations',
+							fr: 'Leçon 8 : Le développement économique de la Chine : atouts, manifestations et mutations'
+						}
+					},
+					{
+						title: {
+							ar: 'الدرس 9: السنغال: صعوبات التنمية وحصيلتها',
+							en: 'Lesson 9: Senegal: Development Challenges and Outcomes',
+							fr: 'Leçon 9 : Le Sénégal : les difficultés du développement et son bilan'
+						}
+					}
+				]
+			}
+		],
+		pedagogy: {
+			label: {
+				ar: 'وثائق:',
+				en: 'Docs:',
+				fr: 'Docs :'
+			},
+			linkText: {
+				ar: 'كراس الجغرافيا',
+				en: 'Geography Booklet',
+				fr: 'Cahier de géographie'
+			}
+		}
+	}
+]
+	},
+	y09: {
 		title: {
 			ar: '📚 التاسعة أساسي',
 			en: '📚 9th Basic',
@@ -3898,90 +3941,90 @@ window.HGH_YEAR_PROGRAMS = {
 					},
 					modules: [
 						{
-    name: {
-        ar: '1. العالم المعاصر من 1914 إلى 1945',
-        en: '1. The Contemporary World from 1914 to 1945',
-        fr: '1. Le monde contemporain de 1914 à 1945'
-    },
-    lessons: [
-        {
-            title: {
-                ar: 'الدرس 1: الحرب العالمية الأولى',
-                en: 'Lesson 1: World War I',
-                fr: 'Leçon 1 : La Première Guerre mondiale'
-            },
-            parts: [
-                {
-                    title: {
-                        ar: 'الأسباب',
-                        en: 'Causes',
-                        fr: 'Causes'
-                    }
-                },
-                {
-                    title: {
-                        ar: 'النتائج',
-                        en: 'Consequences',
-                        fr: 'Conséquences'
-                    }
-                }
-            ]
-        },
-        {
-            title: {
-                ar: 'الدرس 2: الحرب العالمية الثانية',
-                en: 'Lesson 2: World War II',
-                fr: 'Leçon 2 : La Seconde Guerre mondiale'
-            },
-            parts: [
-                {
-                    title: {
-                        ar: 'الأسباب',
-                        en: 'Causes',
-                        fr: 'Causes'
-                    }
-                },
-                {
-                    title: {
-                        ar: 'النتائج',
-                        en: 'Consequences',
-                        fr: 'Conséquences'
-                    }
-                }
-            ]
-        },
-        {
-            title: {
-                ar: 'الدرس 3: تونس من نهاية الحرب العالمية الأولى إلى نهاية الحرب العالمية الثانية',
-                en: 'Lesson 3: Tunisia from the End of WWI to the End of WWII',
-                fr: 'Leçon 3 : La Tunisie de la fin de la Première à la fin de la Seconde Guerre mondiale'
-            },
-            parts: [
-                {
-                    title: {
-                        ar: 'تونس في العشرينات',
-                        en: 'Tunisia in the 1920s',
-                        fr: 'La Tunisie dans les années 1920'
-                    }
-                },
-                {
-                    title: {
-                        ar: 'تونس في الثلاثينات',
-                        en: 'Tunisia in the 1930s',
-                        fr: 'La Tunisie dans les années 1930'
-                    }
-                },
-                {
-                    title: {
-                        ar: 'تونس أثناء الحرب العالمية الثانية',
-                        en: 'Tunisia during World War II',
-                        fr: 'La Tunisie pendant la Seconde Guerre mondiale'
-                    }
-                }
-            ]
-        }
-    ]
-},
+							name: {
+								ar: '1. العالم المعاصر من 1914 إلى 1945',
+								en: '1. The Contemporary World from 1914 to 1945',
+								fr: '1. Le monde contemporain de 1914 à 1945'
+							},
+							lessons: [
+								{
+									title: {
+										ar: 'الدرس 1: الحرب العالمية الأولى',
+										en: 'Lesson 1: World War I',
+										fr: 'Leçon 1 : La Première Guerre mondiale'
+									},
+									parts: [
+										{
+											title: {
+												ar: 'الأسباب',
+												en: 'Causes',
+												fr: 'Causes'
+											}
+										},
+										{
+											title: {
+												ar: 'النتائج',
+												en: 'Consequences',
+												fr: 'Conséquences'
+											}
+										}
+									]
+								},
+								{
+									title: {
+										ar: 'الدرس 2: الحرب العالمية الثانية',
+										en: 'Lesson 2: World War II',
+										fr: 'Leçon 2 : La Seconde Guerre mondiale'
+									},
+									parts: [
+										{
+											title: {
+												ar: 'الأسباب',
+												en: 'Causes',
+												fr: 'Causes'
+											}
+										},
+										{
+											title: {
+												ar: 'النتائج',
+												en: 'Consequences',
+												fr: 'Conséquences'
+											}
+										}
+									]
+								},
+								{
+									title: {
+										ar: 'الدرس 3: تونس من نهاية الحرب العالمية الأولى إلى نهاية الحرب العالمية الثانية',
+										en: 'Lesson 3: Tunisia from the End of WWI to the End of WWII',
+										fr: 'Leçon 3 : La Tunisie de la fin de la Première à la fin de la Seconde Guerre mondiale'
+									},
+									parts: [
+										{
+											title: {
+												ar: 'تونس في العشرينات',
+												en: 'Tunisia in the 1920s',
+												fr: 'La Tunisie dans les années 1920'
+											}
+										},
+										{
+											title: {
+												ar: 'تونس في الثلاثينات',
+												en: 'Tunisia in the 1930s',
+												fr: 'La Tunisie dans les années 1930'
+											}
+										},
+										{
+											title: {
+												ar: 'تونس أثناء الحرب العالمية الثانية',
+												en: 'Tunisia during World War II',
+												fr: 'La Tunisie pendant la Seconde Guerre mondiale'
+											}
+										}
+									]
+								}
+							]
+						},
 						{
 							name: {
 								ar: '2. العالم المعاصر بعد 1945',
