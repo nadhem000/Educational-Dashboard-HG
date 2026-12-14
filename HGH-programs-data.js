@@ -1034,21 +1034,21 @@ window.HGH_YEAR_PROGRAMS = {
 						title: {
 							ar: 'الدرس 1: محاولات توحيد بلاد المغرب والأندلس',
 							en: 'Lesson 1: Attempts to Unify the Maghreb and al-Andalus',
-							fr: 'Leçon 1 : Les tentatives d’unification du Maghreb et d’al-Andalus'
+							fr: 'Leçon 1: Les tentatives d’unification du Maghreb et d’al-Andalus'
 						}
 					},
 					{
 						title: {
 							ar: 'الدرس 2: إفريقية في العهد الحفصي',
 							en: 'Lesson 2: Ifriqiya under the Hafsids',
-							fr: 'Leçon 2 : L’Ifriqiya sous les Hafsides'
+							fr: 'Leçon 2: L’Ifriqiya sous les Hafsides'
 						}
 					},
 					{
 						title: {
 							ar: 'الدرس 3: تأثير الحضارة العربية الإسلامية في الغرب المسيحي',
 							en: 'Lesson 3: The Influence of Arab-Islamic Civilization on the Christian West',
-							fr: 'Leçon 3 : L’influence de la civilisation arabo-islamique sur l’Occident chrétien'
+							fr: 'Leçon 3: L’influence de la civilisation arabo-islamique sur l’Occident chrétien'
 						}
 					}
 				]
@@ -1062,23 +1062,23 @@ window.HGH_YEAR_PROGRAMS = {
 				lessons: [
 					{
 						title: {
-							ar: 'الدرس 4: النهضة الأوروبية',
-							en: 'Lesson 4: The European Renaissance',
-							fr: 'Leçon 4 : La Renaissance européenne'
+							ar: 'الدرس 1: النهضة الأوروبية',
+							en: 'Lesson 1: The European Renaissance',
+							fr: 'Leçon 1: La Renaissance européenne'
 						}
 					},
 					{
 						title: {
-							ar: 'الدرس 5: الثورة الفرنسية',
-							en: 'Lesson 5: The French Revolution',
-							fr: 'Leçon 5 : La Révolution française'
+							ar: 'الدرس 2: الثورة الفرنسية',
+							en: 'Lesson 2: The French Revolution',
+							fr: 'Leçon 2: La Révolution française'
 						}
 					},
 					{
 						title: {
-							ar: 'الدرس 6: الثورة الصناعية',
-							en: 'Lesson 6: The Industrial Revolution',
-							fr: 'Leçon 6 : La révolution industrielle'
+							ar: 'الدرس 3: الثورة الصناعية',
+							en: 'Lesson 3: The Industrial Revolution',
+							fr: 'Leçon 3: La révolution industrielle'
 						}
 					}
 				]
@@ -1092,23 +1092,23 @@ window.HGH_YEAR_PROGRAMS = {
 				lessons: [
 					{
 						title: {
-							ar: 'الدرس 7: التطور السياسي بالإيالة التونسية من القرن 16 إلى القرن 18',
-							en: 'Lesson 7: Political Developments in the Regency of Tunis from the 16th to the 18th Century',
-							fr: 'Leçon 7 : L’évolution politique de la régence de Tunis du XVIe au XVIIIe siècle'
+							ar: 'الدرس 1: التطور السياسي بالإيالة التونسية من القرن 16 إلى القرن 18',
+							en: 'Lesson 1: Political Developments in the Regency of Tunis from the 16th to the 18th Century',
+							fr: 'Leçon 1: L’évolution politique de la régence de Tunis du XVIe au XVIIIe siècle'
 						}
 					},
 					{
 						title: {
-							ar: 'الدرس 8: الإيالة التونسية في القرن التاسع عشر: الأزمات ومحاولات الإصلاح',
-							en: 'Lesson 8: The Regency of Tunis in the 19th Century: Crises and Attempts at Reform',
-							fr: 'Leçon 8 : La régence de Tunis au XIXe siècle : crises et tentatives de réforme'
+							ar: 'الدرس 2: الإيالة التونسية في القرن التاسع عشر: الأزمات ومحاولات الإصلاح',
+							en: 'Lesson 2: The Regency of Tunis in the 19th Century: Crises and Attempts at Reform',
+							fr: 'Leçon 2: La régence de Tunis au XIXe siècle : crises et tentatives de réforme'
 						}
 					},
 					{
 						title: {
-							ar: 'الدرس 9: احتلال تونس وانتصاب الحماية',
-							en: 'Lesson 9: The Occupation of Tunisia and the Establishment of the Protectorate',
-							fr: 'Leçon 9 : L’occupation de la Tunisie et l’instauration du protectorat'
+							ar: 'الدرس 3: احتلال تونس وانتصاب الحماية',
+							en: 'Lesson 3: The Occupation of Tunisia and the Establishment of the Protectorate',
+							fr: 'Leçon 3: L’occupation de la Tunisie et l’instauration du protectorat'
 						}
 					}
 				]
