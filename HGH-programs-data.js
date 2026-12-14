@@ -1014,233 +1014,233 @@ window.HGH_YEAR_PROGRAMS = {
 			fr: '📚 8ème de base'
 		},
 		programs: [
-	{
-		type: 'his',
-		icon: '📜',
-		subject: {
-			ar: 'التاريخ',
-			en: 'History',
-			fr: 'Histoire'
-		},
-		modules: [
 			{
-				name: {
-					ar: 'المحور الأول: العالم العربي الإسلامي من القرن 6 هـ (ق 12م) إلى القرن 10 هـ (ق 16م)',
-					en: 'Module 1: The Arab-Muslim World from the 6th Century AH (12th Century CE) to the 10th Century AH (16th Century CE)',
-					fr: 'Axe 1 : Le monde arabo-musulman du VIe siècle de l’Hégire (XIIe siècle) au Xe siècle de l’Hégire (XVIe siècle)'
+				type: 'his',
+				icon: '📜',
+				subject: {
+					ar: 'التاريخ',
+					en: 'History',
+					fr: 'Histoire'
 				},
-				lessons: [
+				modules: [
 					{
-						title: {
-							ar: 'الدرس 1: محاولات توحيد بلاد المغرب والأندلس',
-							en: 'Lesson 1: Attempts to Unify the Maghreb and al-Andalus',
-							fr: 'Leçon 1: Les tentatives d’unification du Maghreb et d’al-Andalus'
-						}
+						name: {
+							ar: 'المحور الأول: العالم العربي الإسلامي من القرن 6 هـ (ق 12م) إلى القرن 10 هـ (ق 16م)',
+							en: 'Module 1: The Arab-Muslim World from the 6th Century AH (12th Century CE) to the 10th Century AH (16th Century CE)',
+							fr: 'Axe 1 : Le monde arabo-musulman du VIe siècle de l’Hégire (XIIe siècle) au Xe siècle de l’Hégire (XVIe siècle)'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 1: محاولات توحيد بلاد المغرب والأندلس',
+									en: 'Lesson 1: Attempts to Unify the Maghreb and al-Andalus',
+									fr: 'Leçon 1: Les tentatives d’unification du Maghreb et d’al-Andalus'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 2: إفريقية في العهد الحفصي',
+									en: 'Lesson 2: Ifriqiya under the Hafsids',
+									fr: 'Leçon 2: L’Ifriqiya sous les Hafsides'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: تأثير الحضارة العربية الإسلامية في الغرب المسيحي',
+									en: 'Lesson 3: The Influence of Arab-Islamic Civilization on the Christian West',
+									fr: 'Leçon 3: L’influence de la civilisation arabo-islamique sur l’Occident chrétien'
+								}
+							}
+						]
 					},
 					{
-						title: {
-							ar: 'الدرس 2: إفريقية في العهد الحفصي',
-							en: 'Lesson 2: Ifriqiya under the Hafsids',
-							fr: 'Leçon 2: L’Ifriqiya sous les Hafsides'
-						}
+						name: {
+							ar: 'المحور الثاني: أوروبا الغربية من عصر النهضة إلى الثورة الصناعية (نهاية ق 15م – نهاية ق 19م)',
+							en: 'Module 2: Western Europe from the Renaissance to the Industrial Revolution (Late 15th Century–Late 19th Century)',
+							fr: 'Axe 2 : L’Europe occidentale, de la Renaissance à la révolution industrielle (de la fin du XVe siècle à la fin du XIXe siècle)'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 1: النهضة الأوروبية',
+									en: 'Lesson 1: The European Renaissance',
+									fr: 'Leçon 1: La Renaissance européenne'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 2: الثورة الفرنسية',
+									en: 'Lesson 2: The French Revolution',
+									fr: 'Leçon 2: La Révolution française'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: الثورة الصناعية',
+									en: 'Lesson 3: The Industrial Revolution',
+									fr: 'Leçon 3: La révolution industrielle'
+								}
+							}
+						]
 					},
 					{
-						title: {
-							ar: 'الدرس 3: تأثير الحضارة العربية الإسلامية في الغرب المسيحي',
-							en: 'Lesson 3: The Influence of Arab-Islamic Civilization on the Christian West',
-							fr: 'Leçon 3: L’influence de la civilisation arabo-islamique sur l’Occident chrétien'
-						}
+						name: {
+							ar: 'المحور 3: البلاد التونسية من الحكم العثماني إلى انتصاب الحماية الفرنسية',
+							en: 'Module 3: Tunisia from Ottoman Rule to the Establishment of the French Protectorate',
+							fr: 'Axe 3 : La Tunisie, de la domination ottomane à l’instauration du protectorat français'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 1: التطور السياسي بالإيالة التونسية من القرن 16 إلى القرن 18',
+									en: 'Lesson 1: Political Developments in the Regency of Tunis from the 16th to the 18th Century',
+									fr: 'Leçon 1: L’évolution politique de la régence de Tunis du XVIe au XVIIIe siècle'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 2: الإيالة التونسية في القرن التاسع عشر: الأزمات ومحاولات الإصلاح',
+									en: 'Lesson 2: The Regency of Tunis in the 19th Century: Crises and Attempts at Reform',
+									fr: 'Leçon 2: La régence de Tunis au XIXe siècle : crises et tentatives de réforme'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: احتلال تونس وانتصاب الحماية',
+									en: 'Lesson 3: The Occupation of Tunisia and the Establishment of the Protectorate',
+									fr: 'Leçon 3: L’occupation de la Tunisie et l’instauration du protectorat'
+								}
+							}
+						]
 					}
-				]
+				],
+				pedagogy: {
+					label: {
+						ar: 'وثائق:',
+						en: 'Docs:',
+						fr: 'Docs :'
+					},
+					linkText: {
+						ar: 'كراس التاريخ',
+						en: 'History Booklet',
+						fr: 'Cahier d’histoire'
+					}
+				}
 			},
 			{
-				name: {
-					ar: 'المحور الثاني: أوروبا الغربية من عصر النهضة إلى الثورة الصناعية (نهاية ق 15م – نهاية ق 19م)',
-					en: 'Module 2: Western Europe from the Renaissance to the Industrial Revolution (Late 15th Century–Late 19th Century)',
-					fr: 'Axe 2 : L’Europe occidentale, de la Renaissance à la révolution industrielle (de la fin du XVe siècle à la fin du XIXe siècle)'
+				type: 'geo',
+				icon: '🌐',
+				subject: {
+					ar: 'الجغرافيا',
+					en: 'Geography',
+					fr: 'Géographie'
 				},
-				lessons: [
+				modules: [
 					{
-						title: {
-							ar: 'الدرس 1: النهضة الأوروبية',
-							en: 'Lesson 1: The European Renaissance',
-							fr: 'Leçon 1: La Renaissance européenne'
-						}
+						name: {
+							ar: 'المحور الأول: خريطة التفاوت في التقدم في العالم',
+							en: 'Module 1: The Global Map of Development Disparities',
+							fr: 'Axe 1 : La carte des inégalités de développement dans le monde'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 1: خريطة التفاوت في التقدم في العالم',
+									en: 'Lesson 1: The Global Map of Development Disparities',
+									fr: 'Leçon 1 : La carte des inégalités de développement dans le monde'
+								}
+							}
+						]
 					},
 					{
-						title: {
-							ar: 'الدرس 2: الثورة الفرنسية',
-							en: 'Lesson 2: The French Revolution',
-							fr: 'Leçon 2: La Révolution française'
-						}
+						name: {
+							ar: 'المحور 2: نماذج من العالم المتقدم',
+							en: 'Module 2: Examples of the Developed World',
+							fr: 'Axe 2 : Exemples de pays développés'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 2: الولايات المتحدة الأمريكية: مظاهر القوة الاقتصادية',
+									en: 'Lesson 2: The United States: Manifestations of Economic Power',
+									fr: 'Leçon 2 : Les États-Unis : les manifestations de la puissance économique'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 3: دعائم القوة الاقتصادية للولايات المتحدة الأمريكية',
+									en: 'Lesson 3: The Foundations of U.S. Economic Power',
+									fr: 'Leçon 3 : Les fondements de la puissance économique des États-Unis'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 4: مظاهر النفوذ الأمريكي في العالم',
+									en: 'Lesson 4: Manifestations of American Influence in the World',
+									fr: 'Leçon 4 : Les manifestations de l’influence américaine dans le monde'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 5: الاتحاد الأوروبي: مظاهر القوة الاقتصادية',
+									en: 'Lesson 5: The European Union: Manifestations of Economic Power',
+									fr: 'Leçon 5 : L’Union européenne : les manifestations de la puissance économique'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 6: الاتحاد الأوروبي: دعائم القوة الاقتصادية',
+									en: 'Lesson 6: The European Union: Foundations of Economic Power',
+									fr: 'Leçon 6 : L’Union européenne : les fondements de la puissance économique'
+								}
+							}
+						]
 					},
 					{
-						title: {
-							ar: 'الدرس 3: الثورة الصناعية',
-							en: 'Lesson 3: The Industrial Revolution',
-							fr: 'Leçon 3: La révolution industrielle'
-						}
+						name: {
+							ar: 'المحور 3: نماذج من العالم النامي',
+							en: 'Module 3: Examples of the Developing World',
+							fr: 'Axe 3 : Exemples de pays en développement'
+						},
+						lessons: [
+							{
+								title: {
+									ar: 'الدرس 7: الصين قوة صاعدة: الثقل الديمغرافي والسياسة السكانية ونتائجها',
+									en: 'Lesson 7: China, an Emerging Power: Demographic Weight, Population Policy, and Its Effects',
+									fr: 'Leçon 7 : La Chine, une puissance émergente : poids démographique, politique de population et conséquences'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 8: التنمية الاقتصادية في الصين: المقومات والمظاهر والتحولات',
+									en: 'Lesson 8: China’s Economic Development: Resources, Manifestations, and Transformations',
+									fr: 'Leçon 8 : Le développement économique de la Chine : atouts, manifestations et mutations'
+								}
+							},
+							{
+								title: {
+									ar: 'الدرس 9: السنغال: صعوبات التنمية وحصيلتها',
+									en: 'Lesson 9: Senegal: Development Challenges and Outcomes',
+									fr: 'Leçon 9 : Le Sénégal : les difficultés du développement et son bilan'
+								}
+							}
+						]
 					}
-				]
-			},
-			{
-				name: {
-					ar: 'المحور 3: البلاد التونسية من الحكم العثماني إلى انتصاب الحماية الفرنسية',
-					en: 'Module 3: Tunisia from Ottoman Rule to the Establishment of the French Protectorate',
-					fr: 'Axe 3 : La Tunisie, de la domination ottomane à l’instauration du protectorat français'
-				},
-				lessons: [
-					{
-						title: {
-							ar: 'الدرس 1: التطور السياسي بالإيالة التونسية من القرن 16 إلى القرن 18',
-							en: 'Lesson 1: Political Developments in the Regency of Tunis from the 16th to the 18th Century',
-							fr: 'Leçon 1: L’évolution politique de la régence de Tunis du XVIe au XVIIIe siècle'
-						}
+				],
+				pedagogy: {
+					label: {
+						ar: 'وثائق:',
+						en: 'Docs:',
+						fr: 'Docs :'
 					},
-					{
-						title: {
-							ar: 'الدرس 2: الإيالة التونسية في القرن التاسع عشر: الأزمات ومحاولات الإصلاح',
-							en: 'Lesson 2: The Regency of Tunis in the 19th Century: Crises and Attempts at Reform',
-							fr: 'Leçon 2: La régence de Tunis au XIXe siècle : crises et tentatives de réforme'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 3: احتلال تونس وانتصاب الحماية',
-							en: 'Lesson 3: The Occupation of Tunisia and the Establishment of the Protectorate',
-							fr: 'Leçon 3: L’occupation de la Tunisie et l’instauration du protectorat'
-						}
+					linkText: {
+						ar: 'كراس الجغرافيا',
+						en: 'Geography Booklet',
+						fr: 'Cahier de géographie'
 					}
-				]
+				}
 			}
-		],
-		pedagogy: {
-			label: {
-				ar: 'وثائق:',
-				en: 'Docs:',
-				fr: 'Docs :'
-			},
-			linkText: {
-				ar: 'كراس التاريخ',
-				en: 'History Booklet',
-				fr: 'Cahier d’histoire'
-			}
-		}
-	},
-	{
-		type: 'geo',
-		icon: '🌐',
-		subject: {
-			ar: 'الجغرافيا',
-			en: 'Geography',
-			fr: 'Géographie'
-		},
-		modules: [
-			{
-				name: {
-					ar: 'المحور الأول: خريطة التفاوت في التقدم في العالم',
-					en: 'Module 1: The Global Map of Development Disparities',
-					fr: 'Axe 1 : La carte des inégalités de développement dans le monde'
-				},
-				lessons: [
-					{
-						title: {
-							ar: 'الدرس 1: خريطة التفاوت في التقدم في العالم',
-							en: 'Lesson 1: The Global Map of Development Disparities',
-							fr: 'Leçon 1 : La carte des inégalités de développement dans le monde'
-						}
-					}
-				]
-			},
-			{
-				name: {
-					ar: 'المحور 2: نماذج من العالم المتقدم',
-					en: 'Module 2: Examples of the Developed World',
-					fr: 'Axe 2 : Exemples de pays développés'
-				},
-				lessons: [
-					{
-						title: {
-							ar: 'الدرس 2: الولايات المتحدة الأمريكية: مظاهر القوة الاقتصادية',
-							en: 'Lesson 2: The United States: Manifestations of Economic Power',
-							fr: 'Leçon 2 : Les États-Unis : les manifestations de la puissance économique'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 3: دعائم القوة الاقتصادية للولايات المتحدة الأمريكية',
-							en: 'Lesson 3: The Foundations of U.S. Economic Power',
-							fr: 'Leçon 3 : Les fondements de la puissance économique des États-Unis'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 4: مظاهر النفوذ الأمريكي في العالم',
-							en: 'Lesson 4: Manifestations of American Influence in the World',
-							fr: 'Leçon 4 : Les manifestations de l’influence américaine dans le monde'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 5: الاتحاد الأوروبي: مظاهر القوة الاقتصادية',
-							en: 'Lesson 5: The European Union: Manifestations of Economic Power',
-							fr: 'Leçon 5 : L’Union européenne : les manifestations de la puissance économique'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 6: الاتحاد الأوروبي: دعائم القوة الاقتصادية',
-							en: 'Lesson 6: The European Union: Foundations of Economic Power',
-							fr: 'Leçon 6 : L’Union européenne : les fondements de la puissance économique'
-						}
-					}
-				]
-			},
-			{
-				name: {
-					ar: 'المحور 3: نماذج من العالم النامي',
-					en: 'Module 3: Examples of the Developing World',
-					fr: 'Axe 3 : Exemples de pays en développement'
-				},
-				lessons: [
-					{
-						title: {
-							ar: 'الدرس 7: الصين قوة صاعدة: الثقل الديمغرافي والسياسة السكانية ونتائجها',
-							en: 'Lesson 7: China, an Emerging Power: Demographic Weight, Population Policy, and Its Effects',
-							fr: 'Leçon 7 : La Chine, une puissance émergente : poids démographique, politique de population et conséquences'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 8: التنمية الاقتصادية في الصين: المقومات والمظاهر والتحولات',
-							en: 'Lesson 8: China’s Economic Development: Resources, Manifestations, and Transformations',
-							fr: 'Leçon 8 : Le développement économique de la Chine : atouts, manifestations et mutations'
-						}
-					},
-					{
-						title: {
-							ar: 'الدرس 9: السنغال: صعوبات التنمية وحصيلتها',
-							en: 'Lesson 9: Senegal: Development Challenges and Outcomes',
-							fr: 'Leçon 9 : Le Sénégal : les difficultés du développement et son bilan'
-						}
-					}
-				]
-			}
-		],
-		pedagogy: {
-			label: {
-				ar: 'وثائق:',
-				en: 'Docs:',
-				fr: 'Docs :'
-			},
-			linkText: {
-				ar: 'كراس الجغرافيا',
-				en: 'Geography Booklet',
-				fr: 'Cahier de géographie'
-			}
-		}
-	}
-]
+		]
 	},
 	y09: {
 		title: {
@@ -1930,23 +1930,195 @@ window.HGH_YEAR_PROGRAMS = {
 					type: 'his',
 					icon: '📜',
 					subject: {
-						ar: 'تاريخ',
+						ar: 'التاريخ',
 						en: 'History',
 						fr: 'Histoire'
 					},
 					modules: [
 						{
 							name: {
-								ar: 'المحور 1',
-								en: 'Axis 1',
-								fr: 'Axe 1'
+								ar: "المحور الأول: الحضارات القديمة في الشرق والعالم المتوسطي",
+								en: "Theme I: Ancient Civilizations in the East and the Mediterranean World",
+								fr: "Axe I : Les civilisations antiques en Orient et dans le monde méditerranéen"
 							},
 							lessons: [
 								{
 									title: {
-										ar: 'الدرس 1',
-										en: 'Lesson 1',
-										fr: 'Leçon 1'
+										ar: "الدرس 1: حضارات الشرق والعالم المتوسطي في العصر القديم : تقديم عام",
+										en: "1. Civilizations of the East and the Mediterranean World in Antiquity: General Overview",
+										fr: "1. Les civilisations de l'Orient et du monde méditerranéen dans l'Antiquité : présentation générale"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 2: بلاد الرافدين : الأطوار التاريخية والتنظيم السياسي",
+										en: "2. Mesopotamia: Historical Phases and Political Organization",
+										fr: "2. La Mésopotamie : les étapes historiques et l'organisation politique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 3: بلاد الرافدين : الزراعة",
+										en: "3. Mesopotamia: Agriculture",
+										fr: "3. La Mésopotamie : l'agriculture"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 4: بلاد الرافدين : شريعة حمورابي",
+										en: "4. Mesopotamia: The Code of Hammurabi",
+										fr: "4. La Mésopotamie : le code d'Hammourabi"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 5: بلاد الرافدين : الديانة والعلوم والفنون",
+										en: "5. Mesopotamia: Religion, Sciences, and Arts",
+										fr: "5. La Mésopotamie : la religion, les sciences et les arts"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 6: مصر في عهد الفراعنة : الأطوار التاريخية والمؤسسات",
+										en: "6. Pharaonic Egypt: Historical Phases and Institutions",
+										fr: "6. L'Égypte pharaonique : les étapes historiques et les institutions"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 7: مصر في عهد الفراعنة : المجتمع والحياة الاقتصادية",
+										en: "7. Pharaonic Egypt: Society and Economic Life",
+										fr: "7. L'Égypte pharaonique : la société et la vie économique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 8: مصر في عهد الفراعنة : الديانة والعلوم والفنون",
+										en: "8. Pharaonic Egypt: Religion, Sciences, and Arts",
+										fr: "8. L'Égypte pharaonique : la religion, les sciences et les arts"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 9: بلاد الإغريق في العصر الكلاسيكي : الديموقراطية الأثينية",
+										en: "9. Greece in the Classical Period: Athenian Democracy",
+										fr: "9. La Grèce à l'époque classique : la démocratie athénienne"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 10: بلاد الإغريق في العصر الكلاسيكي : الإنتاج الفكري والفني",
+										en: "10. Greece in the Classical Period: Intellectual and Artistic Production",
+										fr: "10. La Grèce à l'époque classique : la production intellectuelle et artistique"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثاني: التطور الحضاري والتحولات التاريخية في المشرق والغرب الإسلامي في العصر الوسيط",
+								en: "Theme II: Civilizational Development and Historical Transformations in the Islamic East and West in the Middle Ages",
+								fr: "Axe II : L'évolution civilisationnelle et les mutations historiques dans l'Orient et l'Occident musulmans au Moyen Âge"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس 11: العالم في نهاية القرن السادس وبداية القرن السابع للميلاد",
+										en: "11. The World at the End of the 6th and Beginning of the 7th Century AD",
+										fr: "11. Le monde à la fin du VIe et au début du VIIe siècle"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 12: ظهور الإسلام ومراحل انتشاره",
+										en: "12. The Advent of Islam and the Stages of its Expansion",
+										fr: "12. L'avènement de l'Islam et les étapes de son expansion"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 13: الدولة والمجتمع في المشرق الإسلامي (1 - 5 هـ / 7-11 م)",
+										en: "13. State and Society in the Islamic East (1st – 5th AH / 7th – 11th AD)",
+										fr: "13. L'État et la société dans l'Orient musulman (Ier – Ve s. H. / VIIe – XIe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 14: الإزدهار الحضاري في المشرق الإسلامي (1 - 5 هـ / 7 -11 م)",
+										en: "14. Civilizational Flourishing in the Islamic East (1st – 5th AH / 7th – 11th AD)",
+										fr: "14. L'essor civilisationnel dans l'Orient musulman (Ier – Ve s. H. / VIIe – XIe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 15: ابن سينا",
+										en: "15. Avicenna (Ibn Sina)",
+										fr: "15. Avicenne (Ibn Sina)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 16: مدينة بغداد",
+										en: "16. The City of Baghdad",
+										fr: "16. La ville de Bagdad"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 17: التطور السياسي في الغرب الإسلامي من القرن الثاني إلى القرن التاسع للهجرة (8 - 15 م)",
+										en: "17. Political Development in the Islamic West from the 2nd to the 9th Century AH (8th – 15th AD)",
+										fr: "17. L'évolution politique dans l'Occident musulman du IIe au IXe siècle de l'Hégire (VIIIe – XVe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 18: التحولات الاجتماعية في الغرب الإسلامي من القرن الثاني إلى القرن التاسع للهجرة (8 - 15 م)",
+										en: "18. Social Transformations in the Islamic West from the 2nd to the 9th Century AH (8th – 15th AD)",
+										fr: "18. Les mutations sociales dans l'Occident musulman du IIe au IXe siècle de l'Hégire (VIIIe – XVe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 19: ابن رشد",
+										en: "19. Averroes (Ibn Rushd)",
+										fr: "19. Averroès (Ibn Rochd)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 20: الإدريسي",
+										en: "20. Al-Idrisi",
+										fr: "20. Al-Idrisi"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثالث: العلاقة بين العالم الإسلامي والغرب المسيحي من القرن الرابع للهجرة (10م) إلى سقوط غرناطة (13م)",
+								en: "Theme III: Relations Between the Islamic World and the Christian West from the 4th Century AH (10th AD) to the Fall of Granada (13th AD)",
+								fr: "Axe III : Les relations entre le monde musulman et l'Occident chrétien du IVe siècle de l'Hégire (Xe s.) à la chute de Grenade (XIIIe s.)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس 21: الغرب المسيحي في حدود عام 1000 ميلادي",
+										en: "21. The Christian West Around the Year 1000 AD",
+										fr: "21. L'Occident chrétien aux alentours de l'an 1000"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 22: المواجهة بين العالم الإسلامي والغرب المسيحي",
+										en: "22. The Confrontation Between the Islamic World and the Christian West",
+										fr: "22. L'affrontement entre le monde musulman et l'Occident chrétien"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 23: تأثير الحضارة الإسلامية في أروبا",
+										en: "23. The Influence of Islamic Civilization on Europe",
+										fr: "23. L'influence de la civilisation islamique en Europe"
 									}
 								}
 							]
@@ -1959,9 +2131,9 @@ window.HGH_YEAR_PROGRAMS = {
 							fr: 'Docs :'
 						},
 						linkText: {
-							ar: 'كراس',
-							en: 'Booklet',
-							fr: 'Cahier'
+							ar: 'كراس التاريخ',
+							en: 'History Booklet',
+							fr: "Cahier d'Histoire"
 						}
 					}
 				},
@@ -1969,7 +2141,7 @@ window.HGH_YEAR_PROGRAMS = {
 					type: 'geo',
 					icon: '🌐',
 					subject: {
-						ar: 'جغرافيا',
+						ar: 'الجغرافيا',
 						en: 'Geography',
 						fr: 'Géographie'
 					},
@@ -1998,9 +2170,9 @@ window.HGH_YEAR_PROGRAMS = {
 							fr: 'Docs :'
 						},
 						linkText: {
-							ar: 'كراس',
-							en: 'Booklet',
-							fr: 'Cahier'
+							ar: 'كراس الجغرافيا',
+							en: 'Geography Booklet',
+							fr: 'Cahier de Géographie'
 						}
 					}
 				}
@@ -2010,23 +2182,195 @@ window.HGH_YEAR_PROGRAMS = {
 					type: 'his',
 					icon: '📜',
 					subject: {
-						ar: 'تاريخ',
+						ar: 'التاريخ',
 						en: 'History',
 						fr: 'Histoire'
 					},
 					modules: [
 						{
 							name: {
-								ar: 'المحور 1',
-								en: 'Axis 1',
-								fr: 'Axe 1'
+								ar: "المحور الأول: الحضارات القديمة في الشرق والعالم المتوسطي",
+								en: "Theme I: Ancient Civilizations in the East and the Mediterranean World",
+								fr: "Axe I : Les civilisations antiques en Orient et dans le monde méditerranéen"
 							},
 							lessons: [
 								{
 									title: {
-										ar: 'الدرس 1',
-										en: 'Lesson 1',
-										fr: 'Leçon 1'
+										ar: "الدرس 1: حضارات الشرق والعالم المتوسطي في العصر القديم : تقديم عام",
+										en: "1. Civilizations of the East and the Mediterranean World in Antiquity: General Overview",
+										fr: "1. Les civilisations de l'Orient et du monde méditerranéen dans l'Antiquité : présentation générale"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 2: بلاد الرافدين : الأطوار التاريخية والتنظيم السياسي",
+										en: "2. Mesopotamia: Historical Phases and Political Organization",
+										fr: "2. La Mésopotamie : les étapes historiques et l'organisation politique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 3: بلاد الرافدين : الزراعة",
+										en: "3. Mesopotamia: Agriculture",
+										fr: "3. La Mésopotamie : l'agriculture"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 4: بلاد الرافدين : شريعة حمورابي",
+										en: "4. Mesopotamia: The Code of Hammurabi",
+										fr: "4. La Mésopotamie : le code d'Hammourabi"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 5: بلاد الرافدين : الديانة والعلوم والفنون",
+										en: "5. Mesopotamia: Religion, Sciences, and Arts",
+										fr: "5. La Mésopotamie : la religion, les sciences et les arts"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 6: مصر في عهد الفراعنة : الأطوار التاريخية والمؤسسات",
+										en: "6. Pharaonic Egypt: Historical Phases and Institutions",
+										fr: "6. L'Égypte pharaonique : les étapes historiques et les institutions"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 7: مصر في عهد الفراعنة : المجتمع والحياة الاقتصادية",
+										en: "7. Pharaonic Egypt: Society and Economic Life",
+										fr: "7. L'Égypte pharaonique : la société et la vie économique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 8: مصر في عهد الفراعنة : الديانة والعلوم والفنون",
+										en: "8. Pharaonic Egypt: Religion, Sciences, and Arts",
+										fr: "8. L'Égypte pharaonique : la religion, les sciences et les arts"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 9: بلاد الإغريق في العصر الكلاسيكي : الديموقراطية الأثينية",
+										en: "9. Greece in the Classical Period: Athenian Democracy",
+										fr: "9. La Grèce à l'époque classique : la démocratie athénienne"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 10: بلاد الإغريق في العصر الكلاسيكي : الإنتاج الفكري والفني",
+										en: "10. Greece in the Classical Period: Intellectual and Artistic Production",
+										fr: "10. La Grèce à l'époque classique : la production intellectuelle et artistique"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثاني: التطور الحضاري والتحولات التاريخية في المشرق والغرب الإسلامي في العصر الوسيط",
+								en: "Theme II: Civilizational Development and Historical Transformations in the Islamic East and West in the Middle Ages",
+								fr: "Axe II : L'évolution civilisationnelle et les mutations historiques dans l'Orient et l'Occident musulmans au Moyen Âge"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس 11: العالم في نهاية القرن السادس وبداية القرن السابع للميلاد",
+										en: "11. The World at the End of the 6th and Beginning of the 7th Century AD",
+										fr: "11. Le monde à la fin du VIe et au début du VIIe siècle"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 12: ظهور الإسلام ومراحل انتشاره",
+										en: "12. The Advent of Islam and the Stages of its Expansion",
+										fr: "12. L'avènement de l'Islam et les étapes de son expansion"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 13: الدولة والمجتمع في المشرق الإسلامي (1 - 5 هـ / 7-11 م)",
+										en: "13. State and Society in the Islamic East (1st – 5th AH / 7th – 11th AD)",
+										fr: "13. L'État et la société dans l'Orient musulman (Ier – Ve s. H. / VIIe – XIe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 14: الإزدهار الحضاري في المشرق الإسلامي (1 - 5 هـ / 7 -11 م)",
+										en: "14. Civilizational Flourishing in the Islamic East (1st – 5th AH / 7th – 11th AD)",
+										fr: "14. L'essor civilisationnel dans l'Orient musulman (Ier – Ve s. H. / VIIe – XIe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 15: ابن سينا",
+										en: "15. Avicenna (Ibn Sina)",
+										fr: "15. Avicenne (Ibn Sina)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 16: مدينة بغداد",
+										en: "16. The City of Baghdad",
+										fr: "16. La ville de Bagdad"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 17: التطور السياسي في الغرب الإسلامي من القرن الثاني إلى القرن التاسع للهجرة (8 - 15 م)",
+										en: "17. Political Development in the Islamic West from the 2nd to the 9th Century AH (8th – 15th AD)",
+										fr: "17. L'évolution politique dans l'Occident musulman du IIe au IXe siècle de l'Hégire (VIIIe – XVe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 18: التحولات الاجتماعية في الغرب الإسلامي من القرن الثاني إلى القرن التاسع للهجرة (8 - 15 م)",
+										en: "18. Social Transformations in the Islamic West from the 2nd to the 9th Century AH (8th – 15th AD)",
+										fr: "18. Les mutations sociales dans l'Occident musulman du IIe au IXe siècle de l'Hégire (VIIIe – XVe s.)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 19: ابن رشد",
+										en: "19. Averroes (Ibn Rushd)",
+										fr: "19. Averroès (Ibn Rochd)"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 20: الإدريسي",
+										en: "20. Al-Idrisi",
+										fr: "20. Al-Idrisi"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثالث: العلاقة بين العالم الإسلامي والغرب المسيحي من القرن الرابع للهجرة (10م) إلى سقوط غرناطة (13م)",
+								en: "Theme III: Relations Between the Islamic World and the Christian West from the 4th Century AH (10th AD) to the Fall of Granada (13th AD)",
+								fr: "Axe III : Les relations entre le monde musulman et l'Occident chrétien du IVe siècle de l'Hégire (Xe s.) à la chute de Grenade (XIIIe s.)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس 21: الغرب المسيحي في حدود عام 1000 ميلادي",
+										en: "21. The Christian West Around the Year 1000 AD",
+										fr: "21. L'Occident chrétien aux alentours de l'an 1000"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 22: المواجهة بين العالم الإسلامي والغرب المسيحي",
+										en: "22. The Confrontation Between the Islamic World and the Christian West",
+										fr: "22. L'affrontement entre le monde musulman et l'Occident chrétien"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس 23: تأثير الحضارة الإسلامية في أروبا",
+										en: "23. The Influence of Islamic Civilization on Europe",
+										fr: "23. L'influence de la civilisation islamique en Europe"
 									}
 								}
 							]
@@ -2039,9 +2383,9 @@ window.HGH_YEAR_PROGRAMS = {
 							fr: 'Docs :'
 						},
 						linkText: {
-							ar: 'كراس',
-							en: 'Booklet',
-							fr: 'Cahier'
+							ar: 'كراس التاريخ',
+							en: 'History Booklet',
+							fr: "Cahier d'Histoire"
 						}
 					}
 				},
@@ -2049,7 +2393,7 @@ window.HGH_YEAR_PROGRAMS = {
 					type: 'geo',
 					icon: '🌐',
 					subject: {
-						ar: 'جغرافيا',
+						ar: 'الجغرافيا',
 						en: 'Geography',
 						fr: 'Géographie'
 					},
@@ -2078,9 +2422,9 @@ window.HGH_YEAR_PROGRAMS = {
 							fr: 'Docs :'
 						},
 						linkText: {
-							ar: 'كراس',
-							en: 'Booklet',
-							fr: 'Cahier'
+							ar: 'كراس الجغرافيا',
+							en: 'Geography Booklet',
+							fr: 'Cahier de Géographie'
 						}
 					}
 				}
@@ -2097,16 +2441,127 @@ window.HGH_YEAR_PROGRAMS = {
 					modules: [
 						{
 							name: {
-								ar: 'المحور 1',
-								en: 'Axis 1',
-								fr: 'Axe 1'
+								ar: "المحور الأول: الحضارات القديمة في الشرق والعالم المتوسطي",
+								en: "Theme I: Ancient Civilizations in the East and the Mediterranean World",
+								fr: "Axe I : Les civilisations antiques en Orient et dans le monde méditerranéen"
 							},
 							lessons: [
 								{
 									title: {
-										ar: 'الدرس 1',
-										en: 'Lesson 1',
-										fr: 'Leçon 1'
+										ar: "الدرس الأول: حضارات الشرق والعالم المتوسطي في العصر القديم",
+										en: "1. Civilizations of the East and the Mediterranean World in Antiquity",
+										fr: "1. Les civilisations de l'Orient et du monde méditerranéen dans l'Antiquité"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: الحضارة الإغريقية في العصر الكلاسيكي : الديمقراطية الأثينية",
+										en: "2. Greek Civilization in the Classical Period: Athenian Democracy",
+										fr: "2. La civilisation grecque à l'époque classique : la démocratie athénienne"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: الحضارة الإغريقية في العصر الكلاسيكي : الإنتاج الفكري والفني",
+										en: "3. Greek Civilization in the Classical Period: Intellectual and Artistic Production",
+										fr: "3. La civilisation grecque à l'époque classique : la production intellectuelle et artistique"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثاني: التطور الحضاري والتحولات التاريخية في المشرق الإسلامي : من ظهور الإسلام إلى نهاية القرن 5 هـ / ق 7 / 11 م",
+								en: "Theme II: Civilizational Development and Historical Transformations in the Islamic East: From the Advent of Islam to the End of the 5th Century AH (7th – 11th Century AD)",
+								fr: "Axe II : L'évolution civilisationnelle et les mutations historiques dans l'Orient musulman : de l'avènement de l'Islam à la fin du Ve siècle de l'Hégire (VIIe – XIe siècle)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: ظهور الاسلام ومراحل إنتشاره",
+										en: "1. The Advent of Islam and the Stages of its Expansion",
+										fr: "1. L'avènement de l'Islam et les étapes de son expansion"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: التطور السياسي",
+										en: "2. Political Development",
+										fr: "2. L'évolution politique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: الأوج الحضاري",
+										en: "3. The Civilizational Peak",
+										fr: "3. L'apogée civilisationnel"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثالث: التطور الحضاري والتحولات التاريخية في الغرب الإسلامي من بداية القرن الثاني إلى القرن 9 هـ / من ق 8 م / ق 15 م",
+								en: "Theme III: Civilizational Development and Historical Transformations in the Islamic West from the Beginning of the 2nd to the 9th Century AH (8th – 15th Century AD)",
+								fr: "Axe III : L'évolution civilisationnelle et les mutations historiques dans l'Occident musulman du début du IIe au IXe siècle de l'Hégire (VIIIe – XVe siècle)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: محاولات التوحيد في الغرب الإسلامي : التجربة الفاطمية",
+										en: "1. Attempts at Unification in the Islamic West: The Fatimid Experience",
+										fr: "1. Les tentatives d'unification dans l'Occident musulman : l'expérience fatimide"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: محاولات التوحيد في الغرب الإسلامي : التجربتان المرابطية والموحدية",
+										en: "2. Attempts at Unification in the Islamic West: The Almoravid and Almohad Experiences",
+										fr: "2. Les tentatives d'unification dans l'Occident musulman : les expériences almoravide et almohade"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: التحولات الاجتماعية",
+										en: "3. Social Transformations",
+										fr: "3. Les mutations sociales"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الرابع: النشاط الفكري : ابن رشد",
+										en: "4. Intellectual Activity: Averroes (Ibn Rushd)",
+										fr: "4. L'activité intellectuelle : Averroès (Ibn Rochd)"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الرابع: العالم المتوسطي في القرن 16",
+								en: "Theme IV: The Mediterranean World in the 16th Century",
+								fr: "Axe IV : Le monde méditerranéen au XVIe siècle"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: الامبراطورية العثمانية في القرن 16",
+										en: "1. The Ottoman Empire in the 16th Century",
+										fr: "1. L'Empire ottoman au XVIe siècle"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: الإكتشافات الجغرافية الكبرى",
+										en: "2. The Great Geographical Discoveries",
+										fr: "2. Les grandes découvertes géographiques"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: النهضة الأوروبية",
+										en: "3. The European Renaissance",
+										fr: "3. La Renaissance européenne"
 									}
 								}
 							]
@@ -2177,16 +2632,127 @@ window.HGH_YEAR_PROGRAMS = {
 					modules: [
 						{
 							name: {
-								ar: 'المحور 1',
-								en: 'Axis 1',
-								fr: 'Axe 1'
+								ar: "المحور الأول: الحضارات القديمة في الشرق والعالم المتوسطي",
+								en: "Theme I: Ancient Civilizations in the East and the Mediterranean World",
+								fr: "Axe I : Les civilisations antiques en Orient et dans le monde méditerranéen"
 							},
 							lessons: [
 								{
 									title: {
-										ar: 'الدرس 1',
-										en: 'Lesson 1',
-										fr: 'Leçon 1'
+										ar: "الدرس الأول: حضارات الشرق والعالم المتوسطي في العصر القديم",
+										en: "1. Civilizations of the East and the Mediterranean World in Antiquity",
+										fr: "1. Les civilisations de l'Orient et du monde méditerranéen dans l'Antiquité"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: الحضارة الإغريقية في العصر الكلاسيكي : الديمقراطية الأثينية",
+										en: "2. Greek Civilization in the Classical Period: Athenian Democracy",
+										fr: "2. La civilisation grecque à l'époque classique : la démocratie athénienne"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: الحضارة الإغريقية في العصر الكلاسيكي : الإنتاج الفكري والفني",
+										en: "3. Greek Civilization in the Classical Period: Intellectual and Artistic Production",
+										fr: "3. La civilisation grecque à l'époque classique : la production intellectuelle et artistique"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثاني: التطور الحضاري والتحولات التاريخية في المشرق الإسلامي : من ظهور الإسلام إلى نهاية القرن 5 هـ / ق 7 / 11 م",
+								en: "Theme II: Civilizational Development and Historical Transformations in the Islamic East: From the Advent of Islam to the End of the 5th Century AH (7th – 11th Century AD)",
+								fr: "Axe II : L'évolution civilisationnelle et les mutations historiques dans l'Orient musulman : de l'avènement de l'Islam à la fin du Ve siècle de l'Hégire (VIIe – XIe siècle)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: ظهور الاسلام ومراحل إنتشاره",
+										en: "1. The Advent of Islam and the Stages of its Expansion",
+										fr: "1. L'avènement de l'Islam et les étapes de son expansion"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: التطور السياسي",
+										en: "2. Political Development",
+										fr: "2. L'évolution politique"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: الأوج الحضاري",
+										en: "3. The Civilizational Peak",
+										fr: "3. L'apogée civilisationnel"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الثالث: التطور الحضاري والتحولات التاريخية في الغرب الإسلامي من بداية القرن الثاني إلى القرن 9 هـ / من ق 8 م / ق 15 م",
+								en: "Theme III: Civilizational Development and Historical Transformations in the Islamic West from the Beginning of the 2nd to the 9th Century AH (8th – 15th Century AD)",
+								fr: "Axe III : L'évolution civilisationnelle et les mutations historiques dans l'Occident musulman du début du IIe au IXe siècle de l'Hégire (VIIIe – XVe siècle)"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: محاولات التوحيد في الغرب الإسلامي : التجربة الفاطمية",
+										en: "1. Attempts at Unification in the Islamic West: The Fatimid Experience",
+										fr: "1. Les tentatives d'unification dans l'Occident musulman : l'expérience fatimide"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: محاولات التوحيد في الغرب الإسلامي : التجربتان المرابطية والموحدية",
+										en: "2. Attempts at Unification in the Islamic West: The Almoravid and Almohad Experiences",
+										fr: "2. Les tentatives d'unification dans l'Occident musulman : les expériences almoravide et almohade"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: التحولات الاجتماعية",
+										en: "3. Social Transformations",
+										fr: "3. Les mutations sociales"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الرابع: النشاط الفكري : ابن رشد",
+										en: "4. Intellectual Activity: Averroes (Ibn Rushd)",
+										fr: "4. L'activité intellectuelle : Averroès (Ibn Rochd)"
+									}
+								}
+							]
+						},
+						{
+							name: {
+								ar: "المحور الرابع: العالم المتوسطي في القرن 16",
+								en: "Theme IV: The Mediterranean World in the 16th Century",
+								fr: "Axe IV : Le monde méditerranéen au XVIe siècle"
+							},
+							lessons: [
+								{
+									title: {
+										ar: "الدرس الأول: الامبراطورية العثمانية في القرن 16",
+										en: "1. The Ottoman Empire in the 16th Century",
+										fr: "1. L'Empire ottoman au XVIe siècle"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثاني: الإكتشافات الجغرافية الكبرى",
+										en: "2. The Great Geographical Discoveries",
+										fr: "2. Les grandes découvertes géographiques"
+									}
+								},
+								{
+									title: {
+										ar: "الدرس الثالث: النهضة الأوروبية",
+										en: "3. The European Renaissance",
+										fr: "3. La Renaissance européenne"
 									}
 								}
 							]
