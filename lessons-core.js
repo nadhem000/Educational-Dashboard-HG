@@ -296,7 +296,20 @@ window.HGH_UI_TEXT = {
     const lang = getCurrentLanguage();
     const list = keywordMap[lang] || keywordMap.en;
     if (!list) return;
+rootElement.querySelectorAll('strong').forEach(strong => {
+  const keyword = list.find(kw => kw.text === strong.textContent.trim());
+  if (!keyword) return;
 
+  const span = document.createElement('span');
+  for (const attr of strong.attributes) {
+    span.setAttribute(attr.name, attr.value);
+  }
+  span.classList.add(keyword.class);
+  if (keyword.i18n) span.setAttribute('data-i18n', keyword.i18n);
+
+  while (strong.firstChild) span.appendChild(strong.firstChild);
+  strong.replaceWith(span);
+});
     const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT, {
       acceptNode: function(node) {
   if (

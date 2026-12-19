@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lessons-core.js Fixer — History Lessons</title>
+<style>
+:root, [data-theme="light"] {
+  --bg: #f5f1eb; --bg2: #ede7df; --surface: #ffffff; --surface-hover: #fafaf8;
+  --text: #1e293b; --text2: #5a6c7d; --text3: #8b9aab; --border: #e2dcd4;
+  --accent: #4a7fd9; --accent-light: #e8f1fb; --on-accent: #ffffff;
+  --green: #1f8a63; --red: #c62828; --yellow: #9a6b00; --code-bg: #faf8f4;
+  --shadow: 0 2px 12px rgba(60,50,40,0.06);
+}
+[data-theme="dark"] {
+  --bg: #171a20; --bg2: #1e2129; --surface: #23262f; --surface-hover: #2a2e38;
+  --text: #e2e4ea; --text2: #b0b5c2; --text3: #7d8494; --border: #32353e;
+  --accent: #7aafff; --accent-light: #1e2d45; --on-accent: #12151c;
+  --green: #4ec9a1; --red: #ef6f6f; --yellow: #e8c454; --code-bg: #13161b;
+  --shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; font-size: 14px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+.topbar { position: sticky; top: 0; z-index: 100; background: var(--surface);
+  border-bottom: 1px solid var(--border); padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  margin: -1rem -1rem 1rem; }
+.topbar h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.topbar .summary { font-size: 0.85rem; color: var(--text2); }
+.topbar .spacer { flex: 1; }
+.theme-btn { background: var(--surface-hover); border: 1px solid var(--border);
+  padding: 0.5rem 0.7rem; border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--text); }
+.theme-btn:hover { background: var(--border); }
+
+.drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 2rem 1rem;
+  text-align: center; background: var(--surface); margin-bottom: 1rem; transition: all 0.2s; }
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-light); }
+.drop-zone p { margin: 0.3rem 0; color: var(--text2); }
+.drop-zone button { padding: 0.5rem 1rem; border: none; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; font-weight: 500; }
+.drop-zone button:hover { opacity: 0.9; }
+.drop-zone .hint { font-size: 0.8rem; color: var(--text3); margin-top: 0.6rem; line-height: 1.5; }
+
+.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem; margin-bottom: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+.card .label { font-size: 0.72rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
+.card .value { font-size: 1.6rem; font-weight: 700; font-family: monospace; }
+.card.ok .value { color: var(--green); }
+.card.warn .value { color: var(--yellow); }
+.card.muted .value { color: var(--text3); }
+
+h2 { font-size: 1rem; margin: 1.2rem 0 0.5rem; font-weight: 600; }
+h2 .count { color: var(--text3); font-weight: normal; font-size: 0.85rem; margin-inline-start: 0.4rem; }
+.hint-text { font-size: 0.85rem; color: var(--text2); margin: 0.2rem 0 0.8rem; line-height: 1.5; }
+.hint-text code, .item code, .hint code { background: var(--bg2); padding: 1px 5px; border-radius: 4px;
+  font-family: ui-monospace, monospace; font-size: 0.8rem; }
+
+.list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.7rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.item.fix-item { border-inline-start: 4px solid var(--yellow); }
+.item.ok-item { border-inline-start: 4px solid var(--green); }
+.item.skip-item { border-inline-start: 4px solid var(--text3); }
+.item .fname { font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 600;
+  word-break: break-all; }
+.item .detail { font-size: 0.8rem; color: var(--text2); line-height: 1.55; }
+.item label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+.item input[type="checkbox"] { flex-shrink: 0; }
+
+.badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;
+  font-family: monospace; font-weight: 600; white-space: nowrap; }
+.badge.ok { background: rgba(78,201,161,0.15); color: var(--green); }
+.badge.muted { background: var(--bg2); color: var(--text3); }
+
+.empty { color: var(--text3); font-style: italic; font-size: 0.88rem; padding: 0.5rem 0; }
+
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.5rem 0.9rem; margin-bottom: 0.7rem; }
+details summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text); padding: 0.4rem 0; }
+details summary:hover { color: var(--accent); }
+details[open] summary { margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+
+.action-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1rem; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.action-bar label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; font-size: 0.85rem; }
+.action-bar .buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.action-bar button { padding: 0.7rem 1.3rem; border: 1px solid var(--border); background: var(--surface-hover);
+  color: var(--text); border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; font-weight: 500; }
+.action-bar button:hover:not(:disabled) { background: var(--border); }
+.action-bar button:disabled { opacity: 0.45; cursor: not-allowed; }
+.action-bar button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.action-bar button.primary:hover:not(:disabled) { filter: brightness(1.05); }
+
+.add-more { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.add-more button { padding: 0.5rem 1rem; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.85rem; }
+.add-more button:hover { background: var(--surface-hover); }
+</style>
+</head>
+<body>
+<main>
+<div class="container">
+  <div class="topbar">
+    <h1>🔧 lessons-core.js Fixer</h1>
+    <span class="summary" id="summary"></span>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="btn-theme" title="Toggle theme">🌙</button>
+  </div>
+
+  <div class="drop-zone" id="drop-zone">
+    <p><strong>Drop your lesson HTML files here</strong></p>
+    <p><button id="btn-pick">Choose files</button></p>
+    <input type="file" id="file-input" accept=".html,.htm" multiple style="display:none">
+    <p class="hint">Only files whose name contains <code>his_lessons</code> are processed. Files without a <code>lessons-core.js</code> tag are left alone. Files where <code>lessons-core.js</code> is already the last &lt;script&gt; are left alone. Everything runs in your browser — nothing is uploaded.</p>
+  </div>
+
+  <div id="results" style="display:none">
+    <div class="summary-cards" id="summary-cards"></div>
+
+    <div class="add-more">
+      <button id="btn-add-more">+ Add more files</button>
+      <span class="hint-text" style="margin:0">Add more files without losing the current scan.</span>
+    </div>
+
+    <h2>Needs fixing <span class="count" id="count-needs-fix"></span></h2>
+    <p class="hint-text">Files where <code>&lt;script src="lessons-core.js"&gt;</code> exists but is <strong>not</strong> the last <code>&lt;script&gt;</code> tag. The fix moves it to the last position, right before <code>&lt;/body&gt;</code> — after the inline data scripts (<code>HGH_UI_TEXT_LESSON</code>, <code>keywordMap</code>).</p>
+    <div class="list" id="needs-fix-list"></div>
+
+    <details id="ok-section">
+      <summary>Already correct</summary>
+      <div class="list" id="ok-list"></div>
+    </details>
+
+    <details id="skip-section">
+      <summary>Skipped</summary>
+      <div class="list" id="skip-list"></div>
+    </details>
+
+    <div class="action-bar">
+      <label><input type="checkbox" id="include-unchanged"> Include unmodified and skipped files in the ZIP too</label>
+      <div class="buttons">
+        <button class="primary" id="btn-fix" disabled>✔ Accept &amp; Fix → Download ZIP</button>
+        <button id="btn-reset">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   1. STATE
+   ═══════════════════════════════════════════════════════════ */
+
+let allFiles = [];
+let nextId = 1;
+let pendingReads = 0;
+let fixSelections = new Map();   // fileId → true (default checked when status === needsFix)
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. THEME
+   ═══════════════════════════════════════════════════════════ */
+
+function initTheme() {
+  let th = 'light';
+  try { th = localStorage.getItem('lcf-theme') || 'light'; } catch {}
+  applyTheme(th);
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  $('#btn-theme').textContent = t === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('lcf-theme', t); } catch {}
+}
+$('#btn-theme').addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ═══════════════════════════════════════════════════════════
+   3. ANALYSIS
+   ═══════════════════════════════════════════════════════════ */
+
+const SCRIPT_RE = /<script\b[^>]*>[\s\S]*?<\/script>/gi;
+
+function extractSrc(tag) {
+  const m = tag.match(/\bsrc\s*=\s*["']?([^"'\s>]+)["']?/i);
+  return m ? m[1] : null;
+}
+function isLessonsCoreSrc(src) {
+  return !!src && /lessons-core\.js/i.test(src);
+}
+
+function analyze(name, html) {
+  if (!/\.html?$/i.test(name)) return { status: 'skip', reason: 'not-html' };
+  if (!/his_lessons/i.test(name)) return { status: 'skip', reason: 'not-his-lessons' };
+
+  const scripts = [];
+  let m;
+  SCRIPT_RE.lastIndex = 0;
+  while ((m = SCRIPT_RE.exec(html))) {
+    const src = extractSrc(m[0]);
+    scripts.push({
+      start: m.index, end: m.index + m[0].length,
+      src, text: m[0], isLessonsCore: isLessonsCoreSrc(src)
+    });
+  }
+
+  const lcScripts = scripts.filter(s => s.isLessonsCore);
+  if (lcScripts.length === 0) {
+    return { status: 'skip', reason: 'no-lessons-core', totalScripts: scripts.length };
+  }
+
+  const lastIdx = scripts.length - 1;
+  const lastScript = scripts[lastIdx];
+
+  // Correct: exactly one lessons-core tag AND it is the last script
+  if (lcScripts.length === 1 && lastScript.isLessonsCore) {
+    return { status: 'ok', totalScripts: scripts.length };
+  }
+
+  return {
+    status: 'needsFix',
+    lcCount: lcScripts.length,
+    lcIdx: scripts.findIndex(s => s.isLessonsCore),
+    lastIdx,
+    totalScripts: scripts.length,
+    lastScriptSrc: lastScript.src || '',
+    lastScriptInline: !lastScript.src
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. FIX
+   ═══════════════════════════════════════════════════════════ */
+
+function fixHtml(html) {
+  const scripts = [];
+  let m;
+  SCRIPT_RE.lastIndex = 0;
+  while ((m = SCRIPT_RE.exec(html))) {
+    scripts.push({
+      start: m.index, end: m.index + m[0].length,
+      src: extractSrc(m[0]), text: m[0],
+      isLessonsCore: isLessonsCoreSrc(extractSrc(m[0]))
+    });
+  }
+  const lcScripts = scripts.filter(s => s.isLessonsCore);
+  if (lcScripts.length === 0) return { fixed: false, html };
+
+  if (lcScripts.length === 1) {
+    const lcIdx = scripts.indexOf(lcScripts[0]);
+    if (lcIdx === scripts.length - 1) return { fixed: false, html };
+  }
+
+  // Remove every lessons-core tag (right to left keeps positions valid)
+  let newHtml = html;
+  const toRemove = [...lcScripts].sort((a, b) => b.start - a.start);
+  for (const lc of toRemove) {
+    let removeStart = lc.start;
+    while (removeStart > 0 && /[ \t]/.test(newHtml[removeStart - 1])) removeStart--;
+    if (removeStart > 0 && newHtml[removeStart - 1] === '\n') removeStart--;
+    newHtml = newHtml.slice(0, removeStart) + newHtml.slice(lc.end);
+  }
+
+  // Find the last script that remains
+  let lastEnd = 0;
+  SCRIPT_RE.lastIndex = 0;
+  let m2;
+  while ((m2 = SCRIPT_RE.exec(newHtml))) {
+    lastEnd = m2.index + m2[0].length;
+  }
+  if (lastEnd === 0) return { fixed: false, html };
+
+  // Re-insert one lessons-core tag right after it
+  const lcTag = lcScripts[0].text;
+  newHtml = newHtml.slice(0, lastEnd) + '\n    ' + lcTag + newHtml.slice(lastEnd);
+
+  return { fixed: true, html: newHtml };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. ZIP WRITER (STORE only, no compression)
+   ═══════════════════════════════════════════════════════════ */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function createZip(entries) {
+  const enc = new TextEncoder();
+  const now = new Date();
+  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+  const parts = [];
+  const central = [];
+  let offset = 0;
+
+  for (const e of entries) {
+    const data = typeof e.data === 'string' ? enc.encode(e.data) : e.data;
+    const nameBytes = enc.encode(e.name);
+    const crc = crc32(data);
+
+    const lfh = new ArrayBuffer(30 + nameBytes.length);
+    const lv = new DataView(lfh);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    new Uint8Array(lfh).set(nameBytes, 30);
+    parts.push(new Uint8Array(lfh));
+    parts.push(data);
+
+    const cdh = new ArrayBuffer(46 + nameBytes.length);
+    const cv = new DataView(cdh);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    new Uint8Array(cdh).set(nameBytes, 46);
+    central.push(new Uint8Array(cdh));
+
+    offset += 30 + nameBytes.length + data.length;
+  }
+
+  const cdOffset = offset;
+  let cdSize = 0;
+  for (const c of central) cdSize += c.length;
+
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, cdOffset, true);
+  ev.setUint16(20, 0, true);
+
+  const total = offset + cdSize + 22;
+  const out = new Uint8Array(total);
+  let pos = 0;
+  for (const p of parts) { out.set(p, pos); pos += p.length; }
+  for (const c of central) { out.set(c, pos); pos += c.length; }
+  out.set(new Uint8Array(eocd), pos);
+
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. FILE HANDLING
+   ═══════════════════════════════════════════════════════════ */
+
+function addFiles(fileList) {
+  const arr = [...fileList];
+  for (const f of arr) {
+    const id = nextId++;
+    const entry = { id, file: f, name: f.name, html: null, analysis: null };
+    allFiles.push(entry);
+
+    if (!/\.html?$/i.test(f.name)) { entry.analysis = { status: 'skip', reason: 'not-html' }; continue; }
+    if (!/his_lessons/i.test(f.name)) { entry.analysis = { status: 'skip', reason: 'not-his-lessons' }; continue; }
+
+    pendingReads++;
+    const reader = new FileReader();
+    reader.onload = e => {
+      entry.html = e.target.result;
+      entry.analysis = analyze(f.name, entry.html);
+      if (entry.analysis.status === 'needsFix') fixSelections.set(entry.id, true);
+      pendingReads--;
+      renderResults();
+    };
+    reader.onerror = () => {
+      entry.analysis = { status: 'skip', reason: 'read-error' };
+      pendingReads--;
+      renderResults();
+    };
+    reader.readAsText(f, 'utf-8');
+  }
+  renderResults();
+}
+
+function resetAll() {
+  allFiles = [];
+  nextId = 1;
+  pendingReads = 0;
+  fixSelections = new Map();
+  $('#results').style.display = 'none';
+  $('#drop-zone').style.display = '';
+  $('#summary').textContent = '';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. RENDER
+   ═══════════════════════════════════════════════════════════ */
+
+function renderResults() {
+  const total = allFiles.length;
+  if (total === 0) { resetAll(); return; }
+
+  $('#drop-zone').style.display = 'none';
+  $('#results').style.display = '';
+
+  const needsFix = allFiles.filter(f => f.analysis?.status === 'needsFix');
+  const ok       = allFiles.filter(f => f.analysis?.status === 'ok');
+  const skipped  = allFiles.filter(f => f.analysis?.status === 'skip');
+
+  $('#summary').innerHTML = `${total} file${total === 1 ? '' : 's'}${pendingReads ? ` · ${pendingReads} reading…` : ''}`;
+
+  $('#summary-cards').innerHTML =
+    `<div class="card"><div class="label">Total</div><div class="value">${total}</div></div>` +
+    `<div class="card warn"><div class="label">Needs fixing</div><div class="value">${needsFix.length}</div></div>` +
+    `<div class="card ok"><div class="label">Already correct</div><div class="value">${ok.length}</div></div>` +
+    `<div class="card muted"><div class="label">Skipped</div><div class="value">${skipped.length}</div></div>`;
+
+  $('#count-needs-fix').textContent = needsFix.length ? `(${needsFix.length})` : '';
+
+  if (!needsFix.length) {
+    $('#needs-fix-list').innerHTML = '<p class="empty">No files need fixing.</p>';
+  } else {
+    $('#needs-fix-list').innerHTML = needsFix.map(f => {
+      const a = f.analysis;
+      const lastDesc = a.lastScriptInline
+        ? '<em>inline script</em>'
+        : `<code>${esc(a.lastScriptSrc)}</code>`;
+      const checked = fixSelections.get(f.id) ? ' checked' : '';
+      return `
+        <div class="item fix-item">
+          <label>
+            <input type="checkbox" data-fix-id="${f.id}"${checked}>
+            <span class="fname">${esc(f.name)}</span>
+          </label>
+          <div class="detail">
+            <code>lessons-core.js</code> is script <strong>#${a.lcIdx + 1}</strong> of <strong>${a.totalScripts}</strong> — must be <strong>#${a.totalScripts}</strong> (last).
+            Currently after it: ${lastDesc}.
+            ${a.lcCount > 1 ? `(${a.lcCount} lessons-core tags found — all will be collapsed into one at the end.)` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  if (!ok.length) {
+    $('#ok-list').innerHTML = '<p class="empty">None.</p>';
+  } else {
+    $('#ok-list').innerHTML = ok.map(f =>
+      `<div class="item ok-item">
+         <span class="fname">${esc(f.name)}</span>
+         <span class="badge ok">✓ lessons-core.js is last script</span>
+       </div>`
+    ).join('');
+  }
+  $('#ok-section summary').textContent = `Already correct (${ok.length})`;
+
+  const reasonMap = {
+    'not-html': 'Not an HTML file',
+    'not-his-lessons': 'Filename does not contain "his_lessons"',
+    'no-lessons-core': 'No lessons-core.js script tag found',
+    'read-error': 'File could not be read'
+  };
+  if (!skipped.length) {
+    $('#skip-list').innerHTML = '<p class="empty">None.</p>';
+  } else {
+    $('#skip-list').innerHTML = skipped.map(f =>
+      `<div class="item skip-item">
+         <span class="fname">${esc(f.name)}</span>
+         <span class="badge muted">${esc(reasonMap[f.analysis.reason] || f.analysis.reason || 'unknown')}</span>
+       </div>`
+    ).join('');
+  }
+  $('#skip-section summary').textContent = `Skipped (${skipped.length})`;
+
+  // Wire checkboxes (state kept in fixSelections, survives re-render)
+  $$('#needs-fix-list input[data-fix-id]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      fixSelections.set(Number(cb.dataset.fixId), cb.checked);
+      updateFixButton();
+    });
+  });
+
+  updateFixButton();
+}
+
+function updateFixButton() {
+  const needsFix = allFiles.filter(f => f.analysis?.status === 'needsFix');
+  const checked = needsFix.filter(f => fixSelections.get(f.id));
+  const btn = $('#btn-fix');
+  if (!checked.length) {
+    btn.disabled = true;
+    btn.textContent = '✔ Accept & Fix → Download ZIP';
+  } else {
+    btn.disabled = false;
+    btn.textContent = `✔ Accept & Fix ${checked.length} file${checked.length === 1 ? '' : 's'} → Download ZIP`;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. ACTIONS
+   ═══════════════════════════════════════════════════════════ */
+
+async function processAndDownload() {
+  const btn = $('#btn-fix');
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = '⏳ Processing…';
+  await new Promise(r => setTimeout(r, 20));
+
+  const includeUnchanged = $('#include-unchanged').checked;
+  const zipEntries = [];
+  const usedNames = new Set();
+  function uniq(n) {
+    if (!usedNames.has(n)) { usedNames.add(n); return n; }
+    const m = n.match(/^(.*?)(\.[^.]+)?$/);
+    let i = 2;
+    let cand;
+    do { cand = `${m[1]}_${i}${m[2] || ''}`; i++; } while (usedNames.has(cand));
+    usedNames.add(cand);
+    return cand;
+  }
+
+  const fixedList = [];
+  const unchangedList = [];
+  const skippedList = [];
+
+  for (const f of allFiles) {
+    if (f.analysis?.status === 'needsFix') {
+      if (!fixSelections.get(f.id)) continue;
+      const res = fixHtml(f.html);
+      if (res.fixed) {
+        zipEntries.push({ name: uniq(f.name), data: res.html });
+        fixedList.push(f.name);
+      } else {
+        zipEntries.push({ name: uniq(f.name), data: f.html });
+        fixedList.push(f.name + ' (already correct)');
+      }
+    } else if (includeUnchanged && f.html != null) {
+      zipEntries.push({ name: uniq(f.name), data: f.html });
+      if (f.analysis?.status === 'ok') unchangedList.push(f.name);
+      else skippedList.push(f.name);
+    }
+  }
+
+  const report = [];
+  report.push('lessons-core.js Fixer — Report');
+  report.push('='.repeat(50));
+  report.push(`Date: ${new Date().toISOString()}`);
+  report.push('');
+  report.push(`Fixed (${fixedList.length}):`);
+  fixedList.forEach(n => report.push('  ✓ ' + n));
+  report.push('');
+  if (includeUnchanged) {
+    report.push(`Unmodified — already correct (${unchangedList.length}):`);
+    unchangedList.forEach(n => report.push('  · ' + n));
+    report.push('');
+    report.push(`Unmodified — skipped (${skippedList.length}):`);
+    skippedList.forEach(n => report.push('  · ' + n));
+    report.push('');
+  }
+  report.push(`Total files in ZIP: ${zipEntries.length + 1} (including this REPORT.txt)`);
+
+  zipEntries.push({ name: 'REPORT.txt', data: report.join('\n') });
+
+  const zipBytes = createZip(zipEntries);
+  const blob = new Blob([zipBytes], { type: 'application/zip' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lessons-fixed-${new Date().toISOString().slice(0, 10)}.zip`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  btn.disabled = false;
+  btn.textContent = oldText;
+}
+
+$('#btn-fix').addEventListener('click', processAndDownload);
+$('#btn-reset').addEventListener('click', resetAll);
+
+/* ═══════════════════════════════════════════════════════════
+   9. FILE INPUT / DROP
+   ═══════════════════════════════════════════════════════════ */
+
+$('#btn-pick').addEventListener('click', () => $('#file-input').click());
+$('#btn-add-more').addEventListener('click', () => $('#file-input').click());
+$('#file-input').addEventListener('change', e => {
+  if (e.target.files?.length) addFiles(e.target.files);
+  e.target.value = '';
+});
+
+const dz = $('#drop-zone');
+['dragenter', 'dragover'].forEach(ev => {
+  dz.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dz.classList.add('dragover'); });
+});
+['dragleave', 'drop'].forEach(ev => {
+  dz.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('dragover'); });
+});
+dz.addEventListener('drop', e => {
+  if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+});
+
+// Drop anywhere else in the page also works
+document.addEventListener('dragover', e => {
+  if (e.dataTransfer?.types?.includes('Files')) e.preventDefault();
+});
+document.addEventListener('drop', e => {
+  if (!e.dataTransfer?.files?.length) return;
+  if (e.target.closest('#drop-zone')) return; // already handled above
+  e.preventDefault();
+  addFiles(e.dataTransfer.files);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   10. BOOT
+   ═══════════════════════════════════════════════════════════ */
+
+initTheme();
+</script>
+</body>
+</html>
