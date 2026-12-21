@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل ملفات الدروس — HGH</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --surface:#ffffff; --surface2:#faf8f4; --text:#1e293b; --muted:#64748b;
+    --border:#e2dcd4; --border2:#eee7df; --accent:#4a7fd9; --accent2:#3b6dc5; --accent-soft:#e8f1fb;
+    --ok:#16a34a; --warn:#b45309; --danger:#b91c1c;
+    --radius:14px; --shadow:0 2px 10px rgba(60,50,40,.06);
+    --input-bg:#ffffff; --input-border:#d6d0c7; --table-head:#f6f3ee; --stripe:#faf8f4;
+    --code-bg:#eef2f7; --preview-bg:#fbfbfa; --head-text:#475569; --head-accent:#2f5ea8;
+    --badge-bg:#eef2f7; --badge-border:#e2e8f0; --badge-text:#475569;
+    --badge-sec-bg:#e8f1fb; --badge-sec-border:#cfe0f7; --badge-sec-text:#2f5ea8;
+    --badge-part-bg:#fef3e2; --badge-part-border:#fde3bf; --badge-part-text:#b45309;
+    --changed-bg:#ecfdf5; --changed-text:#166534;
+    --hover-row:#faf8f4;
+  }
+  [data-theme="dark"]{
+    --bg:#171a20; --surface:#23262f; --surface2:#2a2e38; --text:#e2e4ea; --muted:#8b9aab;
+    --border:#32353e; --border2:#2a2e38; --accent:#7aafff; --accent2:#5e95e8; --accent-soft:#1e2d45;
+    --ok:#4ade80; --warn:#fbbf24; --danger:#f87171;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+    --input-bg:#1a1d24; --input-border:#3a3e48; --table-head:#1c1f29; --stripe:#1e222b;
+    --code-bg:#1a1d24; --preview-bg:#15171d; --head-text:#a5b4c8; --head-accent:#9dc7ff;
+    --badge-bg:#2a2e38; --badge-border:#3a3e48; --badge-text:#a5b4c8;
+    --badge-sec-bg:#1e2d45; --badge-sec-border:#2a4270; --badge-sec-text:#9dc7ff;
+    --badge-part-bg:#3a2a10; --badge-part-border:#5a3f15; --badge-part-text:#fbbf24;
+    --changed-bg:#0f2e1f; --changed-text:#4ade80;
+    --hover-row:#2a2e38;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh;
+    transition:background .25s, color .25s;
+  }
+  [hidden]{display:none !important;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85em; background:var(--code-bg); padding:.05rem .3rem; border-radius:5px;}
+
+  /* Header */
+  .app-header{background:linear-gradient(135deg,#4a7fd9,#3b6dc5); color:#fff; padding:1rem; box-shadow:0 4px 18px rgba(59,109,197,.25);}
+  .header-inner{max-width:1200px; margin:0 auto; display:flex; gap:1rem; align-items:center;}
+  .logo{width:48px; height:48px; border-radius:12px; background:rgba(255,255,255,.18); display:grid; place-items:center; font-weight:800; letter-spacing:.5px; flex:0 0 auto;}
+  .title-block{flex:1; min-width:0;}
+  .app-header h1{margin:0; font-size:1.2rem; line-height:1.25;}
+  .app-header p{margin:.2rem 0 0; font-size:.82rem; opacity:.92;}
+  .header-controls{display:flex; gap:.4rem; align-items:center; margin-inline-start:auto;}
+  .lang-select{background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.28); border-radius:10px; padding:.35rem .55rem; font-size:.85rem; cursor:pointer; font-family:inherit;}
+  .lang-select option{color:#1e293b; background:#fff;}
+  .icon-btn{background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.28); color:#fff; width:38px; height:38px; border-radius:10px; cursor:pointer; font-size:1.1rem; display:grid; place-items:center; transition:.15s;}
+  .icon-btn:hover{background:rgba(255,255,255,.3);}
+  @media(max-width:640px){
+    .header-inner{flex-wrap:wrap;}
+    .title-block{flex:1 1 100%; order:2; margin-top:.25rem;}
+    .header-controls{order:1; margin-inline-start:0; margin-left:auto;}
+  }
+
+  /* Layout */
+  main{max-width:1200px; margin:0 auto; padding:1rem; display:flex; flex-direction:column; gap:1rem;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.1rem; box-shadow:var(--shadow); transition:background .25s, border-color .25s;}
+  .card h2{margin:0 0 .75rem; font-size:1.05rem; display:flex; align-items:center; gap:.45rem; flex-wrap:wrap;}
+  .card-head{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; margin-bottom:.6rem;}
+  .count{background:var(--accent-soft); color:var(--head-accent); border-radius:999px; padding:.05rem .55rem; font-size:.78rem; font-weight:700;}
+  .hint{color:var(--muted); font-size:.82rem;}
+  .info-line{margin-top:.6rem; font-size:.85rem; color:var(--head-text);}
+
+  /* Dropzone */
+  .dropzone{border:2px dashed var(--input-border); border-radius:12px; padding:1.3rem; text-align:center; background:var(--surface2); transition:.2s; cursor:pointer;}
+  .dropzone.dragover{border-color:var(--accent); background:var(--accent-soft);}
+  .dropzone p{margin:.35rem 0;}
+  .link-btn{background:none; border:none; color:var(--accent); font-weight:700; cursor:pointer; text-decoration:underline; font-size:inherit; padding:0; font-family:inherit;}
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; gap:.35rem; padding:.55rem .9rem; border-radius:10px; border:1px solid var(--input-border); background:var(--surface); color:var(--text); font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; transition:.15s;}
+  .btn:hover{background:var(--surface2);}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent2); border-color:var(--accent2);}
+  .btn-sm{padding:.3rem .55rem; font-size:.78rem; border-radius:8px; border:1px solid var(--input-border); background:var(--surface); cursor:pointer; font-weight:600; color:var(--text); font-family:inherit;}
+  .btn-sm:hover{background:var(--surface2);}
+  .btn-sm.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .btn-sm.primary:hover{background:var(--accent2);}
+  .btn-sm.danger{color:var(--danger); border-color:var(--danger);}
+  .bulk{display:flex; gap:.35rem; flex-wrap:wrap;}
+
+  /* Batch bar */
+  .batch-bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-end; margin-bottom:.75rem; padding:.7rem; background:var(--surface2); border:1px solid var(--border2); border-radius:10px;}
+  .field{display:flex; flex-direction:column; gap:.2rem;}
+  .field label{font-size:.74rem; color:var(--muted); font-weight:700;}
+  .field input, .field select{min-width:96px;}
+  .field.small input{width:86px; min-width:0;}
+
+  /* Inputs */
+  select, input[type="number"], input[type="text"], textarea{
+    width:100%; padding:.35rem .45rem; border:1px solid var(--input-border); border-radius:8px;
+    font:inherit; font-size:.85rem; background:var(--input-bg); color:var(--text);
+    transition:border-color .15s, background .25s, color .25s;
+  }
+  select:focus, input:focus, textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent);}
+  .num{text-align:center;}
+
+  /* Table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:10px;}
+  table{width:100%; border-collapse:collapse; font-size:.88rem; min-width:1020px;}
+  th,td{padding:.55rem .6rem; border-bottom:1px solid var(--border2); text-align:start; vertical-align:middle;}
+  thead th{background:var(--table-head); font-weight:700; color:var(--head-text); position:sticky; top:0; z-index:1;}
+  tbody tr:hover{background:var(--hover-row);}
+  tbody tr:last-child td{border-bottom:none;}
+  .orig-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.76rem; word-break:break-all; color:var(--text); direction:ltr; text-align:left;}
+  .badges{display:flex; gap:.25rem; flex-wrap:wrap; margin-top:.25rem;}
+  .badge{font-size:.67rem; padding:.05rem .42rem; border-radius:999px; background:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);}
+  .badge-sec{background:var(--badge-sec-bg); color:var(--badge-sec-text); border-color:var(--badge-sec-border);}
+  .badge-part{background:var(--badge-part-bg); color:var(--badge-part-text); border-color:var(--badge-part-border);}
+  .new-name{font-family:ui-monospace,monospace; font-size:.76rem; word-break:break-all; color:var(--muted); direction:ltr; text-align:left;}
+  .new-name.changed{color:var(--changed-text); background:var(--changed-bg); font-weight:700; padding:.15rem .35rem; border-radius:6px;}
+  .row-actions{display:flex; gap:.3rem; flex-wrap:wrap;}
+
+  /* Options */
+  .opt-line{display:flex; align-items:center; gap:.4rem; font-size:.86rem; margin-bottom:.5rem;}
+  details.custom-repl, details.settings{margin:.6rem 0;}
+  details summary{cursor:pointer; font-weight:700; color:var(--head-text); font-size:.88rem;}
+  #custom-replacements{margin-top:.5rem; min-height:90px; font-family:ui-monospace,monospace; font-size:.78rem; direction:ltr; text-align:left;}
+  .action-row{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem;}
+
+  /* Settings */
+  .settings-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.6rem; margin-top:.6rem;}
+  .sec-config{border:1px solid var(--border2); border-radius:10px; padding:.6rem; background:var(--surface2);}
+  .sec-config h4{margin:0 0 .4rem; font-size:.85rem; color:var(--head-accent);}
+  .sec-config .row{display:flex; gap:.35rem; align-items:center; margin-bottom:.3rem;}
+  .sec-config .row label{width:30px; font-size:.68rem; color:var(--muted); font-weight:700; text-transform:uppercase;}
+  .sec-config input{font-size:.78rem; padding:.25rem .35rem;}
+
+  /* Modal */
+  .modal-overlay{position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:1000;}
+  .modal{background:var(--surface); color:var(--text); border-radius:14px; width:min(920px,96vw); max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.3); border:1px solid var(--border);}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; border-bottom:1px solid var(--border2);}
+  .modal-head h3{margin:0; font-size:1rem;}
+  .modal-body{padding:1rem; overflow:auto; display:flex; flex-direction:column; gap:.7rem;}
+  .modal-foot{display:flex; gap:.5rem; justify-content:flex-end; padding:.7rem 1rem; border-top:1px solid var(--border2);}
+  #pv-name{font-family:ui-monospace,monospace; font-size:.8rem; direction:ltr; display:inline-block; word-break:break-all; padding:.1rem .35rem; border-radius:6px;}
+  #pv-name.changed{background:var(--changed-bg); color:var(--changed-text); font-weight:700;}
+  #pv-log{margin:.35rem 0 0; padding-inline-start:1.2rem; font-size:.82rem; color:var(--head-text);}
+  #pv-text{width:100%; height:48vh; min-height:250px; font-family:ui-monospace,monospace; font-size:.74rem; direction:ltr; text-align:left; padding:.6rem; border:1px solid var(--input-border); border-radius:10px; background:var(--preview-bg); color:var(--text); white-space:pre; resize:vertical;}
+
+  /* Toast */
+  #toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%) translateY(20px); background:#1e293b; color:#fff; padding:.6rem 1rem; border-radius:10px; font-size:.85rem; opacity:0; pointer-events:none; transition:.25s; z-index:2000; max-width:90vw; text-align:center;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">HGH</div>
+    <div class="title-block">
+      <h1 data-i18n="appTitle">محوّل ملفات الدروس</h1>
+      <p data-i18n="appSubtitle">تغيير الشعبة • المحور • الدرس • الجزء — لملفات _his_lessons_</p>
+    </div>
+    <div class="header-controls">
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="ar">🇹🇳 العربية</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 Français</option>
+      </select>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1) Upload -->
+  <section class="card">
+    <h2 data-i18n="step1Title">1) رفع الملفات</h2>
+    <div class="dropzone" id="dropzone">
+      <p><span data-i18n="dropText">اسحب ملفات HTML هنا أو </span><button type="button" class="link-btn" id="browse-btn" data-i18n="dropBrowse">اختر ملفات</button></p>
+      <p class="hint" data-i18n-html="dropHint">يتم الاحتفاظ فقط بالملفات التي يحتوي اسمها على <code>_his_lessons_</code></p>
+    </div>
+    <input type="file" id="file-input" multiple accept=".html,.htm,text/html" hidden>
+    <div id="upload-info" class="info-line"></div>
+  </section>
+
+  <!-- 2) Files -->
+  <section class="card" id="files-card" hidden>
+    <div class="card-head">
+      <h2><span data-i18n="step2Title">2) الملفات المطابقة</span> <span class="count" id="files-count">0</span> <span class="count" id="selection-info"></span></h2>
+      <div class="bulk">
+        <button class="btn-sm" id="select-all" data-i18n="selectAll">تحديد الكل</button>
+        <button class="btn-sm" id="select-none" data-i18n="selectNone">إلغاء التحديد</button>
+        <button class="btn-sm danger" id="clear-all" data-i18n="clearAll">إفراغ القائمة</button>
+      </div>
+    </div>
+
+    <div class="batch-bar">
+      <div class="field">
+        <label for="batch-sec" data-i18n="batchSection">الشعبة</label>
+        <select id="batch-sec"></select>
+      </div>
+      <div class="field small">
+        <label for="batch-mod" data-i18n="batchModule">المحور</label>
+        <input type="number" id="batch-mod" min="1" placeholder="">
+      </div>
+      <div class="field small">
+        <label for="batch-lesson" data-i18n="batchLesson">الدرس</label>
+        <input type="number" id="batch-lesson" min="1" placeholder="">
+      </div>
+      <div class="field small">
+        <label for="batch-part" data-i18n="batchPart">الجزء</label>
+        <input type="number" id="batch-part" min="0" placeholder="">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn primary" id="apply-batch" data-i18n="applyBatch">تطبيق على المحدد</button>
+      </div>
+      <div class="hint" style="flex-basis:100%;" data-i18n-html="batchHint">الجزء: اتركه فارغًا لعدم التغيير، أو <code>0</code> لإزالة رقم الجزء.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="files-table">
+        <thead>
+          <tr>
+            <th style="width:34px"><input type="checkbox" id="check-all-top" title="Select all"></th>
+            <th data-i18n="colFile">الملف الأصلي</th>
+            <th data-i18n="colSection">الشعبة الجديدة</th>
+            <th data-i18n="colModule">المحور</th>
+            <th data-i18n="colLesson">الدرس</th>
+            <th data-i18n="colPart">الجزء</th>
+            <th data-i18n="colNewName">الاسم الجديد</th>
+            <th data-i18n="colActions">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="files-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3) Actions -->
+  <section class="card" id="actions-card" hidden>
+    <h2 data-i18n="step3Title">3) المعالجة والتنزيل</h2>
+    <label class="opt-line"><input type="checkbox" id="opt-part-links"> <span data-i18n="updatePartLinks">تحديث روابط الأجزاء _partN داخل المحتوى (عند تغيير رقم الجزء)</span></label>
+
+    <details class="custom-repl">
+      <summary data-i18n="customReplacementsTitle">🔧 استبدالات مخصصة (اختياري)</summary>
+      <p class="hint" data-i18n-html="customReplacementsHint">سطر واحد لكل استبدال بالشكل: <code>النص القديم =&gt; النص الجديد</code> — يُطبَّق على كل المحتوى (مثلاً لتغيير عنوان المحور).</p>
+      <textarea id="custom-replacements" rows="4" data-i18n-placeholder="customReplacementsPlaceholder"></textarea>
+    </details>
+
+    <div class="action-row">
+      <button class="btn primary" id="convert-selected" data-i18n="convertSelected">تحويل المحدد</button>
+      <button class="btn" id="download-selected" data-i18n="downloadSelected">⬇️ تنزيل المحدد (ZIP)</button>
+      <button class="btn" id="download-all" data-i18n="downloadAll">⬇️ تنزيل الكل (ZIP)</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="card">
+    <details class="settings">
+      <summary data-i18n="settingsTitle">⚙️ إعدادات الشعب (تسميات ar/en/fr) — اختياري</summary>
+      <p class="hint" data-i18n-html="settingsHint">تُستخدم هذه التسميات لاستبدال «شعبة ...» و«... Section» و«section ...» داخل الملفات وعنوان yearSection.</p>
+      <div class="settings-grid" id="settings-grid"></div>
+      <div class="action-row">
+        <button class="btn primary" id="settings-save" data-i18n="saveSettings">حفظ الإعدادات</button>
+        <button class="btn" id="settings-reset" data-i18n="resetSettings">استعادة الافتراضي</button>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- Preview modal -->
+<div class="modal-overlay" id="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 data-i18n="previewTitle">معاينة النتيجة</h3>
+      <button class="btn-sm" id="modal-close" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div><strong data-i18n="newNameLabel">الاسم الجديد:</strong> <span id="pv-name"></span></div>
+      <div><strong data-i18n="changesLabel">التغييرات المطبَّقة:</strong> <ul id="pv-log"></ul></div>
+      <textarea id="pv-text" readonly spellcheck="false"></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn primary" id="pv-download" data-i18n="downloadThisFile">تنزيل هذا الملف</button>
+      <button class="btn" id="pv-close" data-i18n="closeBtn">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= Section configuration ================= */
+  /* Pattern required by the user:
+     sections: {
+       secLet:  { title: { ar:'🎭 آداب', en:'🎭 Letters',  fr:'🎭 Lettres' } },
+       secEco:  { title: { ar:'💰 اقتصاد وتصرف', en:'💰 Economics', fr:'💰 Économie' } },
+       secSci:  { title: { ar:'🔬 علوم', en:'🔬 Sciences', fr:'🔬 Sciences' } },
+       secInfo: { title: { ar:'💻 إعلامية', en:'💻 Informatics', fr:'💻 Informatique' } }
+     }
+  */
+  const DEFAULT_SECTIONS = {
+    secLet:  { title: { ar:'🎭 آداب',        en:'🎭 Letters',   fr:'🎭 Lettres' } },
+    secEco:  { title: { ar:'💰 اقتصاد وتصرف', en:'💰 Economics', fr:'💰 Économie' } },
+    secSci:  { title: { ar:'🔬 علوم',        en:'🔬 Sciences',  fr:'🔬 Sciences' } },
+    secInfo: { title: { ar:'💻 إعلامية',     en:'💻 Informatics', fr:'💻 Informatique' } }
+  };
+  const STORAGE_KEY = 'hgh_section_converter_v2';
+
+  /* Historical aliases for content replacement (old labels that might appear in already-existing files) */
+  const ALIASES = {
+    secLet:  { ar:['آداب'],                              en:['Letters','Literature'], fr:['Lettres','lettres'] },
+    secEco:  { ar:['اقتصاد وخدمات','اقتصاد وتصرف','اقتصاد'], en:['Economics'],            fr:['Économie','économie et services'] },
+    secSci:  { ar:['علوم'],                              en:['Sciences'],             fr:['Sciences'] },
+    secInfo: { ar:['إعلامية'],                           en:['Informatics'],          fr:['Informatique'] }
+  };
+
+  let SECTION_DATA = loadConfig();
+
+  function loadConfig(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const out = {};
+        for (const k of Object.keys(DEFAULT_SECTIONS)) {
+          out[k] = { title: Object.assign({}, DEFAULT_SECTIONS[k].title, (parsed[k] && parsed[k].title) || {}) };
+        }
+        return out;
+      }
+    } catch(e){}
+    return JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+  }
+  function saveConfig(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(SECTION_DATA)); } catch(e){}
+  }
+
+  /* ================= i18n ================= */
+  const I18N = {
+    ar: {
+      appTitle: 'محوّل ملفات الدروس',
+      appSubtitle: 'تغيير الشعبة • المحور • الدرس • الجزء — لملفات _his_lessons_',
+      step1Title: '1) رفع الملفات',
+      dropText: 'اسحب ملفات HTML هنا أو ',
+      dropBrowse: 'اختر ملفات',
+      dropHint: 'يتم الاحتفاظ فقط بالملفات التي يحتوي اسمها على <code>_his_lessons_</code>',
+      step2Title: '2) الملفات المطابقة',
+      selectAll: 'تحديد الكل',
+      selectNone: 'إلغاء التحديد',
+      clearAll: 'إفراغ القائمة',
+      batchSection: 'الشعبة',
+      batchModule: 'المحور',
+      batchLesson: 'الدرس',
+      batchPart: 'الجزء',
+      batchNoChange: '— بدون تغيير —',
+      applyBatch: 'تطبيق على المحدد',
+      batchHint: 'الجزء: اتركه فارغًا لعدم التغيير، أو <code>0</code> لإزالة رقم الجزء.',
+      colFile: 'الملف الأصلي',
+      colSection: 'الشعبة الجديدة',
+      colModule: 'المحور',
+      colLesson: 'الدرس',
+      colPart: 'الجزء',
+      colNewName: 'الاسم الجديد',
+      colActions: 'إجراءات',
+      previewBtn: 'معاينة',
+      downloadBtn: 'تنزيل',
+      step3Title: '3) المعالجة والتنزيل',
+      updatePartLinks: 'تحديث روابط الأجزاء _partN داخل المحتوى (عند تغيير رقم الجزء)',
+      customReplacementsTitle: '🔧 استبدالات مخصصة (اختياري)',
+      customReplacementsHint: 'سطر واحد لكل استبدال بالشكل: <code>النص القديم =&gt; النص الجديد</code> — يُطبَّق على كل المحتوى (مثلاً لتغيير عنوان المحور).',
+      customReplacementsPlaceholder: 'الحضارات القديمة في الشرق والعالم المتوسطي => عنوان جديد',
+      convertSelected: 'تحويل المحدد',
+      downloadSelected: '⬇️ تنزيل المحدد (ZIP)',
+      downloadAll: '⬇️ تنزيل الكل (ZIP)',
+      settingsTitle: '⚙️ إعدادات الشعب (تسميات ar/en/fr) — اختياري',
+      settingsHint: 'تُستخدم هذه التسميات لاستبدال «شعبة ...» و«... Section» و«section ...» داخل الملفات وعنوان yearSection.',
+      saveSettings: 'حفظ الإعدادات',
+      resetSettings: 'استعادة الافتراضي',
+      previewTitle: 'معاينة النتيجة',
+      newNameLabel: 'الاسم الجديد:',
+      changesLabel: 'التغييرات المطبَّقة:',
+      noChanges: 'لا توجد تغييرات',
+      downloadThisFile: 'تنزيل هذا الملف',
+      closeBtn: 'إغلاق',
+      selectionInfo: '{sel} / {total} محدد',
+      toastAdded: 'تمت إضافة {n} ملف',
+      toastNoMatch: 'لم يتم العثور على ملفات _his_lessons_',
+      toastIgnored: 'تمت إضافة {k} ملف • تم تجاهل {s} ملف (لا يحتوي على _his_lessons_ أو مكرر)',
+      toastDownloaded: 'تم تنزيل {name}',
+      toastBatchApplied: 'تم تطبيق التعديلات على {n} ملف',
+      toastConverted: 'تم تحويل {n} ملف ({c} بتغييرات)',
+      toastZipDone: 'تم تنزيل {n} ملف في ZIP',
+      toastNoSelection: 'لا توجد ملفات محددة',
+      toastSettingsSaved: 'تم حفظ إعدادات الشعب',
+      toastSettingsReset: 'تمت استعادة الإعدادات الافتراضية',
+      toastClearAll: 'تم إفراغ القائمة',
+      sectionTokenChange: 'رمز الشعبة في الروابط ({a} → {b})',
+      sectionLabelChange: 'تسميات الشعبة ({a} → {b})',
+      moduleLinkChange: 'رقم المحور في الروابط',
+      moduleOrdinalChange: 'المحور في النص (عربي)',
+      moduleThemeChange: 'Theme في النص (إنجليزي)',
+      moduleAxeChange: 'Axe في النص (فرنسي)',
+      lessonLinkChange: 'رقم الدرس في الروابط',
+      galleryPathChange: 'مسار صور المعرض',
+      partLinksChange: 'روابط الأجزاء داخل المحتوى',
+      customChange: 'استبدال مخصص: {from}'
+    },
+    en: {
+      appTitle: 'Lesson File Converter',
+      appSubtitle: 'Change section • module • lesson • part — for _his_lessons_ files',
+      step1Title: '1) Upload Files',
+      dropText: 'Drag HTML files here or ',
+      dropBrowse: 'browse files',
+      dropHint: 'Only files whose name contains <code>_his_lessons_</code> are kept',
+      step2Title: '2) Matching Files',
+      selectAll: 'Select All',
+      selectNone: 'Deselect All',
+      clearAll: 'Clear List',
+      batchSection: 'Section',
+      batchModule: 'Module',
+      batchLesson: 'Lesson',
+      batchPart: 'Part',
+      batchNoChange: '— No change —',
+      applyBatch: 'Apply to Selected',
+      batchHint: 'Part: leave empty to keep unchanged, or <code>0</code> to remove the part number.',
+      colFile: 'Original File',
+      colSection: 'New Section',
+      colModule: 'Module',
+      colLesson: 'Lesson',
+      colPart: 'Part',
+      colNewName: 'New Name',
+      colActions: 'Actions',
+      previewBtn: 'Preview',
+      downloadBtn: 'Download',
+      step3Title: '3) Process & Download',
+      updatePartLinks: 'Update _partN part links inside content (when part number changes)',
+      customReplacementsTitle: '🔧 Custom replacements (optional)',
+      customReplacementsHint: 'One line per replacement in the form: <code>old text =&gt; new text</code> — applied to all content (e.g. to change the module title).',
+      customReplacementsPlaceholder: 'Ancient civilizations in the East and Mediterranean => new title',
+      convertSelected: 'Convert Selected',
+      downloadSelected: '⬇️ Download Selected (ZIP)',
+      downloadAll: '⬇️ Download All (ZIP)',
+      settingsTitle: '⚙️ Section settings (ar/en/fr labels) — optional',
+      settingsHint: 'These labels are used to replace "شعبة ...", "... Section" and "section ..." inside files and the yearSection title.',
+      saveSettings: 'Save Settings',
+      resetSettings: 'Reset to Default',
+      previewTitle: 'Preview Result',
+      newNameLabel: 'New name:',
+      changesLabel: 'Applied changes:',
+      noChanges: 'No changes',
+      downloadThisFile: 'Download This File',
+      closeBtn: 'Close',
+      selectionInfo: '{sel} / {total} selected',
+      toastAdded: '{n} file(s) added',
+      toastNoMatch: 'No _his_lessons_ files found',
+      toastIgnored: 'Added {k} file(s) • ignored {s} file(s) (no _his_lessons_ or duplicate)',
+      toastDownloaded: 'Downloaded {name}',
+      toastBatchApplied: 'Applied changes to {n} file(s)',
+      toastConverted: 'Converted {n} file(s) ({c} with changes)',
+      toastZipDone: 'Downloaded {n} file(s) in ZIP',
+      toastNoSelection: 'No files selected',
+      toastSettingsSaved: 'Section settings saved',
+      toastSettingsReset: 'Default settings restored',
+      toastClearAll: 'List cleared',
+      sectionTokenChange: 'Section token in links ({a} → {b})',
+      sectionLabelChange: 'Section labels ({a} → {b})',
+      moduleLinkChange: 'Module number in links',
+      moduleOrdinalChange: 'Module ordinal in Arabic text',
+      moduleThemeChange: 'Theme in English text',
+      moduleAxeChange: 'Axe in French text',
+      lessonLinkChange: 'Lesson number in links',
+      galleryPathChange: 'Gallery asset path',
+      partLinksChange: 'Part links inside content',
+      customChange: 'Custom replacement: {from}'
+    },
+    fr: {
+      appTitle: 'Convertisseur de fichiers de leçons',
+      appSubtitle: 'Changer section • module • leçon • partie — pour les fichiers _his_lessons_',
+      step1Title: '1) Téléverser les fichiers',
+      dropText: 'Glissez les fichiers HTML ici ou ',
+      dropBrowse: 'parcourir',
+      dropHint: 'Seuls les fichiers dont le nom contient <code>_his_lessons_</code> sont conservés',
+      step2Title: '2) Fichiers correspondants',
+      selectAll: 'Tout sélectionner',
+      selectNone: 'Tout désélectionner',
+      clearAll: 'Vider la liste',
+      batchSection: 'Section',
+      batchModule: 'Module',
+      batchLesson: 'Leçon',
+      batchPart: 'Partie',
+      batchNoChange: '— Sans changement —',
+      applyBatch: 'Appliquer aux sélectionnés',
+      batchHint: 'Partie : laissez vide pour ne pas changer, ou <code>0</code> pour supprimer le numéro.',
+      colFile: 'Fichier original',
+      colSection: 'Nouvelle section',
+      colModule: 'Module',
+      colLesson: 'Leçon',
+      colPart: 'Partie',
+      colNewName: 'Nouveau nom',
+      colActions: 'Actions',
+      previewBtn: 'Aperçu',
+      downloadBtn: 'Télécharger',
+      step3Title: '3) Traitement et téléchargement',
+      updatePartLinks: 'Mettre à jour les liens _partN dans le contenu (lors du changement de numéro de partie)',
+      customReplacementsTitle: '🔧 Remplacements personnalisés (optionnel)',
+      customReplacementsHint: 'Une ligne par remplacement sous la forme : <code>ancien texte =&gt; nouveau texte</code> — appliqué à tout le contenu (ex. pour changer le titre du module).',
+      customReplacementsPlaceholder: 'Civilisations antiques en Orient et Méditerranée => nouveau titre',
+      convertSelected: 'Convertir les sélectionnés',
+      downloadSelected: '⬇️ Télécharger la sélection (ZIP)',
+      downloadAll: '⬇️ Tout télécharger (ZIP)',
+      settingsTitle: '⚙️ Paramètres des sections (libellés ar/en/fr) — optionnel',
+      settingsHint: 'Ces libellés servent à remplacer « شعبة ... », « ... Section » et « section ... » dans les fichiers et le titre yearSection.',
+      saveSettings: 'Enregistrer',
+      resetSettings: 'Réinitialiser',
+      previewTitle: 'Aperçu du résultat',
+      newNameLabel: 'Nouveau nom :',
+      changesLabel: 'Modifications appliquées :',
+      noChanges: 'Aucune modification',
+      downloadThisFile: 'Télécharger ce fichier',
+      closeBtn: 'Fermer',
+      selectionInfo: '{sel} / {total} sélectionnés',
+      toastAdded: '{n} fichier(s) ajouté(s)',
+      toastNoMatch: 'Aucun fichier _his_lessons_ trouvé',
+      toastIgnored: '{k} fichier(s) ajouté(s) • {s} ignoré(s) (pas de _his_lessons_ ou doublon)',
+      toastDownloaded: '{name} téléchargé',
+      toastBatchApplied: 'Modifications appliquées à {n} fichier(s)',
+      toastConverted: '{n} fichier(s) converti(s) ({c} avec modifications)',
+      toastZipDone: '{n} fichier(s) téléchargé(s) en ZIP',
+      toastNoSelection: 'Aucun fichier sélectionné',
+      toastSettingsSaved: 'Paramètres des sections enregistrés',
+      toastSettingsReset: 'Paramètres par défaut restaurés',
+      toastClearAll: 'Liste vidée',
+      sectionTokenChange: 'Jeton de section dans les liens ({a} → {b})',
+      sectionLabelChange: 'Libellés de section ({a} → {b})',
+      moduleLinkChange: 'Numéro de module dans les liens',
+      moduleOrdinalChange: 'Ordinal du module dans le texte arabe',
+      moduleThemeChange: 'Theme dans le texte anglais',
+      moduleAxeChange: 'Axe dans le texte français',
+      lessonLinkChange: 'Numéro de leçon dans les liens',
+      galleryPathChange: 'Chemin des images de la galerie',
+      partLinksChange: 'Liens de parties dans le contenu',
+      customChange: 'Remplacement personnalisé : {from}'
+    }
+  };
+
+  let currentLang = localStorage.getItem('hgh_lang') || 'ar';
+  if (!I18N[currentLang]) currentLang = 'ar';
+
+  function t(key, vars){
+    let s = (I18N[currentLang] && I18N[currentLang][key]) || (I18N.ar[key]) || key;
+    if (vars) for (const k in vars) s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+    return s;
+  }
+
+  function applyI18n(){
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('appTitle') + ' — HGH';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      el.title = t(el.dataset.i18nTitle);
+    });
+    const langSel = document.getElementById('lang-select');
+    if (langSel) langSel.value = currentLang;
+  }
+
+  /* ================= Theme ================= */
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('hgh_theme', theme); } catch(e){}
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme') || 'light';
+  }
+
+  /* ================= Helpers ================= */
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const escapeRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  let stripEmoji;
+  try {
+    new RegExp('\\p{Extended_Pictographic}', 'u');
+    stripEmoji = s => s ? s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').trim() : '';
+  } catch(e){
+    stripEmoji = s => s ? s.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim() : '';
+  }
+
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  const AR_ORDINAL = {
+    1:'الأول', 2:'الثاني', 3:'الثالث', 4:'الرابع', 5:'الخامس',
+    6:'السادس', 7:'السابع', 8:'الثامن', 9:'التاسع', 10:'العاشر',
+    11:'الحادي عشر', 12:'الثاني عشر', 13:'الثالث عشر', 14:'الرابع عشر', 15:'الخامس عشر'
+  };
+  const arOrdinal = n => AR_ORDINAL[n] || ('الـ' + n);
+
+  function roman(n){
+    const table = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+    let x = n, out = '';
+    for (const [v, s] of table) { while (x >= v) { out += s; x -= v; } }
+    return out || 'I';
+  }
+
+  /* ================= Name parsing ================= */
+  const NAME_RE = /(sec[A-Za-z]+)_his_lessons_mod(\d+)_lesson(\d+)(?:_part(\d+))?\.html?$/i;
+
+  function normalizeSec(raw){
+    if (!raw) return 'secLet';
+    const lower = String(raw).toLowerCase();
+    for (const key of Object.keys(SECTION_DATA)) {
+      if (key.toLowerCase() === lower) return key;
+    }
+    const part = lower.replace(/^sec/i, '');
+    const fallback = { let:'secLet', lit:'secLet', literature:'secLet', eco:'secEco', sci:'secSci', info:'secInfo', informatique:'secInfo' };
+    return fallback[part] || 'secLet';
+  }
+
+  function isLessonFile(name){ return /_his_lessons_/i.test(name); }
+
+  function detectMeta(name){
+    const m = name.match(NAME_RE);
+    if (m) {
+      return { sec: normalizeSec(m[1]), mod: +m[2], lesson: +m[3], part: m[4] ? +m[4] : null };
+    }
+    const sec  = (name.match(/(sec[A-Za-z]+)/i) || [])[1];
+    const mod  = (name.match(/_mod(\d+)/i) || [])[1];
+    const les  = (name.match(/_lesson(\d+)/i) || [])[1];
+    const part = (name.match(/_part(\d+)/i) || [])[1];
+    return {
+      sec: sec ? normalizeSec(sec) : 'secLet',
+      mod: mod ? +mod : 1,
+      lesson: les ? +les : 1,
+      part: part ? +part : null
+    };
+  }
+
+  function convertName(name, oldMeta, newMeta){
+    let n = name;
+    if (oldMeta.sec !== newMeta.sec) {
+      n = n.replace(new RegExp('(?<![A-Za-z])' + escapeRe(oldMeta.sec) + '(?![A-Za-z])', 'i'), newMeta.sec);
+    }
+    if (oldMeta.mod !== newMeta.mod) {
+      n = n.replace(/_mod\d+/, '_mod' + newMeta.mod);
+    }
+    if (oldMeta.lesson !== newMeta.lesson) {
+      n = n.replace(/_lesson\d+/, '_lesson' + newMeta.lesson);
+    }
+    if (oldMeta.part != null && newMeta.part == null) {
+      n = n.replace(/_part\d+(?=\.html?$)/i, '');
+    } else if (oldMeta.part == null && newMeta.part != null) {
+      n = n.replace(/(\.html?)$/i, '_part' + newMeta.part + '$1');
+    } else if (oldMeta.part != null && newMeta.part != null && oldMeta.part !== newMeta.part) {
+      n = n.replace(/_part\d+(?=\.html?$)/i, '_part' + newMeta.part);
+    }
+    return n;
+  }
+
+  /* ================= Content conversion ================= */
+  function getAliasesFor(secKey, lang){
+    const set = new Set();
+    const base = (ALIASES[secKey] && ALIASES[secKey][lang]) || [];
+    base.forEach(a => { if (a) set.add(a); });
+    const title = (SECTION_DATA[secKey] && SECTION_DATA[secKey].title && SECTION_DATA[secKey].title[lang]) || '';
+    const plain = stripEmoji(title);
+    if (plain) set.add(plain);
+    return Array.from(set);
+  }
+
+  function replaceSectionToken(text, oldSec, newSec, log){
+    if (oldSec === newSec) return text;
+    const re = new RegExp('(?<![A-Za-z])' + escapeRe(oldSec) + '(?![A-Za-z])', 'g');
+    let count = 0;
+    text = text.replace(re, function(){ count++; return newSec; });
+    if (count > 0) log.push({ label: t('sectionTokenChange', { a: oldSec, b: newSec }), count: count });
+    return text;
+  }
+
+  function replaceSectionLabels(text, oldSec, newSec, log){
+    if (oldSec === newSec) return text;
+    let total = 0;
+    for (const lang of ['ar', 'en', 'fr']) {
+      const oldAliases = getAliasesFor(oldSec, lang);
+      const newTitle = (SECTION_DATA[newSec] && SECTION_DATA[newSec].title && SECTION_DATA[newSec].title[lang]) || '';
+      const newPlain = stripEmoji(newTitle);
+      if (!newPlain) continue;
+      for (const alias of oldAliases) {
+        if (!alias) continue;
+        const re = (lang === 'ar') ? new RegExp(escapeRe(alias), 'g') : new RegExp(escapeRe(alias), 'gi');
+        let count = 0;
+        text = text.replace(re, function(){ count++; return newPlain; });
+        if (count > 0) total += count;
+      }
+    }
+    if (total > 0) log.push({ label: t('sectionLabelChange', { a: oldSec, b: newSec }), count: total });
+    return text;
+  }
+
+  function convertContent(original, oldMeta, newMeta, opts){
+    const log = [];
+    let text = original;
+
+    function apply(re, replacement, label){
+      let count = 0;
+      text = text.replace(re, function(){
+        count++;
+        const args = Array.prototype.slice.call(arguments);
+        if (typeof replacement === 'function') return replacement.apply(null, args);
+        return replacement;
+      });
+      if (count > 0) log.push({ label: label, count: count });
+      return count;
+    }
+
+    // 1) Section token (links / paths / ids)
+    text = replaceSectionToken(text, oldMeta.sec, newMeta.sec, log);
+
+    // 2) Section labels in text (yearSection, etc.)
+    text = replaceSectionLabels(text, oldMeta.sec, newMeta.sec, log);
+
+    // 3) Module number in links + ordinal in moduleName
+    if (oldMeta.mod !== newMeta.mod) {
+      apply(/_mod(\d+)/g, '_mod' + newMeta.mod, t('moduleLinkChange'));
+      apply(
+        /(المحور\s+)(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي عشر|الثاني عشر)/g,
+        function(m, p1){ return p1 + arOrdinal(newMeta.mod); },
+        t('moduleOrdinalChange')
+      );
+      apply(
+        /(Theme\s+)([IVXLCDM]+|\d+)(\s*:)/g,
+        function(m, p1, p2, p3){ return p1 + roman(newMeta.mod) + p3; },
+        t('moduleThemeChange')
+      );
+      apply(
+        /(Axe\s+)([IVXLCDM]+|\d+)(\s*:)/g,
+        function(m, p1, p2, p3){ return p1 + roman(newMeta.mod) + p3; },
+        t('moduleAxeChange')
+      );
+    }
+
+    // 4) Lesson number in links
+    if (oldMeta.lesson !== newMeta.lesson) {
+      apply(/_lesson(\d+)/g, '_lesson' + newMeta.lesson, t('lessonLinkChange'));
+    }
+
+    // 5) Gallery asset paths
+    if (oldMeta.mod !== newMeta.mod || oldMeta.lesson !== newMeta.lesson) {
+      const c1 = apply(
+        /(assets[^"'\s]*?\/)unit(\d+)\/lesson(\d+)(\/)/g,
+        function(m, p1){ return p1 + 'unit' + newMeta.mod + '/lesson' + newMeta.lesson + '/'; },
+        t('galleryPathChange')
+      );
+      if (c1 === 0) {
+        apply(
+          /(assets[^"'\s]*?\/lesson)(\d+)(\/)/g,
+          function(m, p1){ return p1 + newMeta.lesson + '/'; },
+          t('galleryPathChange')
+        );
+      }
+    }
+
+    // 6) Part links inside content (optional)
+    if (opts && opts.updatePartLinks && oldMeta.part != null && newMeta.part != null && oldMeta.part !== newMeta.part) {
+      const re = new RegExp('_part' + oldMeta.part + '(?![0-9])', 'g');
+      let count = 0;
+      text = text.replace(re, function(){ count++; return '_part' + newMeta.part; });
+      if (count > 0) log.push({ label: t('partLinksChange'), count: count });
+    }
+
+    // 7) Custom replacements
+    if (opts && Array.isArray(opts.custom)) {
+      for (const item of opts.custom) {
+        if (!item.from) continue;
+        apply(new RegExp(escapeRe(item.from), 'g'), item.to, t('customChange', { from: item.from }));
+      }
+    }
+
+    return { text: text, log: log };
+  }
+
+  /* ================= State ================= */
+  const state = { files: [], seq: 0 };
+
+  function readFileText(file){
+    if (file.text) return file.text();
+    return new Promise(function(res, rej){
+      const r = new FileReader();
+      r.onload = function(){ res(String(r.result)); };
+      r.onerror = function(){ rej(r.error); };
+      r.readAsText(file, 'utf-8');
+    });
+  }
+
+  async function addFiles(fileList){
+    const arr = Array.from(fileList || []);
+    if (!arr.length) return;
+    let kept = 0, skipped = 0;
+    for (const f of arr) {
+      if (!isLessonFile(f.name)) { skipped++; continue; }
+      if (state.files.some(function(x){ return x.name === f.name && x.file && x.file.size === f.size; })) { skipped++; continue; }
+      let text = '';
+      try { text = await readFileText(f); } catch(e) { console.warn(e); }
+      const oldMeta = detectMeta(f.name);
+      state.files.push({
+        id: ++state.seq,
+        file: f,
+        name: f.name,
+        text: text,
+        oldMeta: oldMeta,
+        newMeta: Object.assign({}, oldMeta),
+        selected: true,
+        converted: null
+      });
+      kept++;
+    }
+    renderFiles();
+    const info = $('#upload-info');
+    if (kept > 0) {
+      info.textContent = (skipped > 0) ? t('toastIgnored', { k: kept, s: skipped }) : t('toastAdded', { n: kept });
+      toast(skipped > 0 ? t('toastIgnored', { k: kept, s: skipped }) : t('toastAdded', { n: kept }));
+    } else if (skipped > 0) {
+      info.textContent = t('toastNoMatch');
+      toast(t('toastNoMatch'));
+    }
+  }
+
+  /* ================= Rendering ================= */
+  function renderFiles(){
+    const tbody = $('#files-tbody');
+    tbody.innerHTML = '';
+    for (const item of state.files) tbody.appendChild(createRow(item));
+    $('#files-count').textContent = state.files.length;
+    updateSelectionInfo();
+    const has = state.files.length > 0;
+    $('#files-card').hidden = !has;
+    $('#actions-card').hidden = !has;
+  }
+
+  function createRow(item){
+    const tr = document.createElement('tr');
+    tr.dataset.id = item.id;
+
+    // checkbox
+    const tdSel = document.createElement('td');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.className = 'row-sel';
+    cb.checked = item.selected;
+    cb.addEventListener('change', function(){
+      item.selected = cb.checked;
+      updateSelectionInfo();
+    });
+    tdSel.appendChild(cb);
+    tr.appendChild(tdSel);
+
+    // name + badges
+    const tdName = document.createElement('td');
+    const orig = document.createElement('div');
+    orig.className = 'orig-name';
+    orig.textContent = item.name;
+    tdName.appendChild(orig);
+
+    const badges = document.createElement('div');
+    badges.className = 'badges';
+    const bSec = document.createElement('span');
+    bSec.className = 'badge badge-sec';
+    bSec.textContent = item.oldMeta.sec;
+    badges.appendChild(bSec);
+    const bMod = document.createElement('span');
+    bMod.className = 'badge';
+    bMod.textContent = 'mod ' + item.oldMeta.mod;
+    badges.appendChild(bMod);
+    const bLes = document.createElement('span');
+    bLes.className = 'badge';
+    bLes.textContent = 'lesson ' + item.oldMeta.lesson;
+    badges.appendChild(bLes);
+    if (item.oldMeta.part != null) {
+      const bPart = document.createElement('span');
+      bPart.className = 'badge badge-part';
+      bPart.textContent = 'part ' + item.oldMeta.part;
+      badges.appendChild(bPart);
+    }
+    tdName.appendChild(badges);
+    tr.appendChild(tdName);
+
+    // section select
+    const tdSec = document.createElement('td');
+    const sel = document.createElement('select');
+    sel.className = 'row-sec';
+    for (const key of Object.keys(SECTION_DATA)) {
+      const o = document.createElement('option');
+      o.value = key;
+      o.textContent = SECTION_DATA[key].title[currentLang];
+      sel.appendChild(o);
+    }
+    if (!SECTION_DATA[item.newMeta.sec]) {
+      const o = document.createElement('option');
+      o.value = item.newMeta.sec;
+      o.textContent = item.newMeta.sec;
+      sel.appendChild(o);
+    }
+    sel.value = item.newMeta.sec;
+    sel.addEventListener('change', function(){
+      item.newMeta.sec = sel.value;
+      markDirty(item);
+    });
+    tdSec.appendChild(sel);
+    tr.appendChild(tdSec);
+
+    // module
+    const tdMod = document.createElement('td');
+    const inpMod = document.createElement('input');
+    inpMod.type = 'number';
+    inpMod.min = 1;
+    inpMod.className = 'num row-mod';
+    inpMod.value = item.newMeta.mod;
+    inpMod.addEventListener('input', function(){
+      const v = parseInt(inpMod.value, 10);
+      item.newMeta.mod = (Number.isFinite(v) && v >= 1) ? v : 1;
+      markDirty(item);
+    });
+    tdMod.appendChild(inpMod);
+    tr.appendChild(tdMod);
+
+    // lesson
+    const tdLes = document.createElement('td');
+    const inpLes = document.createElement('input');
+    inpLes.type = 'number';
+    inpLes.min = 1;
+    inpLes.className = 'num row-lesson';
+    inpLes.value = item.newMeta.lesson;
+    inpLes.addEventListener('input', function(){
+      const v = parseInt(inpLes.value, 10);
+      item.newMeta.lesson = (Number.isFinite(v) && v >= 1) ? v : 1;
+      markDirty(item);
+    });
+    tdLes.appendChild(inpLes);
+    tr.appendChild(tdLes);
+
+    // part
+    const tdPart = document.createElement('td');
+    const inpPart = document.createElement('input');
+    inpPart.type = 'number';
+    inpPart.min = 1;
+    inpPart.className = 'num row-part';
+    inpPart.placeholder = '—';
+    if (item.newMeta.part != null) inpPart.value = item.newMeta.part;
+    inpPart.addEventListener('input', function(){
+      const raw = inpPart.value.trim();
+      if (raw === '') {
+        item.newMeta.part = null;
+      } else {
+        const v = parseInt(raw, 10);
+        item.newMeta.part = (Number.isFinite(v) && v >= 1) ? v : null;
+      }
+      markDirty(item);
+    });
+    tdPart.appendChild(inpPart);
+    tr.appendChild(tdPart);
+
+    // new name
+    const tdNew = document.createElement('td');
+    const nn = document.createElement('div');
+    nn.className = 'new-name';
+    tdNew.appendChild(nn);
+    tr.appendChild(tdNew);
+
+    // actions
+    const tdAct = document.createElement('td');
+    tdAct.className = 'row-actions';
+    const btnPrev = document.createElement('button');
+    btnPrev.type = 'button';
+    btnPrev.className = 'btn-sm';
+    btnPrev.textContent = t('previewBtn');
+    btnPrev.addEventListener('click', function(){ openPreview(item); });
+    const btnDl = document.createElement('button');
+    btnDl.type = 'button';
+    btnDl.className = 'btn-sm primary';
+    btnDl.textContent = t('downloadBtn');
+    btnDl.addEventListener('click', function(){ downloadSingle(item); });
+    tdAct.appendChild(btnPrev);
+    tdAct.appendChild(btnDl);
+    tr.appendChild(tdAct);
+
+    updateRowName(item, tr);
+    return tr;
+  }
+
+  function markDirty(item){
+    item.converted = null;
+    const tr = document.querySelector('tr[data-id="' + item.id + '"]');
+    if (tr) updateRowName(item, tr);
+  }
+
+  function updateRowName(item, tr){
+    tr = tr || document.querySelector('tr[data-id="' + item.id + '"]');
+    if (!tr) return;
+    const nn = convertName(item.name, item.oldMeta, item.newMeta);
+    const cell = tr.querySelector('.new-name');
+    cell.textContent = nn;
+    cell.classList.toggle('changed', nn !== item.name);
+  }
+
+  function updateSelectionInfo(){
+    const total = state.files.length;
+    const sel = state.files.filter(function(x){ return x.selected; }).length;
+    const el = $('#selection-info');
+    if (el) el.textContent = t('selectionInfo', { sel: sel, total: total });
+    const top = $('#check-all-top');
+    if (top) top.checked = total > 0 && sel === total;
+  }
+
+  /* ================= Conversion ================= */
+  function parseCustom(){
+    const el = $('#custom-replacements');
+    if (!el) return [];
+    const out = [];
+    const lines = el.value.split(/\r?\n/);
+    for (const line of lines) {
+      const txt = line.trim();
+      if (!txt) continue;
+      const idx = txt.indexOf('=>');
+      if (idx === -1) continue;
+      const from = txt.slice(0, idx).trim();
+      const to = txt.slice(idx + 2).trim();
+      if (from) out.push({ from: from, to: to });
+    }
+    return out;
+  }
+
+  function ensureConverted(item){
+    if (item.converted) return item.converted;
+    const opts = {
+      updatePartLinks: $('#opt-part-links') ? $('#opt-part-links').checked : false,
+      custom: parseCustom()
+    };
+    const res = convertContent(item.text, item.oldMeta, item.newMeta, opts);
+    const newName = convertName(item.name, item.oldMeta, item.newMeta);
+    item.converted = {
+      name: newName,
+      text: res.text,
+      log: res.log,
+      changed: (newName !== item.name) || (res.text !== item.text)
+    };
+    return item.converted;
+  }
+
+  function downloadSingle(item){
+    const c = ensureConverted(item);
+    const blob = new Blob([c.text], { type: 'text/html;charset=utf-8' });
+    downloadBlob(blob, c.name);
+    toast(t('toastDownloaded', { name: c.name }));
+  }
+
+  function downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+  }
+
+  /* ================= Minimal ZIP writer (store) ================= */
+  const CRC_TABLE = (function(){
+    const tbl = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      tbl[n] = c >>> 0;
+    }
+    return tbl;
+  })();
+
+  function crc32(u8){
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries){
+    const enc = new TextEncoder();
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+
+    for (const e of entries) {
+      const nameBytes = enc.encode(e.name);
+      const data = e.data;
+      const crc = crc32(data);
+      const size = data.length;
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true);
+      dv.setUint16(8, 0, true);
+      dv.setUint16(10, 0, true);
+      dv.setUint16(12, 0, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, size, true);
+      dv.setUint32(22, size, true);
+      dv.setUint16(26, nameBytes.length, true);
+      dv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      chunks.push(lh, data);
+
+      const cd = new Uint8Array(46 + nameBytes.length);
+      const cdv = new DataView(cd.buffer);
+      cdv.setUint32(0, 0x02014b50, true);
+      cdv.setUint16(4, 20, true);
+      cdv.setUint16(6, 20, true);
+      cdv.setUint16(8, 0x0800, true);
+      cdv.setUint16(10, 0, true);
+      cdv.setUint16(12, 0, true);
+      cdv.setUint16(14, 0, true);
+      cdv.setUint32(16, crc, true);
+      cdv.setUint32(20, size, true);
+      cdv.setUint32(24, size, true);
+      cdv.setUint16(28, nameBytes.length, true);
+      cdv.setUint16(30, 0, true);
+      cdv.setUint16(32, 0, true);
+      cdv.setUint16(34, 0, true);
+      cdv.setUint16(36, 0, true);
+      cdv.setUint32(38, 0, true);
+      cdv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+
+      offset += lh.length + data.length;
+    }
+
+    const centralStart = offset;
+    let centralSize = 0;
+    for (const cd of central) { chunks.push(cd); centralSize += cd.length; }
+
+    const eocd = new Uint8Array(22);
+    const edv = new DataView(eocd.buffer);
+    edv.setUint32(0, 0x06054b50, true);
+    edv.setUint16(4, 0, true);
+    edv.setUint16(6, 0, true);
+    edv.setUint16(8, entries.length, true);
+    edv.setUint16(10, entries.length, true);
+    edv.setUint32(12, centralSize, true);
+    edv.setUint32(16, centralStart, true);
+    edv.setUint16(20, 0, true);
+    chunks.push(eocd);
+
+    return new Blob(chunks, { type: 'application/zip' });
+  }
+
+  function downloadZip(items, zipName){
+    if (!items || !items.length) { toast(t('toastNoSelection')); return; }
+    const entries = [];
+    const used = new Set();
+    for (const item of items) {
+      const c = ensureConverted(item);
+      let name = c.name;
+      let i = 1;
+      while (used.has(name)) {
+        name = c.name.replace(/(\.html?)$/i, '_' + (i++) + '$1');
+      }
+      used.add(name);
+      entries.push({ name: name, data: new TextEncoder().encode(c.text) });
+    }
+    downloadBlob(makeZip(entries), zipName || 'HGH_lessons.zip');
+    toast(t('toastZipDone', { n: entries.length }));
+  }
+
+  function zipNameFor(items){
+    const secs = Array.from(new Set(items.map(function(i){ return i.newMeta.sec; })));
+    const tag = secs.length === 1 ? secs[0] : 'all';
+    return 'HGH_lessons_' + tag + '.zip';
+  }
+
+  /* ================= Preview modal ================= */
+  let previewItem = null;
+
+  function openPreview(item){
+    previewItem = item;
+    const c = ensureConverted(item);
+    const nameEl = $('#pv-name');
+    nameEl.textContent = c.name;
+    nameEl.classList.toggle('changed', c.name !== item.name);
+
+    const logEl = $('#pv-log');
+    logEl.innerHTML = '';
+    if (!c.log.length) {
+      const li = document.createElement('li');
+      li.textContent = t('noChanges');
+      li.style.color = 'var(--muted)';
+      logEl.appendChild(li);
+    } else {
+      for (const l of c.log) {
+        const li = document.createElement('li');
+        li.textContent = l.label + ' (' + l.count + ')';
+        logEl.appendChild(li);
+      }
+    }
+
+    $('#pv-text').value = c.text;
+    const modal = $('#modal');
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePreview(){
+    const modal = $('#modal');
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    previewItem = null;
+  }
+
+  /* ================= Settings UI ================= */
+  function renderSettings(){
+    const wrap = $('#settings-grid');
+    wrap.innerHTML = '';
+    for (const key of Object.keys(SECTION_DATA)) {
+      const box = document.createElement('div');
+      box.className = 'sec-config';
+      const h = document.createElement('h4');
+      h.textContent = key;
+      box.appendChild(h);
+      for (const lang of ['ar', 'en', 'fr']) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const lab = document.createElement('label');
+        lab.textContent = lang;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = SECTION_DATA[key].title[lang] || '';
+        inp.dataset.code = key;
+        inp.dataset.lang = lang;
+        row.appendChild(lab);
+        row.appendChild(inp);
+        box.appendChild(row);
+      }
+      wrap.appendChild(box);
+    }
+  }
+
+  function applySettings(){
+    $$('#settings-grid input').forEach(function(inp){
+      const code = inp.dataset.code;
+      const lang = inp.dataset.lang;
+      if (SECTION_DATA[code]) SECTION_DATA[code].title[lang] = inp.value.trim();
+    });
+    saveConfig();
+    refreshSectionSelects();
+    renderFiles();
+    toast(t('toastSettingsSaved'));
+  }
+
+  function refreshSectionSelects(){
+    const batchSel = $('#batch-sec');
+    const current = batchSel.value;
+    batchSel.innerHTML = '<option value="">' + t('batchNoChange') + '</option>';
+    for (const key of Object.keys(SECTION_DATA)) {
+      const o = document.createElement('option');
+      o.value = key;
+      o.textContent = SECTION_DATA[key].title[currentLang];
+      batchSel.appendChild(o);
+    }
+    batchSel.value = current || '';
+  }
+
+  /* ================= Language switching ================= */
+  function setLanguage(lang){
+    if (!I18N[lang]) lang = 'ar';
+    currentLang = lang;
+    try { localStorage.setItem('hgh_lang', lang); } catch(e){}
+    applyI18n();
+    refreshSectionSelects();
+    if (state.files.length) renderFiles();
+    renderSettings();
+  }
+
+  /* ================= Event wiring ================= */
+  function init(){
+    // Theme
+    applyTheme(localStorage.getItem('hgh_theme') || 'light');
+    $('#theme-toggle').addEventListener('click', function(){
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+    // Language
+    $('#lang-select').addEventListener('change', function(e){
+      setLanguage(e.target.value);
+    });
+
+    // Initial render
+    applyI18n();
+    renderSettings();
+    refreshSectionSelects();
+
+    const fi = $('#file-input');
+    const drop = $('#dropzone');
+
+    $('#browse-btn').addEventListener('click', function(e){
+      e.stopPropagation();
+      fi.click();
+    });
+    drop.addEventListener('click', function(e){
+      if (e.target.closest('button')) return;
+      fi.click();
+    });
+    fi.addEventListener('change', function(e){
+      addFiles(e.target.files);
+      fi.value = '';
+    });
+
+    ['dragenter','dragover'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){
+        e.preventDefault(); e.stopPropagation();
+        drop.classList.add('dragover');
+      });
+    });
+    ['dragleave','drop'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){
+        e.preventDefault(); e.stopPropagation();
+        drop.classList.remove('dragover');
+      });
+    });
+    drop.addEventListener('drop', function(e){
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+    window.addEventListener('dragover', function(e){ e.preventDefault(); });
+    window.addEventListener('drop', function(e){ e.preventDefault(); });
+
+    // Selection
+    $('#select-all').addEventListener('click', function(){
+      state.files.forEach(function(x){ x.selected = true; });
+      $$('.row-sel').forEach(function(cb){ cb.checked = true; });
+      updateSelectionInfo();
+    });
+    $('#select-none').addEventListener('click', function(){
+      state.files.forEach(function(x){ x.selected = false; });
+      $$('.row-sel').forEach(function(cb){ cb.checked = false; });
+      updateSelectionInfo();
+    });
+    $('#clear-all').addEventListener('click', function(){
+      state.files = [];
+      $('#file-input').value = '';
+      $('#upload-info').textContent = '';
+      renderFiles();
+      toast(t('toastClearAll'));
+    });
+    $('#check-all-top').addEventListener('change', function(){
+      const checked = this.checked;
+      state.files.forEach(function(x){ x.selected = checked; });
+      $$('.row-sel').forEach(function(cb){ cb.checked = checked; });
+      updateSelectionInfo();
+    });
+
+    // Batch apply
+    $('#apply-batch').addEventListener('click', function(){
+      const sec = $('#batch-sec').value;
+      const mod = $('#batch-mod').value.trim();
+      const les = $('#batch-lesson').value.trim();
+      const part = $('#batch-part').value.trim();
+      let n = 0;
+      for (const item of state.files) {
+        if (!item.selected) continue;
+        if (sec) item.newMeta.sec = sec;
+        if (mod) {
+          const v = parseInt(mod, 10);
+          if (Number.isFinite(v) && v >= 1) item.newMeta.mod = v;
+        }
+        if (les) {
+          const v = parseInt(les, 10);
+          if (Number.isFinite(v) && v >= 1) item.newMeta.lesson = v;
+        }
+        if (part !== '') {
+          if (part === '0') item.newMeta.part = null;
+          else {
+            const v = parseInt(part, 10);
+            if (Number.isFinite(v) && v >= 1) item.newMeta.part = v;
+          }
+        }
+        item.converted = null;
+        n++;
+      }
+      renderFiles();
+      toast(t('toastBatchApplied', { n: n }));
+    });
+
+    // Convert selected
+    $('#convert-selected').addEventListener('click', function(){
+      const items = state.files.filter(function(x){ return x.selected; });
+      let changed = 0;
+      for (const it of items) {
+        const c = ensureConverted(it);
+        if (c.changed) changed++;
+      }
+      toast(t('toastConverted', { n: items.length, c: changed }));
+    });
+
+    // Downloads
+    $('#download-selected').addEventListener('click', function(){
+      const items = state.files.filter(function(x){ return x.selected; });
+      downloadZip(items, zipNameFor(items));
+    });
+    $('#download-all').addEventListener('click', function(){
+      const items = state.files.slice();
+      downloadZip(items, zipNameFor(items));
+    });
+
+    // Modal
+    $('#modal-close').addEventListener('click', closePreview);
+    $('#pv-close').addEventListener('click', closePreview);
+    $('#modal').addEventListener('click', function(e){
+      if (e.target === $('#modal')) closePreview();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !$('#modal').hidden) closePreview();
+    });
+    $('#pv-download').addEventListener('click', function(){
+      if (previewItem) downloadSingle(previewItem);
+    });
+
+    // Settings
+    $('#settings-save').addEventListener('click', applySettings);
+    $('#settings-reset').addEventListener('click', function(){
+      SECTION_DATA = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+      saveConfig();
+      renderSettings();
+      refreshSectionSelects();
+      renderFiles();
+      toast(t('toastSettingsReset'));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
